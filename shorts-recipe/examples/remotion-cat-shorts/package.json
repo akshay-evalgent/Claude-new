@@ -1,0 +1,20 @@
+{
+  "name": "cat-shorts-remotion",
+  "private": true,
+  "type": "module",
+  "scripts": {},
+  "dependencies": {
+    "remotion": "4.0.539",
+    "@remotion/cli": "4.0.539",
+    "@remotion/three": "4.0.539",
+    "@remotion/renderer": "4.0.539",
+    "@remotion/bundler": "4.0.539",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.186.1",
+    "@react-three/fiber": "9.8.1",
+    "@react-three/drei": "10.7.9",
+    "@react-three/postprocessing": "3.2.2",
+    "postprocessing": "6.39.6"
+  }
+}
