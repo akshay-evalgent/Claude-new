@@ -54,7 +54,13 @@ why do cats sleep curled up, cat sleeping positions, cat donut, cat curled up, c
 
 As with the channel, the thumbnail is a frame from the video: the subject big, with the caption showing. No added text or logo.
 
-THUMB_TABLE
+| File | Frame | Use |
+|---|---|---|
+| `thumbnail-vertical.jpg` | Straight down on a tabby curled into a perfect donut, caption "sleeping in a donut" | **Main pick.** The title in one picture; it's the shot the video opens and loops on |
+| `thumbnail-alt-16-degrees.jpg` | The tight curl from low down, a blue "16 °C" tag | Temperature angle |
+| `thumbnail-alt-hot-day.jpg` | A tabby stretched out flat on a sunny step, a red "30 °C" tag | Contrast angle |
+| `thumbnail-alt-thermal.jpg` | Thermal from above: the loose cat glows wide, the tight one compact; "LESS HEAT LOST" | Science angle |
+| `thumbnail-16x9.jpg` | Main pick, pillarboxed on a blurred copy | Only if a 16:9 image is asked for |
 
 Set it in the YouTube app: after selecting the video, tap the pencil icon on the preview, choose **Thumbnail**, then scrub to the frame or tap **Add from gallery**.
 
