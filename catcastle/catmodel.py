@@ -293,13 +293,14 @@ class Cat:
             for w, n in ws:
                 groups[n].add([v.index], w / tot, "REPLACE")
 
-    def _uv_rest(self, me, light_fn, plain_fn=None):
+    def _uv_rest(self, me, light_fn, plain_fn=None, stripe_fn=None):
         """UV 'rest' = (y, z + 0.4 x) of the rest position (drives the stripes); UV 'light'.x = lightness."""
         r = me.uv_layers.new(name="rest"); l = me.uv_layers.new(name="light")
         for poly in me.polygons:
             for li in poly.loop_indices:
                 co = me.vertices[me.loops[li].vertex_index].co
-                r.data[li].uv = (co.y * 4.0 + 0.3 * math.sin(co.z * 30), co.z * 2.0 + abs(co.x) * 1.5)
+                r.data[li].uv = (stripe_fn(co) if stripe_fn else
+                                 (co.y * 4.0 + 0.3 * math.sin(co.z * 30), co.z * 2.0 + abs(co.x) * 1.5))
                 l.data[li].uv = (light_fn(co), plain_fn(co) if plain_fn else 0.0)
 
     def _fur(self, obj, mat, count, children, length, density_group=None, length_group=None, align=(0, -0.7, -0.2)):
@@ -374,7 +375,10 @@ class Cat:
             return min(1.0, m * 1.1)
         def plain(co):
             return (max(0.0, min(1.0, (co.y - c.y - 0.012) / 0.02)) * max(0.0, min(1.0, (c.z + 0.006 - co.z) / 0.012)))
-        self._uv_rest(me, light, plain)
+        def stripes(co):
+            # on the head the stripes run front to back over the crown and down the back of the head
+            return (abs(co.x) * 9.0 + 0.25 * math.sin(co.y * 25 + co.z * 10), co.z * 2.0 + co.y * 0.5)
+        self._uv_rest(me, light, plain, stripes)
         o = S.new_obj(self.name + "_head", me, coll)
         dg = o.vertex_groups.new(name="fur_dens"); lg = o.vertex_groups.new(name="fur_len")
         for v in me.vertices:

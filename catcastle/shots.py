@@ -451,23 +451,28 @@ def perform(rig):
         fr = F("castle", u)
         O.pose(fr, ow, yaw_to(ow, (0.0, cy)), lambda a_, u=u: stand(a_, (12, 0), "hips"))
         O.face(fr, smug=1.0)
-    ow2 = Vector((1.22, -0.6, 0.0))
+    # of course it does: she kneels beside the castle, facepalming; the cat sits in the tape box by her head
+    ow2 = Vector((1.1, -0.75, 0.0))
     for u, palm in ((0.0, 0.0), (0.3, 1.0), (1.0, 1.0)):
         fr = F("ofcourse", u)
 
         def body(a_, palm=palm):
-            legs_stand(a_.arm, 0.1); spine(a_.arm, 10 * palm, 0, 0)
+            a_.foot("Left", a_.hips_w + fwd(a_.yaw) * 0.3 + left(a_.yaw) * 0.14 + Vector((0, 0, -a_.hips_w.z + 0.08)),
+                    (0, -1, -0.3))
+            a_.foot("Right", a_.hips_w - fwd(a_.yaw) * 0.34 + left(a_.yaw) * -0.13 + Vector((0, 0, -a_.hips_w.z + 0.1)),
+                    (0, -0.6, -1.0), pole=(-0.1, -0.8, -1.0))
+            spine(a_.arm, 8 + 10 * palm, 0, 0)
             hd = bone_world(a_.arm, "mixamorig:Head").translation
             if palm:
-                a_.hand("Right", hd + fwd(a_.yaw) * 0.1 + left(a_.yaw) * 0.0 + Vector((0, 0, 0.04)), pole=(-1.0, -0.5, -0.6),
+                a_.hand("Right", hd + fwd(a_.yaw) * 0.1 + Vector((0, 0, 0.04)), pole=(-1.0, -0.5, -0.6),
                         dir_world=Vector((0, 0, 1)) + left(a_.yaw) * 0.6)
             else:
-                a_.hand("Right", a_.W(0.02, -0.2, a_.hips_w.z + 0.03), pole=(-1.0, 0.8, 0.0), dir_world=Vector((0, 0, -1)))
-            a_.hand("Left", a_.W(0.02, 0.2, a_.hips_w.z + 0.03), pole=(1.0, 0.8, 0.0), dir_world=Vector((0, 0, -1)))
+                a_.hand("Right", a_.W(0.14, -0.16, 0.5), pole=(-1.0, 0.3, -0.5), dir_world=fwd(a_.yaw))
+            a_.hand("Left", a_.W(0.27, 0.15, 0.57), pole=(1.0, 0.3, -0.5), dir_world=fwd(a_.yaw))
             fingers(a_.arm, 0.4)
-            head(a_.arm, -25 * palm, 0, 0)
-        O.pose(fr, ow2, yaw_to(ow2, (0.95, -2.5)), body)
-        O.face(fr, **({"exhale": 0.9} if palm else {"smug": 0.6}))
+            head(a_.arm, -8 * palm, 0, 0)
+        O.pose(fr, Vector((ow2.x, ow2.y, 0.5)), yaw_to(ow2, (0.85, -2.4)), body, seated=True)
+        O.face(fr, **({"exhale": 0.9} if palm else {"smug": 0.3}))
     rig["bone_parent"](cutter, O.arm, "mixamorig:RightHand",
                        Matrix.Translation((0.0, 0.08, 0.02)) @ Euler((0, 0, math.radians(90))).to_matrix().to_4x4())
     rig["bone_parent"](roll, O.arm, "mixamorig:RightHand",
@@ -509,7 +514,7 @@ def cam_plan(rig):
     cy = 0.4
     foot = rig["castle"]["ramp_foot"]; top = rig["castle"]["ramp_top"]; dv = top - foot
     return {
-        "bed": (28, lambda u, fr: (lerp((1.9, -2.72, 0.42), (1.8, -2.58, 0.4), u), (1.45, -0.98, 0.2)), 4.0, 0.15),
+        "bed": (28, lambda u, fr: (lerp((1.9, -2.72, 0.42), (1.8, -2.58, 0.4), u), (1.45, -0.98, 0.25)), 4.0, 0.15),
         "box": (30, lambda u, fr: (lerp((0.32, -0.38, 1.48), (0.27, -0.3, 1.36), _ease(u)), (0.02, cy, 0.1)), 4.0, 0.12),
         "start": (22, lambda u, fr: (lerp((-0.92, -1.02, 0.95), (-0.86, -0.95, 0.92), u), (0.2, 0.05, 0.42)), None, 0.15),
         "cut": (32, lambda u, fr: (lerp((0.42, -1.05, 0.32), (0.38, -0.95, 0.3), u), (0.02, cy - 0.2, 0.22)), 4.0, 0.12),
@@ -527,8 +532,8 @@ def cam_plan(rig):
         "tower": (28, lambda u, fr: ((0.35 + 0.95 * u, -1.8, 0.36), (0.45 + 0.95 * u, -0.1, 0.3)), None, 0.15),
         "rampup": (26, lambda u, fr: (lerp((0.55, -1.38, 0.4), (0.3, -1.1, 0.62), u),
                                       foot + dv * (0.3 + 0.62 * u) + Vector((0, 0, 0.1))), None, 0.15),
-        "tiny": (34, lambda u, fr: (lerp((0.5, -0.42, 1.15), (0.55, -0.28, 1.06), _ease(u)), (0.8, 0.42, 0.8)), 3.5, 0.12),
-        "ofcourse": (24, lambda u, fr: (lerp((0.85, -2.5, 1.2), (0.86, -2.38, 1.2), u), (1.05, 0.0, 1.1)), None, 0.15),
+        "tiny": (34, lambda u, fr: (lerp((0.3, -0.95, 1.3), (0.5, -0.4, 1.1), _ease(min(1.0, u * 1.6))), lerp((0.8, 0.42, 0.8), (0.78, 0.33, 0.86), _ease(min(1.0, u * 1.6)))), None, 0.12),
+        "ofcourse": (30, lambda u, fr: (lerp((0.86, -2.45, 1.46), (0.87, -2.32, 1.44), u), (0.98, 0.0, 0.95)), None, 0.15),
     }
 
 

@@ -57,7 +57,8 @@ def build():
     w = bpy.data.worlds.new("Room"); sc.world = w; w.use_nodes = True
     bg = w.node_tree.nodes["Background"]; bg.inputs[0].default_value = (0.85, 0.88, 0.95, 1); bg.inputs[1].default_value = 0.35
     C = K.build_all()
-    cat = CM.Cat("Cat", S.collection("CatCol"), fur="--nofur" not in sys.argv)
+    cat = CM.Cat("Cat", S.collection("CatCol"), fur="--nofur" not in sys.argv,
+                 children=int(os.environ.get("FUR_CHILDREN", "30")))
     owner = human.build_human(exact_hide=True, name="Owner", outfit=OUT_OWNER, skin="young_caucasian_female",
                               hair="ponytail01", hair_tint=(0.22, 0.13, 0.07), brows="eyebrow001", eyes="brown",
                               macro=people.mix(0.85, 0.15, sex="female"))
@@ -109,8 +110,8 @@ def render_settings(w, h, samples):
     sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"
     sc.cycles.samples = samples; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.05
     sc.cycles.use_denoising = True; sc.cycles.denoiser = "OPENIMAGEDENOISE"
-    sc.cycles.max_bounces = 8; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3
-    sc.cycles.transmission_bounces = 8; sc.cycles.transparent_max_bounces = 16; sc.cycles.volume_bounces = 1
+    sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2
+    sc.cycles.transmission_bounces = 4; sc.cycles.transparent_max_bounces = 8; sc.cycles.volume_bounces = 0
     sc.cycles.sample_clamp_indirect = 6.0; sc.cycles.blur_glossy = 1.0
     sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"
     sc.render.resolution_x, sc.render.resolution_y = w, h
@@ -118,6 +119,8 @@ def render_settings(w, h, samples):
     sc.render.image_settings.file_format = "PNG"
     sc.render.use_motion_blur = False
     sc.render.use_persistent_data = True
+    if os.environ.get("THREADS"):
+        sc.render.threads_mode = "FIXED"; sc.render.threads = int(os.environ["THREADS"])
     sc.cycles_curves.shape = os.environ.get("CURVES", "RIBBONS")
     sc.cycles_curves.subdivisions = 2
 

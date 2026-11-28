@@ -296,8 +296,8 @@ def room(M, coll):
     fo.visible_camera = False
     fo.rotation_euler = (Vector((0, 0.5, 0.3)) - fo.location).to_track_quat("-Z", "Y").to_euler()
     # furniture
-    model("sofa_02", coll, (-2.75, 1.1, 0.0), 90, 1.0)
-    model("CoffeeTable_01", coll, (-1.72, 1.42, 0.0), 90, 1.0)
+    model("sofa_02", coll, (-2.75, 0.42, 0.0), 90, 1.0)
+    model("CoffeeTable_01", coll, (-2.1, -2.1, 0.0), 90, 1.0)
     model("wooden_bookshelf_worn", coll, (2.6, 2.7, 0.0), 180, 1.0)
     model("potted_plant_04", coll, (3.4, 2.4, 0.0), 0, 1.0)
     model("potted_plant_02", coll, (-3.5, 2.5, 0.0), 30, 1.3)
@@ -412,8 +412,8 @@ def castle(M, coll):
     # the tunnel to the sofa
     tunnel = []
     for i in range(5):
-        x = -0.98 - 0.145 - 0.29 * i
-        tunnel.append(box(f"T{i}", (0.29, 0.3, 0.28), (x, cy + 0.02, 0),
+        x = -0.98 - 0.145 - 0.3 * i            # the last one runs in under the sofa's front
+        tunnel.append(box(f"T{i}", (0.3, 0.3, 0.28), (x, cy + 0.02, 0),
                           holes=[("left", (0.0, 0.0), (0.2, 0.2), "rect"), ("right", (0.0, 0.0), (0.2, 0.2), "rect")]))
     C["main"] = [A_, B_, C_, D_]
     C["towers"] = [L1, L2, LK, R1, R2, WL, WR]
