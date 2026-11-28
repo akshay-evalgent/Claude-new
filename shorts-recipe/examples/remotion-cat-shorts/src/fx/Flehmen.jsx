@@ -205,7 +205,7 @@ const SK = (u) => u;   // (skull shots are relative to the skull box; framed in 
 add('teeth', 5.7, 7.2, SkullLab, keys([[0, { pos: V(26, -6, 16), target: V(2.4, 3.6, 0), fov: 34 }], [1.5, { pos: V(9, -2.5, 5), target: V(2.6, 3.5, 0), fov: 32 }, 'zoom']]),
   { opts: { solid: true, glow: () => 0, duct: () => 0 } });
 add('holes', 7.2, 8.75, SkullLab, keys([[0, { pos: V(6.5, -1.5, 3.5), target: V(2.9, 3.45, 0), fov: 30 }], [1.55, { pos: V(4.4, 0.2, 1.8), target: V(2.9, 3.45, 0), fov: 28 }, 'zoom']]),
-  { opts: { solid: true, glow: () => 0, duct: (u) => 0.4 + 0.6 * Math.abs(Math.sin(u * 6)) }, Overlay: ({ u }) => <Label text="2 TINY OPENINGS" y={420} u={u} a={0.4} size={84} /> });
+  { opts: { solid: true, glow: () => 0, duct: () => 0 }, Overlay: ({ u }) => <Label text="2 TINY OPENINGS" y={420} u={u} a={0.4} size={84} /> });
 add('lead', 8.75, 10.45, SkullLab, whip(keys([[0, { pos: V(-4, 6, 26), target: V(1.5, 4.4, 0), fov: 34 }], [1.7, { pos: V(1, 4.6, 17), target: V(2.0, 4.1, 0), fov: 30 }, 'zoom']]), { inDur: 0.2, inAng: -40 }),
   { opts: { glow: (u) => E.out(seg(u, 0.4, 1.2)), duct: () => 1, flow: () => 0.6 } });
 add('roof', 10.45, 12.1, SkullLab, orbit({ c: V(2.2, 3.9, 0), r0: 13, r1: 10, a0: 60, a1: 20, h0: 1.5, h1: 0.8, fov0: 30, fov1: 28, dur: 1.65, en: 'io' }),
