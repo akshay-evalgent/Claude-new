@@ -160,7 +160,7 @@ function Hot({ A, shot }) {
   const flatT = useThermal(A.flat, () => ({ tCat: 33, tHot: 37, hot: V(0, STEP_H + 6, 0), r: 22, tBg: 23, warmBg: 9, kind: 'white', planeY: STEP_H + 0.4, planeTol: 1.6 }));
   const { scene } = useThree();
   const stepMat = useMemo(() => th ? null : pbrMat(A.tiles, { rep: [1.6, 0.8], rough: 0.35, color: 0xf2f2f0 }), []);
-  const stepTh = useMemo(() => th ? thermalMat({ t0: 24.5, hot2: V(10, STEP_H, 0), r2: 26, t2: 0, nz: 0.3 }) : null, []);
+  const stepTh = useMemo(() => th ? thermalMat({ t0: 24.5, hot2: V(10, STEP_H, 0), r2: 26, t2: 0, nz: 0.0 }) : null, []);
   useLayoutEffect(() => { if (th) { scene.background = new THREE.Color(0x0b0418); scene.environment = null; } }, []);
   useTick((t) => { if (stepTh) stepTh.uniforms.t2.value = 11 * E.out(seg(t - shot.t0, 0.1, 1.6)); });
   return (
@@ -168,7 +168,7 @@ function Hot({ A, shot }) {
       {!th && <Env map={A.hot} bg={1.0} env={1.1} rot={getInputProps().hotRot ?? 1.6} />}
       {!th && <directionalLight castShadow position={[180, 300, 160]} intensity={4.6} color={0xfff1dc} shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.5} shadow-radius={3}
         shadow-camera-left={-160} shadow-camera-right={160} shadow-camera-top={160} shadow-camera-bottom={-160} shadow-camera-far={1200} />}
-      <Floor set={A.tiles} rep={9} thermal={th ? { t0: 25, nz: 0.4 } : null} />
+      {th ? <mesh rotation-x={-Math.PI / 2}><planeGeometry args={[1400, 1400]} /><meshBasicMaterial color={new THREE.Color(0.2, 0.015, 0.42)} toneMapped={false} /></mesh> : <Floor set={A.tiles} rep={9} />}
       <mesh position={[62, STEP_H / 2, 0]} castShadow receiveShadow material={th ? stepTh : stepMat}><boxGeometry args={[160, STEP_H, 150]} /></mesh>
       <primitive object={th ? flatT : A.flat} position={[0, STEP_H - 20.6, 0]} />
     </>
@@ -206,7 +206,7 @@ add('warm', 20.3, 21.95, Warm, whip(orbit({ c: V(0, 6, 0), r0: 150, r1: 96, a0: 
   { Overlay: ({ u }) => <Tag text="22 °C" x={540} y={380} u={u} a={0.2} bg="rgba(235,130,30,0.9)" size={78} /> });
 add('hot', 21.95, 23.85, Hot, keys([[0, { pos: V(-170, 34, 140), target: V(-6, STEP_H + 4, 0), fov: 32 }], [1.9, { pos: V(-60, 58, 120), target: V(-6, STEP_H + 4, 0), fov: 32 }, 'zoom']]),
   { Overlay: ({ u }) => <Tag text="30 °C" x={540} y={380} u={u} a={0.25} bg="rgba(220,50,40,0.9)" size={78} /> });
-add('dump', 23.85, 25.95, Hot, keys([[0, { pos: V(30, 190, 190), target: V(5, STEP_H - 10, 18), fov: 38 }], [2.1, { pos: V(-25, 95, 165), target: V(5, STEP_H - 12, 20), fov: 36 }, 'zoom']]),
+add('dump', 23.85, 25.95, Hot, keys([[0, { pos: V(40, 230, 170), target: V(10, STEP_H, 10), fov: 36 }], [2.1, { pos: V(-10, 150, 130), target: V(8, STEP_H, 8), fov: 34 }, 'zoom']]),
   { opts: { thermal: true }, Overlay: ({ u, t, shot }) => <><ThermalHUD u={u} /><Pin shot={shot} t={t} u={u} a={0.9} at={V(40, STEP_H, 70)} text="COOL STONE" dy={220} dot="#7fd0ff" /></> });
 add('again', 25.95, 28.3, Cold, whip(orbit({ c: V(2, 6, 4), r0: 130, r1: 80, a0: 230, a1: 290, h0: 190, h1: 150, fov0: 36, fov1: 34, dur: 2.35, en: 'zoom' }), { inDur: 0.2, inAng: 40 }),
   { Overlay: ({ u }) => <Tag text="16 °C" x={540} y={380} u={u} a={0.3} bg="rgba(30,90,200,0.85)" size={78} /> });
