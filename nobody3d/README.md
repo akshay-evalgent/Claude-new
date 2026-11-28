@@ -7,6 +7,9 @@ vault, the whole town gives the same answer. Built entirely from code with Blend
 assets and a free neural voice, reusing the character pipeline from `../quicksand`, `../pool`,
 `../apple` and `../doghouse`.
 
+- `nobody_captions.mp4`: the short with burned-in one-word captions (upload this one)
+- `nobody.mp4`: the same without captions
+
 ## Script
 
 > In my town, you don't choose your name. The crowd chooses it for you. On your tenth birthday, you
@@ -60,9 +63,9 @@ python3 -I scene.py render 1080 1920 32 --from-blend             # the frames (r
 python3 -I ../quicksand/assemble.py nobody_captions.mp4 --captions --words 1 --cap-y 0.62 --cap-size 0.085
 ```
 
-This sandbox has no GPU, so the delivered cut was rendered at 432x768 with 12 samples (about 10 to 14 s
-per frame on 4 CPU cores) and upscaled with `--upscale 1080 1920`. On a machine with a GPU, render at
-1080x1920 directly.
+This sandbox has no GPU, so the delivered cut was rendered at 432x768 with 12 samples (767 frames in
+1 h 42 min on 4 CPU cores, about 8 s per frame) and assembled with `--upscale 1080 1920`. On a machine
+with a GPU, render at 1080x1920 directly.
 
 ## Licences
 
