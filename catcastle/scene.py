@@ -118,7 +118,7 @@ def render_settings(w, h, samples):
     sc.render.image_settings.file_format = "PNG"
     sc.render.use_motion_blur = False
     sc.render.use_persistent_data = True
-    sc.cycles_curves.shape = "THICK"
+    sc.cycles_curves.shape = os.environ.get("CURVES", "RIBBONS")
     sc.cycles_curves.subdivisions = 2
 
 

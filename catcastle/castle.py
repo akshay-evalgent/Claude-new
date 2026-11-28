@@ -37,21 +37,43 @@ def emit_mat(name, col, strength):
     return m
 
 
+def window_mat():
+    """The view out of the window: a soft, out-of-focus garden under a pale sky."""
+    m, nt, b = S._new_mat("WindowView")
+    N, L = nt.nodes, nt.links
+    tc = N.new("ShaderNodeTexCoord")
+    sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Generated"], sep.inputs[0])
+    noise = N.new("ShaderNodeTexNoise"); noise.inputs["Scale"].default_value = 3.0; noise.inputs["Detail"].default_value = 3.0
+    L.new(tc.outputs["Generated"], noise.inputs["Vector"])
+    hz = N.new("ShaderNodeMath"); hz.operation = "MULTIPLY_ADD"
+    L.new(noise.outputs["Fac"], hz.inputs[0]); hz.inputs[1].default_value = 0.35; L.new(sep.outputs["Z"], hz.inputs[2])
+    ramp = N.new("ShaderNodeValToRGB"); L.new(hz.outputs[0], ramp.inputs[0])
+    el = ramp.color_ramp.elements
+    el[0].position = 0.18; el[0].color = (0.2, 0.32, 0.14, 1)
+    el[1].position = 0.62; el[1].color = (0.62, 0.78, 0.95, 1)
+    e = el.new(0.42); e.color = (0.42, 0.55, 0.36, 1)
+    L.new(ramp.outputs[0], b.inputs["Base Color"]); L.new(ramp.outputs[0], b.inputs["Emission Color"])
+    b.inputs["Emission Strength"].default_value = 1.6
+    return m
+
+
 # ============================================================================= printed things
 def make_textures():
     from PIL import Image, ImageDraw, ImageFont
     os.makedirs(GEN, exist_ok=True)
     fb = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
-    # the bed's box: a printed panel
-    im = Image.new("RGBA", (800, 600), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((20, 20, 780, 580), 30, fill=(245, 240, 228, 255), outline=(40, 70, 120, 255), width=10)
-    d.text((400, 110), "COZY", font=ImageFont.truetype(fb, 110), fill=(40, 70, 120, 255), anchor="mm")
-    d.text((400, 215), "CAT BED", font=ImageFont.truetype(fb, 90), fill=(200, 70, 60, 255), anchor="mm")
-    d.ellipse((230, 300, 570, 520), outline=(40, 70, 120, 255), width=14)          # the bed
-    d.ellipse((290, 340, 510, 480), fill=(220, 200, 210, 255))
-    d.ellipse((360, 330, 440, 400), fill=(90, 90, 95, 255))                          # a cat in it
-    d.polygon([(368, 345), (376, 312), (392, 340)], fill=(90, 90, 95, 255))
-    d.polygon([(408, 340), (424, 312), (432, 345)], fill=(90, 90, 95, 255))
+    # the bed's box: a printed banner above the door
+    im = Image.new("RGBA", (1000, 240), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((8, 8, 992, 232), 26, fill=(245, 240, 228, 255), outline=(40, 70, 120, 255), width=9)
+    d.ellipse((40, 70, 230, 190), outline=(40, 70, 120, 255), width=10)             # a bed with a cat in it
+    d.ellipse((72, 92, 198, 170), fill=(220, 200, 210, 255))
+    d.ellipse((105, 60, 165, 118), fill=(90, 90, 95, 255))
+    d.polygon([(110, 72), (116, 40), (130, 66)], fill=(90, 90, 95, 255))
+    d.polygon([(140, 66), (154, 40), (160, 72)], fill=(90, 90, 95, 255))
+    fnt = ImageFont.truetype(fb, 118)
+    w1 = d.textlength("COZY ", font=fnt)
+    d.text((262, 122), "COZY ", font=fnt, fill=(40, 70, 120, 255), anchor="lm")
+    d.text((262 + w1, 122), "CAT BED", font=fnt, fill=(200, 70, 60, 255), anchor="lm")
     im.save(os.path.join(GEN, "bedbox.png"))
     # handling marks
     im = Image.new("RGBA", (400, 300), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
@@ -134,7 +156,7 @@ def materials():
     M["flag2"] = S.flat("Flag2", (0.1, 0.3, 0.75), 0.6)
     M["stick"] = S.flat("Stick", (0.85, 0.75, 0.55), 0.6)
     M["hammock"] = S.flat("Hammock", (0.2, 0.55, 0.6), 0.85)
-    M["window"] = emit_mat("WindowLight", (0.85, 0.92, 1.0), 3.0)
+    M["window"] = window_mat()
     M["string"] = S.flat("String", (0.85, 0.85, 0.82), 0.7)
     M["yellow"] = S.flat("CutterYellow", (0.95, 0.75, 0.05), 0.35)
     M["blade"] = S.flat("Blade", (0.8, 0.82, 0.85), 0.15, 1.0)
@@ -260,26 +282,28 @@ def room(M, coll):
                    (((wx0 + wx1) / 2 - 0.025, 2.95, wz0), ((wx0 + wx1) / 2 + 0.025, 2.99, wz1)),
                    ((wx0, 2.95, (wz0 + wz1) / 2 - 0.025), (wx1, 2.99, (wz0 + wz1) / 2 + 0.025))):
         S.box("WindowFrame", a, b, M["white"], coll)
-    ld = bpy.data.lights.new("WindowLight", "AREA"); ld.energy = 900; ld.size = 2.0; ld.size_y = 1.6; ld.shape = "RECTANGLE"
+    ld = bpy.data.lights.new("WindowLight", "AREA"); ld.energy = 420; ld.size = 2.0; ld.size_y = 1.6; ld.shape = "RECTANGLE"
     ld.color = (1.0, 0.96, 0.9)
     lo = bpy.data.objects.new("WindowLight", ld); S.link(lo, coll); lo.location = ((wx0 + wx1) / 2, 2.9, (wz0 + wz1) / 2)
-    lo.rotation_euler = (math.radians(90), 0, 0)
+    lo.rotation_euler = (math.radians(-90), 0, 0)          # shines into the room
+    lo.visible_camera = False; lo.visible_glossy = False
     sun = bpy.data.lights.new("SunIn", "SUN"); sun.energy = 3.0; sun.angle = math.radians(2.0); sun.color = (1.0, 0.92, 0.8)
     so = bpy.data.objects.new("SunIn", sun); S.link(so, coll)
     d = Vector((0.35, 1.0, 0.75)).normalized()
     so.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
     fill = bpy.data.lights.new("Fill", "AREA"); fill.energy = 350; fill.size = 3.0; fill.color = (0.92, 0.95, 1.0)
     fo = bpy.data.objects.new("Fill", fill); S.link(fo, coll); fo.location = (1.0, -3.0, 2.4)
+    fo.visible_camera = False
     fo.rotation_euler = (Vector((0, 0.5, 0.3)) - fo.location).to_track_quat("-Z", "Y").to_euler()
     # furniture
-    model("sofa_02", coll, (-2.75, 1.3, 0.0), 90, 1.0)
-    model("CoffeeTable_01", coll, (-1.9, 0.0, 0.0), 0, 1.0)
+    model("sofa_02", coll, (-2.75, 1.1, 0.0), 90, 1.0)
+    model("CoffeeTable_01", coll, (-1.72, 1.42, 0.0), 90, 1.0)
     model("wooden_bookshelf_worn", coll, (2.6, 2.7, 0.0), 180, 1.0)
     model("potted_plant_04", coll, (3.4, 2.4, 0.0), 0, 1.0)
     model("potted_plant_02", coll, (-3.5, 2.5, 0.0), 30, 1.3)
     model("hanging_picture_frame_02", coll, (1.2, 2.97, 1.6), 0, 1.4)
     model("wicker_basket_01", coll, (3.3, 1.2, 0.0), 0, 1.0)
-    S.box("Rug", (-1.6, -1.4, 0.0), (1.8, 1.8, 0.008), M["rug"], coll)
+    S.box("Rug", (-1.6, -1.4, 0.0), (1.8, 1.8, 0.003), M["rug"], coll)
 
 
 def cat_bed(M, coll, loc):
@@ -296,7 +320,7 @@ def cat_bed(M, coll, loc):
     bol = S.new_obj("CatBedBolster", me, coll); bol.parent = root
     cush = P.cyl("CatBedCushion", 0.24, 0.07, M["cushion"], coll, (0, 0, 0.05), parent=root, verts=48)
     cush.modifiers.new("bev", "BEVEL").width = 0.025
-    tag = decal("PriceTag", "pricetag.png", 0.09, 0.054, coll, (0.31, -0.05, 0.18), (math.radians(80), 0, math.radians(-75)), root)
+    tag = decal("PriceTag", "pricetag.png", 0.1, 0.06, coll, (0.1, -0.33, 0.17), (math.radians(80), 0, math.radians(12)), root)
     s = P.cyl("TagString", 0.0015, 0.08, M["string"], coll, (0.3, -0.03, 0.2), rot=(0, math.radians(30), 0), parent=root)
     return root
 
@@ -376,6 +400,7 @@ def castle(M, coll):
              holes=[("front", (0.0, 0.07), (0.09, 0.09), "rect")])
     R1 = box("R1", (0.36, 0.34, 0.38), (0.8, cy + 0.02, 0), holes=[("front", (0.0, 0.08), (0.14, 0.16), "arch")])
     R2 = box("R2", (0.32, 0.3, 0.34), (0.8, cy + 0.02, 0.38), parapet=True, holes=[("front", (0.0, 0.16), (0.1, 0.1), "rect")])
+    R2.hole("par_front", (0.0, 0.34 + 0.04), (0.16, 0.1), "rect", coll)       # a gap where the ramp arrives
     WL = box("WL", (0.32, 0.3, 0.28), (-0.465, cy + 0.03, 0), crenel=True)
     WR = box("WR", (0.32, 0.3, 0.28), (0.465, cy + 0.03, 0), crenel=True)
     # a back row ("thirty boxes"): keep and annex boxes behind the towers
@@ -387,8 +412,8 @@ def castle(M, coll):
     # the tunnel to the sofa
     tunnel = []
     for i in range(5):
-        x = -1.15 - 0.3 * (i + 1)
-        tunnel.append(box(f"T{i}", (0.3, 0.3, 0.28), (x, cy + 0.02, 0),
+        x = -0.98 - 0.145 - 0.29 * i
+        tunnel.append(box(f"T{i}", (0.29, 0.3, 0.28), (x, cy + 0.02, 0),
                           holes=[("left", (0.0, 0.0), (0.2, 0.2), "rect"), ("right", (0.0, 0.0), (0.2, 0.2), "rect")]))
     C["main"] = [A_, B_, C_, D_]
     C["towers"] = [L1, L2, LK, R1, R2, WL, WR]
@@ -410,43 +435,44 @@ def castle(M, coll):
     C["tubes"] = tubes
     # the ramp up to the right tower's roof
     top = Vector((0.8, cy + 0.02 - 0.15, 0.72))
-    foot = Vector((1.5, cy - 0.55, 0.0))
+    foot = Vector((1.75, cy - 0.85, 0.0))
     dvec = top - foot
     ramp = P.rbox("Ramp", (0.2, dvec.length, 0.008), M["card"], coll, (foot + top) / 2)
     ramp.rotation_euler = dvec.to_track_quat("Y", "Z").to_euler()
     rails = []
-    for k in range(7):
-        u = (k + 0.5) / 7
+    for k in range(9):
+        u = (k + 0.5) / 9
         p = foot + dvec * u
         r = P.rbox(f"RampStep{k}", (0.19, 0.012, 0.012), M["tube"], coll, p + Vector((0, 0, 0.01)))
         r.rotation_euler = ramp.rotation_euler
         rails.append(r)
     C["ramp"] = [ramp] + rails
     C["ramp_foot"], C["ramp_top"] = foot, top
-    # hammock slung between the left tower and a post
-    post = P.cyl("HammockPost", 0.03, 0.5, M["tube"], coll, (-1.35, cy - 0.45, 0.25))
-    cu = bpy.data.curves.new("Hammock", "CURVE"); cu.dimensions = "3D"; cu.extrude = 0.11; cu.bevel_depth = 0.0
+    # hammock slung between the left tower and the main tower, above the wall
+    cu = bpy.data.curves.new("Hammock", "CURVE"); cu.dimensions = "3D"; cu.extrude = 0.085; cu.bevel_depth = 0.0
     sp = cu.splines.new("BEZIER"); sp.bezier_points.add(2)
-    for bp, p in zip(sp.bezier_points, ((-0.98, cy - 0.3, 0.38), (-1.17, cy - 0.38, 0.22), (-1.35, cy - 0.45, 0.46))):
-        bp.co = p; bp.handle_left_type = bp.handle_right_type = "AUTO"
+    for bp, p in zip(sp.bezier_points, ((-0.64, cy - 0.07, 0.62), (-0.445, cy - 0.07, 0.47), (-0.25, cy - 0.07, 0.62))):
+        bp.co = p; bp.handle_left_type = bp.handle_right_type = "AUTO"; bp.tilt = math.pi / 2
     cu.materials.append(M["hammock"])
     ham = S.new_obj("Hammock", cu, coll)
     ham.modifiers.new("t", "SOLIDIFY").thickness = 0.004
-    C["hammock"] = [post, ham]
+    C["hammock"] = [ham]
     # flags
     C["flags"] = [flag("FlagD", M, coll, (0.0, cy, 1.54), M["flag"]), flag("FlagLK", M, coll, (-0.8, cy + 0.02, 0.92), M["flag2"]),
                   flag("FlagX7", M, coll, (1.15, cy + 0.3, 0.54), M["flag"])]
     # printed marks
-    C["decals"] = [decal("BedPrint", "bedbox.png", 0.4, 0.3, coll, (0.0, -0.236, 0.27), (math.radians(90), 0, 0), A_.root),
-                   decal("Arrows1", "arrows.png", 0.16, 0.12, coll, (0.0, -0.226, 0.25), (math.radians(90), 0, 0), C_.root),
-                   decal("Fragile1", "fragile.png", 0.2, 0.08, coll, (0.0, -0.176, 0.28), (math.radians(90), 0, 0), L2.root),
-                   decal("Fragile2", "fragile.png", 0.2, 0.08, coll, (0.0, -0.176, 0.26), (math.radians(90), 0, 0), R2.root)]
+    C["decals"] = [decal("BedPrint", "bedbox.png", 0.5, 0.12, coll, (0.0, -0.234, 0.352), (math.radians(90), 0, 0), A_.root),
+                   decal("Arrows1", "arrows.png", 0.12, 0.09, coll, (0.15, -0.204, 0.2), (math.radians(90), 0, 0), C_.root),
+                   decal("Fragile1", "fragile.png", 0.2, 0.08, coll, (0.0, -0.154, 0.28), (math.radians(90), 0, 0), L2.root),
+                   decal("Fragile2", "fragile.png", 0.2, 0.08, coll, (0.0, -0.154, 0.26), (math.radians(90), 0, 0), R2.root)]
     FRONT.extend(C["decals"][:2])
     # the bed box's top flaps (open) for the start of the film
     flaps = []
     for sy in (-1, 1):
-        f = P.rbox(f"A_flap{sy}", (0.62, 0.23, T), M["card"], coll, (0, sy * 0.345, 0.42), parent=A_.root)
-        f.rotation_euler = (math.radians(-sy * 110), 0, 0)
+        ang = math.radians(70)
+        f = P.rbox(f"A_flap{sy}", (0.6, 0.23, T), M["card"], coll,
+                   (0, sy * (0.23 + 0.115 * math.cos(ang)), 0.42 + 0.115 * math.sin(ang)), parent=A_.root)
+        f.rotation_euler = (sy * ang, 0, 0)
         flaps.append(f)
     C["flaps"] = flaps
     return C

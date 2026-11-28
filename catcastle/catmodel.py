@@ -171,6 +171,8 @@ def fur_material(name, base=0.42, stripe=0.88, red=0.18):
     band = S._math(nt, "MULTIPLY", S._math(nt, "SUBTRACT", S._math(nt, "POWER", wave.outputs["Fac"], 1.6), 0.25), 2.0, clamp=True)
     noise = S._noise(nt, uv.outputs["UV"], 60.0, 2, 0.5)
     grey = S._mix(nt, 1.0, (0.42, 0.41, 0.4), S._mix(nt, noise, (0.75, 0.75, 0.75), (1.25, 1.22, 1.2)), blend="MULTIPLY")
+    # UV "light".y switches the stripes off (the front of the face is plain)
+    band = S._math(nt, "MULTIPLY", band, S._math(nt, "SUBTRACT", 1.0, sep2.outputs[1], clamp=True))
     col = S._mix(nt, band, grey, (0.05, 0.05, 0.05))
     # lightness (0 dark .. 1 light) baked into UV "light".x
     col = S._mix(nt, S._math(nt, "MULTIPLY", sep2.outputs[0], 1.0, clamp=True), col, (0.86, 0.85, 0.82))
@@ -291,14 +293,14 @@ class Cat:
             for w, n in ws:
                 groups[n].add([v.index], w / tot, "REPLACE")
 
-    def _uv_rest(self, me, light_fn):
+    def _uv_rest(self, me, light_fn, plain_fn=None):
         """UV 'rest' = (y, z + 0.4 x) of the rest position (drives the stripes); UV 'light'.x = lightness."""
         r = me.uv_layers.new(name="rest"); l = me.uv_layers.new(name="light")
         for poly in me.polygons:
             for li in poly.loop_indices:
                 co = me.vertices[me.loops[li].vertex_index].co
                 r.data[li].uv = (co.y * 4.0 + 0.3 * math.sin(co.z * 30), co.z * 2.0 + abs(co.x) * 1.5)
-                l.data[li].uv = (light_fn(co), 0.0)
+                l.data[li].uv = (light_fn(co), plain_fn(co) if plain_fn else 0.0)
 
     def _fur(self, obj, mat, count, children, length, density_group=None, length_group=None, align=(0, -0.7, -0.2)):
         md = obj.modifiers.new("fur", "PARTICLE_SYSTEM")
@@ -366,9 +368,13 @@ class Cat:
         earm.node_tree.nodes["Principled BSDF"].inputs["Sheen Weight"].default_value = 0.8
 
         def light(co):
-            m = max(0.0, min(1.0, (c.z - 0.005 - co.z) / 0.02)) * max(0.0, min(1.0, (co.y - c.y - 0.03) / 0.02))
-            return min(1.0, m * 1.2)
-        self._uv_rest(me, light)
+            # a pale chin and mouth only (a wider patch reads as a grin)
+            m = (max(0.0, min(1.0, (c.z - 0.018 - co.z) / 0.012)) * max(0.0, min(1.0, (co.y - c.y - 0.05) / 0.015))
+                 * max(0.0, min(1.0, (0.034 - abs(co.x)) / 0.014)))
+            return min(1.0, m * 1.1)
+        def plain(co):
+            return (max(0.0, min(1.0, (co.y - c.y - 0.012) / 0.02)) * max(0.0, min(1.0, (c.z + 0.006 - co.z) / 0.012)))
+        self._uv_rest(me, light, plain)
         o = S.new_obj(self.name + "_head", me, coll)
         dg = o.vertex_groups.new(name="fur_dens"); lg = o.vertex_groups.new(name="fur_len")
         for v in me.vertices:
@@ -380,7 +386,7 @@ class Cat:
             for sx in (1, -1):                # thinner where the ears sit
                 d = min(d, 0.35 + 0.65 * min(1.0, (p - (c + Vector((sx * 0.038, -0.006, 0.042)))).length / 0.03))
             dg.add([v.index], d, "REPLACE")
-            L = 0.55 + 0.35 * max(0.0, min(1.0, (abs(p.x) - 0.05) / 0.02))
+            L = 0.72 + 0.25 * max(0.0, min(1.0, (abs(p.x) - 0.05) / 0.02))
             lg.add([v.index], L, "REPLACE")
         self.head = o
         if fur:

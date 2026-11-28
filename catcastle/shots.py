@@ -255,10 +255,12 @@ def perform(rig):
     # the pieces cut out of A fall out
     door_piece = rig["door_piece"]
     k = F("cut", 0.22)
-    key_xf(door_piece, 1, loc=(0, cy - 0.235, 0.14), rot=(math.radians(90), 0, 0), scale=0.001)
-    key_xf(door_piece, k - 1, loc=(0, cy - 0.235, 0.14), rot=(math.radians(90), 0, 0), scale=0.001)
-    key_xf(door_piece, k, loc=(0, cy - 0.235, 0.14), rot=(math.radians(90), 0, 0), scale=1.0)
-    key_xf(door_piece, k + 6, loc=(0.02, cy - 0.4, 0.006), rot=(math.radians(0), 0, math.radians(12)))
+    y0 = cy - 0.236
+    key_xf(door_piece, 1, loc=(0, y0, 0.14), rot=(0, 0, 0), scale=0.001)
+    key_xf(door_piece, k - 1, loc=(0, y0, 0.14), rot=(0, 0, 0), scale=0.001)
+    key_xf(door_piece, k, loc=(0, y0, 0.14), rot=(0, 0, 0), scale=1.0)
+    key_xf(door_piece, k + 3, loc=(0, y0 - 0.099, 0.099), rot=(math.radians(45), 0, 0))
+    key_xf(door_piece, k + 6, loc=(0.01, y0 - 0.14, 0.004), rot=(math.radians(90), 0, math.radians(8)))
 
     # ---------------------------------------------------------------- boxes arrive (drop with a bounce)
     def drop(box, fr, h=0.9):
@@ -274,11 +276,12 @@ def perform(rig):
     a, b = ends("castle")
     rest = C["towers"] + C["extra"]
     order = sorted(rest, key=lambda bx: (bx.root.location.z, abs(bx.root.location.x)))
+    early = {"R1": 0.02, "R2": 0.08, "L1": 0.38, "L2": 0.44, "LK": 0.5}
+    order = [bx for bx in order if bx.name not in early]
     for i, bx in enumerate(order):
-        if bx.name == "LK":
-            continue
         drop(bx, a + 1 + int(i * (b - a) * 0.4 / len(order)), 0.5)
-    drop(boxes["LK"], F("ramp", 0.45), 0.6)
+    for key, u in early.items():
+        drop(boxes[key], F("ramp", u), 0.6)
     for i, bx in enumerate(C["tunnel"]):
         drop(bx, F("tunnel", 0.08 + 0.13 * i), 0.5)
 
@@ -298,7 +301,7 @@ def perform(rig):
     for i, t in enumerate(C["tubes"]):
         pop(t, F("tubes", 0.08 + 0.1 * i), 2)
     for i, o in enumerate(C["ramp"]):
-        pop(o, F("ramp", 0.05 + 0.02 * i))
+        pop(o, F("ramp", 0.16 + 0.018 * i))
     for i, o in enumerate(C["hammock"]):
         pop(o, F("ramp", 0.62 + 0.06 * i))
     for i, fl in enumerate(C["flags"]):
@@ -307,8 +310,8 @@ def perform(rig):
         pop(dc, F("castle", 0.3 + 0.05 * i))
     # bed-box flaps: open until the build starts
     for fl in C["flaps"]:
-        key_xf(fl, 1, scale=1.0); key_xf(fl, ends("start")[1], scale=1.0); key_xf(fl, ends("start")[1] + 1, scale=0.001)
-        constant_keys(fl, {ends("start")[1]})
+        key_xf(fl, 1, scale=1.0); key_xf(fl, ends("box")[1], scale=1.0); key_xf(fl, ends("box")[1] + 1, scale=0.001)
+        constant_keys(fl, {ends("box")[1]})
     tb = C["tinybox"]
     key_xf(tb, 1, scale=0.001); key_xf(tb, ends("castle")[0] - 1, scale=0.001); key_xf(tb, ends("castle")[0], scale=1.0)
     constant_keys(tb, {ends("castle")[0] - 1})
@@ -335,15 +338,15 @@ def perform(rig):
     # ---------------------------------------------------------------- the cat
     # bed: walks right past the $50 bed
     a, b = ends("bed")
-    cat.walk(a, b, (2.45, -1.42, 0), (0.55, -1.9, 0), look=(0, -6), step=1)
+    cat.walk(a, b, (2.2, -0.7, 0), (0.8, -0.86, 0), look=(0, -6), stride=0.075, step=1)
     rig["cat"].mood(a, 0, 0.0)
     # box: a loaf inside the bed's box, eyes half shut
     for u in (0.0, 1.0):
-        cat.pose(F("box", u), (0.02, cy + 0.02, K.T), 200, CM.loaf, look=(18, 10 * u))
+        cat.pose(F("box", u), (0.02, cy + 0.1, K.T), 192, CM.loaf, look=(48, 10 * u))
     rig["cat"].mood(F("box", 0.2), 0, 0.0); rig["cat"].mood(F("box", 0.5), 0, 0.55)
     # start: sits beside the box, watching
     for u in (0.0, 1.0):
-        cat.pose(F("start", u), (-0.55, -0.35, 0), 150, CM.sit, look=(6, -20 + 15 * u))
+        cat.pose(F("start", u), (0.12, -0.36, 0), -17, CM.sit, look=(8, -10 + 18 * u))
     rig["cat"].mood(F("start", 0.0), 0, 0.0)
     # cut: inside A, head out through the new door
     for u, look in ((0.0, (10, 0)), (0.55, (10, 0)), (0.75, (20, 12)), (1.0, (18, -10))):
@@ -354,11 +357,11 @@ def perform(rig):
     rig["cat"].mood(F("high", 0.0), 0, 0.3)
     # stack: in A looking up as B lands; hole: jump up into B
     for u in (0.0, 1.0):
-        cat.pose(F("stack", u), (0.0, cy + 0.02, K.T), 180, CM.sit, look=(30 + 10 * u, 0))
+        cat.pose(F("stack", u), (0.0, cy + 0.02, K.T), 180, CM.crouch, look=(16 + 6 * u, 0))
     rig["cat"].mood(F("stack", 0.0), 0, 0.0, 0.0); rig["cat"].mood(F("stack", 0.2), 0.3, 0.0, 0.8)
     rig["cat"].mood(F("stack", 0.45), 0.0, 0.0, 0.0)
     a, b = ends("hole")
-    cat.pose(a, (0.0, cy + 0.02, K.T), 180, CM.sit, look=(35, 0))
+    cat.pose(a, (0.0, cy + 0.02, K.T), 180, CM.crouch, look=(22, 0))
     cat.leap(F("hole", 0.3), b, (0.0, cy + 0.04, K.T), (0.0, cy + 0.04, 0.42 + K.T), 180, height=0.18)
     # another: up into C, then D
     a, b = ends("another")
@@ -383,22 +386,22 @@ def perform(rig):
             cat.pose(F(sh, u), top, 180, CM.sit, look=(-15, 20 * (u - 0.5)))
     # castle: on the floor in front, looking up at it
     for u in (0.0, 1.0):
-        cat.pose(F("castle", u), (0.28, -0.55, 0), 170, CM.sit, look=(32, 6))
+        cat.pose(F("castle", u), (0.16, -0.5, 0), -6, CM.sit, look=(30, 4 - 8 * u))
     rig["cat"].mood(F("castle", 0.0), 0, 0.0, 0.0)
     # gate: walks in through the door (ducking)
     a, b = ends("gate")
-    cat.walk(a, F("gate", 0.85), (0.05, -1.05, 0), (0.0, cy - 0.05, 0), look=(-10, 0), crouch=0.04)
+    cat.walk(a, F("gate", 0.85), (0.04, -0.85, 0), (0.0, cy - 0.05, 0), look=(-10, 0), crouch=0.04, stride=0.1)
     cat.pose(F("gate", 0.86), (0.0, cy + 0.1, 0), 0, CM.stand, look=(0, 0))
     # tower: walks along the front, past the right tower
     a, b = ends("tower")
-    cat.walk(a, b, (0.3, -0.15, 0), (1.4, -0.22, 0), look=(0, 10))
+    cat.walk(a, b, (0.4, -0.16, 0), (1.3, -0.2, 0), look=(0, 10), stride=0.1)
     # rampup: up the ramp
     a, b = ends("rampup")
     foot, topr = C["ramp_foot"], C["ramp_top"]
     dv = topr - foot
     slope = math.degrees(math.atan2(dv.z, dv.to_2d().length))
-    cat.walk(a, b, foot + dv * 0.08 + Vector((0, 0, 0.012)), foot + dv * 0.96 + Vector((0, 0, 0.012)), look=(-8, 0),
-             pitch=slope, stride=0.08)
+    cat.walk(a, b, foot + dv * 0.22 + Vector((0, 0, 0.012)), foot + dv * 0.97 + Vector((0, 0, 0.012)), look=(-8, 0),
+             pitch=slope, stride=0.1)
     # tiny: onto the roof, into the tape box, turn round, settle
     a, b = ends("tiny")
     tbp = C["tinybox"].location
@@ -419,15 +422,17 @@ def perform(rig):
         fr = F("start", u)
 
         def body(a_, up=up):
-            for side, sg in (("Left", 1), ("Right", -1)):
-                a_.foot(side, a_.hips_w + fwd(a_.yaw) * 0.28 + left(a_.yaw) * (sg * 0.16) + Vector((0, 0, -a_.hips_w.z + 0.08)),
-                        (0, -1, -0.3))
+            # left foot planted forward, right knee down on the floor
+            a_.foot("Left", a_.hips_w + fwd(a_.yaw) * 0.3 + left(a_.yaw) * 0.14 + Vector((0, 0, -a_.hips_w.z + 0.08)),
+                    (0, -1, -0.3))
+            a_.foot("Right", a_.hips_w - fwd(a_.yaw) * 0.34 + left(a_.yaw) * -0.13 + Vector((0, 0, -a_.hips_w.z + 0.1)),
+                    (0, -0.6, -1.0), pole=(-0.1, -0.8, -1.0))
             spine(a_.arm, 22, 0, 0)
             a_.hand("Right", Vector((0.32, cy - 0.18, 0.32 + 0.1 * up)), pole=(-1.0, 0.0, -1.0), dir_world=Vector((-1, 0.3, 0)))
             a_.hand("Left", Vector((0.3, cy - 0.05, 0.42)), pole=(1.0, 0.0, -1.0), dir_world=Vector((-0.5, 0.5, -0.6)))
             fingers(a_.arm, 1.3)
             head(a_.arm, -18, 0, 0)
-        O.pose(fr, Vector((op.x, op.y, 0.45)), yaw_to(op, (0.0, cy)), body, seated=True)
+        O.pose(fr, Vector((op.x, op.y, 0.5)), yaw_to(op, (0.0, cy)), body, seated=True)
         O.face(fr, smug=0.5)
     for u in (0.0, 0.5, 1.0):
         fr = F("tape", u)
@@ -446,6 +451,7 @@ def perform(rig):
         fr = F("castle", u)
         O.pose(fr, ow, yaw_to(ow, (0.0, cy)), lambda a_, u=u: stand(a_, (12, 0), "hips"))
         O.face(fr, smug=1.0)
+    ow2 = Vector((1.22, -0.6, 0.0))
     for u, palm in ((0.0, 0.0), (0.3, 1.0), (1.0, 1.0)):
         fr = F("ofcourse", u)
 
@@ -460,7 +466,7 @@ def perform(rig):
             a_.hand("Left", a_.W(0.02, 0.2, a_.hips_w.z + 0.03), pole=(1.0, 0.8, 0.0), dir_world=Vector((0, 0, -1)))
             fingers(a_.arm, 0.4)
             head(a_.arm, -25 * palm, 0, 0)
-        O.pose(fr, ow, yaw_to(ow, (0.0, cy)), body)
+        O.pose(fr, ow2, yaw_to(ow2, (0.95, -2.5)), body)
         O.face(fr, **({"exhale": 0.9} if palm else {"smug": 0.6}))
     rig["bone_parent"](cutter, O.arm, "mixamorig:RightHand",
                        Matrix.Translation((0.0, 0.08, 0.02)) @ Euler((0, 0, math.radians(90))).to_matrix().to_4x4())
@@ -472,12 +478,13 @@ def perform(rig):
 
     def from_(name):
         return set(names[names.index(name):])
-    want(rig["owner_parts"], {"start", "tape", "castle", "ofcourse"})
+    want(rig["owner_parts"], {"start", "tape", "ofcourse"})
     want([o for o in cutter.children_recursive if o.type == "MESH"], {"start"})
     want([o for o in roll.children_recursive if o.type == "MESH"], {"tape"})
     want([o for o in C["bed"].children_recursive if o.type == "MESH"], {"bed"})
     want([door_piece], {"cut", "high"})
-    hide_until = {"B": "stack", "C": "another", "D": "another", "LK": "ramp"}
+    hide_until = {"B": "stack", "C": "another", "D": "another", "LK": "ramp", "L1": "ramp", "L2": "ramp", "R1": "ramp", "R2": "ramp"}
+    want([A_.panels["top"]], from_("start"))          # the bed's box is open until the build starts
     for key, bx in boxes.items():
         meshes = [o for o in bx.root.children_recursive if o.type == "MESH" and not o.hide_render]
         if key in hide_until:
@@ -500,26 +507,28 @@ def perform(rig):
 # ============================================================================= cameras
 def cam_plan(rig):
     cy = 0.4
+    foot = rig["castle"]["ramp_foot"]; top = rig["castle"]["ramp_top"]; dv = top - foot
     return {
-        "bed": (30, lambda u, fr: (lerp((1.05, -3.2, 0.32), (1.15, -3.0, 0.34), u), (1.45, -1.4, 0.2)), 4.0, 0.15),
-        "box": (30, lambda u, fr: (lerp((0.32, -0.5, 1.45), (0.26, -0.35, 1.32), _ease(u)), (0.02, cy, 0.12)), 4.0, 0.12),
-        "start": (24, lambda u, fr: (lerp((1.45, -1.95, 0.95), (1.35, -1.8, 0.9), u), (0.15, cy - 0.15, 0.32)), None, 0.15),
-        "cut": (32, lambda u, fr: (lerp((0.42, -1.05, 0.3), (0.38, -0.95, 0.28), u), (0.02, cy - 0.2, 0.18)), 4.0, 0.12),
-        "high": (24, lambda u, fr: (lerp((1.7, 1.15, 0.45), (1.75, 1.25, 0.5), u), (2.45, 2.6, 1.95)), None, 0.15),
-        "stack": (24, lambda u, fr: (lerp((0.0, -2.3, 0.62), (0.0, -2.2, 0.7), u), (0.0, cy, 0.55)), None, 0.12),
-        "hole": (24, lambda u, fr: (lerp((0.0, -2.2, 0.7), (0.0, -2.1, 0.78), u), (0.0, cy, 0.62)), None, 0.12),
-        "another": (24, lambda u, fr: (lerp((0.0, -2.4, 0.85), (0.0, -2.5, 1.15), _ease(u)), (0.0, cy, 0.85 + 0.25 * _ease(u))), None, 0.12),
+        "bed": (28, lambda u, fr: (lerp((1.9, -2.72, 0.42), (1.8, -2.58, 0.4), u), (1.45, -0.98, 0.2)), 4.0, 0.15),
+        "box": (30, lambda u, fr: (lerp((0.32, -0.38, 1.48), (0.27, -0.3, 1.36), _ease(u)), (0.02, cy, 0.1)), 4.0, 0.12),
+        "start": (22, lambda u, fr: (lerp((-0.92, -1.02, 0.95), (-0.86, -0.95, 0.92), u), (0.2, 0.05, 0.42)), None, 0.15),
+        "cut": (32, lambda u, fr: (lerp((0.42, -1.05, 0.32), (0.38, -0.95, 0.3), u), (0.02, cy - 0.2, 0.22)), 4.0, 0.12),
+        "high": (32, lambda u, fr: (lerp((1.55, 0.4, 0.9), (1.62, 0.52, 0.98), u), (2.4, 2.6, 1.75)), None, 0.15),
+        "stack": (28, lambda u, fr: (lerp((0.0, -1.3, 0.55), (0.0, -1.22, 0.6), u), lerp((0.0, cy, 0.46), (0.0, cy, 0.5), u)), None, 0.12),
+        "hole": (28, lambda u, fr: (lerp((0.0, -1.22, 0.62), (0.0, -1.15, 0.7), u), lerp((0.0, cy, 0.52), (0.0, cy, 0.62), u)), None, 0.12),
+        "another": (26, lambda u, fr: (lerp((0.0, -1.45, 0.72), (0.0, -1.9, 1.0), _ease(u)), (0.0, cy, 0.62 + 0.3 * _ease(u))), None, 0.12),
         "wobble": (28, lambda u, fr: (lerp((0.55, -1.9, 1.35), (0.5, -1.8, 1.35), u), (0.0, cy, 1.25)), None, 0.3),
-        "tape": (30, lambda u, fr: (lerp((0.55, -0.8, 0.55), (0.5, -0.78, 0.8), u), (0.1, cy - 0.2, 0.55 + 0.25 * u)), 4.0, 0.12),
+        "tape": (22, lambda u, fr: (lerp((-0.95, -1.75, 0.95), (-0.9, -1.68, 1.05), u), lerp((0.32, -0.12, 0.6), (0.3, -0.1, 0.78), u)), None, 0.12),
         "tubes": (22, lambda u, fr: (lerp((1.1, -2.3, 1.0), (1.0, -2.2, 1.05), u), (0.0, cy, 0.8)), None, 0.15),
-        "ramp": (22, lambda u, fr: (lerp((2.1, -2.0, 0.95), (1.95, -1.9, 0.9), u), (0.35, cy, 0.55)), None, 0.15),
-        "tunnel": (22, lambda u, fr: ((-0.6 - 1.4 * _ease(u), -1.75, 0.75), (-0.9 - 1.4 * _ease(u), cy, 0.25)), None, 0.12),
-        "castle": (20, lambda u, fr: (lerp((0.45, -3.4, 0.6), (0.6, -3.1, 1.35), _ease(u)), (0.05, cy + 0.1, 0.72)), None, 0.15),
-        "gate": (28, lambda u, fr: (lerp((0.22, -1.75, 0.22), (0.15, -1.25, 0.2), u), (0.0, cy - 0.2, 0.16)), None, 0.15),
-        "tower": (26, lambda u, fr: ((0.25 + 1.1 * u, -1.35, 0.3), (0.35 + 1.1 * u, -0.1, 0.25)), None, 0.15),
-        "rampup": (26, lambda u, fr: (lerp((2.3, -0.75, 0.42), (2.2, -0.6, 0.6), u), lerp((1.35, -0.05, 0.2), (0.95, 0.2, 0.62), u)), None, 0.15),
-        "tiny": (34, lambda u, fr: (lerp((1.05, -0.55, 1.0), (0.98, -0.3, 0.95), _ease(u)), (0.8, 0.38, 0.8)), 3.5, 0.12),
-        "ofcourse": (20, lambda u, fr: (lerp((0.4, -3.2, 1.0), (0.45, -3.4, 1.1), u), (0.25, cy, 0.68)), None, 0.15),
+        "ramp": (22, lambda u, fr: (lerp((2.45, -2.45, 1.05), (2.3, -2.3, 1.0), u), (0.12, cy, 0.5)), None, 0.15),
+        "tunnel": (24, lambda u, fr: (lerp((-0.45, -1.35, 1.2), (-0.8, -1.25, 1.25), _ease(u)), lerp((-1.3, 0.45, 0.15), (-2.0, 0.6, 0.2), _ease(u))), None, 0.12),
+        "castle": (22, lambda u, fr: (lerp((0.36, -1.2, 0.2), (0.5, -2.75, 1.0), _ease(u)), lerp((0.08, cy, 0.85), (0.0, cy, 0.64), _ease(u))), None, 0.15),
+        "gate": (28, lambda u, fr: (lerp((0.45, -1.4, 0.24), (0.3, -1.05, 0.22), u), lerp((0.03, -0.45, 0.14), (0.0, cy - 0.22, 0.16), u)), None, 0.15),
+        "tower": (28, lambda u, fr: ((0.35 + 0.95 * u, -1.8, 0.36), (0.45 + 0.95 * u, -0.1, 0.3)), None, 0.15),
+        "rampup": (26, lambda u, fr: (lerp((0.55, -1.38, 0.4), (0.3, -1.1, 0.62), u),
+                                      foot + dv * (0.3 + 0.62 * u) + Vector((0, 0, 0.1))), None, 0.15),
+        "tiny": (34, lambda u, fr: (lerp((0.5, -0.42, 1.15), (0.55, -0.28, 1.06), _ease(u)), (0.8, 0.42, 0.8)), 3.5, 0.12),
+        "ofcourse": (24, lambda u, fr: (lerp((0.85, -2.5, 1.2), (0.86, -2.38, 1.2), u), (1.05, 0.0, 1.1)), None, 0.15),
     }
 
 
