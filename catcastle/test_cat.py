@@ -22,7 +22,7 @@ sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium H
 out = os.path.join(os.environ["QS_SCRATCH"], "test"); os.makedirs(out, exist_ok=True)
 poses = [("stand", lambda: CM.stand(cat)), ("sit", lambda: CM.sit(cat)), ("loaf", lambda: CM.loaf(cat)),
          ("walk", lambda: CM.walk(cat, 0.3)), ("crouch", lambda: CM.crouch(cat)), ("leap", lambda: CM.leap(cat))]
-views = {"side": ((1.25, 0.05, 0.3), (0, 0.0, 0.17)), "front34": ((0.55, 0.95, 0.38), (0, 0.08, 0.2)),
+views = {"side": ((1.25, 0.05, 0.3), (0, 0.0, 0.17)), "headside": ((0.6, 0.3, 0.33), (0, 0.25, 0.3)), "back": ((0.3, -0.9, 0.5), (0, 0.1, 0.25)), "front34": ((0.55, 0.95, 0.38), (0, 0.08, 0.2)),
          "face": ((0.12, 0.62, 0.34), (0, 0.25, 0.3)), "ears": ((0.25, 0.5, 0.5), (0, 0.255, 0.34)),
          "wide": ((1.6, -0.6, 0.45), (0, -0.12, 0.2))}
 which = [a for a in sys.argv[1:] if not a.startswith("--")] or ["stand", "sit", "loaf", "walk", "crouch", "leap"]

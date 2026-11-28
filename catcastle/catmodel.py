@@ -374,10 +374,14 @@ class Cat:
                  * max(0.0, min(1.0, (0.034 - abs(co.x)) / 0.014)))
             return min(1.0, m * 1.1)
         def plain(co):
-            return (max(0.0, min(1.0, (co.y - c.y - 0.012) / 0.02)) * max(0.0, min(1.0, (c.z + 0.006 - co.z) / 0.012)))
+            front = max(0.0, min(1.0, (co.y - c.y - 0.012) / 0.02)) * max(0.0, min(1.0, (c.z + 0.006 - co.z) / 0.012))
+            back = 0.9 * max(0.0, min(1.0, (c.y - 0.02 - co.y) / 0.025))       # where the stripes would converge
+            return max(front, back)
         def stripes(co):
             # on the head the stripes run front to back over the crown and down the back of the head
-            return (abs(co.x) * 9.0 + 0.25 * math.sin(co.y * 25 + co.z * 10), co.z * 2.0 + co.y * 0.5)
+            # (meridians around the front-back axis, so no bullseye from the side or behind)
+            th = abs(math.atan2(co.x - c.x, co.z - c.z))
+            return (th * 0.42 + 0.025 * math.sin(co.y * 40), co.z * 2.0 + co.y * 0.5)
         self._uv_rest(me, light, plain, stripes)
         o = S.new_obj(self.name + "_head", me, coll)
         dg = o.vertex_groups.new(name="fur_dens"); lg = o.vertex_groups.new(name="fur_len")
@@ -394,7 +398,7 @@ class Cat:
             lg.add([v.index], L, "REPLACE")
         self.head = o
         if fur:
-            self.head_fur = self._fur(o, self.fur_mat, int(count * 0.6), children, 0.008, "fur_dens", "fur_len",
+            self.head_fur = self._fur(o, self.fur_mat, int(count * 0.6), children, 0.0095, "fur_dens", "fur_len",
                                       align=(0, -0.6, 0.15))
         # ears, eyes, nose, whiskers
         em = eye_material(self.name + "_eye")
