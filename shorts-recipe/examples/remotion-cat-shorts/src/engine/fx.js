@@ -104,13 +104,13 @@ export function makeRadiator({ w = 90, h = 55, n = 14 } = {}) {
 // ---------- thermal look for a photogrammetry scan: fur glows warm, the blanket/board it lies on stays cool
 // kind: 'blue' (a blue-grey fleece), 'white' (a white board or a white checked blanket)
 import { IRONBOW } from '../kit/kit.js';
-export function thermalScanMat(map, { tCat = 31, tHot = 36, hot = new THREE.Vector3(), r = 20, tBg = 22, kind = 'white', warmBg = 3, edge = 3, planeY = -1e5, planeTol = 1.5 } = {}) {
+export function thermalScanMat(map, { tCat = 31, tHot = 36, hot = new THREE.Vector3(), r = 20, tBg = 22, kind = 'white', warmBg = 3, edge = 3, planeY = -1e5, planeTol = 1.5, clip = null } = {}) {   // clip: [hx, hz] keeps only |x| < hx, |z| < hz (world)
   return new THREE.ShaderMaterial({
-    uniforms: { map: { value: map }, tCat: { value: tCat }, tHot: { value: tHot }, hot: { value: hot }, r: { value: r }, tBg: { value: tBg }, warmBg: { value: warmBg }, edge: { value: edge }, planeY: { value: planeY }, planeTol: { value: planeTol } },
+    uniforms: { map: { value: map }, tCat: { value: tCat }, tHot: { value: tHot }, hot: { value: hot }, r: { value: r }, tBg: { value: tBg }, warmBg: { value: warmBg }, edge: { value: edge }, planeY: { value: planeY }, planeTol: { value: planeTol }, clipXZ: { value: new THREE.Vector2(...(clip || [1e5, 1e5])) } },
     vertexShader: `varying vec2 vUv; varying vec3 vW; varying vec3 vN; void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }`,
-    fragmentShader: `uniform sampler2D map; uniform float tCat, tHot, r, tBg, warmBg, edge, planeY, planeTol; uniform vec3 hot; varying vec2 vUv; varying vec3 vW; varying vec3 vN; ${IRONBOW}
+    fragmentShader: `uniform sampler2D map; uniform float tCat, tHot, r, tBg, warmBg, edge, planeY, planeTol; uniform vec3 hot; uniform vec2 clipXZ; varying vec2 vUv; varying vec3 vW; varying vec3 vN; ${IRONBOW}
       float hsh(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,37.719))) * 43758.5453); }
-      void main(){ vec3 c = pow(texture2D(map, vUv).rgb, vec3(1.0/2.2)); float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b)); float l = 0.5*(mx+mn); float s = (mx-mn) / max(1e-3, 1.0 - abs(2.0*l - 1.0));
+      void main(){ if (abs(vW.x) > clipXZ.x || abs(vW.z) > clipXZ.y) discard; vec3 c = pow(texture2D(map, vUv).rgb, vec3(1.0/2.2)); float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b)); float l = 0.5*(mx+mn); float s = (mx-mn) / max(1e-3, 1.0 - abs(2.0*l - 1.0));
         float bg = ${kind === 'blue' ? 'smoothstep(0.02, 0.09, c.b - c.r) * smoothstep(0.05, 0.14, s)' : 'smoothstep(0.5, 0.62, l) * (1.0 - smoothstep(0.18, 0.3, s))'};
         bg = max(bg, 1.0 - smoothstep(planeTol, planeTol + 0.6, abs(vW.y - planeY)));
         vec3 d = vW - hot; float k = exp(-dot(d, d) / (r * r));

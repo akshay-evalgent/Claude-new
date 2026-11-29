@@ -53,11 +53,11 @@ Only the music is synthesized.
 | 8.45 | One was an illusion: | Straight down on the four pac-man shapes; "ILLUSION" | — |
 | 10.15 | four pac-man shapes that trick the brain into seeing a square. | The missing edges glow in | — |
 | 13.60 | Cats sat in it about as often as a real square. | The cat in the illusion; "ILLUSION ≈ REAL SQUARE" | Purring |
-| 16.75 | Any outline feels like a hiding spot. | The cat crouched in a square of tape | Tape (742620) |
+| 16.75 | Any outline feels like a hiding spot. | From above: the cat crouched inside a square of tape | Tape (742620) |
 | 19.75 | A box hides an ambush hunter from its prey, | In a box, eyes just over the rim, tracking a toy mouse | Cardboard (334215) |
 | 22.25 | and from anything bigger. | A huge shadow sweeps over the box; the cat ducks | A big dog barking (440866), the box knocks (465450) |
 | 23.95 | In a shelter study, cats given a box calmed down faster. | A shelter kennel with a box; a "STRESS" bar falls | A shelter (22973) |
-| 27.40 | And cardboard holds in heat. | Thermal: a cat asleep in a box, the box warm inside | Shutter (271010) |
+| 27.40 | And cardboard holds in heat. | Thermal: the whole box, a cat asleep in it glowing hot, the cardboard warm inside | Shutter (271010) |
 | 29.30 | So when your cat ignores the bed you bought | A plush bed with a $89 tag, empty; the cat in the box behind | Cardboard flaps (459447) |
 | 31.30 | for the box it came in, it's because | The cat in its box | Packing tape (466211), a meow (418160) |
 | 32.90 | (loop) | A whip back to the opening frame | Purring across the loop |
@@ -83,7 +83,7 @@ The render engine, camera moves and labels are described in `../remotion-cat-sho
 
 - **3D cats (CC BY 4.0, attribution required).** Put the credit line from `upload/UPLOAD.md` in the description.
   - "3d modelling my cat: Fripouille" by guillaume bolis (sketchfab.com/guillaume.bolis.neko). Changed: refitted, re-rigged, posed.
-  - "My other cat" by Abby Crawford (sketchfab.com/abby): the cat asleep in the box in the thermal shot
+  - "My other cat" by Abby Crawford (sketchfab.com/abby): the cat asleep in the box in the thermal shot. Changed: the fleece it was scanned on is cropped to the box floor; shown in thermal colours.
   - Downloaded through the Objaverse dataset (allenai/objaverse on Hugging Face).
 - **HDRIs:** Poly Haven (CC0): kiara_interior, small_empty_room_3.
 - **Textures:** ambientCG (CC0): Cardboard004, WoodFloor051, Paper005, Fabric061, Concrete031.

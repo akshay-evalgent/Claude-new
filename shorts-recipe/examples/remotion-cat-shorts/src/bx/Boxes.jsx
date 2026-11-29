@@ -150,11 +150,11 @@ function Cage() {
     return grp; }, []);
   return <primitive object={g} />;
 }
-// thermal: the box with a cat asleep inside, warm air held in by the cardboard
+// thermal: the box with a cat asleep inside, warm air held in by the cardboard (the scan's fleece is cropped to the box's floor)
 function BoxThermal({ A, shot }) {
   const { scene } = useThree();
-  const box = useMemo(() => { const b = makeBox(A.card); b.traverse((m) => { if (m.isMesh) { m.material = thermalMat({ t0: 23.5, t1: 30, hot: V(0, 8, 0), r: 24, nz: 0.08 }); m.castShadow = false; } }); return b; }, []);
-  const nap = useMemo(() => { const c = A.nap.clone(); c.traverse((m) => { if (m.isMesh) m.material = thermalScanMat(m.material.map, { tCat: 31.5, tHot: 36.5, hot: V(0, 9, 0), r: 16, tBg: 26, warmBg: 5, kind: 'blue' }); }); return c; }, []);
+  const box = useMemo(() => { const b = makeBox(A.card); b.traverse((m) => { if (m.isMesh) { m.material = thermalMat({ t0: 25, t1: 31, hot: V(0, 8, 0), r: 26, nz: 0.08, edge: 2.5 }); m.castShadow = false; } }); return b; }, []);
+  const nap = useMemo(() => { const c = A.nap.clone(); c.traverse((m) => { if (m.isMesh) m.material = thermalScanMat(m.material.map, { tCat: 29.5, tHot: 36.5, hot: V(0, 9, 0), r: 18, edge: 4.5, tBg: 22, warmBg: 6, kind: 'blue', clip: [26.5, 18.5] }); }); return c; }, []);
   const floor = useMemo(() => thermalMat({ t0: 21.5, nz: 0.08 }), []);
   useLayoutEffect(() => { scene.background = new THREE.Color(0x0b0418); scene.environment = null; }, []);
   return (
@@ -200,7 +200,7 @@ add('trick', 10.15, 13.6, Floor, orbit({ c: V(0, 0, 0), r0: 30, r1: 8, a0: 0, a1
 add('satin', 13.6, 16.75, Floor, whip(keys([[0, { pos: V(-150, 130, 160), target: V(0, 8, 0), fov: 32 }], [3.15, { pos: V(110, 160, 170), target: V(0, 8, 0), fov: 32 }, 'io']]), { inDur: 0.2, inAng: 40 }),
   { opts: { shapes: KZ, cat: (u) => ({ at: V(-4, 0, 2), yaw: 0.75 + 0.1 * Math.sin(u), low: 1, look: V(-60 + 40 * u, 6, 40), lookK: 0.6 }) },
     Overlay: ({ u }) => <><Tag text="ILLUSION" x={300} y={330} u={u} a={0.6} bg="rgba(30,30,30,0.8)" size={56} /><Tag text="≈" x={540} y={330} u={u} a={1.0} bg="rgba(0,0,0,0)" size={70} /><Tag text="REAL SQUARE" x={800} y={330} u={u} a={1.3} bg="rgba(200,150,60,0.9)" size={56} /></> });
-add('outline', 16.75, 19.75, Floor, orbit({ c: V(0, 8, 0), r0: 120, r1: 90, a0: 200, a1: 150, h0: 18, h1: 30, fov0: 32, fov1: 30, dur: 3.0, en: 'zoom' }),
+add('outline', 16.75, 19.75, Floor, orbit({ c: V(0, 6, 0), r0: 135, r1: 100, a0: 210, a1: 160, h0: 190, h1: 145, fov0: 32, fov1: 30, dur: 3.0, en: 'zoom' }),
   { opts: { shapes: [['square', 0, 0]], cat: (u) => ({ at: V(0, 0, 0), yaw: 1.2, low: 0.8, look: V(-80, 10, 60), lookK: 0.6 }), rot: 3.0 } });
 const IN_BOX = (lookAt) => (u, t) => ({ at: V(0, 8, 0), yaw: 0, low: 0.3, look: lookAt(u), lookK: 0.9 });
 add('ambush', 19.75, 22.25, BoxSet, whip(keys([[0, { pos: V(150, 16, 70), target: V(20, 30, 0), fov: 30 }], [2.5, { pos: V(95, 22, 52), target: V(22, 30, 0), fov: 28 }, 'zoom']]), { inDur: 0.2, inAng: -35 }),
@@ -214,7 +214,7 @@ add('shelter', 23.95, 27.4, BoxSet, whip(orbit({ c: V(0, 22, 0), r0: 190, r1: 14
       <div style={{ position: 'absolute', left: 140, top: 1340, width: 800, height: 44, borderRadius: 22, background: 'rgba(0,0,0,0.45)', border: '4px solid #fff', opacity: clamp(u * 3) }}>
         <div style={{ width: `${lvl * 100}%`, height: '100%', borderRadius: 18, background: `hsl(${120 * (1 - lvl)}, 85%, 50%)` }} /></div>
       <div style={{ position: 'absolute', left: 140, top: 1280, fontFamily: 'Nunito', fontWeight: 800, fontSize: 46, color: '#fff', textShadow: '0 3px 10px #000', opacity: clamp(u * 3) }}>STRESS</div></>); } });
-add('heat', 27.4, 29.3, BoxThermal, keys([[0, { pos: V(90, 150, 110), target: V(0, 10, 0), fov: 34 }], [1.9, { pos: V(60, 105, 80), target: V(0, 10, 0), fov: 34 }, 'zoom']]),
+add('heat', 27.4, 29.3, BoxThermal, keys([[0, { pos: V(150, 250, 180), target: V(0, 6, 0), fov: 34 }], [1.9, { pos: V(112, 190, 136), target: V(0, 6, 0), fov: 34 }, 'zoom']]),
   { Overlay: ({ u }) => <ThermalHUD u={u} /> });
 add('bed', 29.3, 31.3, BoxSet, whip(keys([[0, { pos: V(-240, 90, 200), target: V(-50, 12, 0), fov: 32 }], [2.0, { pos: V(-170, 85, 170), target: V(-45, 14, 0), fov: 32 }, 'zoom']]), { inDur: 0.2, inAng: -40 }),
   { opts: { bed: [-90, 0, 10], cat: IN_BOX((u) => V(-70, 10, 40)), rot: 2.2 } });
