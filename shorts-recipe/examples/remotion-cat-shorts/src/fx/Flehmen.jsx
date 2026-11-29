@@ -206,7 +206,7 @@ add('teeth', 5.7, 7.2, SkullLab, keys([[0, { pos: V(26, -6, 16), target: V(2.4, 
   { opts: { solid: true, glow: () => 0, duct: () => 0 } });
 add('holes', 7.2, 8.75, SkullLab, keys([[0, { pos: V(6.5, -1.5, 3.5), target: V(2.9, 3.45, 0), fov: 30 }], [1.55, { pos: V(4.4, 0.2, 1.8), target: V(2.9, 3.45, 0), fov: 28 }, 'zoom']]),
   { opts: { solid: true, glow: () => 0, duct: () => 0 }, Overlay: ({ u }) => <Label text="2 TINY OPENINGS" y={420} u={u} a={0.4} size={84} /> });
-add('lead', 8.75, 10.45, SkullLab, whip(keys([[0, { pos: V(-4, 6, 26), target: V(1.5, 4.4, 0), fov: 34 }], [1.7, { pos: V(1, 4.6, 17), target: V(2.0, 4.1, 0), fov: 30 }, 'zoom']]), { inDur: 0.2, inAng: -40 }),
+add('lead', 8.75, 10.45, SkullLab, whip(keys([[0, { pos: V(-4, 6, 26), target: V(1.5, 4.4, 0), fov: 34 }], [1.7, { pos: V(1, 4.6, 17), target: V(2.0, 4.1, 0), fov: 30 }, 'zoom']]), { inDur: 0.2, inAng: -14 }),
   { opts: { glow: (u) => E.out(seg(u, 0.4, 1.2)), duct: () => 1, flow: () => 0.6 } });
 add('roof', 10.45, 12.1, SkullLab, orbit({ c: V(2.2, 3.9, 0), r0: 13, r1: 10, a0: 60, a1: 20, h0: 1.5, h1: 0.8, fov0: 30, fov1: 28, dur: 1.65, en: 'io' }),
   { opts: { glow: () => 1, duct: () => 1, flow: () => 0.6 } });
@@ -216,7 +216,7 @@ add('opens', 13.8, 15.35, Entry, whip(keys([[0, { pos: V(16, 32, 70), target: V(
   { opts: { face: (u) => 0.15 + 0.85 * E.io(seg(u, 0.2, 1.1)), rot: 1.2 } });
 add('curl', 15.35, 16.4, Entry, keys([[0, { pos: V(2, 29, 42), target: V(-15, 29, 7), fov: 26 }], [1.05, { pos: V(-3, 29, 34), target: V(-15, 29.5, 7), fov: 24 }, 'zoom']]),
   { opts: { face: FACE_ON, rot: 1.2 } });
-add('pump', 16.4, 18.3, SkullLab, whip(orbit({ c: V(2.2, 3.9, 0), r0: 18, r1: 13, a0: -20, a1: 25, h0: 4, h1: 2, fov0: 30, fov1: 30, dur: 1.9, en: 'zoom' }), { inDur: 0.2, inAng: 40 }),
+add('pump', 16.4, 18.3, SkullLab, whip(orbit({ c: V(2.2, 3.9, 0), r0: 18, r1: 13, a0: -20, a1: 25, h0: 4, h1: 2, fov0: 30, fov1: 30, dur: 1.9, en: 'zoom' }), { inDur: 0.2, inAng: 14 }),
   { opts: { glow: (u) => 0.6 + 0.4 * Math.abs(Math.sin(u * 5)), duct: () => 1, flow: () => 1 } });
 add('name', 18.3, 19.8, Entry, keys([[0, { pos: V(-24, 32, 78), target: V(-20, 24, 6), fov: 32 }], [1.5, { pos: V(-22, 31, 62), target: V(-20, 25, 6), fov: 30 }, 'zoom']]),
   { opts: { face: FACE_ON, rot: 2.6 }, Overlay: ({ u }) => <Label text="FLEHMEN RESPONSE" y={400} u={u} a={0.1} size={80} /> });
