@@ -54,7 +54,13 @@ why do cats sit in boxes, cat in box, if I fits I sits, cat square illusion, kan
 
 As with the channel, the thumbnail is a frame from the video: the subject big, with the caption showing. No added text or logo.
 
-THUMB_TABLE
+| File | Frame | Use |
+|---|---|---|
+| `thumbnail-vertical.jpg` | The cat peeking over the rim of a cardboard box, eyes just above the edge; caption "A box hides" | **Main pick.** The classic cat-in-a-box look, big and close |
+| `thumbnail-alt-illusion.jpg` | The cat crouched in the illusory square, "ILLUSION ≈ REAL SQUARE" | "Even fake ones" angle |
+| `thumbnail-alt-thermal.jpg` | Thermal: the box with a cat asleep in it glowing hot; caption "holds in heat" | Science angle |
+| `thumbnail-alt-bed.jpg` | An empty plush bed with a "$89" tag, the cat in a box behind it | Relatable angle |
+| `thumbnail-16x9.jpg` | Main pick, pillarboxed on a blurred copy | Only if a 16:9 image is asked for |
 
 Set it in the YouTube app: after selecting the video, tap the pencil icon on the preview, choose **Thumbnail**, then scrub to the frame or tap **Add from gallery**.
 
