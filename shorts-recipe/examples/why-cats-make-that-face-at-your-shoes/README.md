@@ -4,7 +4,7 @@ A 32-second vertical short (18 shots), made with **Remotion + React Three Fiber*
 
 - **A real cat's 3D model, rigged** ("Fripouille", CC BY 4.0). I gave it the flehmen face:
   - a jaw (the file had none): the lower-jaw vertices are re-weighted to a new hinged bone, and the mouth is cut open along the lip line
-  - a mouth inside: the inside of the head is shaded as a dark red mouth, with a tongue and small teeth
+  - a mouth inside: the inside of the body is shaded as a dark red mouth (so the open jaw, corners included, shows a mouth, not the inside of the fur texture), with a tongue and small teeth
   - an upper lip that curls, and eyes that narrow
 - **A pair of sneakers scanned by the Smithsonian** (CC0, Open Access; National Museum of African American History and Culture).
 - **A real cat skull**, a museum specimen scanned by the RISD Nature Lab (CC BY 4.0). It's shown solid for the roof of the mouth and as an x-ray for the "second nose": the vomeronasal organ glows inside, and the scent is pumped up the ducts behind the front teeth.

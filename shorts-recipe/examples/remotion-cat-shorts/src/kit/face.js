@@ -37,7 +37,7 @@ export function addJaw(cat, { mouthDrop = 1.25, hingeBack = 5.6, lipH = 1.3, slo
       for (const s of sl) if (Math.abs(nose.x - s.d - q.x) < 0.35) { s.lo = Math.min(s.lo, q.y); s.hi = Math.max(s.hi, q.y); } }
     console.log('INFO profile', JSON.stringify(sl.map((s) => [s.d, +s.lo.toFixed(2), +s.hi.toFixed(2)]))); }
   const ji = bones.length, li = bones.length + 1;
-  const v = new THREE.Vector3(); let nJ = 0, nL = 0; const cls = new Uint8Array(P.count), mz = new Float32Array(P.count);
+  const v = new THREE.Vector3(); let nJ = 0, nL = 0; const cls = new Uint8Array(P.count), mz = new Float32Array(P.count).fill(1);   // every inside face: the whole inside shows as mouth
   for (let i = 0; i < P.count; i++) {
     let hw = 0, hk = -1; for (let k = 0; k < 4; k++) if (SI.getComponent(i, k) === hi) { hw += SW.getComponent(i, k); hk = k; }
     if (hw < 0.25) continue;
@@ -46,7 +46,6 @@ export function addJaw(cat, { mouthDrop = 1.25, hingeBack = 5.6, lipH = 1.3, slo
     const front = smooth(hinge.x - 0.6, hinge.x + 0.9, v.x);                      // only the muzzle, fading toward the hinge
     const wJ = front * (v.y < my ? 1 : 0) * hw;                                   // below the mouth line -> jaw (a clean split)
     cls[i] = v.x > nose.x - 2.9 && Math.abs(v.z) < 3.2 ? (v.y < my ? 1 : 2) : 0;
-    mz[i] = 1;                                                                     // the head (its inside shows through an open mouth)
     const wL = smooth(nose.x - 3.6, nose.x - 1.6, v.x) * smooth(my - 0.05, my + 0.25, v.y) * (1 - smooth(my + lipH * 0.6, my + lipH, v.y)) * (1 - smooth(1.6, 2.6, Math.abs(v.z))) * hw;
     const put = (bi, w) => { if (w < 0.02) return; // move weight w from the head slot to bone bi (reuse the smallest slot)
       SW.setComponent(i, hk, SW.getComponent(i, hk) - w);
@@ -66,8 +65,8 @@ export function addJaw(cat, { mouthDrop = 1.25, hingeBack = 5.6, lipH = 1.3, slo
   const meshes = []; cat.root.traverse((o) => { if (o.isSkinnedMesh && o.geometry === geo) meshes.push(o); });
   meshes.forEach((m) => m.bind(sk2, m.bindMatrix));
   cat.R.bones = nb; cat.R.skel = sk2; cat.jaw = jaw.b; cat.lip = lip.b;
-  // the inside of the head is drawn as the inside of a mouth (dark), so an open mouth shows a mouth, not the white fur
-  // texture on the inside of the far side of the head. The model is wound inside out (its outer skin faces away from GL's
+  // the inside of the body is drawn as the inside of a mouth (dark), so an open mouth shows a mouth, not the white fur
+  // texture on the inside of the far side of the head, or bare skin at the stretched corners. The model is wound inside out (its outer skin faces away from GL's
   // front), so the inside is what GL calls the front face.
   geo.setAttribute('aMZ', new THREE.BufferAttribute(mz, 1));
   { const bm = body.material, prev = bm.onBeforeCompile, key = bm.customProgramCacheKey ? bm.customProgramCacheKey() : '';
