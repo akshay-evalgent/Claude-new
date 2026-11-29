@@ -7,7 +7,7 @@ usage: python3 -I assemble.py OUT.mp4 [--frames DIR] [--fps 24] [--captions] [--
   --cap-y     caption centre as a fraction of the height (default 0.78)
   --cap-size  font size as a fraction of the width (default 0.068)
 """
-import json, os, re, subprocess, sys, tempfile
+import json, os, re, shutil, subprocess, sys, tempfile
 
 SCRATCH = os.environ["QS_SCRATCH"]
 
@@ -103,11 +103,13 @@ def main():
     frames = arg("--frames", 1, os.path.join(SCRATCH, "frames"))
     # sequential links so gaps (e.g. a preview rendered every 2nd frame) encode cleanly
     seq = tempfile.mkdtemp(dir=SCRATCH)
+    temps = [seq]
     for i, fn in enumerate(sorted(f for f in os.listdir(frames) if re.match(r"f\d{4}\.png", f))):
         os.symlink(os.path.join(os.path.abspath(frames), fn), os.path.join(seq, f"s{i + 1:04d}.png"))
     pattern, start = os.path.join(seq, "s%04d.png"), 1
     if arg("--captions", 0):
-        pattern = burn_captions(seq, tempfile.mkdtemp(dir=SCRATCH), fps)
+        temps.append(tempfile.mkdtemp(dir=SCRATCH))
+        pattern = burn_captions(seq, temps[-1], fps)
     vf = ["eq=contrast=1.04:saturation=1.12"]  # light punchy grade
     up = arg("--upscale", 2)
     if up:
@@ -119,7 +121,11 @@ def main():
     cmd += ["-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p",
             "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
             "-shortest", "-movflags", "+faststart", out]
-    subprocess.run(cmd, check=True)
+    try:
+        subprocess.run(cmd, check=True)
+    finally:
+        for d in temps:  # the frame links and captioned copies are only needed for the encode
+            shutil.rmtree(d, ignore_errors=True)
     print("wrote", out)
 
 
