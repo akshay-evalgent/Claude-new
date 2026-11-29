@@ -1,0 +1,365 @@
+{
+ "title": "The Polish army had a soldier who drank beer... and was a BEAR",
+ "note": "True story: Wojtek the soldier bear (IWM captions, IPN, British Library, BBC). Monte Cassino ammunition 'soldiers said' with doubt beat; fake Commons photo excluded. Real archive film: Polish Institute and Sikorski Museum (ASiXlEoVUqY); veteran Wojciech Narebski (BBC interview, PyD4-g-4FXw). Photos IWM (public domain); Edinburgh statue photo Yair Haklai CC BY-SA 4.0. Script: wojtek_bear.script.md.",
+ "base": ".",
+ "layout": "full",
+ "mid": 0.66,
+ "voice": "am_michael",
+ "speed": 1.3,
+ "gap": 0.05,
+ "beats": [
+  {
+   "say": "In World War Two, the Polish army had a soldier who drank beer, wrestled his comrades, and was a bear.",
+   "shots": [
+    [
+     "ASiXlEoVUqY",
+     10.0
+    ],
+    [
+     "photo:wrestle.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ],
+    [
+     "ASiXlEoVUqY",
+     40.0
+    ]
+   ]
+  },
+  {
+   "say": "In 1942, in Iran, Polish soldiers met a boy carrying an orphaned bear cub. They swapped it for a few tins of corned beef.",
+   "speak": "In nineteen forty-two, in Iran, Polish soldiers met a boy carrying an orphaned bear cub. They swapped it for a few tins of corned beef.",
+   "shots": [
+    [
+     "photo:cub.jpg",
+     0,
+     {
+      "w": 1.4
+     }
+    ],
+    [
+     "FBVovPZMYig",
+     42.0
+    ],
+    [
+     "FBVovPZMYig",
+     66.0
+    ]
+   ]
+  },
+  {
+   "say": "They named him Wojtek. He grew up with the soldiers of the twenty-second artillery supply company.",
+   "speak": "They named him Voytek. He grew up with the soldiers of the twenty-second artillery supply company.",
+   "shots": [
+    [
+     "photo:sitting.jpg",
+     0,
+     {
+      "w": 1.4
+     }
+    ],
+    [
+     "ASiXlEoVUqY",
+     20.0
+    ],
+    [
+     "ASiXlEoVUqY",
+     60.0
+    ]
+   ]
+  },
+  {
+   "say": "He loved beer. He ate cigarettes. He wrestled the men for fun.",
+   "shots": [
+    [
+     "FBVovPZMYig",
+     54.0
+    ],
+    [
+     "photo:wrestle.jpg",
+     0,
+     {
+      "w": 1.4
+     }
+    ],
+    [
+     "ASiXlEoVUqY",
+     80.0
+    ]
+   ]
+  },
+  {
+   "film": [
+    "PyD4-g-4FXw",
+    84.1,
+    93.0
+   ],
+   "words": [
+    [
+     84.17,
+     84.41,
+     "His"
+    ],
+    [
+     84.41,
+     85.01,
+     "presence"
+    ],
+    [
+     85.01,
+     85.91,
+     "was"
+    ],
+    [
+     85.91,
+     86.55,
+     "for"
+    ],
+    [
+     86.55,
+     87.47,
+     "us,"
+    ],
+    [
+     88.93,
+     89.17,
+     "from"
+    ],
+    [
+     89.17,
+     89.85,
+     "psychological"
+    ],
+    [
+     89.85,
+     90.75,
+     "viewpoint,"
+    ],
+    [
+     91.67,
+     92.21,
+     "was"
+    ],
+    [
+     92.21,
+     92.43,
+     "very"
+    ],
+    [
+     92.43,
+     92.93,
+     "important."
+    ]
+   ],
+   "shots": [
+    [
+     "PyD4-g-4FXw",
+     84.1,
+     {
+      "rows": [
+       0,
+       0.84
+      ]
+     }
+    ],
+    [
+     "ASiXlEoVUqY",
+     90.0,
+     {
+      "w": 0.9
+     }
+    ],
+    [
+     "PyD4-g-4FXw",
+     88.6,
+     {
+      "rows": [
+       0,
+       0.84
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "When the unit was ordered to sail to Italy, pets weren't allowed on board.",
+   "shots": [
+    [
+     "FBVovPZMYig",
+     78.0
+    ],
+    [
+     "FBVovPZMYig",
+     92.0
+    ]
+   ]
+  },
+  {
+   "say": "So the soldiers listed him as a private, with a rank, a number, and a paybook.",
+   "shots": [
+    [
+     "FBVovPZMYig",
+     84.0
+    ],
+    [
+     "FBVovPZMYig",
+     86.0
+    ],
+    [
+     "FBVovPZMYig",
+     88.0
+    ]
+   ]
+  },
+  {
+   "say": "At the Battle of Monte Cassino in 1944, soldiers said Wojtek carried crates of ammunition for the guns.",
+   "speak": "At the Battle of Monte Cassino in nineteen forty-four, soldiers said Voytek carried crates of ammunition for the guns.",
+   "shots": [
+    [
+     "FBVovPZMYig",
+     96.0
+    ],
+    [
+     "FBVovPZMYig",
+     100.0
+    ],
+    [
+     "FBVovPZMYig",
+     106.0
+    ],
+    [
+     "FBVovPZMYig",
+     112.0
+    ]
+   ]
+  },
+  {
+   "say": "The unit made him their badge. A bear, carrying an artillery shell.",
+   "shots": [
+    [
+     "photo:badge.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ],
+    [
+     "FBVovPZMYig",
+     118.0
+    ]
+   ]
+  },
+  {
+   "say": "After the war, the soldiers couldn't go home to communist Poland. They came to Scotland, and Wojtek came too.",
+   "speak": "After the war, the soldiers couldn't go home to communist Poland. They came to Scotland, and Voytek came too.",
+   "shots": [
+    [
+     "photo:scotland.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ],
+    [
+     "FBVovPZMYig",
+     124.0
+    ],
+    [
+     "ASiXlEoVUqY",
+     100.0
+    ]
+   ]
+  },
+  {
+   "say": "He spent the rest of his life at Edinburgh Zoo. Old comrades visited, called to him in Polish, and threw him cigarettes.",
+   "shots": [
+    [
+     "FBVovPZMYig",
+     128.0
+    ],
+    [
+     "FBVovPZMYig",
+     132.0
+    ],
+    [
+     "ASiXlEoVUqY",
+     70.0
+    ]
+   ]
+  },
+  {
+   "say": "No photo exists of him carrying shells. Some say the crates were empty. But the soldiers who were there never doubted him.",
+   "shots": [
+    [
+     "PyD4-g-4FXw",
+     40.0,
+     {
+      "rows": [
+       0,
+       0.84
+      ]
+     }
+    ],
+    [
+     "PyD4-g-4FXw",
+     60.0,
+     {
+      "rows": [
+       0,
+       0.84
+      ]
+     }
+    ],
+    [
+     "ASiXlEoVUqY",
+     50.0
+    ]
+   ]
+  },
+  {
+   "say": "He died in 1963. Today, a statue of Wojtek and a Polish soldier stands in the middle of Edinburgh.",
+   "speak": "He died in nineteen sixty-three. Today, a statue of Voytek and a Polish soldier stands in the middle of Edinburgh.",
+   "shots": [
+    [
+     "38dJYf4pl8w",
+     2.0
+    ],
+    [
+     "photo:statue.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ],
+    [
+     "38dJYf4pl8w",
+     56.0
+    ]
+   ]
+  },
+  {
+   "say": "So one of the bravest soldiers in the Polish army, was a bear, bought for a few tins of corned beef.",
+   "shots": [
+    [
+     "photo:cub.jpg",
+     0,
+     {
+      "w": 1.4
+     }
+    ],
+    [
+     "ASiXlEoVUqY",
+     10.0
+    ]
+   ]
+  }
+ ],
+ "credits": [
+  "The Polish Institute and Sikorski Museum",
+  "Great Big Story",
+  "BBC (Wojciech Narebski interview)",
+  "Photos: Imperial War Museum (public domain); Yair Haklai (CC BY-SA 4.0)"
+ ]
+}

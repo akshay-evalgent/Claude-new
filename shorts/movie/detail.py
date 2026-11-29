@@ -317,6 +317,7 @@ def main():
     # ---- picture ----
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                             "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
+                            "-af", "aresample=192000,alimiter=limit=0.75:attack=1:release=50:level=false,aresample=44100",  # oversampled limiter: true peak < -1 dBFS
                             "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     infos, written = {}, 0
     for s in shots:
