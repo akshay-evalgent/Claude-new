@@ -38,8 +38,9 @@ Every bulb is a few faces of one mesh per display, and carries its own timing in
 (`on`, `off`, `ph`, `sync`, `bc`): one shared material compares them with a keyed clock (the current
 frame), so thousands of bulbs light in sequence, chase to the music and black out in a wave from your
 house without a keyframe per bulb. The bulbs are real emitters: a Light Path switch keeps them gentle
-and colourful to the camera while they cast six times as much light onto the snow, the walls and the
-car. The glow is the compositor's bloom.
+and colourful to the camera while they cast nine times as much light onto the snow, the walls and the
+car. The glow is the compositor's bloom. The falling snow is Geometry Nodes too: 26,000 points keyed
+by scene time, so any process renders any frame the same, and flakes shrink as they near the lens.
 
 ## Files
 
@@ -69,7 +70,7 @@ python3 fetch_assets.py
 ttsenv/bin/python voiceover.py
 ttsenv/bin/python sound.py
 python3 -I scene.py preview 216 384 6 2
-python3 -I scene.py render 720 1280 16
+python3 -I scene.py render 720 1280 10        # two processes can share the range (placeholders)
 python3 ../quicksand/assemble.py xmas_captions.mp4 --upscale 1080 1920 --captions --words 1 --cap-y 0.6 --cap-size 0.085
 ```
 
