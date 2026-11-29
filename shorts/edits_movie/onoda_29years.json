@@ -1,0 +1,439 @@
+{
+ "title": "WWII ended in 1945. This soldier kept fighting until 1974",
+ "note": "True story: Hiroo Onoda on Lubang, 1944-1974. Islanders say his group killed up to ~30 people (stated). Doubt: whether he really didn't know (Trefalt). Real voice: FCCJ/History 1975 press conference (fo2Uz3HKY7w) with English translation as captions; burned subtitles cropped. AP Archive surrender/return footage. Film trailer (Onoda: 10,000 Nights in the Jungle, 2021) only for mood shots. Script: onoda_29years.script.md.",
+ "base": ".",
+ "layout": "full",
+ "mid": 0.66,
+ "voice": "am_michael",
+ "speed": 1.3,
+ "gap": 0.05,
+ "beats": [
+  {
+   "say": "World War Two ended in 1945. But for one Japanese soldier, it didn't end until 1974.",
+   "speak": "World War Two ended in nineteen forty-five. But for one Japanese soldier, it didn't end until nineteen seventy-four.",
+   "shots": [
+    [
+     "Da7IdbCZqOU",
+     292.0
+    ],
+    [
+     "7-cyiqasEio",
+     16.0,
+     {
+      "rows": [
+       0,
+       0.8
+      ]
+     }
+    ],
+    [
+     "SS0K-WHZOXE",
+     26.0
+    ]
+   ]
+  },
+  {
+   "say": "In 1944, Lieutenant Hiroo Onoda was sent to Lubang, an island in the Philippines. His orders. Never surrender, and never take your own life.",
+   "speak": "In nineteen forty-four, Lieutenant Hiroo Onoda was sent to Lubang, an island in the Philippines. His orders. Never surrender, and never take your own life.",
+   "shots": [
+    [
+     "photo:young.jpg",
+     0,
+     {
+      "w": 1.4
+     }
+    ],
+    [
+     "photo:lubang.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ],
+    [
+     "7-cyiqasEio",
+     10.0,
+     {
+      "rows": [
+       0,
+       0.8
+      ]
+     }
+    ],
+    [
+     "fo2Uz3HKY7w",
+     88.5,
+     {
+      "rows": [
+       0,
+       0.84
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "A few months later, Japan surrendered. Leaflets fell from the sky, telling him the war was over.",
+   "shots": [
+    [
+     "7-cyiqasEio",
+     68.0,
+     {
+      "rows": [
+       0,
+       0.8
+      ]
+     }
+    ],
+    [
+     "Da7IdbCZqOU",
+     40.0
+    ],
+    [
+     "Da7IdbCZqOU",
+     132.0
+    ]
+   ]
+  },
+  {
+   "say": "He decided they were enemy tricks.",
+   "shots": [
+    [
+     "7-cyiqasEio",
+     24.0,
+     {
+      "rows": [
+       0,
+       0.8
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So he stayed in the jungle with three other soldiers, and kept fighting. One surrendered. Two were killed.",
+   "shots": [
+    [
+     "7-cyiqasEio",
+     54.0,
+     {
+      "rows": [
+       0,
+       0.8
+      ]
+     }
+    ],
+    [
+     "Da7IdbCZqOU",
+     180.0
+    ],
+    [
+     "7-cyiqasEio",
+     80.0,
+     {
+      "rows": [
+       0,
+       0.8
+      ]
+     }
+    ],
+    [
+     "7-cyiqasEio",
+     90.0,
+     {
+      "rows": [
+       0,
+       0.8
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Year after year, he raided farms. Islanders say his group killed as many as thirty people.",
+   "shots": [
+    [
+     "Da7IdbCZqOU",
+     140.0
+    ],
+    [
+     "Da7IdbCZqOU",
+     236.0
+    ],
+    [
+     "Da7IdbCZqOU",
+     148.0
+    ]
+   ]
+  },
+  {
+   "say": "Then, in 1974, a young Japanese backpacker went looking for him. He said he was searching for Lieutenant Onoda, a panda, and the Abominable Snowman.",
+   "speak": "Then, in nineteen seventy-four, a young Japanese backpacker went looking for him. He said he was searching for Lieutenant Onoda, a panda, and the Abominable Snowman.",
+   "shots": [
+    [
+     "Da7IdbCZqOU",
+     46.0
+    ],
+    [
+     "Da7IdbCZqOU",
+     52.0
+    ],
+    [
+     "Da7IdbCZqOU",
+     188.0
+    ],
+    [
+     "Da7IdbCZqOU",
+     240.0
+    ]
+   ]
+  },
+  {
+   "say": "He found Onoda first.",
+   "shots": [
+    [
+     "Da7IdbCZqOU",
+     296.0
+    ]
+   ]
+  },
+  {
+   "say": "But Onoda refused to surrender, unless his commanding officer ordered it.",
+   "shots": [
+    [
+     "Da7IdbCZqOU",
+     92.0
+    ],
+    [
+     "Da7IdbCZqOU",
+     300.0
+    ]
+   ]
+  },
+  {
+   "film": [
+    "fo2Uz3HKY7w",
+    84.3,
+    89.95
+   ],
+   "words": [
+    [
+     84.4,
+     84.7,
+     "I"
+    ],
+    [
+     84.7,
+     85.0,
+     "was"
+    ],
+    [
+     85.0,
+     85.4,
+     "blindly"
+    ],
+    [
+     85.4,
+     85.9,
+     "obedient."
+    ],
+    [
+     86.2,
+     86.5,
+     "I"
+    ],
+    [
+     86.5,
+     86.7,
+     "had"
+    ],
+    [
+     86.7,
+     86.9,
+     "no"
+    ],
+    [
+     86.9,
+     87.1,
+     "choice"
+    ],
+    [
+     87.1,
+     87.3,
+     "but"
+    ],
+    [
+     87.3,
+     87.4,
+     "to"
+    ],
+    [
+     87.4,
+     87.65,
+     "obey."
+    ],
+    [
+     87.8,
+     88.4,
+     "To"
+    ],
+    [
+     88.4,
+     88.9,
+     "disobey"
+    ],
+    [
+     88.9,
+     89.3,
+     "meant"
+    ],
+    [
+     89.3,
+     89.9,
+     "death."
+    ]
+   ],
+   "shots": [
+    [
+     "fo2Uz3HKY7w",
+     84.3,
+     {
+      "rows": [
+       0,
+       0.84
+      ]
+     }
+    ],
+    [
+     "fo2Uz3HKY7w",
+     86.2,
+     {
+      "rows": [
+       0,
+       0.84
+      ]
+     }
+    ],
+    [
+     "fo2Uz3HKY7w",
+     88.0,
+     {
+      "rows": [
+       0,
+       0.84
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So Japan found his old major, by then a bookseller, and flew him to the island. He read Onoda the order to stop.",
+   "shots": [
+    [
+     "Da7IdbCZqOU",
+     0.5
+    ],
+    [
+     "Da7IdbCZqOU",
+     200.0
+    ],
+    [
+     "Da7IdbCZqOU",
+     8.0
+    ]
+   ]
+  },
+  {
+   "say": "Onoda handed over his sword to the Philippine president. His rifle still worked. He had five hundred rounds of ammunition.",
+   "shots": [
+    [
+     "Da7IdbCZqOU",
+     16.0
+    ],
+    [
+     "Da7IdbCZqOU",
+     24.0
+    ],
+    [
+     "Da7IdbCZqOU",
+     64.0
+    ]
+   ]
+  },
+  {
+   "say": "He was pardoned, and flew home to a hero's welcome. But many on the island never forgave him.",
+   "shots": [
+    [
+     "SS0K-WHZOXE",
+     4.0
+    ],
+    [
+     "SS0K-WHZOXE",
+     30.0
+    ],
+    [
+     "SS0K-WHZOXE",
+     52.0
+    ],
+    [
+     "SS0K-WHZOXE",
+     62.0
+    ]
+   ]
+  },
+  {
+   "say": "He always said he believed the war was still going on. Some historians doubt it. He had newspapers, and a radio.",
+   "shots": [
+    [
+     "fo2Uz3HKY7w",
+     96.0,
+     {
+      "rows": [
+       0,
+       0.84
+      ]
+     }
+    ],
+    [
+     "fo2Uz3HKY7w",
+     100.0,
+     {
+      "rows": [
+       0,
+       0.84
+      ]
+     }
+    ],
+    [
+     "fo2Uz3HKY7w",
+     140.0,
+     {
+      "rows": [
+       0,
+       0.84
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So for twenty-nine years, a soldier kept fighting a war that had already ended.",
+   "shots": [
+    [
+     "SS0K-WHZOXE",
+     80.0
+    ],
+    [
+     "Da7IdbCZqOU",
+     292.0
+    ]
+   ]
+  }
+ ],
+ "credits": [
+  "AP Archive",
+  "FCCJ / History Channel Japan",
+  "Onoda: 10,000 Nights in the Jungle (2021) trailer, Dark Star Pictures",
+  "Photos: Wikimedia Commons (public domain; Lubang photo Elmer B. Domingo CC BY-SA 4.0)"
+ ]
+}

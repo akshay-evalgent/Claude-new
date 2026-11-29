@@ -1,0 +1,282 @@
+{
+ "title": "Britain's BIGGEST burglary was pulled off by pensioners",
+ "note": "True story: Hatton Garden safe deposit burglary, Easter 2015. Facts from R v Collins & others sentencing remarks (HHJ Kinch, 9 Mar 2016). Acquitted man and Hugh Doyle not named; profanity trimmed. Footage: Met Police walkthrough and CCTV (via Daily Mail), Sky News 3D simulation and explainer, BBC (reporter in replica hole; inside story), Telegraph (cemetery recovery), King of Thieves trailer (mood only). Script: hatton_garden.script.md.",
+ "base": ".",
+ "layout": "full",
+ "mid": 0.66,
+ "voice": "am_michael",
+ "speed": 1.3,
+ "gap": 0.05,
+ "beats": [
+  {
+   "say": "Britain's biggest burglary was pulled off by a gang of old men. The ringleader was seventy-six.",
+   "shots": [
+    [
+     "_F9tLSraj3I",
+     186.0,
+     {
+      "cx": 0.42
+     }
+    ],
+    [
+     "qsE1qHExJTM",
+     90.0
+    ],
+    [
+     "AkQHNgeg--Q",
+     40.0
+    ]
+   ]
+  },
+  {
+   "say": "Easter weekend, 2015. Hatton Garden, London's jewellery quarter.",
+   "speak": "Easter weekend, twenty fifteen. Hatton Garden, London's jewellery quarter.",
+   "shots": [
+    [
+     "_F9tLSraj3I",
+     188.0,
+     {
+      "cx": 0.42
+     }
+    ],
+    [
+     "_F9tLSraj3I",
+     4.0
+    ]
+   ]
+  },
+  {
+   "say": "On Thursday night, the gang climbed down an old lift shaft into the basement of a safe-deposit building.",
+   "shots": [
+    [
+     "AD1Gta-J-mM",
+     9.0
+    ],
+    [
+     "_F9tLSraj3I",
+     76.0
+    ],
+    [
+     "AD1Gta-J-mM",
+     16.0
+    ],
+    [
+     "_F9tLSraj3I",
+     90.0
+    ]
+   ]
+  },
+  {
+   "say": "With a heavy diamond drill, they bored three holes through a fifty-centimetre concrete wall, just big enough to squeeze through.",
+   "shots": [
+    [
+     "AD1Gta-J-mM",
+     40.0
+    ],
+    [
+     "_F9tLSraj3I",
+     146.0
+    ],
+    [
+     "XOmPqfNVJ9E",
+     104.0
+    ],
+    [
+     "AD1Gta-J-mM",
+     48.0
+    ]
+   ]
+  },
+  {
+   "say": "But behind the wall was a steel cabinet, and it wouldn't budge. So they went home.",
+   "shots": [
+    [
+     "_F9tLSraj3I",
+     152.0
+    ],
+    [
+     "_F9tLSraj3I",
+     158.0
+    ]
+   ]
+  },
+  {
+   "say": "The alarm had gone off. Police logged it as needing no response.",
+   "shots": [
+    [
+     "qsE1qHExJTM",
+     20.0
+    ],
+    [
+     "qsE1qHExJTM",
+     40.0
+    ]
+   ]
+  },
+  {
+   "say": "On Saturday night, they came back with a new pump. This time, the cabinet moved.",
+   "shots": [
+    [
+     "qsE1qHExJTM",
+     100.0
+    ],
+    [
+     "qsE1qHExJTM",
+     120.0
+    ],
+    [
+     "_F9tLSraj3I",
+     166.0
+    ]
+   ]
+  },
+  {
+   "say": "They emptied seventy-three safe-deposit boxes, worth up to fourteen million pounds.",
+   "shots": [
+    [
+     "_F9tLSraj3I",
+     176.0
+    ],
+    [
+     "AD1Gta-J-mM",
+     55.0
+    ],
+    [
+     "_F9tLSraj3I",
+     180.0
+    ]
+   ]
+  },
+  {
+   "say": "The vault wasn't opened until Tuesday.",
+   "shots": [
+    [
+     "_F9tLSraj3I",
+     132.0
+    ]
+   ]
+  },
+  {
+   "say": "But detectives went through CCTV, and spotted a distinctive white Mercedes nearby. It belonged to one of the gang.",
+   "shots": [
+    [
+     "IC2S_GYUaYI",
+     3.0
+    ],
+    [
+     "IC2S_GYUaYI",
+     8.0
+    ],
+    [
+     "qsE1qHExJTM",
+     150.0
+    ]
+   ]
+  },
+  {
+   "say": "They bugged his car, and listened.",
+   "shots": [
+    [
+     "IC2S_GYUaYI",
+     20.0
+    ],
+    [
+     "IC2S_GYUaYI",
+     26.0
+    ]
+   ]
+  },
+  {
+   "say": "The gang bragged that it was the biggest robbery that could ever have been. That will never happen again.",
+   "shots": [
+    [
+     "IC2S_GYUaYI",
+     40.0
+    ],
+    [
+     "AkQHNgeg--Q",
+     60.0
+    ],
+    [
+     "AkQHNgeg--Q",
+     90.0
+    ]
+   ]
+  },
+  {
+   "say": "Police arrested them. One of them later led detectives to jewellery he had buried under a family memorial stone, in a cemetery.",
+   "shots": [
+    [
+     "jXfENDiOv_M",
+     4.0
+    ],
+    [
+     "jXfENDiOv_M",
+     14.0
+    ],
+    [
+     "jXfENDiOv_M",
+     24.0
+    ],
+    [
+     "jXfENDiOv_M",
+     34.0
+    ]
+   ]
+  },
+  {
+   "say": "They got up to seven years in prison. One man, known only as Basil, wasn't caught until 2018.",
+   "speak": "They got up to seven years in prison. One man, known only as Basil, wasn't caught until twenty eighteen.",
+   "shots": [
+    [
+     "IC2S_GYUaYI",
+     46.0
+    ],
+    [
+     "AD1Gta-J-mM",
+     52.0
+    ]
+   ]
+  },
+  {
+   "say": "And most of the loot has never been found.",
+   "shots": [
+    [
+     "_F9tLSraj3I",
+     178.0
+    ],
+    [
+     "jXfENDiOv_M",
+     44.0
+    ]
+   ]
+  },
+  {
+   "say": "So the biggest burglary in British history was planned by pensioners, and given away by their own bragging.",
+   "shots": [
+    [
+     "orYtXy1JF74",
+     10.0
+    ],
+    [
+     "orYtXy1JF74",
+     40.0
+    ],
+    [
+     "_F9tLSraj3I",
+     186.0,
+     {
+      "cx": 0.42
+     }
+    ]
+   ]
+  }
+ ],
+ "credits": [
+  "Metropolitan Police (via Daily Mail)",
+  "Sky News",
+  "BBC News",
+  "The Telegraph",
+  "King of Thieves (2018) trailer, StudioCanal"
+ ]
+}
