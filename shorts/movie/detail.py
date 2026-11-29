@@ -303,7 +303,7 @@ def main():
     env = np.convolve(speech, np.ones(int(0.25 * SR)) / int(0.25 * SR), "same")
     mix += bed * (1 - 0.45 * env)[:, None]
     mix = mix[: int(total * SR)]
-    lim = 10 ** (-1.5 / 20)                          # headroom so AAC true peak stays under -1 dBFS
+    lim = 10 ** (-2.5 / 20)                          # headroom so AAC true peak stays under -1 dBFS (1.5 dB was not enough)
     for _ in range(3):
         mix = mix * 10 ** ((-14 - meter.integrated_loudness(mix)) / 20)
         if np.abs(mix).max() > lim:
