@@ -48,6 +48,14 @@ VARIANTS = {
     'Define... share.': ['Define, share.', 'Define... "share."', 'Define share.'],
     'THREE A.M.! THREE A.M.!': ['Three A M! Three A M!', 'Three a.m.! Three a.m.!'],
     'Hm.': ['Hmm.', 'Hmph.'],
+    'News 6! News 6!': ['News six! News six!', 'News, six! News, six!', 'Newz six! Newz six!'],
+    'Trust the plan.': ['Trust the plan!', 'Trust... the plan.', 'Trust. The plan.'],
+    'Five stars.': ['Five stars!', 'Five... stars.'],
+    '...radio?': ['Radio?', 'The radio?', 'Radio...?'],
+    '...deal.': ['Deal.', 'Deal!', 'Okay, deal.'],
+    'The Boss.': ['The boss.', 'The Boss!'],
+    'A beach!': ['A beach!!', 'A beach.'],
+    'A bank!': ['A bank!!', 'A bank.'],
 }
 # lines whose take was replaced by an alternative spelling keep their script text for captions
 
@@ -168,7 +176,7 @@ def main():
             return 1.0, ''
         x16 = np.interp(np.arange(int(len(x) * 16000 / SR)) * SR / 16000, np.arange(len(x)), x).astype(np.float32)
         x16 = np.concatenate([np.zeros(4000, np.float32), x16, np.zeros(8000, np.float32)])
-        segs, _ = asr.transcribe(x16, beam_size=5, language='en', initial_prompt='Characters: Ava, Rex, Duchess, Pico, Lou, Greg.')
+        segs, _ = asr.transcribe(x16, beam_size=5, language='en', initial_prompt='Characters: Ava, Rex, Duchess, Pico, Lou, Greg. GTA 6, Minecraft, FPS, emeralds.')
         hyp = ' '.join(s.text for s in segs).strip()
         nums = {'1': 'one', '3': 'three', '3am': 'three am', 'am': 'am'}
         norm = lambda s: ' '.join(nums.get(w, w) for w in re.sub(r'[^a-z0-9 ]', ' ', s.lower()).split()).split()

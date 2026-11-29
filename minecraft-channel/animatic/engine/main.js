@@ -5,6 +5,7 @@ import { CAST, POSES } from './cast.js';
 import { buildWorld, LAYOUT } from './world.js';
 import { Episode, evalKF, evalStep, stepInfo, EASE } from './dsl.js';
 import { rng } from './textures.js';
+import { drawGameHUD } from './hud.js';
 
 const qs = new URLSearchParams(location.search);
 const EP = qs.get('ep') ?? 'ep01-pets';
@@ -67,7 +68,7 @@ async function boot() {
   document.body.appendChild(out);
 
   scene = new THREE.Scene();
-  scene.fog = new THREE.Fog('#cfe6ff', 60, 230);
+  scene.fog = new THREE.Fog('#cfe6ff', E.meta.sky?.fogNear ?? 60, E.meta.sky?.fogFar ?? 230);
   camera = new THREE.PerspectiveCamera(40, Wd / Ht, 0.05, 700);
 
   hemi = new THREE.HemisphereLight('#dfeeff', '#6c8a4a', 1.25);
@@ -80,7 +81,7 @@ async function boot() {
   sun.shadow.normalBias = 0.02;
   scene.add(sun, sun.target);
 
-  W = buildWorld(scene);
+  W = buildWorld(scene, E.meta);
 
   // rigs for every cast member used by the episode
   for (const [name, spec] of Object.entries(CAST)) {
@@ -95,6 +96,7 @@ async function boot() {
   // particles
   for (const b of E.bursts) particles.push(makeBurst(b));
 
+  window.__E = E;
   window.META = { fps: E.meta.fps, frames: E.frames, duration: E.duration, width: Wd, height: Ht };
   window.CUES = E.cues();
   window.SHOTS = E.shots.map((s) => ({ id: s.id, t0: s.t0, dur: s.dur, desc: s.desc }));
@@ -112,6 +114,12 @@ const BURST = {
   paper: { cols: ['#f4f1e8', '#ffffff', '#ff5a7a'], size: [0.05, 0.1], vel: 1.2, up: 1.2, g: -5, life: 1.0 },
   hearts: { cols: ['#ff5a7a', '#ff86a0'], size: [0.08, 0.14], vel: 0.6, up: 1.4, g: 0.4, life: 1.4 },
   dirt: { cols: ['#8b5a33', '#6b4426', '#6cbf45'], size: [0.07, 0.16], vel: 1.8, up: 2.2, g: -11, life: 0.9 },
+  water: { cols: ['#ffffff', '#cfeaff', '#7fc1ff', '#2f7fd0'], size: [0.12, 0.32], vel: 3.2, up: 6, g: -14, life: 1.4 },
+  melon: { cols: ['#e8473f', '#ff7a6b', '#4c9a2a', '#2f6b18', '#1a1a1a'], size: [0.12, 0.34], vel: 4.5, up: 4.5, g: -14, life: 1.6 },
+  glass: { cols: ['#d8e8f5', '#a9c4dc', '#7d858f', '#c9a227'], size: [0.1, 0.3], vel: 4, up: 3, g: -14, life: 1.4 },
+  bubbles: { cols: ['#e8f6ff', '#bfe3ff'], size: [0.06, 0.16], vel: 0.4, up: 1.2, g: 1.5, life: 1.8 },
+  gold: { cols: ['#ffe14a', '#fff6c8', '#f4c430'], size: [0.05, 0.12], vel: 1.0, up: 1.6, g: 0.6, life: 1.2 },
+  car: { cols: ['#2fb5a8', '#e8e8e8', '#1a1a1a', '#bdbdbd'], size: [0.12, 0.3], vel: 1.6, up: 2.2, g: -10, life: 1.0 },
 };
 function makeBurst(b) {
   const K = BURST[b.kind] ?? BURST.puff;
@@ -221,6 +229,21 @@ function applyActor(name, t) {
   obj.position.set(p[0], p[1] + hopY(a, t), p[2]);
   obj.rotation.set(0, (evalKF(a.yaw, t) ?? 0) + spinYaw(a, t), 0);
   obj.scale.set(1, 1, 1);
+  if (!A.rig) {
+    obj.rotation.order = 'YXZ';
+    const tl = evalKF(a.tilt, t);
+    if (tl) { obj.rotation.x = tl[0]; obj.rotation.z = tl[1]; }
+    if (obj.userData.update) {
+      // cumulative distance travelled (for wheel spin), sampled once per prop
+      if (!A.dist) {
+        A.dist = [0]; let prev = posAt(a, 0) ?? [0, 0, 0];
+        for (let i = 1; i <= E.frames + 2; i++) { const q = posAt(a, i / E.meta.fps) ?? prev; A.dist.push(A.dist[i - 1] + Math.hypot(q[0] - prev[0], q[2] - prev[2])); prev = q; }
+      }
+      const fi = Math.max(0, Math.min(A.dist.length - 1, Math.round(t * E.meta.fps)));
+      const p0 = posAt(a, t - 0.05) ?? p, p1 = posAt(a, t + 0.05) ?? p;
+      obj.userData.update(t, (k, d) => (a.state[k] ? evalStep(a.state[k], t, d) : d), Math.hypot(p1[0] - p0[0], p1[2] - p0[2]) / 0.1, A.dist[fi]);
+    }
+  }
   if (A.rig) {
     const p0 = posAt(a, t - 0.05) ?? p, p1 = posAt(a, t + 0.05) ?? p;
     const speed = Math.hypot(p1[0] - p0[0], p1[2] - p0[2]) / 0.1;
@@ -296,7 +319,8 @@ function animateRig(A, a, t, speed) {
 
 function applyGlobals(t) {
   const tod = evalKF(E.g.tod, t) ?? 0;
-  const day = { top: new THREE.Color('#5ea4ff'), bottom: new THREE.Color('#cfe6ff'), fog: new THREE.Color('#cfe6ff'), sun: 2.3, hemi: 1.25, sunCol: new THREE.Color('#fff4dc') };
+  const SK = E.meta.sky ?? {};
+  const day = { top: new THREE.Color(SK.top ?? '#5ea4ff'), bottom: new THREE.Color(SK.bottom ?? '#cfe6ff'), fog: new THREE.Color(SK.fog ?? '#cfe6ff'), sun: SK.sun ?? 2.3, hemi: SK.hemi ?? 1.25, sunCol: new THREE.Color(SK.sunCol ?? '#fff4dc') };
   const night = { top: new THREE.Color('#070d2a'), bottom: new THREE.Color('#22306a'), fog: new THREE.Color('#1c2858'), sun: 1.0, hemi: 0.95, sunCol: new THREE.Color('#a9bcff') };
   W.skyMat.uniforms.top.value.copy(day.top).lerp(night.top, tod);
   W.skyMat.uniforms.bottom.value.copy(day.bottom).lerp(night.bottom, tod);
@@ -304,16 +328,17 @@ function applyGlobals(t) {
   sun.intensity = day.sun + (night.sun - day.sun) * tod;
   sun.color.copy(day.sunCol).lerp(night.sunCol, tod);
   hemi.intensity = day.hemi + (night.hemi - day.hemi) * tod;
-  hemi.color.set('#dfeeff').lerp(new THREE.Color('#5a6fb0'), tod);
+  hemi.color.set(SK.hemiCol ?? '#dfeeff').lerp(new THREE.Color('#5a6fb0'), tod);
   W.stars.material.opacity = Math.max(0, tod * 1.2 - 0.2);
-  W.lava.material.forEach((m) => (m.emissiveIntensity = 0.35 + tod * 0.4));
+  if (W.lava) W.lava.material.forEach((m) => (m.emissiveIntensity = 0.35 + tod * 0.4));
   W.clouds.position.x = t * 0.35;
   W.clouds.children.forEach((c) => (c.material.opacity = 0.92 - tod * 0.6));
   const scores = evalStep(E.g.scores, t, null);
   const key = JSON.stringify(scores);
-  if (key !== applyGlobals.lastScores) { applyGlobals.lastScores = key; W.drawBoard(scores ?? {}, E.meta.board ?? []); }
+  if (W.drawBoard && key !== applyGlobals.lastScores) { applyGlobals.lastScores = key; W.drawBoard(scores ?? {}, E.meta.board ?? []); }
   const sign = actors.ava ? evalStep(E.actors.sign?.state?.text ?? [], t, 'one') : 'one';
-  W.signSet(sign);
+  if (W.signSet) W.signSet(sign);
+  if (W.update) W.update(t, tod);
 }
 
 function applyCamera(t) {
@@ -339,10 +364,12 @@ function applyCamera(t) {
   camera.updateProjectionMatrix();
   // keep the shadow frustum centred on what we are looking at
   const tod = evalKF(E.g.tod, t) ?? 0;
-  const dir = new THREE.Vector3(14, 26, 12 - tod * 20).normalize();
+  const dir = new THREE.Vector3(...(E.meta.sky?.lightDir ?? [14, 26, 12 - tod * 20])).normalize();
   sun.target.position.copy(look);
   sun.position.copy(look).add(dir.multiplyScalar(50));
-  const sunDir = new THREE.Vector3(-0.6, 0.45, -1).normalize();
+  const sunDir = new THREE.Vector3(...(E.meta.sky?.sunDir ?? [-0.6, 0.45, -1])).normalize();
+  if (E.meta.sky?.sunColor) W.sun.material.color.set(E.meta.sky.sunColor);
+  if (E.meta.sky?.sunSize) W.sun.scale.setScalar(E.meta.sky.sunSize);
   W.sun.position.copy(camera.position).add(sunDir.clone().multiplyScalar(260 * (1 - tod) + 2000 * tod));
   W.sun.lookAt(camera.position);
   W.moon.position.copy(camera.position).add(new THREE.Vector3(0.5, 0.55, -1).normalize().multiplyScalar(tod > 0.05 ? 260 : 3000));
@@ -433,6 +460,8 @@ function drawOverlay(t, clean = false) {
     });
   }
 
+  drawGameHUD(g, t, Wd, Ht, k, E);
+
   // captions (lower third, word-chunked, key word in accent)
   for (const c of E.captions) {
     if (t < c.t0 || t >= c.t1) continue;
@@ -503,17 +532,23 @@ function drawCaption(g, c, t, Wd, Ht, k) {
 // ---------------- public API ----------------
 window.renderFrame = (f, quality = 0.92) => {
   const t = f / E.meta.fps;
-  applyGlobals(t);
+  // "lag" gag: the 3D world updates at a capped frame rate while captions stay smooth
+  const cap = evalStep(E.g.fps, t, null);
+  const t3 = cap ? Math.floor(t * cap) / cap : t;
+  applyGlobals(t3);
   // un-attached first, then attached (so parents are posed)
   const names = Object.keys(E.actors);
   const attached = names.filter((n) => E.actors[n].attach.length);
-  for (const n of names) if (!attached.includes(n)) applyActor(n, t);
+  for (const n of names) if (!attached.includes(n)) applyActor(n, t3);
   scene.updateMatrixWorld(true);
-  for (const n of attached) applyActor(n, t);
-  updateParticles(t);
-  applyCamera(t);
+  for (const n of attached) applyActor(n, t3);
+  scene.updateMatrixWorld(true);
+  for (const n of attached) applyActor(n, t3);
+  updateParticles(t3);
+  applyCamera(t3);
   renderer.render(scene, camera);
   drawOverlay(t);
+  window.__dbg = { car: actors.parkedCar?.obj.visible, inScene: actors.parkedCar?.obj.parent?.type, pos: actors.parkedCar?.obj.position.toArray() };
   return out.toDataURL('image/jpeg', quality);
 };
 
@@ -557,6 +592,8 @@ function poseScene(f, tod) {
   for (const n of names) if (!attached.includes(n)) applyActor(n, t);
   scene.updateMatrixWorld(true);
   for (const n of attached) applyActor(n, t);
+  scene.updateMatrixWorld(true);
+  for (const n of attached) applyActor(n, t);
   updateParticles(t);
   applyCamera(t);
   return t;
@@ -591,6 +628,9 @@ function cutout(L) {
   E.actors[L.who] = fake;
   applyActor(L.who, t);
   E.actors[L.who] = orig;
+  // re-seat anything attached to the re-posed actor (passengers, hats, props)
+  const att = Object.keys(E.actors).filter((n) => n !== L.who && E.actors[n].attach.length);
+  for (let pass = 0; pass < 2; pass++) { scene.updateMatrixWorld(true); for (const n of att) applyActor(n, t); }
   const A = actors[L.who];
   if (L.jaw && A.rig.parts.jawP) A.rig.parts.jawP.rotation.x += L.jaw;
   if (L.expr) { A.rig.lastFace = ''; A.rig.setFace(L.expr, !!L.open); }
@@ -722,6 +762,15 @@ window.composeThumb = (spec) => {
   for (const z of [...new Set(layers.map((l) => l.L.z ?? 0))].sort((a, b) => a - b)) for (const { L, img } of order(z)) drawLayer(g, img, L, k);
   for (const C of spec.rings ?? []) ring(g, C, k);
   for (const A of spec.arrows ?? []) arrow(g, A, k);
+  for (const S of spec.starsRow ?? []) {
+    for (let i = 0; i < S.n; i++) {
+      const cx = (S.x + i * S.gap) * k, cy = (S.y + (S.arc ? Math.pow(i - (S.n - 1) / 2, 2) * S.arc : 0)) * k, r = S.size * k;
+      const path = (rr) => { g.beginPath(); for (let j = 0; j < 10; j++) { const a = -Math.PI / 2 + (j * Math.PI) / 5 + (S.rot ?? 0), q = j % 2 ? rr * 0.45 : rr; g.lineTo(cx + Math.cos(a) * q, cy + Math.sin(a) * q); } g.closePath(); };
+      g.save(); g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 18 * k; g.shadowOffsetY = 8 * k;
+      path(r + 9 * k); g.fillStyle = '#000'; g.fill(); g.restore();
+      path(r); const gr = g.createLinearGradient(cx, cy - r, cx, cy + r); gr.addColorStop(0, '#fff6a8'); gr.addColorStop(1, '#ffb800'); g.fillStyle = gr; g.fill();
+    }
+  }
   for (const T of spec.text ?? []) bigText(g, T, k);
   return out.toDataURL('image/jpeg', 0.95);
 };

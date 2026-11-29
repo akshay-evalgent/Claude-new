@@ -1,6 +1,7 @@
 // Sets and props for the "plains game show" location (set library: Plains field).
 import * as THREE from 'three';
 import { BLOCK, texFromCanvas, canvas, rng, noisy } from './textures.js';
+import { buildCity } from './sets/city.js';
 
 export const LAYOUT = {
   podiums: { rex: [-6, 0], duchess: [-3, 0], pico: [0, 0], lou: [3, 0], greg: [6, 0] },
@@ -41,15 +42,9 @@ function tree(x, z, h = 4, R) {
   return g;
 }
 
-export function buildWorld(scene) {
+export function buildWorld(scene, meta = {}) {
   const R = rng(42);
   const W = { props: {} };
-
-  // ground
-  const gtex = texFromCanvas(BLOCK.grassTop(), [400, 400]);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshLambertMaterial({ map: gtex }));
-  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
-  scene.add(ground);
 
   // sky dome
   const skyMat = new THREE.ShaderMaterial({
@@ -88,6 +83,14 @@ export function buildWorld(scene) {
     W.clouds.add(c);
   }
   scene.add(W.clouds);
+
+  if (meta.set === 'city') { buildCity(scene, W, { block, at, R }); return W; }
+
+  // ground
+  const gtex = texFromCanvas(BLOCK.grassTop(), [400, 400]);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshLambertMaterial({ map: gtex }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
+  scene.add(ground);
 
   // distant hills
   for (let i = 0; i < 14; i++) {

@@ -338,6 +338,117 @@ def sfx_cheer():
     return norm(out, 0.6)
 
 
+def sfx_star():
+    out = np.zeros(int(0.5 * SR))
+    for i, f in enumerate((988, 1319)):
+        c = osc(f, 0.18, 'square') * env_adsr(int(0.18 * SR), 0.003, 0.08) * 0.25
+        add_arr(out, c, i * 0.09)
+    return out
+
+
+def sfx_siren():
+    d = 2.4
+    t = t_axis(d)
+    f = 700 + 350 * (0.5 + 0.5 * np.sign(np.sin(TAU * 1.6 * t)))
+    return osc(f, d, 'tri') * env_adsr(len(t), 0.05, 0.3) * 0.35
+
+
+def sfx_alarm():
+    d = 2.2
+    t = t_axis(d)
+    f = 880 + 220 * np.sin(TAU * 3 * t)
+    return (osc(f, d, 'square') * 0.25 + osc(f * 1.5, d, 'tri') * 0.15) * env_adsr(len(t), 0.02, 0.3)
+
+
+def sfx_rev():
+    d = 1.3
+    t = t_axis(d)
+    f = 55 + 140 * np.clip(t / 0.8, 0, 1) ** 1.5
+    x = osc(f, d, 'saw') + 0.5 * osc(f * 2.01, d, 'square')
+    x = band(x + 0.3 * noise(d, 71), 40, 2500)
+    return norm(x * env_adsr(len(t), 0.03, 0.3), 0.8)
+
+
+def sfx_engine():
+    d = 1.6
+    t = t_axis(d)
+    x = band(osc(48 + 4 * np.sin(TAU * 3 * t), d, 'saw') * (0.6 + 0.4 * (np.sin(TAU * 11 * t) > 0)), 30, 900)
+    return norm(x * env_adsr(len(t), 0.05, 0.4), 0.45)
+
+
+def sfx_splash():
+    d = 1.6
+    t = t_axis(d)
+    x = band(noise(d, 73), 150, 7000) * np.exp(-t * 3.5) + 0.6 * band(noise(d, 74), 60, 400) * np.exp(-t * 6)
+    return norm(x, 0.95)
+
+
+def sfx_bubbles():
+    out = np.zeros(int(2.0 * SR))
+    R = rng(75)
+    for i in range(14):
+        d = 0.06
+        f0 = R.uniform(300, 900)
+        c = np.sin(TAU * (f0 + 1500 * t_axis(d)) * t_axis(d)) * env_adsr(int(d * SR), 0.003, 0.04)
+        add_arr(out, c * 0.3, R.uniform(0, 1.8))
+    return out
+
+
+def sfx_laser():
+    d = 1.0
+    t = t_axis(d)
+    return (osc(1200 + 40 * np.sin(TAU * 7 * t), d, 'sine') * 0.15 + band(noise(d, 77), 3000, 8000) * 0.05) * env_adsr(len(t), 0.05, 0.3)
+
+
+def sfx_burp():
+    d = 0.6
+    t = t_axis(d)
+    f = 95 + 25 * np.sin(TAU * 9 * t)
+    x = band(osc(f, d, 'saw') * (1 + 0.6 * noise(d, 79)), 60, 1200)
+    return norm(x * env_adsr(len(t), 0.02, 0.2), 0.8)
+
+
+def sfx_radio():
+    return np.concatenate([band(noise(0.25, 81), 800, 5000) * 0.25 * np.exp(-t_axis(0.25) * 6), np.zeros(int(0.05 * SR))])
+
+
+def sfx_glitch():
+    d = 0.9
+    out = np.zeros(int(d * SR))
+    R = rng(83)
+    for i in range(10):
+        st = R.uniform(0, d - 0.06)
+        c = osc(R.uniform(80, 1600), 0.05, 'square') * 0.2
+        add_arr(out, c, st)
+    return out
+
+
+def sfx_sniff():
+    out = np.zeros(int(0.6 * SR))
+    for i in range(3):
+        c = band(noise(0.08, 85 + i), 2000, 7000) * env_adsr(int(0.08 * SR), 0.01, 0.05) * 0.4
+        add_arr(out, c, i * 0.15)
+    return out
+
+
+def sfx_mission():
+    out = np.zeros(int(1.4 * SR))
+    for i, (f, d) in enumerate(((523.3, 0.12), (659.3, 0.12), (784.0, 0.12), (1046.5, 0.5))):
+        c = (osc(f, d, 'square') * 0.2 + osc(f / 2, d, 'tri') * 0.2) * env_adsr(int(d * SR), 0.005, 0.06)
+        add_arr(out, c, i * 0.12)
+    return out
+
+
+def sfx_fail():
+    out = np.zeros(int(2.2 * SR))
+    for i, (f, d) in enumerate(((392, 0.3), (370, 0.3), (349, 0.3), (330, 1.0))):
+        t = t_axis(d)
+        ff = f * (1 + (0.02 * np.sin(TAU * 6 * t) if i == 3 else 0))
+        c = band(osc(ff, d, 'saw'), 100, 2500) * env_adsr(int(d * SR), 0.02, 0.1) * 0.35
+        add_arr(out, c, i * 0.32)
+    return out
+
+
 SFX = {name[4:]: fn for name, fn in globals().items() if name.startswith('sfx_')}
 
 
@@ -361,6 +472,9 @@ CUES = {
     'tender': dict(bpm=72, prog=['F', 'C', 'Dm', 'Bb'], bass='tri', arp='pad', arp_div=1, drums=None, lead=True, gain=0.75),
     'chase':  dict(bpm=152, prog=['Am', 'F', 'G', 'E'], bass='square', arp='pulse', arp_div=4, drums='drive', lead=True, gain=1.0),
     'end':    dict(bpm=120, prog=['C', 'F', 'G', 'C'], bass='tri', arp='pulse', arp_div=2, drums='pop', lead=True, gain=0.95),
+    'gta':    dict(bpm=96, prog=['Am', 'F', 'C', 'G'], bass='square', arp='pulse', arp_div=2, drums='pop', lead=True, gain=0.95),
+    'heist':  dict(bpm=112, prog=['Am', 'Am', 'F', 'E'], bass='tri', arp='pluck', arp_div=4, drums='soft', lead=False, gain=0.85),
+    'lullaby': dict(bpm=66, prog=['C', 'Am', 'F', 'G'], bass='tri', arp='pluck', arp_div=2, drums=None, lead=True, gain=0.7),
 }
 
 

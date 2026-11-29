@@ -249,6 +249,7 @@ export const POSES = {
     ram: () => ({ rot: { neck: [0.75, 0, 0], fl: [-0.5, 0, 0], fr: [-0.5, 0, 0], bl: [0.5, 0, 0], br: [0.5, 0, 0] } }),
     swipe: (d) => { const p = quadSit(d); p.rot.fl = [-1.4, 0, 0.2]; p.scl = { fr: p.scl.fr }; return p; },
     ride: (d) => quadSit(d, 0.2),
+    swim: (d) => ({ rot: { fl: [-1.1, 0, 0.3], fr: [-0.4, 0, -0.3], bl: [0.9, 0, 0], br: [0.4, 0, 0], neck: [-0.35, 0, 0] }, rootY: -(d.legH + 2) }),
   },
   bird: {
     stand: () => ({}),

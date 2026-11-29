@@ -62,7 +62,7 @@ export class Episode {
     this.shots = [];
     this.actors = {};
     this.acts = [];
-    this.g = { tod: [{ t: 0, v: 0 }], label: [], hud: [], scores: [], fade: [{ t: 0, v: 0 }], card: [] };
+    this.g = { tod: [{ t: 0, v: 0 }], label: [], hud: [], scores: [], fade: [{ t: 0, v: 0 }], card: [], stars: [], mission: [], news: [], prompt: [], speedo: [], fps: [], speedlines: [], logo: [] };
     this.captions = [];
     this.lines = [];
     this.sfx = [];
@@ -72,7 +72,7 @@ export class Episode {
   }
 
   actor(name) {
-    if (!this.actors[name]) this.actors[name] = { pos: [], yaw: [], look: [], pose: [], expr: [], vis: [], tag: [], state: {}, hops: [], talk: [], attach: [], spin: [] };
+    if (!this.actors[name]) this.actors[name] = { pos: [], yaw: [], tilt: [], look: [], pose: [], expr: [], vis: [], tag: [], state: {}, hops: [], talk: [], attach: [], spin: [] };
     return this.actors[name];
   }
 
@@ -99,6 +99,7 @@ export class Episode {
       move: (who, to, at, dur, o) => E.move(who, to, T(at), dur, o),
       turn: (who, yaw, at, dur) => E.turn(who, yaw, T(at), dur),
       look: (who, v, at, dur) => E.look(who, v, T(at), dur),
+      tilt: (who, v, at, dur, ease) => E.tilt(who, v, T(at), dur, ease),
       pose: (who, name, at, blend) => E.pose(who, name, T(at), blend),
       expr: (who, name, at, quiet) => E.expr(who, name, T(at), quiet),
       hop: (who, at, h, dur) => E.hop(who, T(at), h, dur),
@@ -119,6 +120,14 @@ export class Episode {
       fade: (v, at, dur) => E.fadeTo(v, T(at), dur),
       card: (text, at) => E.g.card.push({ t: T(at), v: text }),
       music: (cue, at) => E.music.push({ t: T(at), cue }),
+      stars: (n, at) => E.g.stars.push({ t: T(at), v: n }),
+      mission: (v, at) => E.g.mission.push({ t: T(at), v }),
+      news: (text, at) => E.g.news.push({ t: T(at), v: text }),
+      prompt: (text, at) => E.g.prompt.push({ t: T(at), v: text }),
+      speedo: (text, at) => E.g.speedo.push({ t: T(at), v: text }),
+      fps: (cap, at) => E.g.fps.push({ t: T(at), v: cap }),
+      speedlines: (on, at) => E.g.speedlines.push({ t: T(at), v: on }),
+      logo: (on, at) => E.g.logo.push({ t: T(at), v: on }),
     };
   }
 
@@ -146,6 +155,9 @@ export class Episode {
   }
   look(who, v, t, dur = 0.2) {
     this.later(t, () => { const a = this.actor(who); cutKF(a.look, t, [0, 0]); a.look.push({ t: t + dur, v, e: 'io' }); });
+  }
+  tilt(who, v, t, dur = 0.3, ease = 'io') {
+    this.later(t, () => { const a = this.actor(who); cutKF(a.tilt, t, [0, 0]); a.tilt.push({ t: t + dur, v, e: ease }); });
   }
   pose(who, name, t, blend = 0.18) { this.later(t, () => this.actor(who).pose.push({ t, v: name, blend })); }
   expr(who, name, t, quiet) {
@@ -230,7 +242,7 @@ export class Episode {
       a.tag.sort((x, y) => x.t - y.t); a.attach.sort((x, y) => x.t - y.t); a.talk.sort((x, y) => x.t0 - y.t0);
       for (const k in a.state) a.state[k].sort((x, y) => x.t - y.t);
     }
-    for (const k of ['label', 'hud', 'scores', 'card']) this.g[k].sort((x, y) => x.t - y.t);
+    for (const k of ['label', 'hud', 'scores', 'card', 'stars', 'mission', 'news', 'prompt', 'speedo', 'fps', 'speedlines', 'logo']) this.g[k].sort((x, y) => x.t - y.t);
     this.captions.sort((a, b) => a.t0 - b.t0);
     for (let i = 0; i < this.captions.length - 1; i++) this.captions[i].t1 = Math.min(this.captions[i].t1, this.captions[i + 1].t0);
     // auto soft tick on cuts with no other sound nearby
