@@ -37,3 +37,20 @@ node render.cjs ep02-gta --compose ../episodes/ep02-gta/thumbnail.json --name th
 > Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
 
 **Tags:** gta 6, gta 6 minecraft, minecraft gta, minecraft animation, gta 6 parody, minecraft funny, minecraft pets, grand theft auto 6
+
+---
+
+## Vertical Short (≈59 s, 1080×1920)
+Cut from the episode with `short.json` and rendered natively in portrait. It is not a crop of the 16:9 master. Build it with:
+
+```bash
+cd minecraft-channel/animatic
+./short.sh ep02-gta ../episodes/ep02-gta/short.json
+```
+
+- **Edit:** the 2 MPH chase hook → "we have four emeralds" → Greg eats the car three times → 3 FPS lag → "Greg, take the wheel" → ramp jump in slow motion → MISSION FAILED → "Five stars."
+- **Hook title** for the first 3 s: GTA 6 / IN MINECRAFT. Captions sit at 70% of the height and the HUD is moved inward, both clear of the Shorts UI (top bar, right-hand buttons, bottom title).
+- **Audio:** the episode's voice and effects, cut to the edit, under a continuous music bed so the music isn't chopped at every cut. Mixed to −14 LUFS.
+
+**Short title:** GTA 6 in Minecraft runs at 3 FPS 😭 (swap in the channel's signature emoji)
+**Short description:** Full episode on the channel! #gta6 #minecraft #shorts

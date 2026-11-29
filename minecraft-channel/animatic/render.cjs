@@ -10,7 +10,10 @@ const ep = args[0];
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : d; };
 const scale = parseFloat(opt('scale', '1'));
 const workers = parseInt(opt('workers', '3'));
-const outDir = path.resolve(opt('out', path.join(__dirname, 'out', ep)));
+const edlPath = opt('edl', null);
+const EDL = edlPath ? JSON.parse(fs.readFileSync(edlPath, 'utf8')) : null;
+const outDir = path.resolve(opt('out', path.join(__dirname, 'out', EDL ? `${ep}_${EDL.name ?? 'short'}` : ep)));
+const sizeQ = EDL && EDL.size ? `&w=${EDL.size[0]}&h=${EDL.size[1]}` : '';
 fs.mkdirSync(outDir, { recursive: true });
 const TYPES = { '.js': 'text/javascript', '.html': 'text/html', '.woff2': 'font/woff2', '.json': 'application/json' };
 
@@ -24,7 +27,7 @@ async function openPage(browser, port) {
   const page = await browser.newPage({ viewport: { width: 400, height: 300 } });
   page.on('pageerror', (e) => console.error('pageerror', e.message));
   page.on('console', (m) => { if (m.type() === 'error') console.error('console', m.text()); });
-  await page.goto(`http://localhost:${port}/animatic/engine/index.html?ep=${ep}&scale=${scale}`);
+  await page.goto(`http://localhost:${port}/animatic/engine/index.html?ep=${ep}&scale=${scale}${sizeQ}`);
   await page.waitForFunction('window.ready || window.bootError', null, { timeout: 120000 });
   const err = await page.evaluate('window.bootError');
   if (err) throw new Error(err);
@@ -55,6 +58,50 @@ async function openPage(browser, port) {
     const cam = opt('cam', null) ? JSON.parse(opt('cam')) : undefined;
     const d = await first.evaluate(([f, l, c]) => window.renderThumb(f, l, { cam: c }), [parseInt(thumb), lines, cam]);
     fs.writeFileSync(path.join(outDir, 'thumbnail_full.jpg'), Buffer.from(d.split(',')[1], 'base64'));
+    await browser.close(); server.close(); return;
+  }
+  if (EDL) {
+    // Re-cut: every output frame maps to a source time in the episode (shot-relative in/out points)
+    const shots = await first.evaluate('window.SHOTS');
+    const byId = Object.fromEntries(shots.map((x) => [x.id, x]));
+    const fps = meta.fps, jobsList = [], segInfo = [];
+    let tOut = 0;
+    for (const sg of EDL.segments) {
+      const sh = byId[sg.shot]; if (!sh) throw new Error('unknown shot ' + sg.shot);
+      const a = sh.t0 + (sg.from ?? 0), b = sh.t0 + (sg.to == null || sg.to === 'end' ? sh.dur : sg.to);
+      const n = Math.round((b - a) * fps);
+      segInfo.push({ shot: sg.shot, srcStart: a, srcEnd: a + n / fps, outStart: tOut, music: sg.music ?? null });
+      for (let i = 0; i < n; i++) jobsList.push({ src: Math.round(a * fps) + i, opts: { fovMul: sg.cam ? 1 : sg.fovMul ?? EDL.fovMul ?? 1, cam: sg.cam ?? null, shortT: tOut + i / fps, title: EDL.title, titleDur: EDL.titleDur ?? 3 } });
+      tOut += n / fps;
+    }
+    fs.writeFileSync(path.join(outDir, 'edl_map.json'), JSON.stringify({ fps, duration: tOut, segments: segInfo }, null, 1));
+    console.log('short:', jobsList.length, 'frames', tOut.toFixed(2), 's');
+    if (opt('stills', null)) {
+      for (const idx of opt('stills').split(',').map(Number)) {
+        const j = jobsList[Math.min(idx, jobsList.length - 1)];
+        const d = await first.evaluate(([f, o]) => window.renderFrame(f, 0.9, o), [j.src, j.opts]);
+        fs.writeFileSync(path.join(outDir, `still_${String(idx).padStart(5, '0')}.jpg`), Buffer.from(d.split(',')[1], 'base64'));
+      }
+      await browser.close(); server.close(); return;
+    }
+    const per = Math.ceil(jobsList.length / workers), t0 = Date.now();
+    let done = 0;
+    const segs = await Promise.all([...Array(workers).keys()].map(async (w) => {
+      const part = jobsList.slice(w * per, (w + 1) * per);
+      if (!part.length) return null;
+      const page = w === 0 ? first : await openPage(browser, port);
+      const seg = path.join(outDir, `seg_${String(w).padStart(2, '0')}.mp4`);
+      const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(fps), seg], { stdio: ['pipe', 'inherit', 'inherit'] });
+      for (const j of part) {
+        const d = await page.evaluate(([f, o]) => window.renderFrame(f, 0.92, o), [j.src, j.opts]);
+        if (!ff.stdin.write(Buffer.from(d.split(',')[1], 'base64'))) await new Promise((r) => ff.stdin.once('drain', r));
+        if (++done % 150 === 0) console.log(`${done}/${jobsList.length} frames, eta ${(((Date.now() - t0) / done) * (jobsList.length - done) / 60000).toFixed(1)} min`);
+      }
+      ff.stdin.end(); await new Promise((r) => ff.on('close', r));
+      return seg;
+    }));
+    fs.writeFileSync(path.join(outDir, 'segments.txt'), segs.filter(Boolean).map((x) => `file '${x}'`).join('\n'));
+    console.log('rendered short in', ((Date.now() - t0) / 60000).toFixed(1), 'min');
     await browser.close(); server.close(); return;
   }
   const list = opt('frames', null);

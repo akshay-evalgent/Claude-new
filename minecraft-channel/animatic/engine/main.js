@@ -19,6 +19,7 @@ async function loadFonts() {
   await document.fonts.ready;
 }
 
+let FRAME_OPTS = {};
 // ---------------- camera helpers given to the timeline ----------------
 const V = (a) => new THREE.Vector3(a[0], a[1], a[2]);
 export const CAM = {
@@ -53,7 +54,7 @@ async function boot() {
   }
   mod.default(E, { CAM, LAYOUT });
   E.compile();
-  const Wd = Math.round(E.meta.width * SCALE), Ht = Math.round(E.meta.height * SCALE);
+  const Wd = Math.round((qs.get('w') ? +qs.get('w') : E.meta.width) * SCALE), Ht = Math.round((qs.get('h') ? +qs.get('h') : E.meta.height) * SCALE);
 
   renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true });
   renderer.setPixelRatio(1);
@@ -346,7 +347,9 @@ function applyCamera(t) {
   for (const x of E.shots) if (x.t0 <= t) s = x; else break;
   const u = Math.min(1, Math.max(0, (t - s.t0) / s.dur));
   const ctx = { t, lt: t - s.t0, at: (who) => { const o = actors[who].obj; const v = new THREE.Vector3(); o.getWorldPosition(v); return [v.x, v.y, v.z]; } };
-  const c = (typeof s.cam === 'function' ? s.cam : CAM.still(s.cam.pos, s.cam.look, s.cam.fov))(u, ctx);
+  const OC = FRAME_OPTS.cam;  // per-frame camera override (vertical re-cuts)
+  const c = OC ? (OC.track ? CAM.track(OC.track, OC.off, OC.look ?? [0, 1, 0], OC.fov)(u, ctx) : { pos: OC.pos, look: OC.look, fov: OC.fov })
+    : (typeof s.cam === 'function' ? s.cam : CAM.still(s.cam.pos, s.cam.look, s.cam.fov))(u, ctx);
   let zoom = 1;
   for (const p of s.punch) if (t >= p.t) zoom = 1 + (p.scale - 1) * EASE.out(Math.min(1, (t - p.t) / 0.13));
   const pos = V(c.pos), look = V(c.look);
@@ -360,7 +363,7 @@ function applyCamera(t) {
   camera.position.copy(pos);
   camera.lookAt(look);
   const fov = c.fov ?? 40;
-  camera.fov = (2 * Math.atan(Math.tan((fov * Math.PI) / 360) / zoom) * 180) / Math.PI;
+  camera.fov = (2 * Math.atan(Math.tan((fov * (FRAME_OPTS.fovMul ?? 1) * Math.PI) / 360) / zoom) * 180) / Math.PI;
   camera.updateProjectionMatrix();
   // keep the shadow frustum centred on what we are looking at
   const tod = evalKF(E.g.tod, t) ?? 0;
@@ -392,7 +395,7 @@ function project(obj) {
 }
 
 function drawOverlay(t, clean = false) {
-  const g = octx, Wd = out.width, Ht = out.height, k = Wd / 1920;
+  const g = octx, Wd = out.width, Ht = out.height, P = Ht > Wd, k = P ? Wd / 1080 : Wd / 1920;
   g.drawImage(renderer.domElement, 0, 0);
   if (clean) return;
 
@@ -440,9 +443,10 @@ function drawOverlay(t, clean = false) {
     const s = 26 * k;
     g.font = `${s}px "Press Start 2P"`; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
     const tw = g.measureText(label).width;
-    g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(48 * k, 44 * k, tw + 40 * k, s + 34 * k);
-    g.fillStyle = E.meta.accent; g.fillRect(48 * k, 44 * k, 8 * k, s + 34 * k);
-    g.fillStyle = '#ffffff'; g.fillText(label, 70 * k, 44 * k + s + 16 * k);
+    const ly = (P ? 260 : 44) * k;
+    g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(48 * k, ly, tw + 40 * k, s + 34 * k);
+    g.fillStyle = E.meta.accent; g.fillRect(48 * k, ly, 8 * k, s + 34 * k);
+    g.fillStyle = '#ffffff'; g.fillText(label, 70 * k, ly + s + 16 * k);
   }
 
   // score HUD (top-right)
@@ -486,12 +490,27 @@ function drawOverlay(t, clean = false) {
 
   // watermark (bottom-right, 35%)
   g.globalAlpha = 0.35; g.font = `900 ${28 * k}px Montserrat`; g.textAlign = 'right'; g.textBaseline = 'alphabetic';
-  g.fillStyle = '#ffffff'; g.lineWidth = 5 * k; g.strokeStyle = '#000'; g.strokeText(E.meta.watermark, Wd - 44 * k, Ht - 40 * k); g.fillText(E.meta.watermark, Wd - 44 * k, Ht - 40 * k);
+  const wx = P ? Wd / 2 : Wd - 44 * k, wy = P ? Ht * 0.775 : Ht - 40 * k;
+  if (P) g.textAlign = 'center';
+  g.fillStyle = '#ffffff'; g.lineWidth = 5 * k; g.strokeStyle = '#000'; g.strokeText(E.meta.watermark, wx, wy); g.fillText(E.meta.watermark, wx, wy);
+  g.globalAlpha = 1;
+  // Shorts hook title (first seconds of a vertical cut)
+  if (P && FRAME_OPTS.title && (FRAME_OPTS.shortT ?? 99) < (FRAME_OPTS.titleDur ?? 3)) {
+    const a = Math.min(1, (FRAME_OPTS.titleDur - FRAME_OPTS.shortT) / 0.3);
+    g.save(); g.globalAlpha = a; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
+    FRAME_OPTS.title.split('\n').forEach((ln, i) => {
+      const sz = (i === 0 ? 96 : 120) * k, y = Ht * 0.215 + i * 125 * k;
+      g.font = `900 ${sz}px Montserrat`; g.lineWidth = 24 * k; g.strokeStyle = '#000'; g.strokeText(ln, Wd / 2, y);
+      g.fillStyle = i === 0 ? '#ffffff' : '#ffe14a'; g.fillText(ln, Wd / 2, y);
+    });
+    g.restore();
+  }
   g.globalAlpha = 1;
 }
 
 function drawCaption(g, c, t, Wd, Ht, k) {
-  const size = 70 * k;
+  const P = Ht > Wd;
+  const size = (P ? 84 : 70) * k;
   const pop = Math.min(1, (t - c.t0) / 0.09);
   const sc = 0.86 + 0.14 * EASE.back(pop);
   g.save();
@@ -499,7 +518,7 @@ function drawCaption(g, c, t, Wd, Ht, k) {
   g.textBaseline = 'alphabetic';
   const words = c.words.map((w) => ({ ...w, text: w.text.toUpperCase() }));
   const space = g.measureText(' ').width;
-  const maxW = 600 * k;
+  const maxW = (P ? 900 : 600) * k;
   const lines = [[]];
   let lw = 0;
   for (const w of words) {
@@ -508,7 +527,7 @@ function drawCaption(g, c, t, Wd, Ht, k) {
     lines[lines.length - 1].push({ ...w, ww });
     lw += (lw ? space : 0) + ww;
   }
-  const base = Ht * 0.85;
+  const base = P ? Ht * 0.70 : Ht * 0.85;
   g.translate(Wd / 2, base);
   g.scale(sc, sc);
   lines.forEach((ln, li) => {
@@ -530,7 +549,8 @@ function drawCaption(g, c, t, Wd, Ht, k) {
 }
 
 // ---------------- public API ----------------
-window.renderFrame = (f, quality = 0.92) => {
+window.renderFrame = (f, quality = 0.92, opts = {}) => {
+  FRAME_OPTS = opts;
   const t = f / E.meta.fps;
   // "lag" gag: the 3D world updates at a capped frame rate while captions stay smooth
   const cap = evalStep(E.g.fps, t, null);
