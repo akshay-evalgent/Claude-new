@@ -39,9 +39,9 @@ cat castle, cardboard castle, cardboard box, cat, cats, cat house, cat tower, if
 ```
 
 **Thumbnail:** `thumbnail.jpg` (1080x1920): the cat squeezed into the tiny tape box on top of the
-castle, with "tiny" on screen (0:31).
+castle, with "tape" on screen (0:32).
 - Custom upload (YouTube Partner Program and verified channels; YouTube Studio on a computer).
-- Without custom upload: pick 0:31 in the frame picker.
+- Without custom upload: pick 0:32 in the frame picker.
 
 **Pinned comment**
 
