@@ -212,9 +212,9 @@ add('roof', 10.45, 12.1, SkullLab, orbit({ c: V(2.2, 3.9, 0), r0: 13, r1: 10, a0
   { opts: { glow: () => 1, duct: () => 1, flow: () => 0.6 } });
 add('vno', 12.1, 13.8, SkullLab, keys([[0, { pos: V(4, 9, 14), target: V(2.2, 4.0, 0), fov: 30 }], [1.7, { pos: V(3, 6, 8), target: V(2.2, 4.0, 0), fov: 28 }, 'zoom']]),
   { opts: { glow: (u) => 0.7 + 0.3 * Math.sin(u * 8), duct: () => 1, flow: () => 0.4 }, Overlay: ({ u }) => <Label text="VOMERONASAL ORGAN" y={400} u={u} a={0.15} size={72} sub="the second nose" /> });
-add('opens', 13.8, 15.35, Entry, whip(keys([[0, { pos: V(16, 32, 70), target: V(-16, 27, 7), fov: 30 }], [1.55, { pos: V(4, 30, 50), target: V(-16, 28, 7), fov: 28 }, 'zoom']]), { inDur: 0.2, inAng: 35 }),
+add('opens', 13.8, 15.35, Entry, whip(keys([[0, { pos: V(48, 31, 46), target: V(-15, 27, 7), fov: 30 }], [1.55, { pos: V(30, 29, 32), target: V(-15, 28, 7), fov: 28 }, 'zoom']]), { inDur: 0.2, inAng: 35 }),
   { opts: { face: (u) => 0.15 + 0.85 * E.io(seg(u, 0.2, 1.1)), rot: 1.2 } });
-add('curl', 15.35, 16.4, Entry, keys([[0, { pos: V(2, 29, 42), target: V(-15, 29, 7), fov: 26 }], [1.05, { pos: V(-3, 29, 34), target: V(-15, 29.5, 7), fov: 24 }, 'zoom']]),
+add('curl', 15.35, 16.4, Entry, keys([[0, { pos: V(32, 27, 19), target: V(-15, 29, 7), fov: 26 }], [1.05, { pos: V(22, 28, 15), target: V(-15, 29.5, 7), fov: 24 }, 'zoom']]),
   { opts: { face: FACE_ON, rot: 1.2 } });
 add('pump', 16.4, 18.3, SkullLab, whip(orbit({ c: V(2.2, 3.9, 0), r0: 18, r1: 13, a0: -20, a1: 25, h0: 4, h1: 2, fov0: 30, fov1: 30, dur: 1.9, en: 'zoom' }), { inDur: 0.2, inAng: 14 }),
   { opts: { glow: (u) => 0.6 + 0.4 * Math.abs(Math.sin(u * 5)), duct: () => 1, flow: () => 1 } });

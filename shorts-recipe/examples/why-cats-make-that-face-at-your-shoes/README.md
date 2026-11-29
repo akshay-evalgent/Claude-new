@@ -4,11 +4,11 @@ A 32-second vertical short (18 shots), made with **Remotion + React Three Fiber*
 
 - **A real cat's 3D model, rigged** ("Fripouille", CC BY 4.0). I gave it the flehmen face:
   - a jaw (the file had none): the lower-jaw vertices are re-weighted to a new hinged bone, and the mouth is cut open along the lip line
-  - a mouth inside: a dark cavity, tongue and small teeth
+  - a mouth inside: the inside of the head is shaded as a dark red mouth, with a tongue and small teeth
   - an upper lip that curls, and eyes that narrow
 - **A pair of sneakers scanned by the Smithsonian** (CC0, Open Access; National Museum of African American History and Culture).
 - **A real cat skull**, a museum specimen scanned by the RISD Nature Lab (CC BY 4.0). It's shown solid for the roof of the mouth and as an x-ray for the "second nose": the vomeronasal organ glows inside, and the scent is pumped up the ducts behind the front teeth.
-- **A tiger:** the same rig scaled up and repainted with a shader-drawn striped coat, on a South African pan at golden hour.
+- **A tiger:** the same rig scaled up and repainted with a shader-drawn coat (deep orange, a white chest and muzzle, stripes that taper down the flanks), on a South African pan at golden hour.
 - **Real places from Poly Haven HDRIs** (CC0): an entrance hall, a sunny street in Palermo, the Aarfontein pan. Textures from ambientCG (CC0): dark wood floor, a doormat, paving stones, newsprint.
 - **Camera:** a new move about every 2 seconds, fast in and settling (crash zooms, swinging orbits, whip pans). Each frame averages several sub-frames inside the shutter, so fast moves get real motion blur. Also depth of field, bloom, filmic tone mapping and grain (`@react-three/postprocessing`).
 
@@ -76,7 +76,7 @@ Only the music is synthesized.
 The project is in `../remotion-cat-shorts/` (shared by the three Remotion cat shorts). This short's code is `src/fx/Flehmen.jsx`:
 
 - `src/kit/face.js`: the jaw, mouth cut, mouth parts, lip and squint added to the rigged cat. `setFace(cat, { open, curl, squint })` drives them.
-- `src/kit/tiger.js`: repaints the coat orange and adds stripes computed in the shader from each vertex's rest position, so they wrap the body like a real coat.
+- `src/kit/tiger.js`: paints the tiger coat in the shader from each vertex's rest position and normal: orange on the back, white on the chest, belly and muzzle, stripes thick at the spine and tapering down the flanks, rings on the legs, thin lines on the head.
 - `src/engine/*`: the render engine, camera moves, particles and labels (see `../remotion-cat-shorts/README.md`).
 
 ## Assets and rights
