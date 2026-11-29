@@ -454,7 +454,7 @@ function drawOverlay(t, clean = false) {
     const sc = evalStep(E.g.scores, t, {}) ?? {};
     const s = 20 * k, rows = E.meta.board ?? [];
     const bw = 330 * k, bh = (rows.length * 34 + 30) * k;
-    const x0 = Wd - bw - 48 * k, y0 = 44 * k;
+    const x0 = Wd - bw - (P ? 140 : 48) * k, y0 = (P ? 230 : 44) * k;
     g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(x0, y0, bw, bh);
     g.font = `${s}px "Press Start 2P"`; g.textBaseline = 'alphabetic';
     rows.forEach(([key, lab, col], i) => {

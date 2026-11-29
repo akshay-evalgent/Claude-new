@@ -36,3 +36,20 @@ node render.cjs ep01-pets --compose ../episodes/ep01-pets/thumbnail.json --name 
 > Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
 
 **Tags:** minecraft animation, minecraft pets, minecraft story, would you rather, minecraft funny, pet adoption, minecraft dog, minecraft goat
+
+---
+
+## Vertical Short (≈58 s, 1080×1920)
+Cut from the episode with `short.json` and rendered natively in portrait. Build it with:
+
+```bash
+cd minecraft-channel/animatic
+./short.sh ep01-pets ../episodes/ep01-pets/short.json
+```
+
+- **Edit:** "I can only adopt ONE of you" → Rex: "ONE?!" → quick pet intros → Rex gives his food, Duchess swipes her bowl, Greg eats the card → the "lava" was wool → "Why do you want a home?" Snacks! Servants! Baaa. → Lou: "…so I'm not… alone." → "I choose… Lou… and Rex, and Pico, and… fine, Duchess" → the stray is Greg → Mom: "I SAID ONE!"
+- **Hook title** for the first 3 s: ONLY ONE PET / GETS ADOPTED.
+- Captions and HUD use the Shorts-safe layout. Voice and effects are cut to the edit under a continuous music bed, with music dropping out for Lou's line, as in the episode.
+
+**Short title:** She could only adopt ONE pet… (add the channel's signature emoji)
+**Short description:** Full episode on the channel! #minecraft #pets #shorts

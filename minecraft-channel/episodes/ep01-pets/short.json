@@ -1,0 +1,223 @@
+{
+ "_note": "60s vertical Short cut from EP01. Shot-relative in/out points. Build: cd animatic && ./short.sh ep01-pets ../episodes/ep01-pets/short.json",
+ "name": "short",
+ "size": [
+  1080,
+  1920
+ ],
+ "fovMul": 1.25,
+ "title": "ONLY ONE PET\nGETS ADOPTED",
+ "titleDur": 3.2,
+ "segments": [
+  {
+   "shot": "S01",
+   "from": 0.1,
+   "to": 1.9,
+   "fovMul": 1.3,
+   "music": "day"
+  },
+  {
+   "shot": "S02",
+   "from": 0.0,
+   "to": 2.0,
+   "cam": {
+    "pos": [
+     -5.75,
+     2.3,
+     3.4
+    ],
+    "look": [
+     -6,
+     2.0,
+     0
+    ],
+    "fov": 40
+   }
+  },
+  {
+   "shot": "S04",
+   "from": 0.4,
+   "to": 1.9
+  },
+  {
+   "shot": "S05",
+   "from": 0.4,
+   "to": 3.35
+  },
+  {
+   "shot": "S06",
+   "from": 0.3,
+   "to": 1.95
+  },
+  {
+   "shot": "S07",
+   "from": 0.2,
+   "to": 2.4
+  },
+  {
+   "shot": "S08",
+   "from": 1.4,
+   "to": 2.9
+  },
+  {
+   "shot": "S10",
+   "from": 0.25,
+   "to": 2.9
+  },
+  {
+   "shot": "S11",
+   "from": 0.0,
+   "to": 3.0,
+   "fovMul": 1.3
+  },
+  {
+   "shot": "S15",
+   "from": 0.0,
+   "to": 3.0,
+   "fovMul": 1.35,
+   "cam": {
+    "pos": [
+     8.3,
+     1.9,
+     3.8
+    ],
+    "look": [
+     5.6,
+     1.45,
+     1.4
+    ],
+    "fov": 64
+   }
+  },
+  {
+   "shot": "S16",
+   "from": 0.2,
+   "to": 1.6
+  },
+  {
+   "shot": "S20",
+   "from": 0.3,
+   "to": 2.0,
+   "cam": {
+    "pos": [
+     21.2,
+     2.4,
+     6.5
+    ],
+    "look": [
+     20,
+     2.9,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "shot": "S27",
+   "from": 0.1,
+   "to": 2.0,
+   "fovMul": 1.45
+  },
+  {
+   "shot": "S28",
+   "from": 0.0,
+   "to": 2.0,
+   "fovMul": 1.4
+  },
+  {
+   "shot": "S29",
+   "from": 0.2,
+   "to": 2.8
+  },
+  {
+   "shot": "S39",
+   "from": 0.9,
+   "to": 2.2,
+   "music": "quirky"
+  },
+  {
+   "shot": "S40",
+   "from": 0.05,
+   "to": 1.0
+  },
+  {
+   "shot": "S41",
+   "from": 0.1,
+   "to": 1.4
+  },
+  {
+   "shot": "S42",
+   "from": 0.05,
+   "to": 1.1
+  },
+  {
+   "shot": "S43",
+   "from": 0.1,
+   "to": 1.3
+  },
+  {
+   "shot": "S44",
+   "from": 1.0,
+   "to": 5.2,
+   "music": "stop"
+  },
+  {
+   "shot": "S54",
+   "from": 0.2,
+   "to": 1.3,
+   "fovMul": 1.3,
+   "music": "tender"
+  },
+  {
+   "shot": "S55a",
+   "from": 0.0,
+   "to": "end"
+  },
+  {
+   "shot": "S55b",
+   "from": 0.0,
+   "to": "end"
+  },
+  {
+   "shot": "S55c",
+   "from": 0.0,
+   "to": "end"
+  },
+  {
+   "shot": "S55d",
+   "from": 0.0,
+   "to": "end"
+  },
+  {
+   "shot": "S56",
+   "from": 0.8,
+   "to": 2.6,
+   "fovMul": 0.95
+  },
+  {
+   "shot": "S58",
+   "from": 0.1,
+   "to": 4.4,
+   "fovMul": 1.2,
+   "music": "payoff"
+  },
+  {
+   "shot": "S59",
+   "from": 1.3,
+   "to": 3.0,
+   "music": "stop"
+  },
+  {
+   "shot": "S60",
+   "from": 0.6,
+   "to": 3.0,
+   "fovMul": 1.3
+  },
+  {
+   "shot": "S62",
+   "from": 1.4,
+   "to": 3.4,
+   "fovMul": 1.2
+  }
+ ]
+}
