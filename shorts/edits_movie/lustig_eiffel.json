@@ -1,0 +1,377 @@
+{
+ "title": "He sold the Eiffel Tower... then came back to sell it AGAIN",
+ "note": "True story: Victor Lustig (1925 Eiffel Tower con, counterfeiting, bedsheet escape 1935, Alcatraz, died 1947). The Eiffel sale rests on his boasts and the 1961 Johnson/Miller book (honest doubt beat). Capone story attributed as legend, told by a CBS segment. Archive: 1920s Paris (Kinolibrary, A/V Geeks/Prelinger, glamourdaze), British Path\u00e9 (1946 tower painters), British Movietone (Alcatraz 1934). Photos PD (DOJ, 1935 newspaper). Script: lustig_eiffel.script.md.",
+ "base": ".",
+ "layout": "full",
+ "mid": 0.66,
+ "voice": "am_michael",
+ "speed": 1.3,
+ "gap": 0.05,
+ "beats": [
+  {
+   "say": "In 1925, a man sold the Eiffel Tower. Then he came back, and tried to sell it again.",
+   "speak": "In nineteen twenty-five, a man sold the Eiffel Tower. Then he came back, and tried to sell it again.",
+   "shots": [
+    [
+     "JEf5gei0fDU",
+     4.0,
+     {
+      "rows": [
+       0,
+       0.78
+      ]
+     }
+    ],
+    [
+     "photo:eiffel1925.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ],
+    [
+     "JEf5gei0fDU",
+     14.0,
+     {
+      "rows": [
+       0,
+       0.78
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "His name was Victor Lustig, a con man with dozens of fake names. The papers called him the Count.",
+   "shots": [
+    [
+     "photo:lustig.jpg",
+     0,
+     {
+      "w": 1.4
+     }
+    ],
+    [
+     "photo:lustig_id.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "He read in a newspaper that the tower was costing Paris a fortune to maintain. That gave him an idea.",
+   "shots": [
+    [
+     "wsb-EUyKUH4",
+     10.0
+    ],
+    [
+     "wsb-EUyKUH4",
+     24.0
+    ],
+    [
+     "wsb-EUyKUH4",
+     40.0
+    ]
+   ]
+  },
+  {
+   "say": "Posing as a government official, with forged stationery, he invited scrap-metal dealers to a secret meeting at one of the grandest hotels in Paris.",
+   "shots": [
+    [
+     "rENaTdwOqe8",
+     10.0
+    ],
+    [
+     "rENaTdwOqe8",
+     30.0
+    ],
+    [
+     "rENaTdwOqe8",
+     50.0
+    ],
+    [
+     "rENaTdwOqe8",
+     20.0
+    ]
+   ]
+  },
+  {
+   "say": "The government, he told them, was quietly selling the tower for scrap. Seven thousand tons of metal.",
+   "shots": [
+    [
+     "qeBnDTN4s-o",
+     40.0
+    ],
+    [
+     "qeBnDTN4s-o",
+     60.0
+    ],
+    [
+     "JEf5gei0fDU",
+     30.0,
+     {
+      "rows": [
+       0,
+       0.78
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "One dealer, Andr\u00e9 Poisson, wanted it badly. He paid a fortune for it, and a bribe on top.",
+   "speak": "One dealer, Andray Pwasson, wanted it badly. He paid a fortune for it, and a bribe on top.",
+   "shots": [
+    [
+     "rENaTdwOqe8",
+     90.0
+    ],
+    [
+     "rENaTdwOqe8",
+     100.0
+    ],
+    [
+     "qeBnDTN4s-o",
+     100.0
+    ]
+   ]
+  },
+  {
+   "say": "Lustig left Paris with the money. And Poisson was too embarrassed to go to the police.",
+   "speak": "Lustig left Paris with the money. And Pwasson was too embarrassed to go to the police.",
+   "shots": [
+    [
+     "qeBnDTN4s-o",
+     150.0
+    ],
+    [
+     "rENaTdwOqe8",
+     110.0
+    ]
+   ]
+  },
+  {
+   "say": "So Lustig came back, and tried to sell it again. This time, a dealer went to the police, and Lustig fled to America.",
+   "shots": [
+    [
+     "JEf5gei0fDU",
+     44.0,
+     {
+      "rows": [
+       0,
+       0.78
+      ]
+     }
+    ],
+    [
+     "qeBnDTN4s-o",
+     180.0
+    ],
+    [
+     "qeBnDTN4s-o",
+     190.0
+    ]
+   ]
+  },
+  {
+   "say": "There, legend says, he even conned Al Capone.",
+   "shots": [
+    [
+     "8l1YabtgFxM",
+     28.0
+    ]
+   ]
+  },
+  {
+   "film": [
+    "8l1YabtgFxM",
+    74.75,
+    76.85
+   ],
+   "words": [
+    [
+     74.8,
+     75.6,
+     "And"
+    ],
+    [
+     75.2,
+     75.6,
+     "here's"
+    ],
+    [
+     75.6,
+     76.0,
+     "five"
+    ],
+    [
+     76.0,
+     76.4,
+     "thousand"
+    ],
+    [
+     76.4,
+     76.8,
+     "dollars..."
+    ]
+   ],
+   "shots": [
+    [
+     "8l1YabtgFxM",
+     74.75
+    ]
+   ]
+  },
+  {
+   "say": "He moved on to counterfeit money. His fake bills were so good, the Secret Service called them some of the best they'd ever seen.",
+   "shots": [
+    [
+     "photo:fake10.jpg",
+     0,
+     {
+      "w": 1.6
+     }
+    ],
+    [
+     "8l1YabtgFxM",
+     18.0
+    ]
+   ]
+  },
+  {
+   "say": "In 1935, he was finally arrested. The day before his trial, he escaped from a New York jail on a rope made of bedsheets. Witnesses reportedly thought he was a window cleaner.",
+   "speak": "In nineteen thirty-five, he was finally arrested. The day before his trial, he escaped from a New York jail on a rope made of bedsheets. Witnesses reportedly thought he was a window cleaner.",
+   "shots": [
+    [
+     "photo:lustig_id.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ],
+    [
+     "JEf5gei0fDU",
+     34.0,
+     {
+      "rows": [
+       0,
+       0.78
+      ]
+     }
+    ],
+    [
+     "qeBnDTN4s-o",
+     120.0
+    ],
+    [
+     "wsb-EUyKUH4",
+     30.0
+    ]
+   ]
+  },
+  {
+   "say": "He was caught a few weeks later, and sent to Alcatraz.",
+   "shots": [
+    [
+     "je8mFvOvIoo",
+     45.0
+    ],
+    [
+     "photo:alcatraz.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ],
+    [
+     "je8mFvOvIoo",
+     51.0
+    ]
+   ]
+  },
+  {
+   "say": "But here's the catch. Almost everything we know about the Eiffel con comes from Lustig's own boasting, and a book written decades later. No French police file has ever turned up.",
+   "shots": [
+    [
+     "JEf5gei0fDU",
+     50.0,
+     {
+      "rows": [
+       0,
+       0.78
+      ]
+     }
+    ],
+    [
+     "qeBnDTN4s-o",
+     220.0
+    ],
+    [
+     "rENaTdwOqe8",
+     120.0
+    ],
+    [
+     "JEf5gei0fDU",
+     20.0,
+     {
+      "rows": [
+       0,
+       0.78
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "He died in prison in 1947. On his death certificate, his job was listed as apprentice salesman.",
+   "speak": "He died in prison in nineteen forty-seven. On his death certificate, his job was listed as apprentice salesman.",
+   "shots": [
+    [
+     "je8mFvOvIoo",
+     36.0
+    ],
+    [
+     "photo:death.png",
+     0,
+     {
+      "w": 1.6
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So the greatest salesman who ever lived, might have sold the Eiffel Tower. Or just the story.",
+   "shots": [
+    [
+     "photo:lustig.jpg",
+     0,
+     {
+      "w": 1.4
+     }
+    ],
+    [
+     "JEf5gei0fDU",
+     4.0,
+     {
+      "rows": [
+       0,
+       0.78
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "credits": [
+  "Kinolibrary",
+  "A/V Geeks (Prelinger Archive)",
+  "glamourdaze",
+  "British Path\u00e9",
+  "British Movietone",
+  "CBS News",
+  "Photos: Wikimedia Commons (public domain: US DOJ, 1935 press, Missouri Board of Health)"
+ ]
+}
