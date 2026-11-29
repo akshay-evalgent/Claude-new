@@ -859,3 +859,255 @@ Should he have apologised to her father? 👇
 - **The chains:** this is her biographer's account, attributed in the video.
 
 **Rights:** the black-and-white originals of Tarana and Mughal-e-Azam are public domain in India. The colour feather song (Eagle) and Jab Pyar Kiya (Ultra) may get Content ID claims, as may the BBC Hindi and ETimes footage.
+
+---
+
+# Batch C: fakes, heists, rags to riches, and lesser-known war stories (10 Shorts)
+
+**These settings apply to all 10:** Made for kids: **No** · Altered or synthetic content: **Yes** (AI narrator voice) · Category: **Education** · Each video's covers are in its `out/` folder.
+
+**Posting order** (strongest hook first, mixing the themes): Ghost Army → Lustig → Wojtek → Koum → Gardner → Onoda → Demara → Mona Lisa → Hatton Garden → Ambani. Post one a day.
+
+---
+
+## Fake: the man who sold the Eiffel Tower (twice)
+
+**File:** `lustig_eiffel.mp4` · **Cover:** `lustig_eiffel_cover.jpg` ("HE SOLD THE / EIFFEL TOWER. TWICE")
+
+**Title:**
+```
+He sold the Eiffel Tower... then came back to sell it AGAIN
+```
+Alternates: `The con man who sold the Eiffel Tower for scrap` · `He escaped jail on a rope of bedsheets... and they thought he was a window cleaner`
+
+**Description:**
+```
+In 1925, Victor Lustig posed as a French official and sold the Eiffel Tower for scrap. Then he came back and tried again. Later came counterfeit money, a bedsheet-rope jailbreak and Alcatraz. Here's the catch: the Eiffel story rests almost entirely on his own boasts.
+
+Sources: Smithsonian (Jeff Maysh, 2016; Gilbert King, 2012); History.com; The Mob Museum; American Numismatic Society; "The Man Who Sold the Eiffel Tower" (Johnson & Miller, 1961).
+Footage: Kinolibrary, A/V Geeks (Prelinger Archive), glamourdaze, British Pathé, British Movietone, CBS News. Photos: Wikimedia Commons (public domain).
+
+#conman #eiffeltower #truestory #history #shorts
+```
+**Pinned comment:** `Genius or just a great storyteller? 👇`
+**Accuracy:** no French police file has ever been found, which the video says outright. The Capone con is presented as legend. Prisoner #300 at Alcatraz; died 11 March 1947.
+
+---
+
+## Fake: the impostor who operated in a war
+
+**File:** `demara_impostor.mp4` · **Cover:** `demara_impostor_cover.jpg` ("FAKE SURGEON / IN A REAL WAR")
+
+**Title:**
+```
+He faked being a SURGEON... and operated in a war
+```
+Alternates: `The Great Impostor: a fake doctor on a real warship` · `He read a surgery book... then operated`
+
+**Description:**
+```
+In 1951, Ferdinand Demara took a real doctor's name and joined the Royal Canadian Navy as a surgeon. On HMCS Cayuga off Korea, he reportedly operated on wounded men after speed-reading a textbook. Then the newspapers made him a hero, and the real Dr Cyr's family read about it.
+
+Sources: TIME, "Medicine: All at Sea" (3 Dec 1951); Friends of the Canadian War Museum, Fact Sheet #41; CFB Esquimalt Naval & Military Museum; Legion Magazine; Robert Crichton, "The Great Impostor" (1959).
+Footage: You Bet Your Life (NBC, 1959), The Great Impostor (1961) trailer, PublicDomainFootage, British Pathé, PeriscopeFilm, CBC. Photos: Wikimedia Commons (public domain).
+
+#impostor #truestory #koreanwar #history #shorts
+```
+**Pinned comment:** `Would you have trusted him? 👇`
+**Accuracy:** the surgeries are "reportedly", because there are no medical records, and the video says so. "Rascality, pure rascality" is his own quote.
+
+---
+
+## Robbery: the theft that made the Mona Lisa famous
+
+**File:** `mona_lisa_theft.mp4` · **Cover:** `mona_lisa_theft_cover.jpg` ("STOLEN 1911 / THEN IT GOT FAMOUS")
+
+**Title:**
+```
+The Mona Lisa wasn't famous... until someone STOLE it
+```
+Alternates: `Picasso was questioned for stealing the Mona Lisa` · `The Mona Lisa hid in a trunk for 2 years`
+
+**Description:**
+```
+On 21 August 1911, a Louvre handyman named Vincenzo Peruggia walked out with the Mona Lisa under his smock. Crowds queued to stare at the empty wall, Picasso was questioned, and the painting sat in a trunk for two years. When it came back, it was the most famous painting on Earth.
+
+Sources: Smithsonian (2011); History.com; Hoobler, "The Crimes of Paris"; The Art Newspaper (Noah Charney, 2024); NPR (2011).
+Footage: FilmArchivesNYC, CBS Evening News, HISTORY, Rai, HistoryPod, Musée du Louvre. Photos: Wikimedia Commons (public domain).
+
+#monalisa #arttheft #louvre #history #shorts
+```
+**Pinned comment:** `Would it be as famous without the theft? 👇`
+**Accuracy:** "how much the theft made it famous" is debated, and the video attributes it. The Valfierno forgery tale is a myth and is left out.
+
+---
+
+## Robbery: the empty frames of the Gardner Museum
+
+**File:** `gardner_heist.mp4` · **Cover:** `gardner_heist_cover.jpg` ("$500 MILLION STOLEN / THE FRAMES STILL WAIT")
+
+**Title:**
+```
+The empty frames still hang... the BIGGEST art theft in history
+```
+Alternates: `Two fake cops stole $500 million of art in 81 minutes` · `There's a $10 million reward for these paintings`
+
+**Description:**
+```
+On 18 March 1990, two men dressed as police talked their way into Boston's Isabella Stewart Gardner Museum and stole 13 works, including a Vermeer and Rembrandt's only seascape. More than 35 years later, the empty frames still hang and the reward stands at $10 million.
+
+Sources: Isabella Stewart Gardner Museum (gardnermuseum.org/about/theft); AP via PBS NewsHour (2026); UPI (FBI, 2013); WGBH (2015).
+Footage: Netflix "This Is a Robbery" (2021) trailer, CBS News, CBS Boston, WBUR. Images: Wikimedia Commons (public domain paintings; FBI photos).
+
+#arttheft #heist #boston #truecrime #shorts
+```
+**Pinned comment:** `Where do you think the paintings are? 👇`
+**Accuracy:** no suspects are named. The FBI says it knows who did it and that both are dead, but has never named them publicly. "Half a billion" is the commonly cited estimate.
+
+---
+
+## Robbery: the pensioners behind Britain's biggest burglary
+
+**File:** `hatton_garden.mp4` · **Cover:** `hatton_garden_cover.jpg` ("PENSIONERS / BRITAIN'S BIGGEST BURGLARY")
+
+**Title:**
+```
+Britain's BIGGEST burglary was pulled off by pensioners
+```
+Alternates: `They drilled through a vault wall... and the ringleader was 76` · `The alarm went off. Police didn't come.`
+
+**Description:**
+```
+Easter 2015: a gang of old men climbed down a lift shaft in London's Hatton Garden, drilled through 50 cm of concrete and emptied 73 safe-deposit boxes. Then they bragged about it in a bugged car.
+
+Sources: R v Collins & others, sentencing remarks of HHJ Kinch (9 March 2016, judiciary.uk); BBC; ITV; City AM; HuffPost UK.
+Footage: Metropolitan Police (via Daily Mail), Sky News, BBC News, The Telegraph, King of Thieves (2018) trailer, StudioCanal.
+
+#hattongarden #heist #london #truecrime #shorts
+```
+**Pinned comment:** `Most of the loot was never found. Where is it? 👇`
+**Accuracy:** convicted men only. The acquitted man and Hugh Doyle are not named or shown. "Up to £14 million" is the court's figure.
+
+---
+
+## Rags to riches: from food stamps to $19 billion (WhatsApp)
+
+**File:** `koum_whatsapp.mp4` · **Cover:** `koum_whatsapp_cover.jpg` ("FOOD STAMPS / TO $19 BILLION")
+
+**Title:**
+```
+From food stamps to $19 BILLION... he signed at the welfare office door
+```
+Alternates: `Facebook rejected him... then paid him $19 billion` · `"No ads! No games! No gimmicks!"`
+
+**Description:**
+```
+Jan Koum came to California from Ukraine at 16 and lived on food stamps. Facebook turned him down for a job. In 2014, Facebook bought his company, WhatsApp, for $19 billion, and he signed the deal against the door of the office where he used to queue for food stamps.
+
+Sources: Forbes (Parmy Olson, 2014); AFP (2014); Sequoia (Jim Goetz, 2014); Facebook SEC 8-K; TechCrunch (DLD14); CNBC (2018).
+Footage: CNN, AP Archive, Bloomberg, DLD Conference.
+
+#whatsapp #ragstoriches #startup #motivation #shorts
+```
+**Pinned comment:** `Where would you have signed? 👇`
+**Accuracy:** the signing at the door is from Forbes's 2014 report. His exit is described as "reports said he clashed over privacy".
+
+---
+
+## Rags to riches: from a petrol pump to India's biggest company
+
+**File:** `ambani_reliance.mp4` · **Cover:** `ambani_reliance_cover.jpg` ("PETROL PUMP / TO INDIA'S BIGGEST")
+
+**Title:**
+```
+He worked at a petrol pump... then built India's BIGGEST company
+```
+Alternates: `One table, three chairs, one phone: how Reliance started` · `Dhirubhai Ambani: Aden to India's richest family`
+
+**Description:**
+```
+At 17, Dhirubhai Ambani left Gujarat to work in Aden, Yemen, eventually at a Shell petrol station. In 1958 he came home and started trading spices and yarn from a tiny Mumbai room. He called it Reliance.
+
+Sources: Reliance Industries founder page; DA-IICT biography; VOA (2002); Dawn/AFP (2002); ThePrint; Business Today; Hamish McDonald, "The Polyester Prince".
+Footage: Reliance Industries ("The Story of Dhirubhai H. Ambani"), WildFilmsIndia, BBC News Hindi, The Quint.
+
+#dhirubhaiambani #reliance #ragstoriches #india #shorts
+```
+**Pinned comment:** `Think big, think fast, think ahead. Which one matters most? 👇`
+**Accuracy:** the criticism of licence-raj rule-bending is in the video, with his answer. The weakly sourced claims (the ₹300 salary, ₹15,000 capital, bhajia story) are left out.
+
+---
+
+## War: the soldier who fought on until 1974
+
+**File:** `onoda_29years.mp4` · **Cover:** `onoda_29years_cover.jpg` ("FOUGHT WW2 / UNTIL 1974")
+
+**Title:**
+```
+WWII ended in 1945. This soldier kept fighting until 1974
+```
+Alternates: `A backpacker found him looking for a panda and a yeti` · `He only surrendered when his old commander came`
+
+**Description:**
+```
+Lieutenant Hiroo Onoda was ordered never to surrender. For 29 years he stayed in the jungle of Lubang in the Philippines, dismissing leaflets as tricks, until a backpacker found him and his old commander flew in to give the order. Islanders never forgot the people his group killed.
+
+Sources: CBS/AP obituary (2014); Al Jazeera (2014); TIME (1974); nippon.com; Hiroo Onoda, "No Surrender"; Beatrice Trefalt (Monash University).
+Footage: AP Archive, FCCJ / History Channel Japan, "Onoda: 10,000 Nights in the Jungle" (2021) trailer, Dark Star Pictures. Photos: Wikimedia Commons (public domain; Lubang photo by Elmer B. Domingo, CC BY-SA 4.0).
+
+#hiroonoda #ww2 #history #truestory #shorts
+```
+**Pinned comment:** `Did he really believe the war was still on? 👇`
+**Accuracy:** "as many as 30" killed is the islanders' count. Whether he knew the war was over is disputed, and the video says so.
+
+---
+
+## War: the Ghost Army and its inflatable tanks
+
+**File:** `ghost_army.mp4` · **Cover:** `ghost_army_cover.jpg` ("FOUGHT HITLER / WITH RUBBER TANKS")
+
+**Title:**
+```
+The US Army fought Hitler... with INFLATABLE tanks
+```
+Alternates: `"The Americans are very strong": how two men lifted a tank` · `This secret army of artists stayed classified until 1996`
+
+**Description:**
+```
+The Ghost Army was about 1,100 artists, designers and sound engineers, among them Bill Blass and Ellsworth Kelly. They fooled the Germans with rubber tanks, recorded battle sounds and fake radio traffic, from Normandy to the Rhine. It stayed secret until 1996, and the last survivors received the Congressional Gold Medal in 2024.
+
+Sources: Ghost Army Legacy Project (ghostarmy.org); National WWII Museum; Smithsonian (2013, 2022); Public Law 117-85; NPR (2024).
+Footage: The Ghost Army (Rick Beyer) trailer, NBC News, Associated Press, U.S. Army. Photos: Wikimedia Commons (CC0 / public domain; IWM).
+
+#ghostarmy #ww2 #history #truestory #shorts
+```
+**Pinned comment:** `Would you have fallen for a rubber tank? 👇`
+**Accuracy:** "15,000 to 30,000 lives saved" is an Army estimate and is attributed. The units were the 23rd Headquarters Special Troops and the 3132nd Signal Service Company. The IWM decoy photo is British and serves only as a general illustration.
+
+---
+
+## War: Wojtek, the bear who joined the army
+
+**File:** `wojtek_bear.mp4` · **Cover:** `wojtek_bear_cover.jpg` ("THIS BEAR / WAS A SOLDIER")
+
+**Title:**
+```
+The Polish army had a soldier who drank beer... and was a BEAR
+```
+Alternates: `They swapped corned beef for a bear... and he went to war` · `Private Wojtek: the bear with a rank and a paybook`
+
+**Description:**
+```
+In 1942, Polish soldiers in Iran swapped a few tins of corned beef for an orphaned bear cub. Wojtek grew up drinking beer and wrestling the men, was enlisted as a private to get on a ship, and, his comrades said, carried ammunition at Monte Cassino. He ended his days at Edinburgh Zoo.
+
+Sources: Imperial War Museum photo captions; Institute of National Remembrance (IPN); British Library; BBC (2015); Forces News.
+Footage: The Polish Institute and Sikorski Museum, Great Big Story, BBC (Wojciech Narębski interview). Photos: Imperial War Museum (public domain); Yair Haklai (CC BY-SA 4.0).
+
+#wojtek #ww2 #poland #animals #shorts
+```
+**Pinned comment:** `Should Wojtek get a medal? 👇`
+**Accuracy:** carrying shells is the soldiers' account, and the video says no photo of it exists. The widely shared "Wojtek carrying a shell" photo is fake and is not used.
+
+---
+
+**Rights for batch C:** network news (CBS, NBC, CNN, Sky, BBC), the Netflix and StudioCanal trailers, and Great Big Story may trigger Content ID claims. These usually take a share of revenue rather than blocking the video. Archive film from Prelinger, the U.S. Navy and the U.S. Army is public domain.
