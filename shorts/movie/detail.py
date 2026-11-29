@@ -299,6 +299,8 @@ def main():
     for t0, y in voice_parts:
         p = int(t0 * SR); mix[p:p + len(y)] *= g
     bed = music_bed(len(mix) / SR); bed = bed[: len(mix)]
+    if len(bed) < len(mix):                          # rounding can leave the bed a sample short
+        bed = np.pad(bed, ((0, len(mix) - len(bed)), (0, 0)))
     bed *= 10 ** ((-30 - meter.integrated_loudness(bed)) / 20)
     env = np.convolve(speech, np.ones(int(0.25 * SR)) / int(0.25 * SR), "same")
     mix += bed * (1 - 0.45 * env)[:, None]

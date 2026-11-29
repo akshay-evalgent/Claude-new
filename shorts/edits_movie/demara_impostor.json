@@ -1,0 +1,593 @@
+{
+ "title": "He faked being a SURGEON... and operated in a war",
+ "note": "True story: Ferdinand Waldo Demara as 'Dr Joseph Cyr' on HMCS Cayuga, Korean War 1951 (TIME 1951, Canadian War Museum fact sheet, CFB Esquimalt museum, Legion Magazine). Surgeries 'reportedly'; 'Canada chose not to prosecute'. Real voice: You Bet Your Life, 12 Nov 1959 (33Rz5yYCeks) - Demara telling it himself and Groucho's line. Hospital-ship footage is illustrative (USS Haven). Script: demara_impostor.script.md.",
+ "base": ".",
+ "layout": "full",
+ "mid": 0.66,
+ "voice": "am_michael",
+ "speed": 1.3,
+ "gap": 0.05,
+ "beats": [
+  {
+   "say": "In 1951, a man with no medical training operated on wounded fighters in the middle of the Korean War. Reportedly, every one of them survived.",
+   "speak": "In nineteen fifty-one, a man with no medical training operated on wounded fighters in the middle of the Korean War. Reportedly, every one of them survived.",
+   "shots": [
+    [
+     "photo:demara1951.jpg",
+     0,
+     {
+      "w": 1.4
+     }
+    ],
+    [
+     "a9ryKWdQc5U",
+     300.0,
+     {
+      "rows": [
+       0,
+       0.84
+      ]
+     }
+    ],
+    [
+     "NXInWB83IdM",
+     10.0
+    ],
+    [
+     "a9ryKWdQc5U",
+     360.0,
+     {
+      "rows": [
+       0,
+       0.84
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "His name was Ferdinand Demara. He had already been a monk, a psychology teacher, and a college dean. All fake.",
+   "speak": "His name was Ferdinand Demarra. He had already been a monk, a psychology teacher, and a college dean. All fake.",
+   "shots": [
+    [
+     "33Rz5yYCeks",
+     436.0
+    ],
+    [
+     "xqZqvhWqLug",
+     50.0
+    ],
+    [
+     "xqZqvhWqLug",
+     70.0
+    ],
+    [
+     "xqZqvhWqLug",
+     80.0
+    ]
+   ]
+  },
+  {
+   "say": "In Maine, he befriended a young doctor, Joseph Cyr, and took his papers.",
+   "speak": "In Maine, he befriended a young doctor, Joseph Seer, and took his papers.",
+   "shots": [
+    [
+     "xqZqvhWqLug",
+     90.0
+    ],
+    [
+     "xqZqvhWqLug",
+     60.0
+    ]
+   ]
+  },
+  {
+   "say": "Then Doctor Cyr walked into a Canadian navy recruiting office. Nobody checked, and within days, he was a surgeon-lieutenant.",
+   "speak": "Then Doctor Seer walked into a Canadian navy recruiting office. Nobody checked, and within days, he was a surgeon-lieutenant.",
+   "shots": [
+    [
+     "photo:demara1951.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ],
+    [
+     "5HeXge6Alqc",
+     30.0
+    ],
+    [
+     "5HeXge6Alqc",
+     60.0
+    ]
+   ]
+  },
+  {
+   "film": [
+    "33Rz5yYCeks",
+    817.85,
+    822.9
+   ],
+   "words": [
+    [
+     817.9,
+     818.28,
+     "Well,"
+    ],
+    [
+     818.28,
+     818.54,
+     "I've"
+    ],
+    [
+     818.54,
+     818.66,
+     "been"
+    ],
+    [
+     818.66,
+     818.9,
+     "a"
+    ],
+    [
+     818.9,
+     819.24,
+     "surgeon"
+    ],
+    [
+     819.24,
+     819.94,
+     "lieutenant"
+    ],
+    [
+     819.94,
+     820.26,
+     "in"
+    ],
+    [
+     820.26,
+     820.28,
+     "the"
+    ],
+    [
+     820.28,
+     820.42,
+     "Royal"
+    ],
+    [
+     820.42,
+     820.84,
+     "Canadian"
+    ],
+    [
+     820.84,
+     821.36,
+     "Navy."
+    ],
+    [
+     821.36,
+     821.78,
+     "You"
+    ],
+    [
+     821.78,
+     822.2,
+     "operated"
+    ],
+    [
+     822.2,
+     822.48,
+     "on"
+    ],
+    [
+     822.48,
+     822.82,
+     "people?"
+    ]
+   ],
+   "shots": [
+    [
+     "33Rz5yYCeks",
+     817.85
+    ]
+   ]
+  },
+  {
+   "say": "He was sent to the destroyer HMCS Cayuga, heading for Korea.",
+   "shots": [
+    [
+     "photo:cayuga1951.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ],
+    [
+     "NXInWB83IdM",
+     20.0
+    ],
+    [
+     "NXInWB83IdM",
+     30.0
+    ]
+   ]
+  },
+  {
+   "say": "First, he pulled the captain's infected tooth. Then the real test came.",
+   "shots": [
+    [
+     "a9ryKWdQc5U",
+     200.0,
+     {
+      "rows": [
+       0,
+       0.84
+      ]
+     }
+    ],
+    [
+     "a9ryKWdQc5U",
+     230.0,
+     {
+      "rows": [
+       0,
+       0.84
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "After a raid, wounded fighters were brought aboard. Demara locked himself in his cabin, speed-read a surgery textbook, and then he operated.",
+   "speak": "After a raid, wounded fighters were brought aboard. Demarra locked himself in his cabin, speed-read a surgery textbook, and then he operated.",
+   "shots": [
+    [
+     "a9ryKWdQc5U",
+     120.0,
+     {
+      "rows": [
+       0,
+       0.84
+      ]
+     }
+    ],
+    [
+     "a9ryKWdQc5U",
+     150.0,
+     {
+      "rows": [
+       0,
+       0.84
+      ]
+     }
+    ],
+    [
+     "a9ryKWdQc5U",
+     400.0,
+     {
+      "rows": [
+       0,
+       0.84
+      ]
+     }
+    ],
+    [
+     "a9ryKWdQc5U",
+     450.0,
+     {
+      "rows": [
+       0,
+       0.84
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "He reportedly removed a bullet lodged near a man's heart.",
+   "shots": [
+    [
+     "a9ryKWdQc5U",
+     480.0,
+     {
+      "rows": [
+       0,
+       0.84
+      ]
+     }
+    ],
+    [
+     "a9ryKWdQc5U",
+     520.0,
+     {
+      "rows": [
+       0,
+       0.84
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The officers were so impressed, they wanted the world to know. And that was his mistake.",
+   "shots": [
+    [
+     "NXInWB83IdM",
+     38.0
+    ],
+    [
+     "photo:cayuga.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "film": [
+    "33Rz5yYCeks",
+    939.75,
+    948.45
+   ],
+   "words": [
+    [
+     939.78,
+     939.9,
+     "It"
+    ],
+    [
+     939.9,
+     940.2,
+     "appeared"
+    ],
+    [
+     940.2,
+     940.42,
+     "in"
+    ],
+    [
+     940.42,
+     940.64,
+     "the"
+    ],
+    [
+     940.64,
+     941.06,
+     "Canadian"
+    ],
+    [
+     941.06,
+     941.48,
+     "press,"
+    ],
+    [
+     941.48,
+     942.74,
+     "and"
+    ],
+    [
+     942.74,
+     942.96,
+     "the"
+    ],
+    [
+     942.96,
+     943.44,
+     "doctor"
+    ],
+    [
+     943.44,
+     943.78,
+     "whom"
+    ],
+    [
+     943.78,
+     943.98,
+     "I"
+    ],
+    [
+     943.98,
+     944.12,
+     "was"
+    ],
+    [
+     944.12,
+     944.84,
+     "impersonating"
+    ],
+    [
+     944.84,
+     945.16,
+     "suddenly"
+    ],
+    [
+     945.16,
+     945.6,
+     "came"
+    ],
+    [
+     945.6,
+     945.78,
+     "to"
+    ],
+    [
+     945.78,
+     946.04,
+     "life"
+    ],
+    [
+     946.04,
+     946.3,
+     "and"
+    ],
+    [
+     946.3,
+     946.52,
+     "said,"
+    ],
+    [
+     946.52,
+     946.78,
+     "well,"
+    ],
+    [
+     946.78,
+     947.2,
+     "I'm"
+    ],
+    [
+     947.2,
+     947.58,
+     "here,"
+    ],
+    [
+     947.58,
+     947.82,
+     "not"
+    ],
+    [
+     947.82,
+     947.98,
+     "in"
+    ],
+    [
+     947.98,
+     948.34,
+     "Korea."
+    ]
+   ],
+   "shots": [
+    [
+     "33Rz5yYCeks",
+     939.75,
+     {
+      "w": 4.4
+     }
+    ],
+    [
+     "xqZqvhWqLug",
+     100.0,
+     {
+      "w": 1.8
+     }
+    ],
+    [
+     "33Rz5yYCeks",
+     946.0,
+     {
+      "w": 2.5
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Canada chose not to prosecute, and quietly sent him home.",
+   "shots": [
+    [
+     "photo:cayuga.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ],
+    [
+     "NXInWB83IdM",
+     38.0
+    ]
+   ]
+  },
+  {
+   "say": "He sold his story to LIFE magazine. Then Hollywood made a film of his life, The Great Impostor, starring Tony Curtis. He even went on Groucho Marx's TV show.",
+   "shots": [
+    [
+     "xqZqvhWqLug",
+     40.0
+    ],
+    [
+     "xqZqvhWqLug",
+     120.0
+    ],
+    [
+     "RhWoF4mFen4",
+     20.0
+    ],
+    [
+     "33Rz5yYCeks",
+     428.0
+    ]
+   ]
+  },
+  {
+   "film": [
+    "33Rz5yYCeks",
+    434.45,
+    437.85
+   ],
+   "shots": [
+    [
+     "33Rz5yYCeks",
+     434.45
+    ]
+   ]
+  },
+  {
+   "say": "Some who served with him later claimed the operations never happened as told. There are no medical records.",
+   "shots": [
+    [
+     "a9ryKWdQc5U",
+     560.0,
+     {
+      "rows": [
+       0,
+       0.84
+      ]
+     }
+    ],
+    [
+     "xqZqvhWqLug",
+     110.0
+    ]
+   ]
+  },
+  {
+   "say": "Asked why he did it, he answered: Rascality. Pure rascality.",
+   "shots": [
+    [
+     "33Rz5yYCeks",
+     870.0
+    ],
+    [
+     "xqZqvhWqLug",
+     100.0
+    ]
+   ]
+  },
+  {
+   "say": "So next time you see a doctor's certificate on the wall, just remember Ferdinand Demara.",
+   "speak": "So next time you see a doctor's certificate on the wall, just remember Ferdinand Demarra.",
+   "shots": [
+    [
+     "photo:demara1951.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ],
+    [
+     "33Rz5yYCeks",
+     436.0
+    ]
+   ]
+  }
+ ],
+ "credits": [
+  "You Bet Your Life (NBC, 1959)",
+  "The Great Impostor (1961) trailer, Universal",
+  "PublicDomainFootage",
+  "British Path\u00e9",
+  "PeriscopeFilm (US Navy, USS Haven)",
+  "CBC",
+  "Photos: Wikimedia Commons (public domain)"
+ ]
+}
