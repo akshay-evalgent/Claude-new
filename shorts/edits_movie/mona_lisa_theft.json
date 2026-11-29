@@ -1,0 +1,299 @@
+{
+ "title": "The Mona Lisa wasn't famous... until someone STOLE it",
+ "note": "True story: 1911 Mona Lisa theft by Vincenzo Peruggia (Smithsonian, History.com, Hoobler, Charney, NPR/Zug). 'Wrapped in his smock' (not under it); Valfierno myth excluded. Footage: 1911 newsreel (FilmArchivesNYC), CBS, HistoryPod, Rai, HISTORY, Louvre (official). PD photos via Commons. Script: mona_lisa_theft.script.md.",
+ "base": ".",
+ "layout": "full",
+ "mid": 0.66,
+ "voice": "am_michael",
+ "speed": 1.3,
+ "gap": 0.05,
+ "beats": [
+  {
+   "say": "In 1911, the Mona Lisa was not the most famous painting in the world. Then somebody stole it.",
+   "speak": "In nineteen eleven, the Mona Lisa was not the most famous painting in the world. Then somebody stole it.",
+   "shots": [
+    [
+     "yeHMCIuPxpg",
+     70.0
+    ],
+    [
+     "photo:mona.jpg",
+     0,
+     {
+      "w": 1.4
+     }
+    ],
+    [
+     "photo:empty1911.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "On Monday, the twenty-first of August, the Louvre was closed. Inside was Vincenzo Peruggia, an Italian handyman who had helped make the painting's glass case.",
+   "speak": "On Monday, the twenty-first of August, the Louvre was closed. Inside was Vincenzo Perooja, an Italian handyman who had helped make the painting's glass case.",
+   "shots": [
+    [
+     "wkrpMtMZS0M",
+     4.0
+    ],
+    [
+     "wkrpMtMZS0M",
+     16.0
+    ],
+    [
+     "photo:peruggia.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ],
+    [
+     "yeHMCIuPxpg",
+     20.0
+    ]
+   ]
+  },
+  {
+   "say": "He slipped in among the workmen in a white smock, lifted the painting off its four iron pegs, and took it into a stairwell.",
+   "shots": [
+    [
+     "yeHMCIuPxpg",
+     26.0
+    ],
+    [
+     "wkrpMtMZS0M",
+     96.0
+    ],
+    [
+     "wkrpMtMZS0M",
+     104.0
+    ]
+   ]
+  },
+  {
+   "say": "He pulled it out of its frame, wrapped it in his smock, and walked out.",
+   "shots": [
+    [
+     "riMV89l1kn0",
+     55.0
+    ],
+    [
+     "riMV89l1kn0",
+     61.0
+    ],
+    [
+     "yeHMCIuPxpg",
+     30.0
+    ]
+   ]
+  },
+  {
+   "say": "Nobody raised the alarm for more than a day. A painter who came to copy it thought it was just away being photographed.",
+   "shots": [
+    [
+     "wkrpMtMZS0M",
+     108.0
+    ],
+    [
+     "wkrpMtMZS0M",
+     140.0
+    ],
+    [
+     "wkrpMtMZS0M",
+     152.0
+    ]
+   ]
+  },
+  {
+   "say": "The Louvre shut for a week. When it reopened, thousands queued to stare at the empty wall, with its four iron hooks. Even Franz Kafka came to look.",
+   "shots": [
+    [
+     "riMV89l1kn0",
+     66.0
+    ],
+    [
+     "photo:empty1911.jpg",
+     0,
+     {
+      "w": 1.4
+     }
+    ],
+    [
+     "wkrpMtMZS0M",
+     280.0
+    ],
+    [
+     "riMV89l1kn0",
+     8.0
+    ]
+   ]
+  },
+  {
+   "say": "Police questioned Pablo Picasso, and the poet Apollinaire was thrown in jail. Neither had anything to do with it.",
+   "speak": "Police questioned Pablo Picasso, and the poet Apollinaire was thrown in jail. Neither had anything to do with it.",
+   "shots": [
+    [
+     "wkrpMtMZS0M",
+     352.0
+    ],
+    [
+     "wkrpMtMZS0M",
+     356.0
+    ],
+    [
+     "yeHMCIuPxpg",
+     22.0
+    ]
+   ]
+  },
+  {
+   "say": "Meanwhile, the Mona Lisa sat in a trunk in Peruggia's small Paris room, for two years.",
+   "speak": "Meanwhile, the Mona Lisa sat in a trunk in Perooja's small Paris room, for two years.",
+   "shots": [
+    [
+     "riMV89l1kn0",
+     90.0
+    ],
+    [
+     "riMV89l1kn0",
+     93.0
+    ]
+   ]
+  },
+  {
+   "say": "In 1913, he wrote to an art dealer in Florence, signing himself Leonardo. The dealer brought in the director of the Uffizi gallery.",
+   "speak": "In nineteen thirteen, he wrote to an art dealer in Florence, signing himself Leonardo. The dealer brought in the director of the Uffizi gallery.",
+   "shots": [
+    [
+     "wkrpMtMZS0M",
+     464.0
+    ],
+    [
+     "wkrpMtMZS0M",
+     456.0
+    ],
+    [
+     "photo:uffizi1913.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "They checked the painting, and called the police.",
+   "shots": [
+    [
+     "yeHMCIuPxpg",
+     52.0
+    ],
+    [
+     "photo:excelsior.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Peruggia said he was a patriot, bringing the painting home to Italy. But he had also asked for money.",
+   "speak": "Perooja said he was a patriot, bringing the painting home to Italy. But he had also asked for money.",
+   "shots": [
+    [
+     "riMV89l1kn0",
+     75.0
+    ],
+    [
+     "yeHMCIuPxpg",
+     34.0
+    ],
+    [
+     "wkrpMtMZS0M",
+     576.0
+    ]
+   ]
+  },
+  {
+   "say": "He served only about seven months in prison.",
+   "shots": [
+    [
+     "riMV89l1kn0",
+     111.0
+    ]
+   ]
+  },
+  {
+   "say": "And the Mona Lisa? When it came home to the Louvre, crowds came to see it in their tens of thousands. Its face had been on front pages around the world.",
+   "shots": [
+    [
+     "photo:return1914.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ],
+    [
+     "yeHMCIuPxpg",
+     46.0
+    ],
+    [
+     "yeHMCIuPxpg",
+     40.0
+    ],
+    [
+     "yeHMCIuPxpg",
+     70.0
+    ]
+   ]
+  },
+  {
+   "say": "Historians argue over how much the theft made it famous. But as one put it, before 1911, it wasn't even the most famous painting in its own gallery.",
+   "speak": "Historians argue over how much the theft made it famous. But as one put it, before nineteen eleven, it wasn't even the most famous painting in its own gallery.",
+   "shots": [
+    [
+     "wkrpMtMZS0M",
+     24.0
+    ],
+    [
+     "wkrpMtMZS0M",
+     16.0
+    ],
+    [
+     "yeHMCIuPxpg",
+     68.0
+    ]
+   ]
+  },
+  {
+   "say": "So the most famous painting in the world got that way because, for two years, nobody could see it.",
+   "shots": [
+    [
+     "yeHMCIuPxpg",
+     72.0
+    ],
+    [
+     "photo:empty1911.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ]
+   ]
+  }
+ ],
+ "credits": [
+  "FilmArchivesNYC",
+  "CBS Evening News",
+  "HISTORY",
+  "Rai",
+  "HistoryPod",
+  "Mus\u00e9e du Louvre",
+  "Photos: Wikimedia Commons (public domain)"
+ ]
+}

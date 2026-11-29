@@ -1,0 +1,263 @@
+{
+ "title": "The empty frames still hang... the BIGGEST art theft in history",
+ "note": "True story: Isabella Stewart Gardner Museum theft, 18 Mar 1990 (gardnermuseum.org, AP 2026, FBI via UPI/WGBH). No living suspects named; guard treated neutrally (no CNN Abath clip). Paintings are PD images; FBI empty-frame photo and poster are US-gov works. Script: gardner_heist.script.md.",
+ "base": ".",
+ "layout": "full",
+ "mid": 0.66,
+ "voice": "am_michael",
+ "speed": 1.3,
+ "gap": 0.05,
+ "beats": [
+  {
+   "say": "In this museum, there are empty frames on the wall. They've been waiting for their paintings for more than thirty-five years.",
+   "shots": [
+    [
+     "sPaAsvFU9Io",
+     26.0
+    ],
+    [
+     "photo:frames.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ],
+    [
+     "sPaAsvFU9Io",
+     86.0
+    ]
+   ]
+  },
+  {
+   "say": "Boston, the eighteenth of March, 1990. Just after midnight, two men in police uniforms buzzed the door of the Isabella Stewart Gardner Museum.",
+   "speak": "Boston, the eighteenth of March, nineteen ninety. Just after midnight, two men in police uniforms buzzed the door of the Isabella Stewart Gardner Museum.",
+   "shots": [
+    [
+     "MmkgzOtcsF0",
+     2.0
+    ],
+    [
+     "OH18cKTmwZ8",
+     20.0
+    ],
+    [
+     "MmkgzOtcsF0",
+     20.0
+    ],
+    [
+     "sAxZSdNej-I",
+     70.0
+    ]
+   ]
+  },
+  {
+   "say": "They said they were responding to a disturbance. At 1:24 in the morning, against the rules, the night guard let them in.",
+   "speak": "They said they were responding to a disturbance. At one twenty-four in the morning, against the rules, the night guard let them in.",
+   "shots": [
+    [
+     "OH18cKTmwZ8",
+     30.0
+    ],
+    [
+     "sAxZSdNej-I",
+     102.0
+    ],
+    [
+     "ISRZsjWVY_s",
+     40.0
+    ]
+   ]
+  },
+  {
+   "say": "Within minutes, both guards were handcuffed and taped up in the basement.",
+   "shots": [
+    [
+     "sAxZSdNej-I",
+     118.0
+    ],
+    [
+     "MmkgzOtcsF0",
+     24.0
+    ]
+   ]
+  },
+  {
+   "say": "Then the thieves spent eighty-one minutes inside.",
+   "shots": [
+    [
+     "sAxZSdNej-I",
+     93.0
+    ],
+    [
+     "OH18cKTmwZ8",
+     60.0
+    ]
+   ]
+  },
+  {
+   "say": "They cut paintings out of their frames. A Vermeer, The Concert, now believed to be the most valuable stolen painting on Earth. Rembrandt's only seascape, The Storm on the Sea of Galilee. A Manet. Sketches by Degas.",
+   "speak": "They cut paintings out of their frames. A Vermeer, The Concert, now believed to be the most valuable stolen painting on Earth. Rembrandt's only seascape, The Storm on the Sea of Galilee. A Manay. Sketches by Degah.",
+   "shots": [
+    [
+     "sAxZSdNej-I",
+     88.0
+    ],
+    [
+     "photo:concert.jpg",
+     0,
+     {
+      "w": 1.4
+     }
+    ],
+    [
+     "photo:storm.jpg",
+     0,
+     {
+      "w": 1.4
+     }
+    ],
+    [
+     "uZFufcD6L8M",
+     40.0
+    ],
+    [
+     "photo:tortoni.jpg",
+     0,
+     {
+      "w": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "Thirteen works in all, worth an estimated half a billion dollars. They even took the security tapes.",
+   "shots": [
+    [
+     "photo:poster.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ],
+    [
+     "MmkgzOtcsF0",
+     8.0
+    ],
+    [
+     "sAxZSdNej-I",
+     96.0
+    ]
+   ]
+  },
+  {
+   "say": "Then they walked out, and the art was never seen again.",
+   "shots": [
+    [
+     "OH18cKTmwZ8",
+     120.0
+    ],
+    [
+     "sPaAsvFU9Io",
+     86.0
+    ]
+   ]
+  },
+  {
+   "say": "Isabella Gardner's will said her galleries must stay exactly as she arranged them. So the empty frames still hang, where the paintings used to be.",
+   "shots": [
+    [
+     "sPaAsvFU9Io",
+     36.0
+    ],
+    [
+     "sPaAsvFU9Io",
+     46.0
+    ],
+    [
+     "sPaAsvFU9Io",
+     90.0
+    ],
+    [
+     "photo:frames.jpg",
+     0,
+     {
+      "w": 1.4
+     }
+    ]
+   ]
+  },
+  {
+   "say": "The museum now offers a ten-million-dollar reward.",
+   "shots": [
+    [
+     "OH18cKTmwZ8",
+     6.0
+    ],
+    [
+     "photo:poster.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "In 2013, the FBI said it knew who did it. Later, it said both thieves were dead.",
+   "speak": "In twenty thirteen, the FBI said it knew who did it. Later, it said both thieves were dead.",
+   "shots": [
+    [
+     "ISRZsjWVY_s",
+     10.0
+    ],
+    [
+     "sAxZSdNej-I",
+     100.0
+    ],
+    [
+     "photo:frames.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "But it has never publicly named them, and not one painting has been found.",
+   "shots": [
+    [
+     "OH18cKTmwZ8",
+     110.0
+    ],
+    [
+     "photo:storm.jpg",
+     0,
+     {
+      "w": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "say": "So the frames still hang, waiting. And somewhere out there, half a billion dollars of art is hidden.",
+   "shots": [
+    [
+     "sPaAsvFU9Io",
+     86.0
+    ],
+    [
+     "sPaAsvFU9Io",
+     26.0
+    ]
+   ]
+  }
+ ],
+ "credits": [
+  "Netflix (This Is a Robbery, 2021, trailer)",
+  "CBS News",
+  "CBS Boston",
+  "WBUR",
+  "Images: Wikimedia Commons (public domain paintings; FBI photos)"
+ ]
+}
