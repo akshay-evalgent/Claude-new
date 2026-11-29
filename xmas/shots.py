@@ -168,26 +168,36 @@ def perform(rig):
     for u in (0.0, 1.0):
         N.pose(F("sync", u), p13, yaw_to(p13, (7.5, 12.0)), lambda a_: stand(a_, (6, 0), "shield", lean=-4))
         N.face(F("sync", u), strain=0.7)
-    # on his porch with a mug of cocoa (the dark shots)
+    # on his porch with a mug of cocoa (the dark shots); the mug is keyed and his hand follows its handle
     pp = Vector((-9.7, 10.55, 0.6))
-    mugs = []
-    for fr, sip, raise_ in ((F("except", 0.0), 0.0, 0.0), (F("battery", 0.0), 0.0, 0.0), (F("battery", 0.25), 1.0, 0.0),
-                            (F("battery", 0.45), 0.0, 0.0), (F("battery", 0.62), 0.0, 1.0), (F("battery", 1.0), 0.0, 1.0)):
-        def body(a_, sip=sip, raise_=raise_):
+    mug = D["mug"]; mug.rotation_mode = "QUATERNION"
+    for fr, sip, raise_ in ((F("except", 0.0), 0.0, 0.0), (F("battery", 0.0), 0.0, 0.0), (F("battery", 0.2), 1.0, 0.0),
+                            (F("battery", 0.32), 1.0, 0.0), (F("battery", 0.45), 0.0, 0.0), (F("battery", 0.62), 0.0, 1.0),
+                            (F("battery", 1.0), 0.0, 1.0)):
+        held = {}
+
+        def body(a_, sip=sip, raise_=raise_, held=held):
             legs_stand(a_.arm, 0.1); spine(a_.arm, -3, 0, 0)
+            head(a_.arm, 4 - 8 * sip + 4 * raise_, 0, 6 * raise_)
             hd = bone_world(a_.arm, "mixamorig:Head").translation
-            rest = a_.W(0.28, -0.12, 0.32)
-            mouth = hd + fwd(a_.yaw) * 0.14 + Vector((0, 0, -0.1))
-            up = a_.W(0.42, -0.26, 0.46)
-            tgt = rest.lerp(mouth, sip).lerp(up, raise_)
-            a_.hand("Right", tgt, pole=(-1.0, -0.3, -1.0), dir_world=fwd(a_.yaw) * 0.6 + left(a_.yaw) * 0.6 + Vector((0, 0, 0.3)))
+            fw, lf = fwd(a_.yaw), left(a_.yaw)
+            rest = a_.W(0.3, -0.1, 0.1)
+            mouth = hd + fw * 0.13 - lf * 0.02 + Vector((0, 0, -0.13))
+            up = a_.W(0.5, -0.14, 0.42)
+            c = rest.lerp(mouth, sip).lerp(up, raise_)
+            tilt = math.radians(42) * sip
+            top = (Vector((0, 0, 1)) * math.cos(tilt) - fw * math.sin(tilt)).normalized()
+            q = Vector((0, 0, 1)).rotation_difference(top) @ Quaternion((0, 0, 1), math.radians(a_.yaw) + math.pi)
+            held["loc"], held["rot"] = c, q
+            handle = c + (q @ Vector((0.045, 0, 0.05)))
+            a_.hand("Right", handle - lf * 0.075 - fw * 0.01 + Vector((0, 0, -0.01)), pole=(-1.0, -0.6, -1.0),
+                    dir_world=lf * 1.0 + fw * 0.15)
             a_.hand("Left", a_.W(0.05, 0.24, -0.1), pole=(1.0, 0.3, -1.0), dir_world=Vector((0, 0, -1)))
             fingers(a_.arm, 1.0)
-            head(a_.arm, 6 - 10 * sip + 4 * raise_, 0, 8 * raise_)
         N.pose(fr, pp, yaw_to(pp, (-8.3, 7.6)), body)
         N.face(fr, **({"exhale": 0.6} if sip else {"smug": 1.0}))
-    rig["bone_parent"](D["mug"], N.arm, "mixamorig:RightHand",
-                       Matrix.Translation((0.03, 0.08, 0.04)) @ Euler((math.radians(-90), 0, math.radians(90))).to_matrix().to_4x4())
+        mug.location = held["loc"]; mug.keyframe_insert("location", frame=fr)
+        mug.rotation_quaternion = held["rot"]; mug.keyframe_insert("rotation_quaternion", frame=fr)
     want(N.parts_all, {"one", "reindeer", "tree", "sync", "except", "battery"})
     want([o for o in D["mug"].children_recursive if o.type == "MESH"], {"except", "battery"})
 
@@ -257,7 +267,7 @@ def cam_plan(rig):
         "mailbox": (30, lambda u, fr: (lerp((11.75, 2.85, 1.05), (11.9, 3.05, 1.0), u), (12.9, 4.72, 0.82)), None, 0.12),
         "snowman": (22, lambda u, fr: (lerp((2.8, 1.7, 0.85), (3.1, 0.9, 0.95), _ease(u)), lerp((0.6, 9.3, 1.4), (0.5, 9.3, 3.7), _ease(u))), None, 0.15),
         "arch": (24, lambda u, fr: (lerp((16.0, 0.6, 1.5), (16.0, 1.2, 1.6), u), (16.0, 8.5, 2.0)), None, 0.12),
-        "tunnel": (24, lambda u, fr: (lerp((16.0, 2.0, 2.35), (16.0, 5.9, 2.55), _ease(u)), (16.0, 13.0, 1.9)), None, 0.12),
+        "tunnel": (24, lambda u, fr: (lerp((16.0, 1.6, 2.6), (16.0, 4.7, 2.95), _ease(u)), (16.0, 13.0, 2.5)), None, 0.12),
         "car": (26, lambda u, fr: (lerp((13.9, 4.6, 1.0), (14.2, 4.9, 1.05), u), (16.0, 8.4, 0.85)), None, 0.12),
         "sync": (18, lambda u, fr: (lerp((-3.1, 1.05, 1.6), (-2.9, 1.3, 1.65), u), (6.5, 12.0, 3.0)), None, 0.2),
         "bulbs": (18, lambda u, fr: (lerp((24.0, -8.5, 15.0), (23.0, -8.0, 14.2), u), (0.0, 9.5, 0.5)), None, 0.08),

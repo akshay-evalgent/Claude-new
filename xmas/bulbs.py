@@ -135,7 +135,7 @@ def _linear_clock(mat):
             kp.interpolation = "LINEAR"
 
 
-def material(name="Bulb", strength=10.0, glass=0.32, light=6.0):
+def material(name="Bulb", strength=6.5, glass=0.32, light=9.0):
     """strength: how bright the bulbs look to the camera (low enough to keep their colour);
     light: multiplier for the light they cast (on the snow, the walls, the car)."""
     if name in _MAT:

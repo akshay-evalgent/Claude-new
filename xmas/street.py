@@ -209,7 +209,7 @@ def snowbanks(M, coll, seed=3):
         while x < 88.0:
             if not any(g0 - 0.6 < x < g1 + 0.6 for g0, g1 in gaps):
                 L = rnd.uniform(0.7, 1.4)
-                r = bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=1.0)
+                r = bmesh.ops.create_uvsphere(bm, u_segments=22, v_segments=11, radius=1.0)
                 vs = r["verts"]
                 sx, sy, sz = L, rnd.uniform(0.28, 0.42), rnd.uniform(0.18, 0.32)
                 for v in vs:
@@ -221,7 +221,7 @@ def snowbanks(M, coll, seed=3):
         p.use_smooth = True
     o = S.new_obj("Snowbanks", me, coll)
     d = o.modifiers.new("lumps", "DISPLACE"); tx = bpy.data.textures.new("SnowLumps", "CLOUDS")
-    tx.noise_scale = 0.35; d.texture = tx; d.strength = 0.08; d.texture_coords = "GLOBAL"
+    tx.noise_scale = 0.22; tx.noise_depth = 3; d.texture = tx; d.strength = 0.16; d.mid_level = 0.6; d.texture_coords = "GLOBAL"
     return o
 
 
@@ -572,7 +572,7 @@ def snowfall(coll, centre=(4.0, 4.0, 0.0), size=(70.0, 46.0, 14.0), n=26000, see
     x = m("ADD", sep.outputs[0], m("ADD", sway, m("MULTIPLY", st.outputs["Seconds"], 0.25)))
     comb = N.new("ShaderNodeCombineXYZ"); L.new(x, comb.inputs[0]); L.new(sep.outputs[1], comb.inputs[1]); L.new(z, comb.inputs[2])
     sp = N.new("GeometryNodeSetPosition"); L.new(gi.outputs[0], sp.inputs["Geometry"]); L.new(comb.outputs[0], sp.inputs["Position"])
-    ico = N.new("GeometryNodeMeshIcoSphere"); ico.inputs["Radius"].default_value = 0.009; ico.inputs["Subdivisions"].default_value = 2
+    ico = N.new("GeometryNodeMeshIcoSphere"); ico.inputs["Radius"].default_value = 0.007; ico.inputs["Subdivisions"].default_value = 2
     iop = N.new("GeometryNodeInstanceOnPoints"); L.new(sp.outputs[0], iop.inputs["Points"]); L.new(ico.outputs["Mesh"], iop.inputs["Instance"])
     L.new(m("MULTIPLY", spd.outputs["Attribute"], 1.5), iop.inputs["Scale"])
     sm = N.new("GeometryNodeSetMaterial"); L.new(iop.outputs[0], sm.inputs["Geometry"])

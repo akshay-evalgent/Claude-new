@@ -71,8 +71,8 @@ def bloom(sc):
     g = ng.nodes.new("CompositorNodeGlare")
     g.inputs["Type"].default_value = "Bloom"
     g.inputs["Quality"].default_value = "High"
-    g.inputs["Threshold"].default_value = 1.0
-    g.inputs["Strength"].default_value = 0.45
+    g.inputs["Threshold"].default_value = 1.4
+    g.inputs["Strength"].default_value = 0.3
     g.inputs["Size"].default_value = 0.22
     ng.links.new(rl.outputs["Image"], g.inputs["Image"]); ng.links.new(g.outputs["Image"], go.inputs[0])
     sc.compositing_node_group = ng
