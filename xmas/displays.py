@@ -275,40 +275,72 @@ def mailbox(M, coll, at=(12.9, 4.72)):
     return parts, Vector((x, y, z0))
 
 
+TOTE_C = Vector((7.0, 11.42, 0.42))
+TOTE_TOP = 0.42 + 0.38
+
+
+def tote(coll):
+    """A storage tote on the stoop (the strips sit on its lid), labelled in marker."""
+    from PIL import Image, ImageDraw, ImageFont
+    os.makedirs(GEN, exist_ok=True)
+    path = os.path.join(GEN, "tote_label.png")
+    im = Image.new("RGB", (600, 200), (232, 228, 214)); d = ImageDraw.Draw(im)
+    d.text((300, 100), "XMAS LIGHTS", fill=(20, 20, 24), font=ImageFont.truetype(FONT_B, 92), anchor="mm")
+    im.save(path)
+    m, nt, b = S._new_mat("ToteLabel")
+    tx = S._tex(nt, path); nt.links.new(tx.outputs["Color"], b.inputs["Base Color"])
+    body = S.flat("ToteBody", (0.04, 0.16, 0.07), 0.45)
+    lid = S.flat("ToteLid", (0.4, 0.03, 0.03), 0.4)
+    c = TOTE_C
+    S.box("ToteBox", (c.x - 0.31, c.y - 0.21, c.z), (c.x + 0.31, c.y + 0.21, c.z + 0.34), body, coll, bevel=0.015)
+    S.box("ToteLid", (c.x - 0.33, c.y - 0.23, c.z + 0.34), (c.x + 0.33, c.y + 0.23, TOTE_TOP), lid, coll, bevel=0.01)
+    me = bpy.data.meshes.new("ToteLabelCard")
+    y = c.y - 0.2125
+    me.from_pydata([(c.x - 0.2, y, c.z + 0.14), (c.x + 0.2, y, c.z + 0.14), (c.x + 0.2, y, c.z + 0.27), (c.x - 0.2, y, c.z + 0.27)], [], [(0, 1, 2, 3)])
+    me.uv_layers.new(name="UVMap")
+    for li, uv in zip(range(4), ((0, 0), (1, 0), (1, 1), (0, 1))):
+        me.uv_layers[0].data[li].uv = uv
+    me.materials.append(m)
+    return S.new_obj("ToteLabel", me, coll)
+
+
 def power_setup(M, coll, base_off):
     """Daisy-chained power strips on your front stoop, every socket full but one."""
     white = S.flat("StripWhite", (0.8, 0.8, 0.78), 0.4)
     black = S.flat("PlugBlack", (0.02, 0.02, 0.02), 0.5)
     sw = ST_.lamp_material("StripSwitch", base_off, (1.0, 0.25, 0.02), 4.0)
-    z = 0.42
     out = {"strips": [], "plugs": [], "free": None}
+    out["tote"] = tote(coll)
+    z = TOTE_TOP
     rnd = random.Random(5)
     cords = []
-    origin = Vector((6.55, 11.86, z))
+    origin = Vector((6.55, 11.86, 0.75))
     for k in range(6):
-        cx = 6.62 + (k % 3) * 0.36
-        cy = 11.62 - (k // 3) * 0.24
+        cx = TOTE_C.x - 0.155 + (k % 2) * 0.31
+        cy = TOTE_C.y + 0.13 - (k // 2) * 0.13
         root = bpy.data.objects.new(f"Strip{k}", None); S.link(root, coll); root.location = (cx, cy, z)
-        root.rotation_euler = (0, 0, math.radians(rnd.uniform(-8, 8)))
+        root.rotation_euler = (0, 0, math.radians(rnd.uniform(-4, 4)))
         S.box(f"Strip{k}Body", (-0.15, -0.03, 0), (0.15, 0.03, 0.035), white, coll, bevel=0.006).parent = root
         S.box(f"Strip{k}Sw", (0.105, -0.015, 0.035), (0.135, 0.015, 0.045), sw, coll).parent = root
         for j in range(5):
             sx = -0.12 + j * 0.05
             last = (k == 5 and j == 4)
             if last:
-                out["free"] = root.matrix_world @ Vector((sx, 0, 0.04))
                 out["free_local"] = (root, Vector((sx, 0, 0.04)))
                 continue
             S.box(f"Strip{k}Plug{j}", (sx - 0.016, -0.02, 0.035), (sx + 0.016, 0.02, 0.07), black, coll, bevel=0.004).parent = root
         out["strips"].append(root)
     bpy.context.view_layer.update()
+    out["free"] = out["free_local"][0].matrix_world @ out["free_local"][1]
     for k, root in enumerate(out["strips"]):
         for j in range(5):
             if k == 5 and j == 4:
                 continue
             p = root.matrix_world @ Vector((-0.12 + j * 0.05, 0, 0.07))
-            far = Vector((p.x + rnd.uniform(-2.5, 1.0), p.y - rnd.uniform(1.0, 3.5), ST_.LAWN_Z + 0.01))
-            cords.append([p, p + Vector((0, -0.02, 0.06)), Vector((p.x, p.y - 0.25, z + 0.01)), Vector((p.x * 0.6 + far.x * 0.4, p.y - 0.6, z)), far])
+            far = Vector((p.x + rnd.uniform(-2.5, 1.0), p.y - rnd.uniform(1.4, 3.5), ST_.LAWN_Z + 0.01))
+            edge = Vector((p.x + rnd.uniform(-0.04, 0.04), TOTE_C.y - 0.23, z + 0.01))
+            cords.append([p, p + Vector((0, -0.03, 0.04)), edge, Vector((edge.x, edge.y - 0.05, 0.43)),
+                          Vector((p.x * 0.6 + far.x * 0.4, TOTE_C.y - 0.7, 0.43)), far])
         if k > 0:
             prev = out["strips"][k - 1].matrix_world @ Vector((0.15, 0, 0.02))
             cords.append([prev, root.matrix_world @ Vector((-0.15, 0, 0.02))])
@@ -506,11 +538,16 @@ def build_all(R, car_root=None):
         arch_lines.append(ln)
         on = first if k == 0 else more + (k - 1) * 2.2
         ab = figure_bulbs([ln], a_cols[k % 5], on, 4, 0.05, 0.12)
+        if k == 0:
+            n_first = len(ab)
         for b in ab:
             b["dir"] = (Vector(b["pos"]) - Vector(((x0 + x1) / 2, y, ST_.WALK_Z))).normalized()
         bl += ab
-    D["arch_frame"] = frame_curve("ArchFrame", arch_lines, props, 0.012)
-    D["arches"] = B.build("ArchBulbs", [mine(b, base_off) for b in bl], coll)
+    D["arch_frame1"] = frame_curve("ArchFrame1", arch_lines[:1], props, 0.012)
+    D["arch_frames"] = frame_curve("ArchFrames", arch_lines[1:], props, 0.012)
+    n1 = n_first
+    D["arch1"] = B.build("ArchBulbs1", [mine(b, base_off) for b in bl[:n1]], coll)
+    D["arches"] = B.build("ArchBulbs", [mine(b, base_off) for b in bl[n1:]], coll)
     D["arch_y"] = [6.3 + 0.58 * k for k in range(11)]
 
     # --- the car
