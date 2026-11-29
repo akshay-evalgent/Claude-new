@@ -383,11 +383,18 @@ def cam_plan(rig):
         return head_of(W, fr)
 
     def inside_cam(hd, dist, up):
-        """A camera beside his head but inside the car: back toward the car's centre, turned a little."""
-        d = (Vector((0.15, 0.1, 0)) - Vector((hd.x, hd.y, 0))).normalized()
-        d = Quaternion((0, 0, 1), math.radians(35)) @ d
-        p = Vector((hd.x, hd.y, hd.z)) + d * dist + Vector((0, 0, up))
-        p.x = max(-H_.CAR_X + 0.08, min(H_.CAR_X - 0.08, p.x)); p.y = max(-H_.CAR_Y + 0.08, min(H_.CAR_Y - 0.08, p.y))
+        """Beside his face, across from his crossed forearms, but inside the car: step off the head
+        at right angles to the body, on whichever side has room."""
+        body = Vector((-math.sin(math.radians(140)), math.cos(math.radians(140)), 0)).normalized()   # toward the head
+        perp = Vector((-body.y, body.x, 0))
+        best = None
+        for sgn in (1, -1):
+            p = Vector((hd.x, hd.y, hd.z)) + perp * sgn * dist + body * 0.12 + Vector((0, 0, up))
+            room = min(H_.CAR_X - abs(p.x), H_.CAR_Y - abs(p.y))
+            if best is None or room > best[0]:
+                best = (room, p)
+        p = best[1]
+        p.x = max(-H_.CAR_X + 0.07, min(H_.CAR_X - 0.07, p.x)); p.y = max(-H_.CAR_Y + 0.07, min(H_.CAR_Y - 0.07, p.y))
         return p
 
     def trip_cam(u, fr):
