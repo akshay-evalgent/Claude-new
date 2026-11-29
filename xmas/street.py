@@ -546,6 +546,9 @@ def night_sky(strength=0.3):
     return moon, bg
 
 
+NEAR = 1.25
+
+
 def snowfall(coll, centre=(4.0, 4.0, 0.0), size=(70.0, 46.0, 14.0), n=26000, seed=11):
     """Falling snow: points in a box drifting down at their own speed (Geometry Nodes, keyed by scene
     time, so every frame renders the same whichever process renders it)."""
@@ -585,7 +588,15 @@ def snowfall(coll, centre=(4.0, 4.0, 0.0), size=(70.0, 46.0, 14.0), n=26000, see
     sp = N.new("GeometryNodeSetPosition"); L.new(gi.outputs[0], sp.inputs["Geometry"]); L.new(comb.outputs[0], sp.inputs["Position"])
     ico = N.new("GeometryNodeMeshIcoSphere"); ico.inputs["Radius"].default_value = 0.007; ico.inputs["Subdivisions"].default_value = 2
     iop = N.new("GeometryNodeInstanceOnPoints"); L.new(sp.outputs[0], iop.inputs["Points"]); L.new(ico.outputs["Mesh"], iop.inputs["Instance"])
-    L.new(m("MULTIPLY", spd.outputs["Attribute"], 1.5), iop.inputs["Scale"])
+    # flakes near the lens shrink with distance, so none looks bigger than one NEAR metres away
+    # (a flake passing right in front of the camera would otherwise fill the frame as a faceted ball)
+    cam = N.new("GeometryNodeInputActiveCamera")
+    ci = N.new("GeometryNodeObjectInfo"); ci.transform_space = "RELATIVE"; L.new(cam.outputs[0], ci.inputs["Object"])
+    pos2 = N.new("GeometryNodeInputPosition")
+    dist = N.new("ShaderNodeVectorMath"); dist.operation = "DISTANCE"
+    L.new(pos2.outputs[0], dist.inputs[0]); L.new(ci.outputs["Location"], dist.inputs[1])
+    near = m("MINIMUM", m("DIVIDE", dist.outputs["Value"], NEAR), 1.0)
+    L.new(m("MULTIPLY", m("MULTIPLY", spd.outputs["Attribute"], 1.5), near), iop.inputs["Scale"])
     sm = N.new("GeometryNodeSetMaterial"); L.new(iop.outputs[0], sm.inputs["Geometry"])
     mat = S.flat("Flake", (0.9, 0.92, 0.95), 0.6)
     fb = mat.node_tree.nodes["Principled BSDF"]
