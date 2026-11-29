@@ -273,7 +273,7 @@ def cam_plan(rig):
         "bulbs": (18, lambda u, fr: (lerp((24.0, -8.5, 15.0), (23.0, -8.0, 14.2), u), (0.0, 9.5, 0.5)), None, 0.08),
         "plug": (34, lambda u, fr: (lerp(sock + Vector((-0.3, -0.6, 0.36)), sock + Vector((-0.26, -0.53, 0.32)), u),
                                     lerp(sock + Vector((0.08, -0.04, 0.1)), sock + Vector((0.02, 0, 0.03)), _ease(u))), 4.0, 0.1),
-        "dark": (18, lambda u, fr: (lerp((2.0, -13.5, 8.5), (2.0, -13.0, 8.3), u), (1.0, 9.0, 2.2)), None, 0.1),
+        "dark": (16, lambda u, fr: (lerp((1.5, -7.8, 5.2), (1.5, -7.2, 5.0), u), (-1.0, 10.0, 3.3)), None, 0.1),
         "except": (22, lambda u, fr: ((-1.0, -2.2, 2.0), lerp((6.0, 11.0, 2.6), (-9.8, 10.2, 2.3), _ease(min(1.0, u * 1.25)))), None, 0.1),
         "battery": (30, lambda u, fr: (lerp((-8.55, 8.55, 1.6), (-8.45, 7.7, 1.75), _ease(min(1.0, u * 1.3))),
                                        lerp(box + Vector((0, 0, 0.0)), Vector((-9.55, 10.4, 1.8)), _ease(min(1.0, u * 1.3)))), 4.0, 0.12),

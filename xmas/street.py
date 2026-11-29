@@ -475,14 +475,25 @@ def firs(coll):
     place("FirC1", vc, (-20.0, -9.0, LAWN_Z - 0.05), 0.6, 70)
     place("FirC3", vb, (24.0, -8.6, LAWN_Z - 0.05), 0.55, 10)
     rnd = random.Random(7)
-    tall = ["fir_tree_01_a_LOD0", "fir_tree_01_b_LOD0", "fir_tree_01_c_LOD0"]
+    # the tall firs behind the houses: only the lightest variant (the other two are millions of faces each)
+    tall = ["fir_tree_01_c_LOD0", vc]
     for i in range(14):
         x = -60 + i * 9.0 + rnd.uniform(-2, 2)
-        place(f"FirBackN{i}", tall[i % 3], (x, rnd.uniform(26, 36), 0), rnd.uniform(0.75, 1.1), rnd.uniform(0, 360))
-        place(f"FirBackS{i}", tall[(i + 1) % 3], (x + 4, -rnd.uniform(25, 34), 0), rnd.uniform(0.75, 1.1), rnd.uniform(0, 360))
+        k = i % 2
+        sc_ = rnd.uniform(0.75, 1.1) if k == 0 else rnd.uniform(1.6, 2.1)
+        place(f"FirBackN{i}", tall[k], (x, rnd.uniform(26, 36), 0), sc_, rnd.uniform(0, 360))
+        k = (i + 1) % 2
+        sc_ = rnd.uniform(0.75, 1.1) if k == 0 else rnd.uniform(1.6, 2.1)
+        place(f"FirBackS{i}", tall[k], (x + 4, -rnd.uniform(25, 34), 0), sc_, rnd.uniform(0, 360))
     for root in (src, big):
-        for o in root.children_recursive:
-            o.hide_render = True; o.hide_viewport = True
+        for o in list(root.children_recursive):
+            if o.type == "MESH" and o.name in ("fir_tree_01_a_LOD0", "fir_tree_01_b_LOD0"):
+                me = o.data
+                bpy.data.objects.remove(o)
+                if me.users == 0:
+                    bpy.data.meshes.remove(me)
+            else:
+                o.hide_render = True; o.hide_viewport = True
     return trees
 
 
