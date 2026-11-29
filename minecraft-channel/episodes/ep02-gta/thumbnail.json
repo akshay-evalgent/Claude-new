@@ -1,23 +1,169 @@
 {
  "_note": "Composite thumbnail for EP02. Render: node render.cjs ep02-gta --compose ../episodes/ep02-gta/thumbnail.json --name thumb_crazy",
  "tod": 0,
- "bg": { "frame": 4231, "tod": 0, "hide": ["ava", "rex", "duchess", "pico", "lou", "greg", "getawayCar", "policeCar", "policeCap", "mic", "goldCookie"],
-         "cam": { "pos": [-18, 1.2, 40], "look": [-34, 4.2, 42], "fov": 60 }, "filter": "saturate(1.35) contrast(1.12) blur(1px)" },
- "rays": [ { "x": 800, "y": 300, "n": 24, "color": "rgba(255,210,90,0.22)", "glow": "rgba(255,230,150,0.45)" } ],
- "bursts": [ { "x": 820, "y": 330, "r": 300, "points": 14, "rot": 0.3, "alpha": 0.9 } ],
- "layers": [
-  { "who": "getawayCar", "frame": 4231, "keep": ["greg", "duchess", "lou", "goldCookie"], "yaw": -0.55,
-    "cam": { "off": [3.6, 2.4, 6.4], "look": [0, 1.2, 0], "fov": 40 },
-    "x": 820, "y": 330, "h": 430, "rot": -8, "z": 1, "outline": 10 },
-  { "who": "pico", "frame": 3589, "pose": "squawk", "expr": "shocked", "jaw": 0.6, "yaw": -0.4, "keep": ["mic"],
-    "cam": { "off": [-1.0, 1.4, 2.4], "look": [0, 1.0, 0], "fov": 38 },
-    "x": 1150, "y": 560, "h": 290, "rot": 8, "z": 2 },
-  { "who": "rex", "frame": 3878, "pose": "sit", "expr": "shocked", "jaw": 0.7, "open": true, "yaw": 0.35, "keep": ["policeCap"],
-    "cam": { "off": [0.7, 1.15, 2.4], "look": [0, 1.0, 0], "fov": 36 },
-    "x": 240, "y": 500, "h": 560, "rot": -4, "z": 3 }
+ "bg": {
+  "frame": 4231,
+  "tod": 0,
+  "hide": [
+   "ava",
+   "rex",
+   "duchess",
+   "pico",
+   "lou",
+   "greg",
+   "getawayCar",
+   "policeCar",
+   "policeCap",
+   "mic",
+   "goldCookie"
+  ],
+  "cam": {
+   "pos": [
+    -18,
+    1.2,
+    40
+   ],
+   "look": [
+    -34,
+    4.2,
+    42
+   ],
+   "fov": 60
+  },
+  "filter": "saturate(1.35) contrast(1.12) blur(1px)"
+ },
+ "rays": [
+  {
+   "x": 800,
+   "y": 300,
+   "n": 24,
+   "color": "rgba(255,210,90,0.22)",
+   "glow": "rgba(255,230,150,0.45)"
+  }
  ],
- "starsRow": [ { "x": 455, "y": 92, "n": 5, "gap": 92, "size": 40, "arc": 0 } ],
+ "bursts": [
+  {
+   "x": 820,
+   "y": 330,
+   "r": 300,
+   "points": 14,
+   "rot": 0.3,
+   "alpha": 0.9
+  }
+ ],
+ "layers": [
+  {
+   "who": "getawayCar",
+   "frame": 4231,
+   "keep": [
+    "greg",
+    "duchess",
+    "lou",
+    "goldCookie"
+   ],
+   "yaw": -0.55,
+   "cam": {
+    "off": [
+     3.6,
+     2.4,
+     6.4
+    ],
+    "look": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 40
+   },
+   "x": 820,
+   "y": 330,
+   "h": 430,
+   "rot": -8,
+   "z": 1,
+   "outline": 10
+  },
+  {
+   "who": "pico",
+   "frame": 3589,
+   "pose": "squawk",
+   "expr": "shocked",
+   "jaw": 0.6,
+   "yaw": -0.4,
+   "keep": [
+    "mic"
+   ],
+   "cam": {
+    "off": [
+     -1.1,
+     1.6,
+     2.9
+    ],
+    "look": [
+     0,
+     1.15,
+     0
+    ],
+    "fov": 44
+   },
+   "x": 1165,
+   "y": 430,
+   "h": 240,
+   "rot": 10,
+   "z": 2
+  },
+  {
+   "who": "rex",
+   "frame": 5044,
+   "pose": "sit",
+   "expr": "angry",
+   "jaw": 0.7,
+   "open": true,
+   "yaw": 0.3,
+   "keep": [
+    "policeCap"
+   ],
+   "cam": {
+    "off": [
+     0.6,
+     1.45,
+     2.9
+    ],
+    "look": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 44
+   },
+   "x": 250,
+   "y": 440,
+   "h": 600,
+   "rot": -4,
+   "z": 3
+  }
+ ],
+ "starsRow": [
+  {
+   "x": 455,
+   "y": 92,
+   "n": 5,
+   "gap": 92,
+   "size": 40,
+   "arc": 0
+  }
+ ],
  "text": [
-  { "text": "WANTED!!", "x": 520, "y": 700, "size": 132, "rot": -4, "gradient": ["#ffffff", "#ffd2e6"], "stroke": 28 }
+  {
+   "text": "WANTED!!",
+   "x": 455,
+   "y": 690,
+   "size": 124,
+   "rot": -4,
+   "gradient": [
+    "#ffffff",
+    "#ffd2e6"
+   ],
+   "stroke": 28
+  }
  ]
 }
