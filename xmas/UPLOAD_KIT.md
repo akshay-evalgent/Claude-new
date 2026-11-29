@@ -37,9 +37,10 @@ Backup: `The Christmas Lights War`
 christmas lights, christmas light show, christmas decorations, christmas lights war, holiday lights, neighbor, blackout, power outage, funny, christmas, how it's built, 3d animation
 ```
 
-**Thumbnail:** `thumbnail.jpg` (1080x1920).
+**Thumbnail:** `thumbnail.jpg` (1080x1920): the glowing 20-foot snowman towering over you, with "20" on screen.
 - Custom upload (YouTube Partner Program and verified channels; YouTube Studio on a computer).
-- Without custom upload: pick the same moment in the frame picker (see README).
+- Without custom upload: pick the same moment in the frame picker: 0:14, the 20-foot snowman with
+  "20" on screen.
 
 **Pinned comment**
 
