@@ -54,7 +54,13 @@ cat smelling shoes face, flehmen response, cat open mouth smell, vomeronasal org
 
 As with the channel, the thumbnail is a frame from the video: the subject big, with the caption showing. No added text or logo.
 
-THUMB_TABLE
+| File | Frame | Use |
+|---|---|---|
+| `thumbnail-vertical.jpg` | Face-on close-up of the cat pulling the face: mouth open, lip curled, eyes narrowed; caption "curls its lip" | **Main pick.** The face from the title, filling the frame |
+| `thumbnail-alt-hook.jpg` | The cat pulling the face over the sneakers, caption "That face your cat makes" | The opening (and loop) frame: the title in one picture |
+| `thumbnail-alt-second-nose.jpg` | X-ray skull with the glowing organ in the roof of the mouth, "VOMERONASAL ORGAN" | Science angle |
+| `thumbnail-alt-tiger.jpg` | A tiger pulling the same face, caption "and tigers do it too" | Surprise angle |
+| `thumbnail-16x9.jpg` | Main pick, pillarboxed on a blurred copy | Only if a 16:9 image is asked for |
 
 Set it in the YouTube app: after selecting the video, tap the pencil icon on the preview, choose **Thumbnail**, then scrub to the frame or tap **Add from gallery**.
 
