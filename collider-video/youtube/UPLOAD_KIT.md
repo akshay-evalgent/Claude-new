@@ -110,3 +110,22 @@ What would they have found at 40 TeV? Best theory in the replies gets pinned.
 - [ ] If the channel is monetised, confirm CERN's "educational and informational use" terms cover it (see `../CREDITS.md`)
 - [ ] Double-check the facts in `../SCRIPT.md` (they were written from memory)
 - [ ] Upload the captions, then set all three thumbnails in Test & Compare
+
+---
+
+# YouTube Short: `../out/collider_short.mp4`
+
+41 s, 1080x1920 (9:16), 30 fps, -14 LUFS, captions burned in. The last line ("Filling with water.") cuts
+straight back to the opening shot of the same building, so replays loop cleanly, and replays count towards
+Shorts reach.
+
+| Field | Value |
+|---|---|
+| Title | America Buried a $2 Billion Tunnel in Texas... and Walked Away #shorts |
+| Alternate title | This 54-Mile Machine Was 3× Bigger Than CERN's #shorts |
+| Description | `The Superconducting Super Collider: 14 miles of tunnel, $2 billion spent, then cancelled in 1993. Full story on the channel.` followed by the same credit line as the main video |
+| Hashtags | #shorts #history #engineering |
+| Related video | Set it to the main video (Shorts upload, then "Related video"). This puts a link to the full video on the Short |
+| Thumbnail | Shorts use a frame from the video. In the YouTube app, pick the "3× BIGGER" frame (about 0:09) as the cover |
+| Captions | Already burned in. Don't upload the SRT for the Short |
+| Publish order | Main video first, then the Short 1 to 3 days later with the Related video link |
