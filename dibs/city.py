@@ -236,7 +236,7 @@ def melt_group():
     ng = bpy.data.node_groups.new("Melt", "GeometryNodeTree")
     I = ng.interface
     I.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
-    for nm, dv in (("Floor", 0.0), ("Start", 1e5), ("End", 1e5 + 1), ("Shrink", 0.0), ("Scale", 1.3)):
+    for nm, dv in (("Floor", 0.0), ("Start", 1e5), ("End", 1e5 + 1), ("Shrink", 0.0), ("Scale", 1.3), ("Zw", 1.0), ("Round", 1.0)):
         s = I.new_socket(nm, in_out="INPUT", socket_type="NodeSocketFloat"); s.default_value = dv
     I.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
     N, L = ng.nodes, ng.links
@@ -255,7 +255,12 @@ def melt_group():
     st = N.new("GeometryNodeInputSceneTime")
     pos = N.new("GeometryNodeInputPosition")
     sep = N.new("ShaderNodeSeparateXYZ"); L.new(pos.outputs[0], sep.inputs[0])
-    nz = N.new("ShaderNodeTexNoise"); L.new(pos.outputs[0], nz.inputs["Vector"])
+    # Zw 0 samples the noise in plan only: every column then sinks as one, so stacked blocks never hang in the air
+    zw = N.new("ShaderNodeCombineXYZ"); zw.inputs[0].default_value = 1.0; zw.inputs[1].default_value = 1.0
+    L.new(gi.outputs["Zw"], zw.inputs[2])
+    npos = N.new("ShaderNodeVectorMath"); npos.operation = "MULTIPLY"
+    L.new(pos.outputs[0], npos.inputs[0]); L.new(zw.outputs[0], npos.inputs[1])
+    nz = N.new("ShaderNodeTexNoise"); L.new(npos.outputs[0], nz.inputs["Vector"])
     L.new(gi.outputs["Scale"], nz.inputs["Scale"]); nz.inputs["Detail"].default_value = 3.0
     prog = m("DIVIDE", m("SUBTRACT", st.outputs["Frame"], gi.outputs["Start"]), m("SUBTRACT", gi.outputs["End"], gi.outputs["Start"]))
     nf = nz.outputs["Fac"]
@@ -282,7 +287,8 @@ def melt_group():
     L.new(pos2.outputs[0], blur.inputs["Value"]); blur.inputs["Iterations"].default_value = 6
     mp_ = N.new("GeometryNodeInputNamedAttribute"); mp_.data_type = "FLOAT"; mp_.inputs["Name"].default_value = "meltp"
     mix = N.new("ShaderNodeMix"); mix.data_type = "VECTOR"
-    L.new(m("MINIMUM", m("MULTIPLY", mp_.outputs["Attribute"], 1.6), 0.9), mix.inputs[0])
+    # (Round scales it down for stacked blocks: blurring pulls each block in towards its own centre)
+    L.new(m("MULTIPLY", m("MINIMUM", m("MULTIPLY", mp_.outputs["Attribute"], 1.6), 0.9), gi.outputs["Round"]), mix.inputs[0])
     L.new(pos2.outputs[0], mix.inputs[4]); L.new(blur.outputs[0], mix.inputs[5])
     sp2 = N.new("GeometryNodeSetPosition"); L.new(sp.outputs[0], sp2.inputs["Geometry"]); L.new(mix.outputs[1], sp2.inputs["Position"])
     L.new(sp2.outputs[0], go.inputs[0])
@@ -298,12 +304,13 @@ def gn_input(md, ident, value):
         md[ident] = value
 
 
-def add_melt(o, floor, start=None, end=None, shrink=0.0, scale=1.3):
-    """Give o the melt modifier (start/end default to the scene's spring melt, set in MELT_FRAMES)."""
+def add_melt(o, floor, start=None, end=None, shrink=0.0, scale=1.3, zw=1.0, round_=1.0):
+    """Give o the melt modifier (start/end default to the scene's spring melt, set in MELT_FRAMES; for
+    stacked blocks zw 0, so each column sinks as one, and little rounding, so they stay touching)."""
     md = o.modifiers.new("Melt", "NODES"); md.node_group = melt_group()
     ids = {it.name: it.identifier for it in md.node_group.interface.items_tree if it.in_out == "INPUT"}
     a, b = MELT_FRAMES if start is None else (start, end)
-    for k, v in (("Floor", floor), ("Start", a), ("End", b), ("Shrink", shrink), ("Scale", scale)):
+    for k, v in (("Floor", floor), ("Start", a), ("End", b), ("Shrink", shrink), ("Scale", scale), ("Zw", zw), ("Round", round_)):
         gn_input(md, ids[k], float(v))
     SNOW.append((o, floor))
     return md

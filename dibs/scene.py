@@ -208,8 +208,8 @@ def build():
     # melting: the main walls and tower go first, the chunk round the hydrant last (into the hydrant shot)
     h0, h1 = F("melt", 0.85), F("hydrant", 0.55)
     for o in (walls, tower, core):
-        C.add_melt(o, -0.02, melt0, melt1 - 12, shrink=0.0, scale=0.45)
-    C.add_melt(walls_h, -0.02, h0, h1, shrink=0.0, scale=0.6)
+        C.add_melt(o, -0.02, melt0, melt1 - 12, shrink=0.0, scale=0.45, zw=0.0, round_=0.12)
+    C.add_melt(walls_h, -0.02, h0, h1, shrink=0.0, scale=0.6, zw=0.0, round_=0.12)
     for k, floor in (("curb_m", -0.05), ("clump", -1.2)):
         for md in B[k].modifiers:
             if md.name == "Melt":
