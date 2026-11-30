@@ -196,15 +196,15 @@ const KEYS: Key[] = [
   {t: T.sarooj + 0.2, pos: [-0.8, 3.4, 9.6], tgt: [-3.0, 2.0, -1.4]},
   {t: L[6] + 1.0, pos: [10, 15, 17], tgt: [6, 0, -9]},
   {t: L[7] + 0.8, pos: [-3.2, 6.2, 2.2], tgt: [-3.2, -2.2, -1.5]},
-  {t: L[8] + 0.6, pos: [2.4, 2.0, 7.2], tgt: [0.2, 1.2, 1.6]},
+  {t: L[8] + 0.6, pos: [0.4, 2.2, 8.4], tgt: [-1.0, 1.5, 1.4]},
 ];
 const camAt = (t: number): Cam => {
   let i = KEYS.findIndex((k) => k.t > t);
   if (i < 0) {
     const s = t - KEYS[KEYS.length - 1].t;
-    const a = 0.35 - s * 0.09;
-    const r = 11 + s * 0.25;
-    return {pos: [-1.6 + Math.sin(a) * r, 3.4 + s * 0.15, -0.4 + Math.cos(a) * r], target: [-1.4, 2.4, 0.2], fov: 40};
+    const a = 0.22 - s * 0.025;
+    const r = 9.5 + s * 0.3;
+    return {pos: [-1.4 + Math.sin(a) * r, 2.6 + s * 0.15, 0.4 + Math.cos(a) * r], target: [-1.3, 1.9, 0.6], fov: 40};
   }
   if (i === 0) i = 1;
   const a = KEYS[i - 1];
@@ -407,7 +407,7 @@ const heroState = (t: number): HeroState => {
   if (t < L[6]) return s([-0.2, 0, 3.0], t > T.sarooj ? 'proud' : t > T.cracks && t < T.sand ? 'worried' : 'happy', t > T.sand && t < T.sarooj ? 'scoop' : 'idle');
   if (t < L[7]) return s([5.8, 0, 4.4], 'proud', 'wave');
   if (t < L[8]) return s([D[0] + 1.8, 0, D[2] + 0.4], t > T.night2 ? 'happy' : 'neutral');
-  return s([0.4, 0, 2.6], 'happy', t > T.congrats ? 'wave' : 'idle', {bowl: t > T.noodles - 0.2});
+  return s([-0.4, 0, 2.6], 'happy', t > T.congrats ? 'wave' : 'idle', {bowl: t > T.noodles - 0.2});
 };
 
 const ICONS: {k: Icon; t: number; dx: number; dy: number}[] = [
