@@ -20,7 +20,7 @@ const cv = (key: string, w: number, h: number, draw: (c: CanvasRenderingContext2
 
 const INK = '#1d1520';
 export type Expr = 'neutral' | 'happy' | 'shock' | 'cold' | 'sleep' | 'proud' | 'worried';
-export type Pose2 = 'idle' | 'knife' | 'scoop' | 'wave' | 'crawl';
+export type Pose2 = 'idle' | 'knife' | 'scoop' | 'wave' | 'crawl' | 'mallet';
 
 const outline = (c: CanvasRenderingContext2D, w = 10) => {
   c.lineWidth = w;
@@ -37,12 +37,13 @@ const ell = (c: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: 
 };
 
 /** Nuka: round face in a fur-trimmed parka hood. Canvas 512 x 640, feet at the bottom centre. */
-export type Outfit = 'arctic' | 'desert';
+export type Outfit = 'arctic' | 'desert' | 'venice';
 export const heroTex = (expr: Expr, pose: Pose2, outfit: Outfit = 'arctic') =>
   cv(`hero-${expr}-${pose}-${outfit}`, 512, 640, (c) => {
     outline(c);
-    const desert = outfit === 'desert';
-    const parka = desert ? '#efe3c8' : '#2a9d8f';
+    const venice = outfit === 'venice';
+    const desert = outfit === 'desert' || venice; // both drop the parka hood
+    const parka = venice ? '#f7f4ee' : desert ? '#efe3c8' : '#2a9d8f';
     const trim = desert ? '#c0392b' : '#f4efe6';
     // boots
     ell(c, 200, 606, 54, 26, '#3b2a22');
@@ -66,6 +67,28 @@ export const heroTex = (expr: Expr, pose: Pose2, outfit: Outfit = 'arctic') =>
     c.strokeStyle = desert ? '#c9b48c' : '#1f7a6f';
     c.lineWidth = 6;
     c.stroke();
+    if (venice) {
+      c.save();
+      c.beginPath();
+      c.moveTo(150, 600);
+      c.quadraticCurveTo(120, 420, 190, 330);
+      c.lineTo(322, 330);
+      c.quadraticCurveTo(392, 420, 362, 600);
+      c.closePath();
+      c.clip();
+      c.fillStyle = '#1f3f7a';
+      for (let y = 350; y < 556; y += 40) c.fillRect(100, y, 320, 18);
+      c.restore();
+      c.lineWidth = 10;
+      c.strokeStyle = INK;
+      c.beginPath();
+      c.moveTo(150, 600);
+      c.quadraticCurveTo(120, 420, 190, 330);
+      c.lineTo(322, 330);
+      c.quadraticCurveTo(392, 420, 362, 600);
+      c.closePath();
+      c.stroke();
+    }
     outline(c);
     // arms
     const arm = (x0: number, y0: number, x1: number, y1: number) => {
@@ -81,7 +104,20 @@ export const heroTex = (expr: Expr, pose: Pose2, outfit: Outfit = 'arctic') =>
       outline(c);
       ell(c, x1, y1, 26, 26, desert ? '#c98d5c' : '#d9483b');
     };
-    if (pose === 'knife') {
+    if (pose === 'mallet') {
+      arm(330, 380, 410, 230);
+      c.save();
+      c.translate(410, 230);
+      c.rotate(-0.4);
+      c.fillStyle = '#8a5a3c';
+      c.fillRect(-8, -110, 16, 120);
+      c.strokeRect(-8, -110, 16, 120);
+      c.fillStyle = '#6b4b3a';
+      c.fillRect(-46, -150, 92, 48);
+      c.strokeRect(-46, -150, 92, 48);
+      c.restore();
+      arm(180, 380, 130, 500);
+    } else if (pose === 'knife') {
       arm(330, 380, 430, 250);
       c.save();
       c.translate(430, 250);
@@ -125,8 +161,23 @@ export const heroTex = (expr: Expr, pose: Pose2, outfit: Outfit = 'arctic') =>
       c.stroke();
     }
     // face
-    ell(c, 256, 216, 104, 100, desert ? '#d9a77a' : '#f6d2b0');
-    if (desert) {
+    ell(c, 256, 216, 104, 100, venice ? '#f0c8a0' : desert ? '#d9a77a' : '#f6d2b0');
+    if (venice) {
+      c.beginPath();
+      c.arc(256, 196, 108, Math.PI * 1.02, Math.PI * 1.98);
+      c.fillStyle = '#5a3a22';
+      c.fill();
+      c.stroke();
+      ell(c, 256, 128, 150, 26, '#e8c25a');
+      c.fillStyle = '#e8c25a';
+      c.beginPath();
+      c.rect(176, 70, 160, 58);
+      c.fill();
+      c.stroke();
+      c.fillStyle = '#c0392b';
+      c.fillRect(176, 104, 160, 18);
+      c.strokeRect(176, 104, 160, 18);
+    } else if (desert) {
       c.beginPath();
       c.arc(256, 196, 108, Math.PI * 1.02, Math.PI * 1.98);
       c.fillStyle = '#2b1b14';
@@ -364,4 +415,24 @@ export const iconTex = (k: Icon) =>
         ell(c, 128, 122, 92, 18, '#c99a66');
       }
     }
+  });
+
+/** A helmeted invader with a spear. Canvas 320 x 512. */
+export const invaderTex = (mad = false) =>
+  cv(`invader-${mad}`, 320, 512, (c) => {
+    outline(c, 9);
+    c.beginPath(); c.moveTo(250, 470); c.lineTo(270, 40); c.lineWidth = 12; c.stroke();
+    c.beginPath(); c.moveTo(250, 30); c.lineTo(270, -10 + 40); c.lineTo(290, 30); c.closePath(); c.fillStyle = '#b8c0cc'; c.fill(); outline(c, 9); c.stroke();
+    ell(c, 120, 490, 44, 20, '#3b2a22');
+    ell(c, 200, 490, 44, 20, '#3b2a22');
+    c.beginPath(); c.moveTo(80, 480); c.quadraticCurveTo(60, 330, 110, 260); c.lineTo(210, 260); c.quadraticCurveTo(260, 330, 240, 480); c.closePath();
+    c.fillStyle = '#8b2f2f'; c.fill(); c.stroke();
+    ell(c, 160, 190, 80, 78, '#f0c8a0');
+    c.beginPath(); c.arc(160, 178, 86, Math.PI, 0); c.closePath(); c.fillStyle = '#9aa3b0'; c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(156, 92); c.lineTo(160, 40); c.lineTo(168, 92); c.fillStyle = '#c0392b'; c.fill(); c.stroke();
+    c.lineWidth = 8; c.beginPath();
+    c.moveTo(118, mad ? 170 : 176); c.lineTo(146, mad ? 182 : 176); c.moveTo(202, mad ? 170 : 176); c.lineTo(174, mad ? 182 : 176); c.stroke();
+    ell(c, 132, 198, 9, 11, INK, false); ell(c, 188, 198, 9, 11, INK, false);
+    c.beginPath(); c.moveTo(140, 236); c.quadraticCurveTo(160, mad ? 224 : 244, 180, 236); c.stroke();
+    c.beginPath(); c.moveTo(210, 300); c.lineTo(252, 300); c.lineWidth = 30; c.strokeStyle = INK; c.stroke(); c.lineWidth = 20; c.strokeStyle = '#8b2f2f'; c.stroke();
   });
