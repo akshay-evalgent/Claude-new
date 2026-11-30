@@ -37,11 +37,13 @@ const ell = (c: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: 
 };
 
 /** Nuka: round face in a fur-trimmed parka hood. Canvas 512 x 640, feet at the bottom centre. */
-export const heroTex = (expr: Expr, pose: Pose2) =>
-  cv(`hero-${expr}-${pose}`, 512, 640, (c) => {
+export type Outfit = 'arctic' | 'desert';
+export const heroTex = (expr: Expr, pose: Pose2, outfit: Outfit = 'arctic') =>
+  cv(`hero-${expr}-${pose}-${outfit}`, 512, 640, (c) => {
     outline(c);
-    const parka = '#2a9d8f';
-    const trim = '#f4efe6';
+    const desert = outfit === 'desert';
+    const parka = desert ? '#efe3c8' : '#2a9d8f';
+    const trim = desert ? '#c0392b' : '#f4efe6';
     // boots
     ell(c, 200, 606, 54, 26, '#3b2a22');
     ell(c, 312, 606, 54, 26, '#3b2a22');
@@ -61,7 +63,7 @@ export const heroTex = (expr: Expr, pose: Pose2) =>
     c.beginPath();
     c.moveTo(256, 340);
     c.lineTo(256, 552);
-    c.strokeStyle = '#1f7a6f';
+    c.strokeStyle = desert ? '#c9b48c' : '#1f7a6f';
     c.lineWidth = 6;
     c.stroke();
     outline(c);
@@ -77,7 +79,7 @@ export const heroTex = (expr: Expr, pose: Pose2) =>
       c.strokeStyle = parka;
       c.stroke();
       outline(c);
-      ell(c, x1, y1, 26, 26, '#d9483b');
+      ell(c, x1, y1, 26, 26, desert ? '#c98d5c' : '#d9483b');
     };
     if (pose === 'knife') {
       arm(330, 380, 430, 250);
@@ -105,23 +107,39 @@ export const heroTex = (expr: Expr, pose: Pose2) =>
       arm(330, 380, 380, 510);
       arm(180, 380, 130, 510);
     }
-    // hood with fur trim
-    ell(c, 256, 210, 160, 160, parka);
-    c.beginPath();
-    for (let i = 0; i < 28; i++) {
-      const a = (i / 28) * Math.PI * 2;
-      const r = 122 + (i % 2 ? 12 : -2);
-      const x = 256 + Math.cos(a) * r;
-      const y = 214 + Math.sin(a) * r;
-      if (i === 0) c.moveTo(x, y);
-      else c.lineTo(x, y);
+    if (!desert) {
+      // hood with fur trim
+      ell(c, 256, 210, 160, 160, parka);
+      c.beginPath();
+      for (let i = 0; i < 28; i++) {
+        const a = (i / 28) * Math.PI * 2;
+        const r = 122 + (i % 2 ? 12 : -2);
+        const x = 256 + Math.cos(a) * r;
+        const y = 214 + Math.sin(a) * r;
+        if (i === 0) c.moveTo(x, y);
+        else c.lineTo(x, y);
+      }
+      c.closePath();
+      c.fillStyle = '#c99a66';
+      c.fill();
+      c.stroke();
     }
-    c.closePath();
-    c.fillStyle = '#c99a66';
-    c.fill();
-    c.stroke();
     // face
-    ell(c, 256, 216, 104, 100, '#f6d2b0');
+    ell(c, 256, 216, 104, 100, desert ? '#d9a77a' : '#f6d2b0');
+    if (desert) {
+      c.beginPath();
+      c.arc(256, 196, 108, Math.PI * 1.02, Math.PI * 1.98);
+      c.fillStyle = '#2b1b14';
+      c.fill();
+      c.stroke();
+      c.beginPath();
+      c.ellipse(256, 120, 86, 40, 0, Math.PI, 0);
+      c.fillStyle = '#2f6fa8';
+      c.fill();
+      c.stroke();
+      c.fillStyle = '#f2b230';
+      for (let i = 0; i < 5; i++) { c.beginPath(); c.arc(196 + i * 30, 108, 6, 0, Math.PI * 2); c.fill(); }
+    }
     ell(c, 200, 252, 20, 12, '#ff8f8f', false);
     ell(c, 312, 252, 20, 12, '#ff8f8f', false);
     // eyes
@@ -287,3 +305,63 @@ export const Billboard: React.FC<{p: V3; h: number; aspect: number; tex: THREE.T
     </group>
   );
 };
+
+/** Small ingredient / prop icons for 2D pop-ups. */
+export type Icon = 'sand' | 'clay' | 'lime' | 'ash' | 'goat' | 'egg' | 'bowl' | 'sun' | 'bowlmix';
+export const iconTex = (k: Icon) =>
+  cv(`icon-${k}`, 256, 256, (c) => {
+    outline(c, 8);
+    const pile = (col: string) => {
+      c.beginPath();
+      c.moveTo(40, 200);
+      c.quadraticCurveTo(128, 40, 216, 200);
+      c.closePath();
+      c.fillStyle = col;
+      c.fill();
+      c.stroke();
+    };
+    if (k === 'sand') pile('#e7c48f');
+    if (k === 'clay') pile('#b5654a');
+    if (k === 'lime') pile('#f4f1ea');
+    if (k === 'ash') pile('#8f8f99');
+    if (k === 'egg') {
+      ell(c, 100, 140, 50, 64, '#fffaf0');
+      ell(c, 170, 150, 46, 58, '#fffaf0');
+    }
+    if (k === 'goat') {
+      c.lineWidth = 16;
+      c.beginPath();
+      c.moveTo(80, 170); c.lineTo(76, 236); c.moveTo(120, 176); c.lineTo(118, 238); c.moveTo(160, 176); c.lineTo(162, 238); c.moveTo(192, 168); c.lineTo(196, 234);
+      c.stroke();
+      outline(c, 8);
+      ell(c, 136, 150, 92, 52, '#f4f1ea');
+      ell(c, 210, 104, 40, 34, '#f4f1ea');
+      c.beginPath();
+      c.moveTo(196, 76); c.quadraticCurveTo(170, 40, 186, 22); c.moveTo(222, 76); c.quadraticCurveTo(230, 40, 250, 30);
+      c.lineWidth = 12; c.stroke();
+      outline(c, 8);
+      c.beginPath(); c.moveTo(226, 132); c.lineTo(220, 168); c.lineTo(236, 136); c.fillStyle = '#d9d2c4'; c.fill(); c.stroke();
+      ell(c, 216, 100, 7, 7, INK, false);
+      ell(c, 176, 98, 18, 10, '#f4f1ea', true, -0.4);
+    }
+    if (k === 'sun') {
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2;
+        c.beginPath(); c.moveTo(128 + Math.cos(a) * 70, 128 + Math.sin(a) * 70); c.lineTo(128 + Math.cos(a) * 110, 128 + Math.sin(a) * 110);
+        c.strokeStyle = '#f5a623'; c.lineWidth = 12; c.stroke();
+      }
+      outline(c, 8);
+      ell(c, 128, 128, 62, 62, '#ffd34d');
+    }
+    if (k === 'bowl' || k === 'bowlmix') {
+      c.beginPath();
+      c.moveTo(36, 120); c.quadraticCurveTo(128, 260, 220, 120); c.closePath();
+      c.fillStyle = '#2f6fa8'; c.fill(); c.stroke();
+      if (k === 'bowl') {
+        for (let i = 0; i < 9; i++) { c.beginPath(); c.moveTo(60 + i * 16, 122); c.quadraticCurveTo(70 + i * 16, 70, 90 + i * 14, 110); c.strokeStyle = '#fffaf0'; c.lineWidth = 7; c.stroke(); }
+        ell(c, 150, 100, 18, 12, '#e2445c', false);
+      } else {
+        ell(c, 128, 122, 92, 18, '#c99a66');
+      }
+    }
+  });

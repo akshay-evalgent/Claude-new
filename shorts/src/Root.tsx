@@ -9,6 +9,7 @@ import {Ep02_3D, EP02_DURATION} from './episodes/Ep02_3D';
 import {Ep03_3D, EP03_DURATION} from './episodes/Ep03_3D';
 import {Ep04Neon, EP04_DURATION} from './episodes/Ep04Neon';
 import {IglooBuild, IGLOO_DURATION} from './build/Igloo';
+import {YakhchalBuild, YAKH_DURATION} from './build/Yakhchal';
 import {Ep01Drawing, EP01_DURATION} from './episodes/Ep01Drawing';
 import {FPS, W, H} from './lib/theme';
 
@@ -32,6 +33,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Ep04-Neon-Preview" component={Ep04Neon} durationInFrames={Math.round(EP04_DURATION * 6)} fps={6} width={W} height={H} defaultProps={{withAudio: false}} />
     <Composition id="Build01-Igloo" component={IglooBuild} durationInFrames={Math.round(IGLOO_DURATION * 30)} fps={30} width={1080} height={1920} defaultProps={{music: true}} />
     <Composition id="Build01-Igloo-Preview" component={IglooBuild} durationInFrames={Math.round(IGLOO_DURATION * 3)} fps={3} width={1080} height={1920} defaultProps={{music: false}} />
+    <Composition id="Build02-Yakhchal" component={YakhchalBuild} durationInFrames={Math.round(YAKH_DURATION * 30)} fps={30} width={1080} height={1920} defaultProps={{music: true}} />
+    <Composition id="Build02-Yakhchal-Preview" component={YakhchalBuild} durationInFrames={Math.round(YAKH_DURATION * 3)} fps={3} width={1080} height={1920} defaultProps={{music: false}} />
     <Composition id="TestPark" component={TestPark} durationInFrames={30} fps={30} width={1080} height={1920} />
     <Composition id="Test3D" component={Test3D} durationInFrames={30} fps={30} width={1080} height={1920} />
     <Composition id="GlTest" component={GlTest} durationInFrames={24} fps={30} width={1080} height={1920} />

@@ -1,0 +1,1467 @@
+{
+ "duration": 63.6858125,
+ "lines": [
+  "If you live in the Persian desert and you want ice in July, you're out of luck. Unless you make it in January.",
+  "So on a clear winter night, you pour water into a shallow pool. The water loses its heat to the open sky, and it freezes, even when the air is above freezing.",
+  "But the morning sun melts it. So you build a tall wall on the south side of the pool. Now it stays in the shade all day.",
+  "But by spring, your ice is gone. So you cut it into blocks and drag them down into a deep pit.",
+  "But the desert sun still cooks the pit. So you build a giant dome over it, as tall as a five-story building. Hot air rises out the top, and the cold air stays down with the ice.",
+  "But normal mud cracks in the heat. So you mix sand, clay, lime, ash, goat hair, and egg whites. This is sarooj. It's two meters thick at the bottom, and water can't get through it.",
+  "But where do you even get water in a desert? From a tunnel that carries snowmelt from the mountains, underground, for miles. This is a qanat.",
+  "And that ditch around the ice is not a mistake. Melted ice runs into it, and the cold night freezes it again.",
+  "Pack straw between the blocks, make frozen noodles in July, and congratulations! You have built a yakhchal."
+ ],
+ "lineStarts": [
+  0.0,
+  5.34,
+  13.6,
+  19.76,
+  24.7,
+  36.13,
+  45.22,
+  52.32,
+  57.7
+ ],
+ "words": [
+  {
+   "w": "If",
+   "line": 0,
+   "start": 0.0,
+   "end": 0.1
+  },
+  {
+   "w": "you",
+   "line": 0,
+   "start": 0.1,
+   "end": 0.18
+  },
+  {
+   "w": "live",
+   "line": 0,
+   "start": 0.18,
+   "end": 0.34
+  },
+  {
+   "w": "in",
+   "line": 0,
+   "start": 0.34,
+   "end": 0.48
+  },
+  {
+   "w": "the",
+   "line": 0,
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "w": "Persian",
+   "line": 0,
+   "start": 0.56,
+   "end": 0.78
+  },
+  {
+   "w": "desert",
+   "line": 0,
+   "start": 0.78,
+   "end": 1.14
+  },
+  {
+   "w": "and",
+   "line": 0,
+   "start": 1.14,
+   "end": 1.44
+  },
+  {
+   "w": "you",
+   "line": 0,
+   "start": 1.44,
+   "end": 1.54
+  },
+  {
+   "w": "want",
+   "line": 0,
+   "start": 1.54,
+   "end": 1.7
+  },
+  {
+   "w": "ice",
+   "line": 0,
+   "start": 1.7,
+   "end": 1.96
+  },
+  {
+   "w": "in",
+   "line": 0,
+   "start": 1.96,
+   "end": 2.2
+  },
+  {
+   "w": "July,",
+   "line": 0,
+   "start": 2.2,
+   "end": 2.34
+  },
+  {
+   "w": "you're",
+   "line": 0,
+   "start": 2.82,
+   "end": 2.94
+  },
+  {
+   "w": "out",
+   "line": 0,
+   "start": 2.94,
+   "end": 3.06
+  },
+  {
+   "w": "of",
+   "line": 0,
+   "start": 3.06,
+   "end": 3.14
+  },
+  {
+   "w": "luck.",
+   "line": 0,
+   "start": 3.14,
+   "end": 3.32
+  },
+  {
+   "w": "Unless",
+   "line": 0,
+   "start": 3.76,
+   "end": 3.92
+  },
+  {
+   "w": "you",
+   "line": 0,
+   "start": 3.92,
+   "end": 4.16
+  },
+  {
+   "w": "make",
+   "line": 0,
+   "start": 4.16,
+   "end": 4.32
+  },
+  {
+   "w": "it",
+   "line": 0,
+   "start": 4.32,
+   "end": 4.48
+  },
+  {
+   "w": "in",
+   "line": 0,
+   "start": 4.48,
+   "end": 4.58
+  },
+  {
+   "w": "January.",
+   "line": 0,
+   "start": 4.58,
+   "end": 4.88
+  },
+  {
+   "w": "So",
+   "line": 1,
+   "start": 5.34,
+   "end": 5.42
+  },
+  {
+   "w": "on",
+   "line": 1,
+   "start": 5.42,
+   "end": 5.58
+  },
+  {
+   "w": "a",
+   "line": 1,
+   "start": 5.58,
+   "end": 5.66
+  },
+  {
+   "w": "clear",
+   "line": 1,
+   "start": 5.66,
+   "end": 5.9
+  },
+  {
+   "w": "winter",
+   "line": 1,
+   "start": 5.9,
+   "end": 6.08
+  },
+  {
+   "w": "night,",
+   "line": 1,
+   "start": 6.08,
+   "end": 6.42
+  },
+  {
+   "w": "you",
+   "line": 1,
+   "start": 6.8,
+   "end": 6.88
+  },
+  {
+   "w": "pour",
+   "line": 1,
+   "start": 6.88,
+   "end": 7.12
+  },
+  {
+   "w": "water",
+   "line": 1,
+   "start": 7.12,
+   "end": 7.42
+  },
+  {
+   "w": "into",
+   "line": 1,
+   "start": 7.42,
+   "end": 7.8
+  },
+  {
+   "w": "a",
+   "line": 1,
+   "start": 7.8,
+   "end": 7.96
+  },
+  {
+   "w": "shallow",
+   "line": 1,
+   "start": 7.96,
+   "end": 8.16
+  },
+  {
+   "w": "pool.",
+   "line": 1,
+   "start": 8.16,
+   "end": 8.54
+  },
+  {
+   "w": "The",
+   "line": 1,
+   "start": 8.94,
+   "end": 9.02
+  },
+  {
+   "w": "water",
+   "line": 1,
+   "start": 9.02,
+   "end": 9.26
+  },
+  {
+   "w": "loses",
+   "line": 1,
+   "start": 9.26,
+   "end": 9.66
+  },
+  {
+   "w": "its",
+   "line": 1,
+   "start": 9.66,
+   "end": 9.84
+  },
+  {
+   "w": "heat",
+   "line": 1,
+   "start": 9.84,
+   "end": 10.08
+  },
+  {
+   "w": "to",
+   "line": 1,
+   "start": 10.08,
+   "end": 10.24
+  },
+  {
+   "w": "the",
+   "line": 1,
+   "start": 10.24,
+   "end": 10.36
+  },
+  {
+   "w": "open",
+   "line": 1,
+   "start": 10.36,
+   "end": 10.58
+  },
+  {
+   "w": "sky,",
+   "line": 1,
+   "start": 10.58,
+   "end": 10.9
+  },
+  {
+   "w": "and",
+   "line": 1,
+   "start": 11.28,
+   "end": 11.38
+  },
+  {
+   "w": "it",
+   "line": 1,
+   "start": 11.38,
+   "end": 11.46
+  },
+  {
+   "w": "freezes,",
+   "line": 1,
+   "start": 11.46,
+   "end": 11.66
+  },
+  {
+   "w": "even",
+   "line": 1,
+   "start": 11.66,
+   "end": 12.16
+  },
+  {
+   "w": "when",
+   "line": 1,
+   "start": 12.16,
+   "end": 12.34
+  },
+  {
+   "w": "the",
+   "line": 1,
+   "start": 12.34,
+   "end": 12.48
+  },
+  {
+   "w": "air",
+   "line": 1,
+   "start": 12.48,
+   "end": 12.64
+  },
+  {
+   "w": "is",
+   "line": 1,
+   "start": 12.64,
+   "end": 12.78
+  },
+  {
+   "w": "above",
+   "line": 1,
+   "start": 12.78,
+   "end": 12.92
+  },
+  {
+   "w": "freezing.",
+   "line": 1,
+   "start": 12.92,
+   "end": 13.24
+  },
+  {
+   "w": "But",
+   "line": 2,
+   "start": 13.6,
+   "end": 13.62
+  },
+  {
+   "w": "the",
+   "line": 2,
+   "start": 13.62,
+   "end": 13.74
+  },
+  {
+   "w": "morning",
+   "line": 2,
+   "start": 13.74,
+   "end": 13.92
+  },
+  {
+   "w": "sun",
+   "line": 2,
+   "start": 13.92,
+   "end": 14.26
+  },
+  {
+   "w": "melts",
+   "line": 2,
+   "start": 14.26,
+   "end": 14.54
+  },
+  {
+   "w": "it.",
+   "line": 2,
+   "start": 14.54,
+   "end": 14.78
+  },
+  {
+   "w": "So",
+   "line": 2,
+   "start": 15.14,
+   "end": 15.24
+  },
+  {
+   "w": "you",
+   "line": 2,
+   "start": 15.24,
+   "end": 15.4
+  },
+  {
+   "w": "build",
+   "line": 2,
+   "start": 15.4,
+   "end": 15.58
+  },
+  {
+   "w": "a",
+   "line": 2,
+   "start": 15.58,
+   "end": 15.72
+  },
+  {
+   "w": "tall",
+   "line": 2,
+   "start": 15.72,
+   "end": 15.94
+  },
+  {
+   "w": "wall",
+   "line": 2,
+   "start": 15.94,
+   "end": 16.26
+  },
+  {
+   "w": "on",
+   "line": 2,
+   "start": 16.26,
+   "end": 16.54
+  },
+  {
+   "w": "the",
+   "line": 2,
+   "start": 16.54,
+   "end": 16.62
+  },
+  {
+   "w": "south",
+   "line": 2,
+   "start": 16.62,
+   "end": 16.84
+  },
+  {
+   "w": "side",
+   "line": 2,
+   "start": 16.84,
+   "end": 17.18
+  },
+  {
+   "w": "of",
+   "line": 2,
+   "start": 17.18,
+   "end": 17.28
+  },
+  {
+   "w": "the",
+   "line": 2,
+   "start": 17.28,
+   "end": 17.36
+  },
+  {
+   "w": "pool.",
+   "line": 2,
+   "start": 17.36,
+   "end": 17.54
+  },
+  {
+   "w": "Now",
+   "line": 2,
+   "start": 18.02,
+   "end": 18.1
+  },
+  {
+   "w": "it",
+   "line": 2,
+   "start": 18.1,
+   "end": 18.28
+  },
+  {
+   "w": "stays",
+   "line": 2,
+   "start": 18.28,
+   "end": 18.46
+  },
+  {
+   "w": "in",
+   "line": 2,
+   "start": 18.46,
+   "end": 18.78
+  },
+  {
+   "w": "the",
+   "line": 2,
+   "start": 18.78,
+   "end": 18.88
+  },
+  {
+   "w": "shade",
+   "line": 2,
+   "start": 18.88,
+   "end": 19.06
+  },
+  {
+   "w": "all",
+   "line": 2,
+   "start": 19.06,
+   "end": 19.32
+  },
+  {
+   "w": "day.",
+   "line": 2,
+   "start": 19.32,
+   "end": 19.56
+  },
+  {
+   "w": "But",
+   "line": 3,
+   "start": 19.76,
+   "end": 19.78
+  },
+  {
+   "w": "by",
+   "line": 3,
+   "start": 19.78,
+   "end": 19.98
+  },
+  {
+   "w": "spring,",
+   "line": 3,
+   "start": 19.98,
+   "end": 20.2
+  },
+  {
+   "w": "your",
+   "line": 3,
+   "start": 20.5,
+   "end": 20.6
+  },
+  {
+   "w": "ice",
+   "line": 3,
+   "start": 20.6,
+   "end": 20.84
+  },
+  {
+   "w": "is",
+   "line": 3,
+   "start": 20.84,
+   "end": 21.0
+  },
+  {
+   "w": "gone.",
+   "line": 3,
+   "start": 21.0,
+   "end": 21.22
+  },
+  {
+   "w": "So",
+   "line": 3,
+   "start": 21.72,
+   "end": 21.8
+  },
+  {
+   "w": "you",
+   "line": 3,
+   "start": 21.8,
+   "end": 21.94
+  },
+  {
+   "w": "cut",
+   "line": 3,
+   "start": 21.94,
+   "end": 22.14
+  },
+  {
+   "w": "it",
+   "line": 3,
+   "start": 22.14,
+   "end": 22.26
+  },
+  {
+   "w": "into",
+   "line": 3,
+   "start": 22.26,
+   "end": 22.42
+  },
+  {
+   "w": "blocks",
+   "line": 3,
+   "start": 22.42,
+   "end": 22.68
+  },
+  {
+   "w": "and",
+   "line": 3,
+   "start": 22.68,
+   "end": 22.96
+  },
+  {
+   "w": "drag",
+   "line": 3,
+   "start": 22.96,
+   "end": 23.18
+  },
+  {
+   "w": "them",
+   "line": 3,
+   "start": 23.18,
+   "end": 23.5
+  },
+  {
+   "w": "down",
+   "line": 3,
+   "start": 23.5,
+   "end": 23.72
+  },
+  {
+   "w": "into",
+   "line": 3,
+   "start": 23.72,
+   "end": 23.96
+  },
+  {
+   "w": "a",
+   "line": 3,
+   "start": 23.96,
+   "end": 24.12
+  },
+  {
+   "w": "deep",
+   "line": 3,
+   "start": 24.12,
+   "end": 24.24
+  },
+  {
+   "w": "pit.",
+   "line": 3,
+   "start": 24.24,
+   "end": 24.52
+  },
+  {
+   "w": "But",
+   "line": 4,
+   "start": 24.7,
+   "end": 24.74
+  },
+  {
+   "w": "the",
+   "line": 4,
+   "start": 24.74,
+   "end": 24.88
+  },
+  {
+   "w": "desert",
+   "line": 4,
+   "start": 24.88,
+   "end": 25.12
+  },
+  {
+   "w": "sun",
+   "line": 4,
+   "start": 25.12,
+   "end": 25.4
+  },
+  {
+   "w": "still",
+   "line": 4,
+   "start": 25.4,
+   "end": 25.72
+  },
+  {
+   "w": "cooks",
+   "line": 4,
+   "start": 25.72,
+   "end": 25.98
+  },
+  {
+   "w": "the",
+   "line": 4,
+   "start": 25.98,
+   "end": 26.2
+  },
+  {
+   "w": "pit.",
+   "line": 4,
+   "start": 26.2,
+   "end": 26.38
+  },
+  {
+   "w": "So",
+   "line": 4,
+   "start": 26.76,
+   "end": 27.02
+  },
+  {
+   "w": "you",
+   "line": 4,
+   "start": 27.02,
+   "end": 27.18
+  },
+  {
+   "w": "build",
+   "line": 4,
+   "start": 27.18,
+   "end": 27.4
+  },
+  {
+   "w": "a",
+   "line": 4,
+   "start": 27.4,
+   "end": 27.52
+  },
+  {
+   "w": "giant",
+   "line": 4,
+   "start": 27.52,
+   "end": 27.84
+  },
+  {
+   "w": "dome",
+   "line": 4,
+   "start": 27.84,
+   "end": 28.14
+  },
+  {
+   "w": "over",
+   "line": 4,
+   "start": 28.14,
+   "end": 28.54
+  },
+  {
+   "w": "it,",
+   "line": 4,
+   "start": 28.54,
+   "end": 28.7
+  },
+  {
+   "w": "as",
+   "line": 4,
+   "start": 28.88,
+   "end": 29.04
+  },
+  {
+   "w": "tall",
+   "line": 4,
+   "start": 29.04,
+   "end": 29.2
+  },
+  {
+   "w": "as",
+   "line": 4,
+   "start": 29.2,
+   "end": 29.48
+  },
+  {
+   "w": "a",
+   "line": 4,
+   "start": 29.48,
+   "end": 29.58
+  },
+  {
+   "w": "five-story",
+   "line": 4,
+   "start": 29.58,
+   "end": 29.82
+  },
+  {
+   "w": "building.",
+   "line": 4,
+   "start": 29.82,
+   "end": 35.38
+  },
+  {
+   "w": "Hot",
+   "line": 4,
+   "start": 35.38,
+   "end": 35.43
+  },
+  {
+   "w": "air",
+   "line": 4,
+   "start": 35.43,
+   "end": 35.48
+  },
+  {
+   "w": "rises",
+   "line": 4,
+   "start": 35.48,
+   "end": 35.53
+  },
+  {
+   "w": "out",
+   "line": 4,
+   "start": 35.53,
+   "end": 35.58
+  },
+  {
+   "w": "the",
+   "line": 4,
+   "start": 35.58,
+   "end": 35.63
+  },
+  {
+   "w": "top,",
+   "line": 4,
+   "start": 35.63,
+   "end": 35.68
+  },
+  {
+   "w": "and",
+   "line": 4,
+   "start": 35.68,
+   "end": 35.73
+  },
+  {
+   "w": "the",
+   "line": 4,
+   "start": 35.73,
+   "end": 35.78
+  },
+  {
+   "w": "cold",
+   "line": 4,
+   "start": 35.78,
+   "end": 35.83
+  },
+  {
+   "w": "air",
+   "line": 4,
+   "start": 35.83,
+   "end": 35.88
+  },
+  {
+   "w": "stays",
+   "line": 4,
+   "start": 35.88,
+   "end": 35.93
+  },
+  {
+   "w": "down",
+   "line": 4,
+   "start": 35.93,
+   "end": 35.98
+  },
+  {
+   "w": "with",
+   "line": 4,
+   "start": 35.98,
+   "end": 36.03
+  },
+  {
+   "w": "the",
+   "line": 4,
+   "start": 36.03,
+   "end": 36.08
+  },
+  {
+   "w": "ice.",
+   "line": 4,
+   "start": 36.08,
+   "end": 36.13
+  },
+  {
+   "w": "But",
+   "line": 5,
+   "start": 36.13,
+   "end": 36.18
+  },
+  {
+   "w": "normal",
+   "line": 5,
+   "start": 36.18,
+   "end": 36.23
+  },
+  {
+   "w": "mud",
+   "line": 5,
+   "start": 36.23,
+   "end": 36.28
+  },
+  {
+   "w": "cracks",
+   "line": 5,
+   "start": 36.28,
+   "end": 36.33
+  },
+  {
+   "w": "in",
+   "line": 5,
+   "start": 36.33,
+   "end": 36.38
+  },
+  {
+   "w": "the",
+   "line": 5,
+   "start": 36.38,
+   "end": 36.43
+  },
+  {
+   "w": "heat.",
+   "line": 5,
+   "start": 36.43,
+   "end": 36.48
+  },
+  {
+   "w": "So",
+   "line": 5,
+   "start": 35.38,
+   "end": 35.78
+  },
+  {
+   "w": "you",
+   "line": 5,
+   "start": 35.78,
+   "end": 35.82
+  },
+  {
+   "w": "mix",
+   "line": 5,
+   "start": 35.82,
+   "end": 36.88
+  },
+  {
+   "w": "sand,",
+   "line": 5,
+   "start": 36.88,
+   "end": 37.3
+  },
+  {
+   "w": "clay,",
+   "line": 5,
+   "start": 37.64,
+   "end": 37.8
+  },
+  {
+   "w": "lime,",
+   "line": 5,
+   "start": 38.14,
+   "end": 38.3
+  },
+  {
+   "w": "ash,",
+   "line": 5,
+   "start": 38.72,
+   "end": 38.84
+  },
+  {
+   "w": "goat",
+   "line": 5,
+   "start": 38.84,
+   "end": 39.3
+  },
+  {
+   "w": "hair,",
+   "line": 5,
+   "start": 39.3,
+   "end": 39.52
+  },
+  {
+   "w": "and",
+   "line": 5,
+   "start": 40.02,
+   "end": 40.04
+  },
+  {
+   "w": "egg",
+   "line": 5,
+   "start": 40.04,
+   "end": 40.24
+  },
+  {
+   "w": "whites.",
+   "line": 5,
+   "start": 40.24,
+   "end": 40.56
+  },
+  {
+   "w": "This",
+   "line": 5,
+   "start": 41.12,
+   "end": 41.26
+  },
+  {
+   "w": "is",
+   "line": 5,
+   "start": 41.26,
+   "end": 41.42
+  },
+  {
+   "w": "sarooj.",
+   "line": 5,
+   "start": 41.42,
+   "end": 42.24
+  },
+  {
+   "w": "It's",
+   "line": 5,
+   "start": 42.24,
+   "end": 42.42
+  },
+  {
+   "w": "two",
+   "line": 5,
+   "start": 42.42,
+   "end": 42.56
+  },
+  {
+   "w": "meters",
+   "line": 5,
+   "start": 42.56,
+   "end": 42.82
+  },
+  {
+   "w": "thick",
+   "line": 5,
+   "start": 42.82,
+   "end": 43.08
+  },
+  {
+   "w": "at",
+   "line": 5,
+   "start": 43.08,
+   "end": 43.22
+  },
+  {
+   "w": "the",
+   "line": 5,
+   "start": 43.22,
+   "end": 43.3
+  },
+  {
+   "w": "bottom,",
+   "line": 5,
+   "start": 43.3,
+   "end": 43.56
+  },
+  {
+   "w": "and",
+   "line": 5,
+   "start": 43.82,
+   "end": 43.9
+  },
+  {
+   "w": "water",
+   "line": 5,
+   "start": 43.9,
+   "end": 44.08
+  },
+  {
+   "w": "can't",
+   "line": 5,
+   "start": 44.08,
+   "end": 44.5
+  },
+  {
+   "w": "get",
+   "line": 5,
+   "start": 44.5,
+   "end": 44.64
+  },
+  {
+   "w": "through",
+   "line": 5,
+   "start": 44.64,
+   "end": 44.88
+  },
+  {
+   "w": "it.",
+   "line": 5,
+   "start": 44.88,
+   "end": 45.08
+  },
+  {
+   "w": "But",
+   "line": 6,
+   "start": 45.22,
+   "end": 45.22
+  },
+  {
+   "w": "where",
+   "line": 6,
+   "start": 45.22,
+   "end": 45.36
+  },
+  {
+   "w": "do",
+   "line": 6,
+   "start": 45.36,
+   "end": 45.48
+  },
+  {
+   "w": "you",
+   "line": 6,
+   "start": 45.48,
+   "end": 45.58
+  },
+  {
+   "w": "even",
+   "line": 6,
+   "start": 45.58,
+   "end": 45.78
+  },
+  {
+   "w": "get",
+   "line": 6,
+   "start": 45.78,
+   "end": 46.04
+  },
+  {
+   "w": "water",
+   "line": 6,
+   "start": 46.04,
+   "end": 46.24
+  },
+  {
+   "w": "in",
+   "line": 6,
+   "start": 46.24,
+   "end": 46.54
+  },
+  {
+   "w": "a",
+   "line": 6,
+   "start": 46.54,
+   "end": 46.62
+  },
+  {
+   "w": "desert?",
+   "line": 6,
+   "start": 46.62,
+   "end": 46.9
+  },
+  {
+   "w": "From",
+   "line": 6,
+   "start": 47.36,
+   "end": 47.46
+  },
+  {
+   "w": "a",
+   "line": 6,
+   "start": 47.46,
+   "end": 47.62
+  },
+  {
+   "w": "tunnel",
+   "line": 6,
+   "start": 47.62,
+   "end": 47.78
+  },
+  {
+   "w": "that",
+   "line": 6,
+   "start": 47.78,
+   "end": 48.0
+  },
+  {
+   "w": "carries",
+   "line": 6,
+   "start": 48.0,
+   "end": 48.28
+  },
+  {
+   "w": "snowmelt",
+   "line": 6,
+   "start": 48.28,
+   "end": 48.86
+  },
+  {
+   "w": "from",
+   "line": 6,
+   "start": 48.86,
+   "end": 49.04
+  },
+  {
+   "w": "the",
+   "line": 6,
+   "start": 49.04,
+   "end": 49.14
+  },
+  {
+   "w": "mountains,",
+   "line": 6,
+   "start": 49.14,
+   "end": 49.46
+  },
+  {
+   "w": "underground,",
+   "line": 6,
+   "start": 49.76,
+   "end": 49.96
+  },
+  {
+   "w": "for",
+   "line": 6,
+   "start": 50.56,
+   "end": 50.68
+  },
+  {
+   "w": "miles.",
+   "line": 6,
+   "start": 50.68,
+   "end": 50.84
+  },
+  {
+   "w": "This",
+   "line": 6,
+   "start": 51.34,
+   "end": 51.52
+  },
+  {
+   "w": "is",
+   "line": 6,
+   "start": 51.52,
+   "end": 51.66
+  },
+  {
+   "w": "a",
+   "line": 6,
+   "start": 51.66,
+   "end": 51.78
+  },
+  {
+   "w": "qanat.",
+   "line": 6,
+   "start": 51.78,
+   "end": 52.14
+  },
+  {
+   "w": "And",
+   "line": 7,
+   "start": 52.32,
+   "end": 52.38
+  },
+  {
+   "w": "that",
+   "line": 7,
+   "start": 52.38,
+   "end": 52.52
+  },
+  {
+   "w": "ditch",
+   "line": 7,
+   "start": 52.52,
+   "end": 52.72
+  },
+  {
+   "w": "around",
+   "line": 7,
+   "start": 52.72,
+   "end": 52.94
+  },
+  {
+   "w": "the",
+   "line": 7,
+   "start": 52.94,
+   "end": 53.12
+  },
+  {
+   "w": "ice",
+   "line": 7,
+   "start": 53.12,
+   "end": 53.28
+  },
+  {
+   "w": "is",
+   "line": 7,
+   "start": 53.28,
+   "end": 53.5
+  },
+  {
+   "w": "not",
+   "line": 7,
+   "start": 53.5,
+   "end": 53.68
+  },
+  {
+   "w": "a",
+   "line": 7,
+   "start": 53.68,
+   "end": 53.82
+  },
+  {
+   "w": "mistake.",
+   "line": 7,
+   "start": 53.82,
+   "end": 54.02
+  },
+  {
+   "w": "Melted",
+   "line": 7,
+   "start": 54.54,
+   "end": 54.84
+  },
+  {
+   "w": "ice",
+   "line": 7,
+   "start": 54.84,
+   "end": 55.02
+  },
+  {
+   "w": "runs",
+   "line": 7,
+   "start": 55.02,
+   "end": 55.3
+  },
+  {
+   "w": "into",
+   "line": 7,
+   "start": 55.3,
+   "end": 55.74
+  },
+  {
+   "w": "it,",
+   "line": 7,
+   "start": 55.74,
+   "end": 55.92
+  },
+  {
+   "w": "and",
+   "line": 7,
+   "start": 55.92,
+   "end": 56.12
+  },
+  {
+   "w": "the",
+   "line": 7,
+   "start": 56.12,
+   "end": 56.24
+  },
+  {
+   "w": "cold",
+   "line": 7,
+   "start": 56.24,
+   "end": 56.44
+  },
+  {
+   "w": "night",
+   "line": 7,
+   "start": 56.44,
+   "end": 56.68
+  },
+  {
+   "w": "freezes",
+   "line": 7,
+   "start": 56.68,
+   "end": 56.94
+  },
+  {
+   "w": "it",
+   "line": 7,
+   "start": 56.94,
+   "end": 57.28
+  },
+  {
+   "w": "again.",
+   "line": 7,
+   "start": 57.28,
+   "end": 57.48
+  },
+  {
+   "w": "Pack",
+   "line": 8,
+   "start": 57.7,
+   "end": 57.84
+  },
+  {
+   "w": "straw",
+   "line": 8,
+   "start": 57.84,
+   "end": 58.16
+  },
+  {
+   "w": "between",
+   "line": 8,
+   "start": 58.16,
+   "end": 58.48
+  },
+  {
+   "w": "the",
+   "line": 8,
+   "start": 58.48,
+   "end": 58.74
+  },
+  {
+   "w": "blocks,",
+   "line": 8,
+   "start": 58.74,
+   "end": 58.94
+  },
+  {
+   "w": "make",
+   "line": 8,
+   "start": 59.38,
+   "end": 59.52
+  },
+  {
+   "w": "frozen",
+   "line": 8,
+   "start": 59.52,
+   "end": 59.86
+  },
+  {
+   "w": "noodles",
+   "line": 8,
+   "start": 59.86,
+   "end": 59.86
+  },
+  {
+   "w": "in",
+   "line": 8,
+   "start": 59.86,
+   "end": 59.96
+  },
+  {
+   "w": "July,",
+   "line": 8,
+   "start": 59.96,
+   "end": 60.01
+  },
+  {
+   "w": "and",
+   "line": 8,
+   "start": 59.96,
+   "end": 59.96
+  },
+  {
+   "w": "congratulations!",
+   "line": 8,
+   "start": 59.96,
+   "end": 60.01
+  },
+  {
+   "w": "You",
+   "line": 8,
+   "start": 60.01,
+   "end": 60.06
+  },
+  {
+   "w": "have",
+   "line": 8,
+   "start": 60.06,
+   "end": 60.11
+  },
+  {
+   "w": "built",
+   "line": 8,
+   "start": 60.11,
+   "end": 60.16
+  },
+  {
+   "w": "a",
+   "line": 8,
+   "start": 59.96,
+   "end": 59.96
+  },
+  {
+   "w": "yakhchal.",
+   "line": 8,
+   "start": 59.96,
+   "end": 60.26
+  }
+ ]
+}
