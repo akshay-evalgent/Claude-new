@@ -24,9 +24,10 @@ BENCH_H = 0.45
 
 
 # ----------------------------------------------------------------------------- materials
-def snow_material(name, tex="snow_02", size=1.6, tint=(1.0, 1.0, 1.0), sss=0.25, bump=0.35):
+def snow_material(name, tex="snow_02", size=1.6, tint=(1.0, 1.0, 1.0), sss=0.0, bump=0.35):
     """Clean, bright packed snow: procedural (the Poly Haven snow scans read grey and dirty here), with a
-    fine noise bump, sparkle-free roughness and blue-tinted subsurface."""
+    fine noise bump and sparkle-free roughness. Subsurface is off by default: at this size it changed
+    nothing visible and cost 2.4x the render time in the cave shots."""
     m, nt, b = S._new_mat(name)
     tc = nt.nodes.new("ShaderNodeTexCoord")
     n1 = S._noise(nt, tc.outputs["Object"], 6.0 / size, 6.0, 0.6)
@@ -131,7 +132,7 @@ def mound():
     coll = S.collection("Mound")
     cuts = S.collection("Cutters")
     snow = snow_material("SnowMound", "snow_02", 1.2)
-    inner = snow_material("SnowInside", "snow_04", 0.7, tint=(0.95, 0.97, 1.0), sss=0.35)
+    inner = snow_material("SnowInside", "snow_04", 0.7, tint=(0.95, 0.97, 1.0))
     R = {"coll": coll}
     mo = dome("Mound", RX, RY, RZ, M, snow, coll)
     mo.data.materials.append(inner)          # index 1: what the cutters reveal

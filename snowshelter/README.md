@@ -73,8 +73,9 @@ python3 -I scene.py render 1080 1920 32 --from-blend
 python3 -I ../quicksand/assemble.py snowshelter_captions.mp4 --captions --words 1 --cap-y 0.62 --cap-size 0.085
 ```
 
-The delivered cut was rendered at 432x768 with 12 samples on 4 CPU cores (no GPU here) and assembled
-with `--upscale 1080 1920`.
+The delivered cut was rendered at 432x768 with 12 samples on 4 CPU cores (no GPU here, about 3 hours)
+and assembled with `--upscale 1080 1920`. Subsurface scattering on the snow is off: at this size it was
+invisible and made the cave shots 2.4x slower.
 
 ## Licences
 
