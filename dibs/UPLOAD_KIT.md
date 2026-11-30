@@ -38,9 +38,10 @@ Backup: `The Parking Chair War`
 parking spot, dibs, parking chair, snow, blizzard, winter, snow fort, ice fortress, fire hydrant, parking ticket, funny, how it's built, 3d animation
 ```
 
-**Thumbnail:** `thumbnail.jpg` (1080x1920): THUMBNAIL_LINE
+**Thumbnail:** `thumbnail.jpg` (1080x1920): you in the lawn chair on top of the ice watchtower, against a blue
+winter sky, with "fortress" on screen.
 - Custom upload (YouTube Partner Program and verified channels; YouTube Studio on a computer).
-- Without custom upload: pick the same moment in the frame picker: THUMBNAIL_TIME.
+- Without custom upload: pick the same moment in the frame picker: 0:20.
 
 **Pinned comment**
 

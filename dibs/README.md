@@ -45,8 +45,10 @@ curb, and you reading the ticket: PARKING VIOLATION, FIRE HYDRANT, WITHIN 15 FT,
   to blue ice as you spray them.
 - The melt: everything snowy (banks, snow cover, sills, roofs, car caps, walls, icicles) carries one
   "Melt" Geometry Nodes modifier that squashes it to its floor over the spring, unevenly (a noise decides
-  what goes first) and rounding it off as it goes; one keyed "season" value turns the road from packed
-  snow and slush to wet asphalt with puddles and wets the snow. The chunk round the hydrant melts last.
+  what goes first) and rounding it off as it goes; the snow blocks take the noise in plan only, so each
+  column of blocks sinks as one and nothing is left hanging in the air. One keyed "season" value turns
+  the road from packed snow and slush to wet asphalt with puddles and wets the snow. The chunk round the
+  hydrant melts last.
 - Light: an overcast sky after the blizzard, a night sky with street lamps and lit windows, a low
   winter sun for the fortress, a time-lapse of days and nights, a spring morning; each from a Poly Haven
   sky, mixed by keyed factors in one world.
