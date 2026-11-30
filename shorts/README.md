@@ -5,11 +5,29 @@ Each is 1080x1920, about 30 s, a new scene every ~2 s, the camera always moving,
 
 | File | Length | Title |
 |---|---|---|
-| `iceworm.mp4` | 33.9 s | The US Army Hid a Nuclear City Inside a Glacier #shorts |
-| `habakkuk.mp4` | 30.0 s | Britain Tried to Build an Aircraft Carrier Out of Ice #shorts |
+| `iceworm.mp4` | 33.9 s | The Secret Nuclear City Under Greenland's Ice #shorts |
+| `habakkuk.mp4` | 30.0 s | Britain Tried to Build a Warship Out of Ice #shorts |
 | `bomber.mp4` | 31.5 s | America Flew a Live Nuclear Reactor Over Texas #shorts |
 | `starfish.mp4` | 28.8 s | The Day America Nuked Space #shorts |
-| `peigneur.mp4` | 31.8 s | An Oil Rig Drilled One Hole and a Whole Lake Vanished #shorts |
+| `peigneur.mp4` | 31.8 s | One Drill Hole Made a Whole Lake Vanish #shorts |
+
+## Titles and thumbnails
+
+Covers are in `thumbnails/` (1080x1920 JPG). Upload them in the YouTube app: on the upload screen tap the
+pencil on the preview, choose **Thumbnail**, then **Upload from device**. If your app only offers a frame picker,
+choose a frame with a big number or stamp instead.
+
+| Short | Thumbnail | Title (use this) | Alternates |
+|---|---|---|---|
+| `iceworm.mp4` | `thumb_iceworm.jpg`: "SECRET PLAN: 600 NUKES UNDER THE ICE" | The Secret Nuclear City Under Greenland's Ice | The US Army Built a Nuclear City Inside a Glacier · America's Secret Plan to Hide 600 Nukes in the Ice |
+| `habakkuk.mp4` | `thumb_habakkuk.jpg`: "WARSHIP MADE OF ICE" | Britain Tried to Build a Warship Out of Ice | The WWII Aircraft Carrier Made of Ice · Why Britain's Ice Aircraft Carrier Never Sailed |
+| `bomber.mp4` | `thumb_bomber.jpg`: "NUCLEAR PLANE, LIVE REACTOR ON BOARD" | America Flew a Live Nuclear Reactor Over Texas | The Plane That Carried a Nuclear Reactor · The Nuclear Bomber That Never Was |
+| `starfish.mp4` | `thumb_starfish.jpg`: "THEY NUKED SPACE" | The Day America Nuked Space | A Nuke in Space Turned Off Hawaii's Lights · The Bomb That Broke Satellites |
+| `peigneur.mp4` | `thumb_peigneur.jpg`: "LAKE VANISHED" | One Drill Hole Made a Whole Lake Vanish | The Lake That Drained Into a Salt Mine · How an Oil Rig Swallowed an Entire Lake |
+
+Add `#shorts` at the end of the title or in the description. Each title says something the thumbnail
+doesn't, so together they make one hook. The thumbnail art is illustrative (the missiles in the ice, the
+ice ship, the tipping rig). Only the inset in the Starfish cover is a real photo, and it is labelled as one.
 
 Post one every 1 to 3 days. In the YouTube app, pick a cover frame with a big number or stamp.
 
@@ -17,7 +35,7 @@ Post one every 1 to 3 days. In the YouTube app, pick a cover frame with a big nu
 
 ## iceworm.mp4
 
-**Title:** The US Army Hid a Nuclear City Inside a Glacier #shorts  
+**Title:** The Secret Nuclear City Under Greenland's Ice #shorts  
 **Hashtags:** #shorts #history #coldwar
 
 **Script:**
@@ -51,7 +69,7 @@ Narration: AI voice. Music and sound effects created for this video.
 
 ## habakkuk.mp4
 
-**Title:** Britain Tried to Build an Aircraft Carrier Out of Ice #shorts  
+**Title:** Britain Tried to Build a Warship Out of Ice #shorts  
 **Hashtags:** #shorts #history #ww2
 
 **Script:**
@@ -158,7 +176,7 @@ Narration: AI voice. Music and sound effects created for this video.
 
 ## peigneur.mp4
 
-**Title:** An Oil Rig Drilled One Hole and a Whole Lake Vanished #shorts  
+**Title:** One Drill Hole Made a Whole Lake Vanish #shorts  
 **Hashtags:** #shorts #engineering #history
 
 **Script:**
