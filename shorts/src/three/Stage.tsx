@@ -9,14 +9,14 @@ export type Cam = {pos: V3; target: V3; fov: number};
 export const PANEL_W = 1080;
 export const PANEL_H3 = 630;
 
-const CamRig: React.FC<{cam: Cam}> = ({cam}) => {
+const CamRig: React.FC<{cam: Cam; aspect: number; far: number}> = ({cam, aspect, far}) => {
   const {camera, gl} = useThree();
   const c = camera as THREE.PerspectiveCamera;
   c.position.set(...cam.pos);
   c.fov = cam.fov;
-  c.aspect = PANEL_W / PANEL_H3;
+  c.aspect = aspect;
   c.near = 0.1;
-  c.far = 80;
+  c.far = far;
   c.lookAt(...cam.target);
   c.updateProjectionMatrix();
   gl.toneMapping = THREE.NeutralToneMapping;
@@ -25,21 +25,21 @@ const CamRig: React.FC<{cam: Cam}> = ({cam}) => {
 };
 
 /** Project a world point to panel pixels for the same camera. */
-export const projector = (cam: Cam) => {
-  const c = new THREE.PerspectiveCamera(cam.fov, PANEL_W / PANEL_H3, 0.1, 80);
+export const projector = (cam: Cam, w = PANEL_W, h = PANEL_H3) => {
+  const c = new THREE.PerspectiveCamera(cam.fov, w / h, 0.1, 80);
   c.position.set(...cam.pos);
   c.lookAt(...cam.target);
   c.updateMatrixWorld();
   c.updateProjectionMatrix();
   return (p: V3): [number, number] => {
     const v = new THREE.Vector3(...p).project(c);
-    return [((v.x + 1) / 2) * PANEL_W, ((1 - v.y) / 2) * PANEL_H3];
+    return [((v.x + 1) / 2) * w, ((1 - v.y) / 2) * h];
   };
 };
 
-export const Stage: React.FC<{cam: Cam; bg?: string; children: React.ReactNode}> = ({cam, bg = '#0b0a0f', children}) => (
-  <ThreeCanvas width={PANEL_W} height={PANEL_H3} shadows="soft" style={{background: bg}} gl={{antialias: true, preserveDrawingBuffer: true}} camera={{fov: cam.fov, position: cam.pos}}>
-    <CamRig cam={cam} />
+export const Stage: React.FC<{cam: Cam; bg?: string; w?: number; h?: number; far?: number; children: React.ReactNode}> = ({cam, bg = '#0b0a0f', w = PANEL_W, h = PANEL_H3, far = 80, children}) => (
+  <ThreeCanvas width={w} height={h} shadows="soft" style={{background: bg}} gl={{antialias: true, preserveDrawingBuffer: true}} camera={{fov: cam.fov, position: cam.pos}}>
+    <CamRig cam={cam} aspect={w / h} far={far} />
     {children}
   </ThreeCanvas>
 );

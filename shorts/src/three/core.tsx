@@ -40,7 +40,7 @@ export const arc = (R: number, tube: number, a: number) => {
 };
 
 // ---------- materials ----------
-type MatOpts = {rough?: number; metal?: number; emissive?: string; ei?: number; transparent?: boolean; opacity?: number; side?: THREE.Side; map?: THREE.Texture | null; vertexColors?: boolean; depthWrite?: boolean; blending?: THREE.Blending; toneMapped?: boolean};
+type MatOpts = {flat?: boolean; rough?: number; metal?: number; emissive?: string; ei?: number; transparent?: boolean; opacity?: number; side?: THREE.Side; map?: THREE.Texture | null; vertexColors?: boolean; depthWrite?: boolean; blending?: THREE.Blending; toneMapped?: boolean};
 const matCache = new Map<string, THREE.Material>();
 export const mat = (color: string, o: MatOpts = {}) => {
   const k = `${color}|${JSON.stringify({...o, map: o.map ? o.map.uuid : null})}`;
@@ -59,6 +59,7 @@ export const mat = (color: string, o: MatOpts = {}) => {
       vertexColors: o.vertexColors ?? false,
       depthWrite: o.depthWrite ?? true,
       blending: o.blending ?? THREE.NormalBlending,
+      flatShading: o.flat ?? false,
     });
     if (o.toneMapped === false) m.toneMapped = false;
     matCache.set(k, m);
