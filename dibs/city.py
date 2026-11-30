@@ -141,9 +141,6 @@ def snow_material(name="Snow", size=2.5):
     nt.links.new(S._mix(nt, wet, r, 0.12, kind="FLOAT"), b.inputs["Roughness"])
     nt.links.new(n, b.inputs["Normal"])
     b.inputs["Specular IOR Level"].default_value = 0.4
-    b.inputs["Subsurface Weight"].default_value = 0.15
-    b.inputs["Subsurface Radius"].default_value = (0.6, 0.7, 0.9)
-    b.inputs["Subsurface Scale"].default_value = 0.05
     return m
 
 

@@ -390,6 +390,12 @@ def stage(rig):
         lv.rotation_euler = (0, 0, 0); lv.keyframe_insert("rotation_euler", frame=int(m0 + (m1 - m0) * 0.4))
         lv.rotation_euler = (math.radians(-86), 0, 0); lv.keyframe_insert("rotation_euler", frame=int(m0 + (m1 - m0) * 0.62))
     pole = rig["pole"]
+    for fr, z in ((F("tower", 0.0), 0.15), (F("tower", 0.85), tt.z)):
+        pole.location = (tt.x + 0.45, tt.y + 0.35, z); pole.rotation_euler = (0, 0, 0)
+        pole.keyframe_insert("location", frame=fr); pole.keyframe_insert("rotation_euler", frame=fr)
+    for fc in fcurves(pole):
+        for k in fc.keyframe_points:
+            k.interpolation = "LINEAR"
     for fr, z, tilt in ((m0, tt.z, 0), (m0 + (m1 - m0) * 0.35, tt.z * 0.55, 10), (m0 + (m1 - m0) * 0.6, 0.5, 60), (m1, 0.2, 85)):
         pole.location = (tt.x + 0.45, tt.y + 0.35, z); pole.rotation_euler = (0, math.radians(tilt), 0)
         pole.keyframe_insert("location", frame=int(fr)); pole.keyframe_insert("rotation_euler", frame=int(fr))

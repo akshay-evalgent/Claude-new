@@ -29,6 +29,18 @@ def knit(name, col, rib_axis="Z"):
     return m
 
 
+def bake(o):
+    """Apply o's modifiers into a plain mesh (rigid gear needs no live modifiers while it rides a bone)."""
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+    o.modifiers.clear()
+    old = o.data
+    o.data = me
+    if old.users == 0:
+        bpy.data.meshes.remove(old)
+
+
 def _parent_keep(o, arm, bone):
     bpy.context.view_layer.update()
     mw = o.matrix_world.copy()
@@ -122,6 +134,8 @@ def beanie(ch, col, name=None, gap=0.02, cuff=0.045, n_az=48, n_rows=16):
     d = pom.modifiers.new("fluff", "DISPLACE")
     tx = bpy.data.textures.new(name + "_fluff", "CLOUDS"); tx.noise_scale = 0.008; tx.noise_depth = 1
     d.texture = tx; d.strength = 0.012
+    bake(pom)
+    bake(o)
     _parent_keep(o, ch["arm"], "mixamorig:Head")
     ch["parts"] += [o, pom]
     ch["beanie"] = o

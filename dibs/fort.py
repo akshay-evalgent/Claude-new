@@ -50,9 +50,6 @@ def wall_material(name="WallSnow"):
     b.inputs["IOR"].default_value = 1.31
     nt.links.new(S._math(nt, "MULTIPLY", k, 1.0), b.inputs["Coat Weight"])
     b.inputs["Coat Roughness"].default_value = 0.03
-    b.inputs["Subsurface Weight"].default_value = 0.12
-    b.inputs["Subsurface Radius"].default_value = (0.5, 0.7, 1.0)
-    b.inputs["Subsurface Scale"].default_value = 0.06
     return m
 
 
