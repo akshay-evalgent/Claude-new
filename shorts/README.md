@@ -13,6 +13,7 @@
 ```
 tools/tts.py          script.json -> voice.wav + timings.json (word-level)
 tools/compose.py      frames + captions + audio -> <name>_final.mp4
+tools/thumb_waterheater.py  water heater thumbnail from a rendered frame
 waterheater/          The Why Side format: scene.py (Blender), script.json
 ballast/              Timeless Momentz format: scene.js + render.js (three.js), script.json
 deliver/              final videos, thumbnails, UPLOAD_KIT.md

@@ -4,8 +4,8 @@ Two original test Shorts, each copying the format of a channel we studied. The t
 
 | File | Format copied | Length |
 |---|---|---|
-| `waterheater_short.mp4` | **The Why Side**: photoreal 3D, hidden danger in an everyday object | ~44 s |
-| `ship_ballast_short.mp4` | **Timeless Momentz**: cartoon skit, "they laughed at him", real fact at the end | ~65 s |
+| `waterheater_short.mp4` | **The Why Side**: photoreal 3D, hidden danger in an everyday object | 44 s |
+| `ship_ballast_short.mp4` | **Timeless Momentz**: cartoon skit, "they laughed at him", real fact at the end | 62 s |
 
 Both are 1080×1920, 24 fps, H.264 + AAC, ready to upload as Shorts.
 
