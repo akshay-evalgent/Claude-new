@@ -175,7 +175,7 @@ def v_counter(c, t, d):
     c.restore()
     outlined(c, str(yr), 540, 960, 90, ow=12)
     # red arrow up
-    k = max(R.eo(R.p(t, .3, .8)), .01); c.save(); c.translate(985, 560); c.scale(k * .75, k * .75)
+    k = max(R.eo(R.p(t, .3, .8)), .01); c.save(); c.translate(930, 600); c.scale(k * .75, k * .75)
     c.move_to(-26, 120); c.line_to(-26, 0); c.line_to(-60, 0); c.line_to(0, -80); c.line_to(60, 0); c.line_to(26, 0); c.line_to(26, 120); c.close_path()
     c.set_source_rgb(1, 1, 1); c.set_line_width(8); c.stroke_preserve(); c.set_source_rgb(.93, .12, .12); c.fill(); c.restore()
 

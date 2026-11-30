@@ -129,3 +129,24 @@ Shorts reach.
 | Thumbnail | Shorts use a frame from the video. In the YouTube app, pick the "3× BIGGER" frame (about 0:09) as the cover |
 | Captions | Already burned in. Don't upload the SRT for the Short |
 | Publish order | Main video first, then the Short 1 to 3 days later with the Related video link |
+
+---
+
+# YouTube Short #2 (fast-cut): `../out/collider_short2.mp4`
+
+32 s, 1080x1920, full-screen vertical, new scene about every 1.9 s, camera always moving (measured: picture
+changes on every frame, never still for more than 0.47 s). Joined by motion-blurred whip and zoom transitions.
+New script, separate from Short #1, so the two can go out a few days apart.
+
+| Field | Value |
+|---|---|
+| Title | This Field Hides a 14-Mile Tunnel #shorts |
+| Alternate title | America's $2 Billion Machine That Never Turned On #shorts |
+| Description | `The Superconducting Super Collider: 10,000 magnets, protons lapping a 54-mile ring 3,000+ times a second, and a $2 billion tunnel that flooded. Full story on the channel.` followed by the credit line |
+| Hashtags | #shorts #science #history |
+| Related video | The main video |
+| Cover frame | The "-269°C" frost frame (about 0:11) or "CANCELLED" (about 0:23) |
+
+Facts used: 87 km ring → c / 87.1 km ≈ 3,440 laps per second; 20 TeV protons travel at about 99.9999999% of
+light speed; liquid helium at −269 °C. The tunnel-boring dive, ring, map, counters and frost frames are
+graphics; the tunnel and collision shots are CERN footage of the LHC (labelled "CERN · Geneva").
