@@ -76,7 +76,7 @@ Footage and images:
 - Dr. Robert Ricker, NOAA/NOS/ORR. (Public domain): https://commons.wikimedia.org/wiki/File:Rikr0134_-_Flickr_-_NOAA_Photo_Library.jpg
 - Khoshhat (CC BY 4.0): https://commons.wikimedia.org/wiki/File:Patricia_Lake_Alberta_01.jpg
 - WinterforceMedia (WinterE229) (CC0): https://commons.wikimedia.org/wiki/File:Pyramid_Mountain_Jasper_Alberta_05-A.jpg
-- Unknown authorUnknown author (Public domain): https://commons.wikimedia.org/wiki/File:Habakukk_aircraft_01.jpg
+- Unknown author (Public domain): https://commons.wikimedia.org/wiki/File:Habakukk_aircraft_01.jpg
 - British official photographer (Public domain): https://commons.wikimedia.org/wiki/File:Admiral_Lord_Louis_Mountbatten,_1943._TR1230_(cropped_3).jpg
 - Kr-val (Public domain): https://commons.wikimedia.org/wiki/File:Vattensagspan2.JPG
 - GreenlandReel Icebergs 2160APR.webm (Public domain): https://commons.wikimedia.org/wiki/File:GreenlandReel_Icebergs_2160APR.webm
@@ -111,11 +111,11 @@ The NB-36H carried a working reactor on 47 flights, with a lead-and-rubber cockp
 Footage and images:
 - USAF (Public domain): https://commons.wikimedia.org/wiki/File:NB-36H_with_B-50,_1955_-_DF-SC-83-09332.jpeg
 - DOD (Public domain): https://commons.wikimedia.org/wiki/File:NB-36H_lead-encased_cockpit.jpg
-- Unknown authorUnknown author (Public domain): https://commons.wikimedia.org/wiki/File:NB-36H_producing_contrails_in_flight.jpg
+- Unknown author (Public domain): https://commons.wikimedia.org/wiki/File:NB-36H_producing_contrails_in_flight.jpg
 - Wikimedia Commons (Public domain): https://commons.wikimedia.org/wiki/File:330-ps-7946-155227ac_15891721723_o.jpg
-- Unknown authorUnknown author (Public domain): https://commons.wikimedia.org/wiki/File:NB-36H_front_section.jpg
-- Unknown authorUnknown author (Public domain): https://commons.wikimedia.org/wiki/File:NB-36H_on_ramp.jpg
-- Unknown authorUnknown author (Public domain): https://commons.wikimedia.org/wiki/File:NB36H-1.jpg
+- Unknown author (Public domain): https://commons.wikimedia.org/wiki/File:NB-36H_front_section.jpg
+- Unknown author (Public domain): https://commons.wikimedia.org/wiki/File:NB-36H_on_ramp.jpg
+- Unknown author (Public domain): https://commons.wikimedia.org/wiki/File:NB36H-1.jpg
 - DOD (Public domain): https://commons.wikimedia.org/wiki/File:Convair_NB-36H.JPG
 Narration: AI voice. Music and sound effects created for this video.
 #shorts #aviation #history
