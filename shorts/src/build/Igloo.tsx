@@ -161,16 +161,16 @@ const KEYS: Key[] = [
   {t: L[12] + 0.5, pos: [-0.4, 1.6, 3.6], tgt: [-0.4, 0.9, -0.8]},
   {t: L[13] + 0.8, pos: [0.5, 3.0, 10.5], tgt: [0.5, 1.0, 0]},
   {t: L[14] + 0.6, pos: [3.6, 5.6, 5.6], tgt: [0.6, 1.8, 0.4]},
-  {t: L[15] + 0.6, pos: [5.4, 2.4, 7.2], tgt: [1.2, 1.2, 0.8]},
+  {t: L[15] + 0.6, pos: [0.6, 2.2, 8.0], tgt: [-0.2, 1.1, 1.0]},
 ];
 const camAt = (t: number): Cam => {
   let i = KEYS.findIndex((k) => k.t > t);
   if (i < 0) {
     // closing orbit
     const s = t - KEYS[KEYS.length - 1].t;
-    const a = 0.93 + s * 0.11;
-    const r = 9.0 + s * 0.25;
-    return {pos: [Math.sin(a) * r, 2.6 + s * 0.12, Math.cos(a) * r], target: [0.6, 1.1, 0.3], fov: 40};
+    const a = -0.05 - s * 0.09;
+    const r = 8.2 + s * 0.2;
+    return {pos: [Math.sin(a) * r, 2.3 + s * 0.12, Math.cos(a) * r], target: [-0.2, 1.1, 1.0], fov: 40};
   }
   if (i === 0) i = 1;
   const a = KEYS[i - 1];
@@ -444,12 +444,12 @@ const World: React.FC<{t: number; cam: Cam}> = ({t, cam}) => {
       <directionalLight position={[-9, 8 - dusk * 4, 6]} color={sunC} intensity={sunI} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.03} shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9} shadow-camera-bottom={-9} />
       <directionalLight position={[5, 6, 10]} color="#bcd4ff" intensity={0.35 + night * 0.35} />
       {/* sky shells */}
-      <mesh geometry={GEO.sphere} material={basic('#ffffff', {map: skyTex('day'), side: THREE.BackSide})} scale={60} />
-      {dusk > 0 && <mesh geometry={GEO.sphere} material={basic('#ffffff', {map: skyTex('dusk'), side: THREE.BackSide, transparent: true, opacity: dusk * (1 - night)})} scale={59} />}
-      {night > 0 && <mesh geometry={GEO.sphere} material={basic('#ffffff', {map: skyTex('night'), side: THREE.BackSide, transparent: true, opacity: night})} scale={58} />}
+      <mesh geometry={GEO.sphere} material={basic('#ffffff', {map: skyTex('day'), side: THREE.BackSide})} scale={60} renderOrder={-10} />
+      {dusk > 0 && <mesh geometry={GEO.sphere} material={basic('#ffffff', {map: skyTex('dusk'), side: THREE.BackSide, transparent: true, opacity: dusk * (1 - night)})} scale={59} renderOrder={-9} />}
+      {night > 0 && <mesh geometry={GEO.sphere} material={basic('#ffffff', {map: skyTex('night'), side: THREE.BackSide, transparent: true, opacity: night})} scale={58} renderOrder={-8} />}
       {night > 0 &&
         [0, 1, 2].map((i) => (
-          <mesh key={i} geometry={GEO.plane} material={basic('#ffffff', {map: auroraTex(), transparent: true, opacity: 0.75 * night, additive: true, side: THREE.DoubleSide})} position={[-14 + i * 14 + Math.sin(t * 0.3 + i) * 2, 16 + i, -40]} rotation={[0.2, (i - 1) * 0.3, Math.sin(t * 0.2 + i) * 0.1]} scale={[34, 14, 1]} />
+          <mesh key={i} geometry={GEO.plane} material={basic('#ffffff', {map: auroraTex(), transparent: true, opacity: 0.75 * night, additive: true, side: THREE.DoubleSide})} position={[-12 + i * 12 + Math.sin(t * 0.3 + i) * 2, 9.5 + i * 0.8, -30]} rotation={[0.2, (i - 1) * 0.3, Math.sin(t * 0.2 + i) * 0.1]} scale={[34, 14, 1]} renderOrder={-5} />
         ))}
       {night > 0 && <Particles n={80} seed={21} size={0.12} opacity={night} fn={(i) => [-40 + rand(i) * 80, 12 + rand(i * 3) * 30, -50]} />}
       <mesh geometry={GEO.plane} material={mat('#ffffff', {map: snowTex(), rough: 0.9})} rotation={[-Math.PI / 2, 0, 0]} scale={[120, 120, 1]} receiveShadow />
@@ -479,7 +479,7 @@ const World: React.FC<{t: number; cam: Cam}> = ({t, cam}) => {
       {t > L[8] + 0.3 && t < L[9] && <Billboard p={[2.2, 0, 2.0]} h={0.9 * pop(t, L[8] + 0.3, 0.4)} aspect={1.6} tex={signTex('~90%', 'AIR')} cam={camPos} />}
       {t > T.outside && t < T.inside && <Billboard p={[0.5, 0, 4.9]} h={0.95 * pop(t, T.outside, 0.4)} aspect={1.6} tex={signTex('OUTSIDE', '-40°', '#1f5fa8')} cam={camPos} />}
       {t > T.inside && t < L[14] && <Billboard p={[0.5, 0, 4.9]} h={0.95 * pop(t, T.inside, 0.4)} aspect={1.6} tex={signTex('INSIDE', 'ABOVE 0°', '#c2541b')} cam={camPos} />}
-      {t > T.window && <Billboard p={[3.9, 0, 2.1]} h={0.8 * pop(t, L[15] + 1.0, 0.5)} aspect={1} tex={huskyTex()} cam={camPos} />}
+      {t > T.window && <Billboard p={[-0.25, 0, 3.6]} h={0.8 * pop(t, L[15] + 1.0, 0.5)} aspect={1} tex={huskyTex()} cam={camPos} />}
       {t > T.furs && (
         <group position={[R + 2.0 - prog(t, T.furs, T.furs + 1.2) * 1.0, 0.12, 0.2]} scale={pop(t, T.furs, 0.4)}>
           {[[-0.2, 0], [0.2, 0.1], [0, -0.15]].map(([x, z], i) => (
@@ -514,7 +514,7 @@ const heroState = (t: number): HeroState => {
   if (t < L[13]) return {p: [-0.25, 1.08, -0.45], expr: 'sleep', pose: 'idle', lie: true, tilt: 0, snowcap: 0, zzz: true};
   if (t < L[14]) return {p: [2.6, 0, 2.4], expr: 'proud', pose: 'idle', tilt: 0, snowcap: 0};
   if (t < L[15]) return {p: [2.4, 0, 2.2], expr: t > T.never ? 'shock' : 'neutral', pose: 'idle', tilt: 0, snowcap: 0};
-  return {p: [2.8, 0, 2.6], expr: 'happy', pose: 'wave', tilt: Math.sin(t * 5) * 0.05, snowcap: 0};
+  return {p: [-0.9, 0, 2.9], expr: 'happy', pose: 'wave', tilt: Math.sin(t * 5) * 0.05, snowcap: 0};
 };
 
 // ---------------------------------------------------------------- captions
