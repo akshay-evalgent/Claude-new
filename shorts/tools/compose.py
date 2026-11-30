@@ -27,7 +27,7 @@ def spoken_words(seg):
 def why_captions():
     """Phrase captions (2-4 words) with highlighted keywords, timed to the voice."""
     S = json.load(open(os.path.join(D, "script.json")))
-    spoken_for = {"1,600": "sixteen hundred", "150": "a hundred fifty pounds of pressure", "PSI,": "", "210": "two hundred ten"}
+    spoken_for = {"1,600": "1 600", "150": "150 pounds of pressure", "PSI,": "", "210": "210"}  # matches whisper word tokens
     items = []
     for line, seg in zip(S["lines"], SEGS):
         sw = spoken_words(seg); i = 0
