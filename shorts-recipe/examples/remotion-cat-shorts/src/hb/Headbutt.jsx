@@ -17,11 +17,11 @@ import { makeScent, addScentGlow, addGlands, setGlands, glandAt } from '../kit/g
 async function load() {
   const [lounge, hall] = await Promise.all(['wooden_lounge_4k.hdr', 'entrance_hall_4k.hdr'].map(loadHDR));
   const [wood, tiles] = await Promise.all(['WoodFloor051', 'Tiles107'].map(loadACG));
-  const cat = await makeRealCat({ furOpts: { shells: 16 } }); poseCat(cat, {}); addJaw(cat); tagEyes(cat); addGlands(cat, makeScent(0xffa236));
-  const cat2 = await makeRealCat({ furOpts: { shells: 14 } }); poseCat(cat2, {}); addJaw(cat2); tagEyes(cat2); recolorCat(cat2, silverTabby); addGlands(cat2, makeScent(0xffa236));
+  const cat = await makeRealCat({ furOpts: { shells: 16 } }); poseCat(cat, {}); addJaw(cat); tagEyes(cat); addGlands(cat, makeScent(0xffa236, 4));
+  const cat2 = await makeRealCat({ furOpts: { shells: 14 } }); poseCat(cat2, {}); addJaw(cat2); tagEyes(cat2); recolorCat(cat2, silverTabby); addGlands(cat2, makeScent(0xffa236, 4));
   const hg = await loadGLB('new/hand_bc.glb'); const hand = new THREE.Group(); const hs = hg.scene; hs.scale.setScalar(0.1); hs.updateMatrixWorld(true);
   const hb = new THREE.Box3().setFromObject(hs); const hc = hb.getCenter(new THREE.Vector3()); hs.position.set(-hc.x, -hb.min.y, -hc.z); hand.add(hs);
-  const handScent = makeScent(0xffa236);
+  const handScent = makeScent(0xffa236, 18);
   hs.traverse((o) => { if (o.isMesh) { o.material.roughness = 0.55; o.castShadow = o.receiveShadow = true; addScentGlow(o.material, handScent, 'hand'); } });
   hand.position.copy(HAND_AT); hand.rotation.copy(HAND_ROT); hand.updateMatrixWorld(true);
   { const v = new THREE.Vector3(), cand = []; let sd = 21; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
@@ -30,7 +30,7 @@ async function load() {
     pick.sort((a, b) => a.x - b.x); SMEAR.length = 0; pick.forEach((q) => SMEAR.push(q));
     console.log('INFO smear', SMEAR.length, JSON.stringify(SMEAR.slice(0, 3).map((q) => q.toArray().map((x) => +x.toFixed(1))))); }
   const ch = await loadGLB('dining_chair_02/dining_chair_02_1k.gltf'); const chair = ch.scene; chair.scale.setScalar(100);
-  const chairScent = makeScent(0xffa236); chair.traverse((o) => { if (o.isMesh) addScentGlow(o.material, chairScent, 'chair'); });
+  const chairScent = makeScent(0xffa236, 5); chair.traverse((o) => { if (o.isMesh) addScentGlow(o.material, chairScent, 'chair'); });
   const sn = await loadGLB('si/sneakers.glb'); const pair = sn.scene; pair.scale.setScalar(100); pair.updateMatrixWorld(true);
   const sb = new THREE.Box3().setFromObject(pair); const scn = sb.getCenter(new THREE.Vector3()); pair.position.set(-scn.x, -sb.min.y, -scn.z); const shoes = new THREE.Group(); shoes.add(pair);
   return { lounge, hall, wood, tiles, cat, cat2, hand, handScent, chair, chairScent, shoes };
