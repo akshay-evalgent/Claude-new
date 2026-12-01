@@ -34,7 +34,7 @@ export function eyeMaterial(kind = 'cat') {
         float crypt = smoothstep(0.62, 0.8, efb(vec2(a * 6.0 + 3.0, ri * 6.0)));
         vec3 col = mix(uC0, uC1, smoothstep(0.15, 0.55, ri + 0.15 * (fib - 0.5)));
         col = mix(col, uC2, smoothstep(0.55, 0.95, ri + 0.1 * (fib - 0.5)));
-        col *= 0.72 + 0.5 * fib; col *= 1.0 - 0.35 * crypt;
+        col *= 0.6 + 0.75 * fib; col *= 1.0 - 0.35 * crypt;
         col = mix(col, uRim, smoothstep(0.86, 1.0, ri));                                          // the dark limbal ring
         col = mix(col, uSc, smoothstep(1.0, 1.04, ri));                                           // the white of the eye
         col = mix(col, col * 0.55, smoothstep(0.0, 0.2, 1.0 - pe) * 0.0);

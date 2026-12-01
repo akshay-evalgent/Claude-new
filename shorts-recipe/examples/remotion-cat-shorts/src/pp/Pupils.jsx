@@ -20,8 +20,8 @@ import { shaderEyes, setPupil, makeEyeball } from '../kit/eye.js';
 async function load() {
   const [lounge, pan, studio, room] = await Promise.all(['wooden_lounge_4k.hdr', 'aarfontein_pan_4k.hdr', 'studio_small_08_2k.hdr', 'small_empty_room_3_4k.hdr'].map(loadHDR));
   const [wood, grass, ground] = await Promise.all(['WoodFloor051', 'Grass004', 'Ground037'].map(loadACG));
-  const cat = await makeRealCat({ furOpts: { shells: 16 } }); poseCat(cat, {}); addJaw(cat); tagEyes(cat); const eye = shaderEyes(cat, 'cat');
-  const tiger = await makeRealCat({ furOpts: { shells: 14, len: 0.6 } }); poseCat(tiger, {}); addJaw(tiger); tagEyes(tiger); tigerize(tiger); const teye = shaderEyes(tiger, 'tiger'); setPupil(teye, 0.3, 0.3);
+  const cat = await makeRealCat({ furOpts: { shells: 24, round: true } }); poseCat(cat, {}); addJaw(cat); tagEyes(cat); const eye = shaderEyes(cat, 'cat');
+  const tiger = await makeRealCat({ furOpts: { shells: 14, len: 0.6, round: true } }); poseCat(tiger, {}); addJaw(tiger); tagEyes(tiger); tigerize(tiger); const teye = shaderEyes(tiger, 'tiger'); setPupil(teye, 0.3, 0.3);
   tiger.root.scale.setScalar(3.4);
   const catBall = makeEyeball('cat', 10), humanBall = makeEyeball('human', 10);
   const nose = new THREE.Vector3().fromArray(cat.faceInfo.nose);
@@ -41,6 +41,7 @@ function eyeAt(cat) { const g = cat.head.children.find((c) => c.userData.isEye &
 const PUPIL = (k) => [lerp(0.03, 0.8, k), lerp(0.8, 0.86, k)];
 function catPose(A, t, c) {
   poseCat(A.cat, { pos: c.at || V(0, 0, 0), yaw: c.yaw ?? 0, look: c.look, lookK: c.lookK ?? 0.8, height: c.height ?? 0, pitch: c.pitch ?? 0, feet: c.feet, tail: { up: c.tailUp ?? 0.2, curl: 0.4, tip: 0.5, sway: 0.2, phase: t * 1.4 } });
+  A.cat.fur.set({ density: c.furD ?? 22 });   // finer strands for the close-ups
   setFace(A.cat, { squint: c.squint ?? 0 }); const [pw, ph] = PUPIL(c.pupil ?? 0.3); setPupil(A.eye, pw, ph); A.eye.userData.U.uGlow.value = c.glow ?? 0;
 }
 // grass: tapered curved blades, instanced
@@ -151,10 +152,10 @@ const END = 1057 / 30;
 // close on the cat's face: eye level, the cat looking into the lens
 const EYE = V(25.12, 26.22, 1.55);   // the left eye of the cat at rest (logged at load)
 const STAND = (look) => (u, t) => ({ at: V(0, 0, 0), look: look || V(80, 27, 30), lookK: 0.85 });
-const HOOK = keys([[0, { pos: V(37.5, 26.8, 6.0), target: EYE, fov: 30, near: 0.3 }], [2.55, { pos: V(34.5, 26.6, 4.6), target: EYE, fov: 28, near: 0.3 }, 'zoom']]);
+const HOOK = keys([[0, { pos: V(42.98, 27.06, 7.97), target: EYE, fov: 30, near: 0.3 }], [2.55, { pos: V(37.95, 26.75, 5.72), target: EYE, fov: 28, near: 0.3 }, 'io']]);   // starts at rest, like the stare ends
 const AHEAD = { look: null, lookK: 0 };
 add('hook', 0, 2.55, Window, whip(HOOK, { outDur: 0.16, outAng: 32, dur: 2.55 }),
-  { opts: { cat: (u, t) => ({ at: V(0, 0, 0), ...AHEAD, pupil: u < 0.9 ? 0.05 : 0.05 + 0.95 * E.out(clamp((u - 0.9) / 0.35)) }) }, minSamples: 2 });
+  { opts: { cat: (u, t) => ({ at: V(0, 0, 0), ...AHEAD, furD: 50, pupil: u < 0.9 ? 0.05 : 0.05 + 0.95 * E.out(clamp((u - 0.9) / 0.35)) }) }, minSamples: 2 });
 add('sun', 2.55, 5.2, Garden, whip(keys([[0, { pos: V(70, 30, 40), target: V(24, 25, 0), fov: 28 }], [2.65, { pos: V(55, 28, 26), target: V(25, 25.5, 1), fov: 26 }, 'zoom']]), { inDur: 0.2, inAng: -35 }),
   { opts: { rot: 0.6, cat: (u, t) => ({ ...STAND(V(90, 30, 40))(u, t), squint: 0.25, pupil: 0.5 - 0.5 * E.io(clamp((u - 1.0) / 0.8)) }) },
     Overlay: ({ u }) => <Tag text="☀ SLIT" x={540} y={420} u={u} a={1.7} size={66} /> });
@@ -196,7 +197,7 @@ add('round', 31.7, 32.45, Garden, keys([[0, { pos: V(118, 98, 32), target: V(88,
   { opts: { tiger: (u, t) => ({ at: V(0, 0, -50), look: V(300, 95, 60) }), rot: 1.4 }, Overlay: ({ u }) => <Tag text="ROUND" x={540} y={420} u={u} a={0.1} size={66} /> });
 // the stare: back at the window; push in, land on the opening frame
 add('stare', 32.45, END, Window, (u, t) => { const k = E.quart(clamp(u / (END - 32.45))); const a = HOOK(0); return { ...a, pos: a.pos.clone().add(V(34 * (1 - k), 4 * (1 - k), 30 * (1 - k))), fov: 30 }; },
-  { opts: { cat: (u, t) => ({ at: V(0, 0, 0), ...AHEAD, pupil: 0.05, squint: 0.15 * (1 - clamp(u / 2)) }) }, minSamples: 2 });
+  { opts: { cat: (u, t) => ({ at: V(0, 0, 0), ...AHEAD, furD: 50, pupil: 0.05, squint: 0.15 * (1 - clamp(u / 2)) }) }, minSamples: 2 });
 
 export const PP_FRAMES = 1057;
 export const Pupils = makeShort({ key: 'pp', shots: S, load, look: { bloom: 0.35, grain: 0.18 } });

@@ -211,7 +211,7 @@ function furNoiseTex(n = 128, seed = 7) {
   for (let i = 0; i < n * n; i++) { const r = rnd(); d[i * 4] = Math.floor(255 * Math.pow(r, 0.7)); d[i * 4 + 1] = Math.floor(255 * rnd()); d[i * 4 + 3] = 255; }
   const t = new THREE.DataTexture(d, n, n); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = t.minFilter = THREE.NearestFilter; t.needsUpdate = true; return t;
 }
-function addFur(cat, { shells = 16, len = 0.75, density = 22 } = {}) {
+function addFur(cat, { shells = 16, len = 0.75, density = 22, round = false } = {}) {
   const body = cat.R.body, geo = body.geometry, n = geo.attributes.position.count;
   const SI = geo.attributes.skinIndex, SW = geo.attributes.skinWeight, P = geo.attributes.position, N = geo.attributes.normal;
   const idx = (name) => cat.R.bones.indexOf(cat.B(name));
@@ -246,7 +246,7 @@ function addFur(cat, { shells = 16, len = 0.75, density = 22 } = {}) {
     const m = body.material.clone(); m.transparent = false; m.alphaTest = 0; m.side = THREE.BackSide;
     m.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, U, { uH: { value: h } });
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aComb; attribute float aLen; attribute float aTail; attribute float aBack;\nuniform float uLen, uH, uPuffTail, uPuffBack, uComb;\nvarying float vFurH;')
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aComb; attribute float aLen; attribute float aTail; attribute float aBack;\nuniform float uLen, uH, uPuffTail, uPuffBack, uComb;\nvarying float vFurH; varying float vFurA;')
         .replace('#include <skinning_vertex>', `#include <skinning_vertex>
           float pf = clamp(uPuffTail * aTail + uPuffBack * aBack, 0.0, 1.0);
           float L = uLen * aLen * (1.0 + 4.0 * uPuffTail * aTail + 2.0 * uPuffBack * aBack);
@@ -255,15 +255,23 @@ function addFur(cat, { shells = 16, len = 0.75, density = 22 } = {}) {
             cS = (skinMatrix * vec4(aComb, 0.0)).xyz;
           #endif
           transformed += normalize(objectNormal) * L * uH + normalize(cS) * L * uComb * (1.0 - 0.9 * pf) * 0.85 * uH * uH;
-          vFurH = uH;`);
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uNoise; uniform float uDensity, uH;')
-        .replace('#include <map_fragment>', `#include <map_fragment>
+          vFurH = uH; vFurA = aLen;`);
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uNoise; uniform float uDensity, uH; varying float vFurA;')
+        .replace('#include <map_fragment>', round ? `#include <map_fragment>
+          // round strands: one per noise cell, each with its own length, tapering to a point; none on the eye rim
+          vec2 fc = vMapUv * uDensity * 128.0; vec2 cell = floor(fc); vec2 f = fract(fc) - 0.5;
+          vec4 nz = texture2D(uNoise, (cell + 0.5) / 128.0);
+          float hh = uH / (0.35 + 0.65 * nz.r);
+          if (hh > 1.0 || vFurA < 0.15) discard;
+          vec2 jt = (vec2(nz.g, fract(nz.r * 13.7)) - 0.5) * 0.3;
+          if (length(f - jt) > 0.62 * (1.0 - 0.75 * hh * hh)) discard;
+          diffuseColor.rgb *= mix(0.62, 1.1, uH) * (0.9 + 0.2 * nz.g);` : `#include <map_fragment>
           vec2 fuv = vMapUv * uDensity; vec4 nz = texture2D(uNoise, fuv);
           float thr = 0.12 + 0.86 * uH * uH;
           if (nz.r < thr) discard;
           diffuseColor.rgb *= mix(0.62, 1.1, uH) * (0.9 + 0.2 * nz.g);`);
     };
-    m.customProgramCacheKey = () => 'fur' + s;
+    m.customProgramCacheKey = () => 'fur' + s + (round ? 'r' : '');
     const sm = new THREE.SkinnedMesh(geo, m); sm.frustumCulled = false; sm.castShadow = false; sm.receiveShadow = true;
     body.parent.add(sm); sm.bind(body.skeleton, body.bindMatrix); list.push(sm);
   }
