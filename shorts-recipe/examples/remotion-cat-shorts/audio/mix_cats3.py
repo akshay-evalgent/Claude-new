@@ -1,4 +1,4 @@
-"""Music + real sound effects + voiceover for the three Remotion cat shorts (dn, fx, bx).
+"""Music + real sound effects + voiceover for the Remotion cat shorts (dn, fx, bx, tg, hb, pp).
 Every sound effect is a real CC0 recording (Freesound, BigSoundBank); only the music is synthesized.
 usage: mix_cats3.py vo.wav sounds_dir words.json out.wav stems_dir key"""
 import sys, math, json, importlib.util, numpy as np, soundfile as sf
@@ -6,7 +6,7 @@ from scipy import signal
 
 SR = 48000
 KEY = sys.argv[6]
-DUR = {'dn': 893, 'fx': 962, 'bx': 1012}[KEY] / 30
+DUR = {'dn': 893, 'fx': 962, 'bx': 1012, 'tg': 995, 'hb': 936, 'pp': 1057}[KEY] / 30
 vo_path, snd_dir, words_path, out_path, stems_dir = sys.argv[1:6]
 N = int(round(DUR * SR))
 rng = np.random.default_rng(7)
@@ -90,7 +90,9 @@ def tile_bed(i, s0, s1, gain_db, lowpass=None, xf=0.4):
 # ---------------- cues (seconds): shot cuts follow the narration ----------------
 CUTS = {'dn': [2.55, 4.2, 5.4, 6.95, 9.4, 11.0, 13.1, 14.65, 16.85, 19.2, 20.3, 21.95, 23.85, 25.95, 28.3, 29.05],
         'fx': [2.05, 3.8, 5.7, 7.2, 8.75, 10.45, 12.1, 13.8, 15.35, 16.4, 18.3, 19.8, 21.9, 24.35, 26.05, 28.5, 30.85],
-        'bx': [1.75, 3.9, 6.0, 8.45, 10.15, 13.6, 16.75, 19.75, 22.25, 23.95, 27.4, 29.3, 31.3, 32.9]}[KEY]
+        'bx': [1.75, 3.9, 6.0, 8.45, 10.15, 13.6, 16.75, 19.75, 22.25, 23.95, 27.4, 29.3, 31.3, 32.9],
+        'tg': [2.98, 4.42, 5.52, 8.1, 11.05, 12.02, 14.13, 16.65, 18.7, 21.87, 25.35, 27.7, 29.5, 31.65],
+        'hb': [], 'pp': []}[KEY]
 # a real swish (bamboo, a stick, a coat hanger, a shirt) on every cut, the fast ones louder
 SW = [('fs719637', 0.0, 0.49), ('fs719636', 0.0, 0.55), ('fs855844', 0.0, 0.62), ('fs352719', 0.0, 0.6), ('fs257713', 0.0, 0.47), ('fs391448', 0.6, 1.4)]
 for i, tc in enumerate(CUTS + [DUR]):
@@ -121,7 +123,24 @@ elif KEY == 'fx':
     place(fx, rec('fs439280', 12.0, 14.2, 0.05, 0.5), 19.9, -7, 0.1)                                 # a real tiger, growling
     place(fx, rec('fs471903', 3.0, 5.6, 0.05, 0.3), 26.1, -10, 0.0)                                  # newspaper pages
     place_wrap(fx, rec('fs848385', 0.3, 1.9, 0.02, 0.2), 31.0, -10)
-else:
+elif KEY == 'tg':
+    place(amb, room, 0.0)
+    place(fx, rec('fs467080', 1.5, 3.0, 0.01, 0.2), 0.05, -13)                                        # a lick, over the hooks
+    place(fx, rec('fs511967', 0.0, 1.45, 0.005, 0.1), 3.05, -15, 0.2)                                 # a ticking clock under the counter
+    for k, tt in enumerate([9.95, 12.35, 12.8, 13.3]): place(fx, rec('fs257349', [0.9, 2.1, 3.4, 4.6][k], [1.5, 2.7, 4.0, 5.2][k], 0.002, 0.15), tt, -12 - 2 * (k > 0), [0, -0.3, 0.3, 0][k])   # drops: the scoops fill
+    place(fx, rec('fs844503', 12.6, 13.8, 0.02, 0.2), 11.05, -9)                                      # the cat licks its paw
+    place(fx, rec('fs844503', 13.8, 16.4, 0.05, 0.3), 14.15, -11, 0.1)                                # the tongue rakes through fur
+    place(fx, rec('fs257349', 5.6, 7.0, 0.002, 0.2), 16.85, -15)                                      # spit left on the skin
+    place(fx, rec('fs467080', 3.0, 6.0, 0.05, 0.3), 18.8, -14, -0.1)
+    place(fx, rec('fs213347', 4.0, 7.4, 0.2, 0.4), 21.9, -10)                                         # purring and licking
+    place(fx, rec('fs511967', 1.5, 2.9, 0.005, 0.1), 23.05, -17, -0.2)                                # "a quarter of their waking hours"
+    place(fx, rec('fs271010', 0.0, 0.6), 25.4, -10)                                                   # thermal camera
+    place(fx, rec('fs213347', 9.0, 12.0, 0.2, 0.4), 25.6, -18)
+    place(fx, rec('fs467080', 6.0, 8.2, 0.05, 0.3), 29.6, -11, 0.1)                                   # licking the hand
+    place(fx, rec('fs461180', 0.0, 2.0, 0.01, 0.3), 30.5, -11)
+    place(fx, rec('fs764684', 0.9, 2.2, 0.01, 0.3), 31.55, -11)                                       # sandpaper
+    place_wrap(fx, rec('fs502051', 9.0, 12.0, 0.3, 0.6), 32.3, -18)                                   # purring across the loop point
+elif KEY == 'bx':
     place(amb, room * spans([(0, 23.95), (27.4, DUR + 1)]), 0.0)
     place(amb, tile_bed('fs22973', 0.5, 9.0, -17) * spans([(23.95, 27.4)]), 0.0)                    # a shelter: cats and dogs
     for k, tt in enumerate([6.3, 6.85, 7.4]): place(fx, rec('fs471903', 1.0 + 2 * k, 1.7 + 2 * k, 0.01, 0.15), tt, -10, [-0.3, 0, 0.3][k])   # paper shapes laid down
@@ -148,7 +167,8 @@ def pad(chord, dur, bright=1.0):
     n = int(dur * SR); tt = np.arange(n) / SR; x = np.zeros(n)
     for m in chord: x += sum(np.sin(2 * np.pi * note(m + 12) * h * tt + rng.random() * 6) / h ** 1.7 for h in range(1, 5))
     return lp(x, 1400 * bright) * env_adsr(n, 0.25, 0.2, 0.85, 0.3)
-COSY = {'dn': [[48, 52, 55], [45, 48, 52], [41, 45, 48], [43, 47, 50]], 'fx': [[50, 53, 57], [46, 50, 53], [48, 52, 55], [45, 49, 52]], 'bx': [[48, 52, 55], [41, 45, 48], [45, 48, 52], [43, 47, 50]]}[KEY]   # gentle, curious
+COSY = {'dn': [[48, 52, 55], [45, 48, 52], [41, 45, 48], [43, 47, 50]], 'fx': [[50, 53, 57], [46, 50, 53], [48, 52, 55], [45, 49, 52]], 'bx': [[48, 52, 55], [41, 45, 48], [45, 48, 52], [43, 47, 50]],
+        'tg': [[45, 48, 52], [41, 45, 48], [43, 47, 50], [40, 44, 47]], 'hb': [[48, 52, 55], [43, 47, 50], [45, 48, 52], [41, 45, 48]], 'pp': [[50, 53, 57], [46, 50, 53], [45, 48, 52], [43, 46, 50]]}[KEY]   # gentle, curious
 def style(t):
     for a, b in desert_sp:
         if a <= t < b: return 'desert'

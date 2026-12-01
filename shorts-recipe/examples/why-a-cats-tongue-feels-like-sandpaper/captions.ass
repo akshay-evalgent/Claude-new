@@ -1,0 +1,58 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Short,Nunito ExtraBold,74,&H00FFFFFF,&H00FFFFFF,&H64000000,&H78000000,-1,0,0,0,100,100,0,0,1,2.2,3,2,80,80,384,1
+Style: Prompt,Nunito ExtraBold,56,&H00FFFFFF,&H00FFFFFF,&H50000000,&H8C000000,-1,0,0,0,100,100,0,0,1,2.0,3,8,90,90,600,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.03,0:00:00.90,Short,,0,0,0,,Your cat's tongue
+Dialogue: 0,0:00:00.90,0:00:01.44,Short,,0,0,0,,is covered
+Dialogue: 0,0:00:01.44,0:00:02.76,Short,,0,0,0,,in tiny hooks
+Dialogue: 0,0:00:03.08,0:00:04.02,Short,,0,0,0,,About 290
+Dialogue: 0,0:00:04.02,0:00:04.50,Short,,0,0,0,,of them
+Dialogue: 0,0:00:04.50,0:00:05.24,Short,,0,0,0,,all pointing
+Dialogue: 0,0:00:05.24,0:00:05.61,Short,,0,0,0,,backward
+Dialogue: 0,0:00:05.61,0:00:06.74,Short,,0,0,0,,made of keratin
+Dialogue: 0,0:00:06.74,0:00:07.18,Short,,0,0,0,,like your
+Dialogue: 0,0:00:07.18,0:00:08.20,Short,,0,0,0,,fingernails
+Dialogue: 0,0:00:08.20,0:00:08.78,Short,,0,0,0,,And every tip
+Dialogue: 0,0:00:08.78,0:00:09.34,Short,,0,0,0,,is hollow
+Dialogue: 0,0:00:09.34,0:00:10.27,Short,,0,0,0,,like a little
+Dialogue: 0,0:00:10.27,0:00:10.68,Short,,0,0,0,,spoon
+Dialogue: 0,0:00:11.14,0:00:11.64,Short,,0,0,0,,When your cat
+Dialogue: 0,0:00:11.64,0:00:12.12,Short,,0,0,0,,licks
+Dialogue: 0,0:00:12.12,0:00:12.55,Short,,0,0,0,,each spoon
+Dialogue: 0,0:00:12.55,0:00:13.96,Short,,0,0,0,,fills with spit
+Dialogue: 0,0:00:14.23,0:00:14.76,Short,,0,0,0,,Then the hooks
+Dialogue: 0,0:00:14.76,0:00:15.32,Short,,0,0,0,,rake through
+Dialogue: 0,0:00:15.32,0:00:15.80,Short,,0,0,0,,the fur
+Dialogue: 0,0:00:15.80,0:00:16.50,Short,,0,0,0,,right down
+Dialogue: 0,0:00:16.50,0:00:17.08,Short,,0,0,0,,to the skin
+Dialogue: 0,0:00:17.08,0:00:17.52,Short,,0,0,0,,and leave
+Dialogue: 0,0:00:17.52,0:00:18.54,Short,,0,0,0,,the spit there
+Dialogue: 0,0:00:18.80,0:00:19.40,Short,,0,0,0,,It's a brush
+Dialogue: 0,0:00:19.40,0:00:20.26,Short,,0,0,0,,and a sponge
+Dialogue: 0,0:00:20.26,0:00:21.68,Short,,0,0,0,,at the same time
+Dialogue: 0,0:00:21.97,0:00:22.58,Short,,0,0,0,,Cats spend
+Dialogue: 0,0:00:22.58,0:00:23.36,Short,,0,0,0,,up to a quarter
+Dialogue: 0,0:00:23.36,0:00:23.76,Short,,0,0,0,,of their
+Dialogue: 0,0:00:23.76,0:00:24.52,Short,,0,0,0,,waking hours
+Dialogue: 0,0:00:24.52,0:00:25.45,Short,,0,0,0,,on it
+Dialogue: 0,0:00:25.45,0:00:26.12,Short,,0,0,0,,And as the spit
+Dialogue: 0,0:00:26.12,0:00:26.88,Short,,0,0,0,,dries
+Dialogue: 0,0:00:26.88,0:00:27.78,Short,,0,0,0,,it cools them
+Dialogue: 0,0:00:27.78,0:00:28.16,Short,,0,0,0,,the way
+Dialogue: 0,0:00:28.16,0:00:29.61,Short,,0,0,0,,sweat cools you
+Dialogue: 0,0:00:29.61,0:00:30.36,Short,,0,0,0,,So when your cat
+Dialogue: 0,0:00:30.36,0:00:30.86,Short,,0,0,0,,licks you
+Dialogue: 0,0:00:30.86,0:00:31.42,Short,,0,0,0,,and it feels
+Dialogue: 0,0:00:31.42,0:00:32.64,Short,,0,0,0,,like sandpaper
+Dialogue: 0,0:00:32.64,0:00:33.17,Short,,0,0,0,,it's because
+Dialogue: 1,0:00:25.40,0:00:31.45,Prompt,,0,0,0,,{\fad(300,250)}Send this to someone\Nwhose cat licks them

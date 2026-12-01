@@ -89,6 +89,7 @@ export function addJaw(cat, { mouthDrop = 1.25, hingeBack = 5.6, lipH = 1.3, slo
   cav.scale.set(2.4, 0.8, 1.05); place(cav, new THREE.Vector3(nose.x - 3.2, mouthY(nose.x - 2.4) - 0.05, 0), cat.head);
   const tongue = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), new THREE.MeshPhysicalMaterial({ color: 0xb85a64, roughness: 0.4, clearcoat: 0.3 }));
   tongue.scale.set(1.6, 0.26, 0.75); place(tongue, new THREE.Vector3(nose.x - 3.1, mouthY(nose.x - 3.0) - 0.5, 0), jaw.b);
+  cat.tongue0 = tongue;
   const toothM = new THREE.MeshPhysicalMaterial({ color: 0xf3efe2, roughness: 0.3, clearcoat: 0.6 });
   const fang = (pRoot, down, len, parent) => { const g = new THREE.ConeGeometry(0.1, len, 10); g.translate(0, -len / 2, 0); const m = new THREE.Mesh(g, toothM); if (!down) m.rotation.z = Math.PI; return place(m, pRoot, parent); };
   for (const s of [1, -1]) {

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild one of the three Remotion cat shorts. usage: build_short.sh <dn|fx|bx>
+# Rebuild one of the Remotion cat shorts. usage: build_short.sh <dn|fx|bx|tg|hb|pp>
 # Needs: node 20+, python3, ffmpeg, curl, a chrome-headless-shell binary in $CHROME,
 # pip packages: kokoro-onnx soundfile scipy numpy.
 set -euo pipefail
@@ -8,7 +8,9 @@ case $KEY in
   dn) COMP=Donut;   N=893;  SLUG=why-cats-sleep-curled-up-like-a-donut; FIRST="Your cat isn't just sleeping in a donut." ;;
   fx) COMP=Flehmen; N=962;  SLUG=why-cats-make-that-face-at-your-shoes;  FIRST="That face your cat makes after smelling your shoes" ;;
   bx) COMP=Boxes;   N=1012; SLUG=why-cats-sit-in-boxes;                  FIRST="Cats love boxes so much" ;;
+  tg) COMP=Tongue;  N=995;  SLUG=why-a-cats-tongue-feels-like-sandpaper; FIRST="Your cat's tongue is covered in tiny hooks." ;;
 esac
+SPEED=0.9; case $KEY in tg|hb) SPEED=0.85 ;; esac
 S="$P/../$SLUG"; WORK="${WORK:-$S/build}"; mkdir -p "$WORK/sounds" "$WORK/fonts" "$WORK/stems"
 DUR=$(python3 -c "print(round($N/30, 6))")
 
@@ -17,7 +19,8 @@ DUR=$(python3 -c "print(round($N/30, 6))")
 for p in 719/719637_15601358 719/719636_15601358 855/855844_5287430 352/352719_6513636 257/257713_4028838 391/391448_7280678 \
          627/627793_1038119 157/157778_739478 626/626659_10360787 112/112846_1965075 801/801960_5287430 502/502051_8644110 271/271010_2276808 \
          439/439280_954919 429/429129_4437257 261/261473_3474310 471/471903_3248005 848/848385_9619518 \
-         334/334215_4290188 459/459447_5324256 465/465450_4596196 742/742620_13724895 466/466211_9855691 440/440866_1751509 22/22973_57789 418/418160_8165240; do
+         334/334215_4290188 459/459447_5324256 465/465450_4596196 742/742620_13724895 466/466211_9855691 440/440866_1751509 22/22973_57789 418/418160_8165240 \
+         844/844503_5287430 461/461180_9676429 467/467080_9801024 213/213347_2737063 764/764684_16538157 257/257349_1951924 511/511967_8472935; do
   id=$(basename "$p" | cut -d_ -f1)
   [ -s "$WORK/sounds/fs$id.wav" ] || { curl -sSL -o "$WORK/sounds/fs$id.mp3" "https://cdn.freesound.org/previews/$p-hq.mp3" && ffmpeg -nostdin -v error -y -i "$WORK/sounds/fs$id.mp3" -ac 2 -ar 48000 "$WORK/sounds/fs$id.wav"; }
 done
@@ -29,12 +32,12 @@ python3 "$P/scripts/fetch_assets.py"
 if [ ! -f "$WORK/vo.wav" ]; then
   [ -f "$WORK/kokoro-v1.0.onnx" ] || curl -sSL -o "$WORK/kokoro-v1.0.onnx" https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
   [ -f "$WORK/voices-v1.0.bin" ] || curl -sSL -o "$WORK/voices-v1.0.bin" https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
-  python3 - "$S/script.txt" "$WORK" "$FIRST" "$DUR" <<'PY'
+  python3 - "$S/script.txt" "$WORK" "$FIRST" "$DUR" "$SPEED" <<'PY'
 import sys, numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 text = open(sys.argv[1]).read().strip() + " " + sys.argv[3]
 w = sys.argv[2]; k = Kokoro(f"{w}/kokoro-v1.0.onnx", f"{w}/voices-v1.0.bin")
-a, sr = k.create(text, voice="am_fenrir", speed=0.9, lang="en-us")
+a, sr = k.create(text, voice="am_fenrir", speed=float(sys.argv[5]), lang="en-us")
 idx = np.where(np.abs(a) > 0.01 * np.abs(a).max())[0]; a = a[max(idx[0] - int(0.03 * sr), 0):]
 a = a[:int(float(sys.argv[4]) * sr)].copy(); f = int(0.006 * sr); a[-f:] *= np.linspace(1, 0, f)
 sf.write(f"{w}/vo.wav", a.astype(np.float32), sr)
