@@ -12,7 +12,7 @@ A 35-second vertical short (14 shots), made with **Remotion + React Three Fiber*
 
 It follows the playbook's engagement section:
 
-- **Hook.** Frame one is an extreme close-up of the cat's eye with a slit pupil, which snaps open into a black circle. The caption reads "Your cat's pupils".
+- **Hook.** Frame one is a close-up of the cat's eye with a slit pupil, which snaps open into a black circle. The caption reads "Your cat's pupils".
 - **Seamless loop.** The script ends on words that the first line completes: "…when your cat stares you down at noon, remember: → your cat's pupils can do something yours can't." The last shot pushes in on the staring cat and lands on the opening frame. The music is exactly 16 bars, and the purring runs across the loop point.
 - **Share prompt on screen** in the last quarter: "Send this to someone whose cat stares at them". It fades out before the final shot, so the loop frame stays clean.
 - **Comment trigger** in the pinned comment (see `upload/UPLOAD.md`).
@@ -42,7 +42,7 @@ Only the music is synthesized.
 
 | Time | Line | Picture | Real sound |
 |---|---|---|---|
-| 0.00 | Your cat's pupils can do something yours can't. | Extreme close-up of the eye: the slit snaps open into a circle | Purring (502051), room tone (BSB 2387) |
+| 0.00 | Your cat's pupils can do something yours can't. | Close-up of the eye: the slit snaps open into a circle | Purring (502051), room tone (BSB 2387) |
 | 2.55 | In bright sun, they shrink to thin slits. | The cat in a sunny garden, pupils closing to slits; "☀ SLIT" | Birdsong (659927) |
 | 5.20 | In the dark, they open into huge black circles. | A dark room, moonlight: the pupils open wide; "☾ CIRCLE" | Crickets (436528) |
 | 8.15 | A cat's pupil can get 135 times bigger. | A loose cat eyeball: the slit opens to a circle; "×135" | — |
