@@ -159,7 +159,7 @@ add('sun', 2.55, 5.2, Garden, whip(keys([[0, { pos: V(70, 30, 40), target: V(24,
   { opts: { rot: 0.6, cat: (u, t) => ({ ...STAND(V(90, 30, 40))(u, t), squint: 0.25, pupil: 0.5 - 0.5 * E.io(clamp((u - 1.0) / 0.8)) }) },
     Overlay: ({ u }) => <Tag text="☀ SLIT" x={540} y={420} u={u} a={1.7} size={66} /> });
 add('dark', 5.2, 8.15, Night, whip(keys([[0, { pos: V(50, 27, 16), target: V(25, 25.5, 0), fov: 28 }], [2.95, { pos: V(40, 26.6, 9), target: V(25, 26, 0.5), fov: 26 }, 'zoom']]), { inDur: 0.2, inAng: 35 }),
-  { opts: { cat: (u, t) => ({ at: V(0, 0, 0), look: V(80, 27, 20), lookK: 0.3, pupil: 0.35 + 0.65 * E.out(clamp((u - 0.75) / 0.6)), glow: 0.5 }) },
+  { opts: { cat: (u, t) => ({ at: V(0, 0, 0), look: V(80, 27, 20), lookK: 0.3, pupil: 0.35 + 0.65 * E.out(clamp((u - 0.75) / 0.6)), glow: 0.3 }) },
     Overlay: ({ u }) => <Tag text="☾ CIRCLE" x={540} y={420} u={u} a={1.3} size={66} /> });
 const EYES_CAM = keys([[0, { pos: V(0, 14, 62), target: V(0, 12, 0), fov: 30 }], [3.3, { pos: V(0, 13, 48), target: V(0, 12, 0), fov: 30 }, 'zoom']]);
 add('x135', 8.15, 11.5, Eyes, whip(EYES_CAM, { inDur: 0.2, inAng: -35 }),
@@ -183,7 +183,7 @@ const CROUCH = (u, t, extra = {}) => ({ at: V(0, 0, 0), height: -7, pitch: -0.05
 add('grass', 19.45, 22.45, Garden, whip(keys([[0, { pos: V(62, 19, 18), target: V(25, 19, 1), fov: 28 }], [3.0, { pos: V(46, 19.5, 10), target: V(25, 19.2, 1), fov: 24 }, 'zoom']]), { inDur: 0.2, inAng: 35 }),
   { opts: { thick: true, cat: (u, t) => CROUCH(u, t, { pupil: 0.08, look: V(90, 18, 10), lookK: 0.4 }), rot: 0.8 }, Overlay: ({ u }) => <Tag text="VERTICAL = SHARP" x={540} y={420} u={u} a={1.3} size={58} /> });
 const MOUSE_AT = V(95, 0, 2);
-add('aim', 22.45, 25.65, Garden, whip(keys([[0, { pos: V(-50, 48, 90), target: V(45, 8, 0), fov: 30 }], [2.3, { pos: V(-30, 40, 78), target: V(55, 8, 0), fov: 30 }, 'io'], [3.2, { pos: V(0, 34, 72), target: V(80, 8, 0), fov: 30 }, 'zoom']]), { inDur: 0.2, inAng: -35 }),
+add('aim', 22.45, 25.65, Garden, whip(keys([[0, { pos: V(-48, 32, 30), target: V(70, 4, -4), fov: 30 }], [2.3, { pos: V(-38, 28, 24), target: V(75, 4, -4), fov: 28 }, 'io'], [3.2, { pos: V(10, 26, 30), target: V(95, 4, 0), fov: 30 }, 'zoom']]), { inDur: 0.2, inAng: -35 }),
   { opts: { rot: 0.8, mouse: () => ({ pos: MOUSE_AT, yaw: Math.PI }),
     cat: (u, t) => { const j = clamp((u - 2.35) / 0.45), k = E.out(j); return CROUCH(u, t, { at: V(70 * k, 22 * Math.sin(Math.PI * j), 0), height: -7 * (1 - Math.min(1, j * 3)), pitch: -0.05 - 0.4 * Math.sin(Math.PI * j), look: MOUSE_AT, pupil: 0.15 + 0.7 * clamp((u - 2.0) / 0.4) }); } },
     Overlay: ({ u }) => <Label text="HOW FAR?" y={360} u={u} a={0.6} b={2.3} size={96} /> });

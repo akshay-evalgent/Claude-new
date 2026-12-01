@@ -74,8 +74,8 @@ export function makeEyeball(kind = 'cat', R = 10) {
   // the iris: a slightly flattened front cap drawn with the eye shader (uv from x, y)
   const capG = new THREE.SphereGeometry(R * 1.002, 96, 48, 0, Math.PI * 2, 0, Math.PI * 0.42); capG.rotateX(Math.PI / 2);
   const P = capG.attributes.position; for (let i = 0; i < P.count; i++) { P.setX(i, P.getX(i) / R); P.setY(i, P.getY(i) / R); P.setZ(i, P.getZ(i) / R); }
-  const m = eyeMaterial(kind); const iris = new THREE.Mesh(capG, m); iris.scale.setScalar(R); grp.add(iris);
-  const cornea = new THREE.Mesh(new THREE.SphereGeometry(R * 0.75, 64, 32, 0, Math.PI * 2, 0, Math.PI * 0.26), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.02, transparent: true, opacity: 0.12, clearcoat: 1, envMapIntensity: 0.6, depthWrite: false }));
+  const m = eyeMaterial(kind); m.envMapIntensity = 0.45; m.clearcoatRoughness = 0.12; const iris = new THREE.Mesh(capG, m); iris.scale.setScalar(R); grp.add(iris);
+  const cornea = new THREE.Mesh(new THREE.SphereGeometry(R * 0.75, 64, 32, 0, Math.PI * 2, 0, Math.PI * 0.26), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.02, transparent: true, opacity: 0.05, clearcoat: 1, envMapIntensity: 0.3, depthWrite: false }));
   cornea.rotation.x = Math.PI / 2; cornea.position.z = R * 0.33; grp.add(cornea);
   grp.userData.mat = m;
   return grp;
