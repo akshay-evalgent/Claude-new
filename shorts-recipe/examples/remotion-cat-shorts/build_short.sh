@@ -9,6 +9,8 @@ case $KEY in
   fx) COMP=Flehmen; N=962;  SLUG=why-cats-make-that-face-at-your-shoes;  FIRST="That face your cat makes after smelling your shoes" ;;
   bx) COMP=Boxes;   N=1012; SLUG=why-cats-sit-in-boxes;                  FIRST="Cats love boxes so much" ;;
   tg) COMP=Tongue;  N=995;  SLUG=why-a-cats-tongue-feels-like-sandpaper; FIRST="Your cat's tongue is covered in tiny hooks." ;;
+  hb) COMP=Headbutt; N=936; SLUG=why-cats-headbutt-you;                  FIRST="When your cat headbutts you, it's not just being cute." ;;
+  pp) COMP=Pupils;  N=1057; SLUG=why-cats-pupils-are-slits;              FIRST="Your cat's pupils can do something yours can't." ;;
 esac
 SPEED=0.9; case $KEY in tg|hb) SPEED=0.85 ;; esac
 S="$P/../$SLUG"; WORK="${WORK:-$S/build}"; mkdir -p "$WORK/sounds" "$WORK/fonts" "$WORK/stems"
@@ -20,7 +22,9 @@ for p in 719/719637_15601358 719/719636_15601358 855/855844_5287430 352/352719_6
          627/627793_1038119 157/157778_739478 626/626659_10360787 112/112846_1965075 801/801960_5287430 502/502051_8644110 271/271010_2276808 \
          439/439280_954919 429/429129_4437257 261/261473_3474310 471/471903_3248005 848/848385_9619518 \
          334/334215_4290188 459/459447_5324256 465/465450_4596196 742/742620_13724895 466/466211_9855691 440/440866_1751509 22/22973_57789 418/418160_8165240 \
-         844/844503_5287430 461/461180_9676429 467/467080_9801024 213/213347_2737063 764/764684_16538157 257/257349_1951924 511/511967_8472935; do
+         844/844503_5287430 461/461180_9676429 467/467080_9801024 213/213347_2737063 764/764684_16538157 257/257349_1951924 511/511967_8472935 \
+         843/843098_17358115 850/850104_18444603 668/668825_14585550 843/843665_12419669 637/637486_612689 855/855106_71257 832/832062_14023482 423/423512_8326967 200/200336_3159560 \
+         659/659927_13767047 436/436528_8938826 364/364712_2531187 496/496131_10765102 525/525268_2456299; do
   id=$(basename "$p" | cut -d_ -f1)
   [ -s "$WORK/sounds/fs$id.wav" ] || { curl -sSL -o "$WORK/sounds/fs$id.mp3" "https://cdn.freesound.org/previews/$p-hq.mp3" && ffmpeg -nostdin -v error -y -i "$WORK/sounds/fs$id.mp3" -ac 2 -ar 48000 "$WORK/sounds/fs$id.wav"; }
 done

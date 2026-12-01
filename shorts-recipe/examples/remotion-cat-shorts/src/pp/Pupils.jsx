@@ -81,7 +81,7 @@ function Window({ A, shot }) {
 function Garden({ A, shot }) {
   const o = shot.opts || {};
   const ground = useMemo(() => pbrMat(A.ground, { rep: [14, 14], rough: 0.95 }), []);
-  const grass = useMemo(() => makeGrass(o.grassN ?? 5200, 420, 14, 40, (x, z) => Math.abs(z) < 14 && x > -60 && x < 120 && !o.thick), []);
+  const grass = useMemo(() => o.thick ? makeGrass(5200, 420, 14, 40, null) : makeGrass(9000, 420, 4, 11, null), []);
   const mouse = useMemo(() => makeMouse(), []);
   useTick((t) => { const u = t - shot.t0; if (o.cat) catPose(A, t, o.cat(u, t));
     if (o.mouse) { const p = o.mouse(u); mouse.position.copy(p.pos); mouse.rotation.y = p.yaw ?? Math.PI; }
@@ -91,8 +91,8 @@ function Garden({ A, shot }) {
     <>
       <Env map={night ? A.room : A.pan} bg={night ? 0.02 : 0.9} env={night ? 0.06 : 1} rot={o.rot ?? 0} />
       {night && <color attach="background" args={[0x04070f]} />}
-      <Sun pos={night ? [-200, 260, -120] : [220, 300, 140]} I={night ? 0.9 : 4.2} color={night ? 0x8fb0ff : 0xfff2dc} r={200} />
-      {night && <ambientLight intensity={0.08} color={0x4060a0} />}
+      <Sun pos={night ? [-200, 260, 120] : [220, 300, 140]} I={night ? 2.6 : 4.2} color={night ? 0x9ab6ff : 0xfff2dc} r={200} />
+      {night && <ambientLight intensity={0.35} color={0x4a68b0} />}
       <mesh rotation-x={-Math.PI / 2} receiveShadow material={ground}><planeGeometry args={[2400, 2400]} /></mesh>
       <primitive object={grass} />
       {o.cat && <primitive object={A.cat.root} />}
@@ -118,8 +118,9 @@ function Night({ A, shot }) {
     <>
       <Env map={A.room} bg={0.03} env={0.08} rot={1.2} />
       <color attach="background" args={[0x03050c]} />
-      <directionalLight position={[-120, 160, 100]} intensity={1.1} color={0x8aa8ff} />
-      <pointLight position={[70, 40, 50]} intensity={600} color={0x6f86c8} distance={200} />
+      <directionalLight position={[120, 120, 140]} intensity={2.2} color={0x8aa8ff} />
+      <pointLight position={[60, 32, 20]} intensity={900} color={0x7f96d8} distance={200} />
+      <ambientLight intensity={0.2} color={0x3a50a0} />
       <mesh rotation-x={-Math.PI / 2} receiveShadow material={floor}><planeGeometry args={[1400, 1400]} /></mesh>
       <primitive object={A.cat.root} />
     </>
@@ -130,15 +131,15 @@ function Eyes({ A, shot }) {
   const o = shot.opts || {};
   useTick((t) => { const u = t - shot.t0; const c = o.cat ? o.cat(u) : 0.3, h = o.human ? o.human(u) : 0.4;
     const [pw, ph] = PUPIL(c); setPupil(A.catBall.userData.mat, pw, ph); setPupil(A.humanBall.userData.mat, h, h);
-    A.catBall.rotation.y = -0.25 + 0.05 * Math.sin(t * 0.7); A.humanBall.rotation.y = 0.25 + 0.05 * Math.sin(t * 0.6 + 1); });
+    A.catBall.rotation.y = -0.15 + 0.05 * Math.sin(t * 0.7); A.humanBall.rotation.y = 0.15 + 0.05 * Math.sin(t * 0.6 + 1); });
   return (
     <>
-      <Env map={A.studio} bg={0} env={1.0} />
+      <Env map={A.studio} bg={0} env={0.35} />
       <color attach="background" args={[0x07080b]} />
       <directionalLight position={[-30, 40, 60]} intensity={2.2} color={0xffffff} />
       <pointLight position={[30, -10, 40]} intensity={400} color={0xbfd4ff} distance={120} />
-      <primitive object={A.catBall} position={[-13, 0, 0]} />
-      <primitive object={A.humanBall} position={[13, 0, 0]} />
+      <primitive object={A.catBall} position={[0, 12, 0]} />
+      <primitive object={A.humanBall} position={[0, -12, 0]} />
     </>
   );
 }
@@ -148,27 +149,28 @@ const S = [];
 const add = (id, t0, t1, Scene, cam, extra = {}) => S.push({ id, t0, t1, Scene, cam, ...extra });
 const END = 1057 / 30;
 // close on the cat's face: eye level, the cat looking into the lens
-const EYE = V(26.0, 26.6, 1.9);   // the left eye of the cat at rest (calibrated from a still)
+const EYE = V(25.12, 26.22, 1.55);   // the left eye of the cat at rest (logged at load)
 const STAND = (look) => (u, t) => ({ at: V(0, 0, 0), look: look || V(80, 27, 30), lookK: 0.85 });
-const HOOK = keys([[0, { pos: V(36, 27.2, 9.5), target: V(26, 26.6, 1.9), fov: 30, near: 0.3 }], [2.55, { pos: V(33, 27, 7.5), target: V(26, 26.6, 1.9), fov: 28, near: 0.3 }, 'zoom']]);
+const HOOK = keys([[0, { pos: V(37.5, 26.8, 6.0), target: EYE, fov: 30, near: 0.3 }], [2.55, { pos: V(34.5, 26.6, 4.6), target: EYE, fov: 28, near: 0.3 }, 'zoom']]);
+const AHEAD = { look: null, lookK: 0 };
 add('hook', 0, 2.55, Window, whip(HOOK, { outDur: 0.16, outAng: 32, dur: 2.55 }),
-  { opts: { cat: (u, t) => ({ ...STAND(V(80, 27, 34))(u, t), pupil: u < 0.9 ? 0.05 : 0.05 + 0.95 * E.out(clamp((u - 0.9) / 0.35)) }) }, minSamples: 2 });
+  { opts: { cat: (u, t) => ({ at: V(0, 0, 0), ...AHEAD, pupil: u < 0.9 ? 0.05 : 0.05 + 0.95 * E.out(clamp((u - 0.9) / 0.35)) }) }, minSamples: 2 });
 add('sun', 2.55, 5.2, Garden, whip(keys([[0, { pos: V(70, 30, 40), target: V(24, 25, 0), fov: 28 }], [2.65, { pos: V(55, 28, 26), target: V(25, 25.5, 1), fov: 26 }, 'zoom']]), { inDur: 0.2, inAng: -35 }),
   { opts: { rot: 0.6, cat: (u, t) => ({ ...STAND(V(90, 30, 40))(u, t), squint: 0.25, pupil: 0.5 - 0.5 * E.io(clamp((u - 1.0) / 0.8)) }) },
     Overlay: ({ u }) => <Tag text="☀ SLIT" x={540} y={420} u={u} a={1.7} size={66} /> });
-add('dark', 5.2, 8.15, Night, whip(keys([[0, { pos: V(62, 27, 30), target: V(25, 25.5, 1), fov: 28 }], [2.95, { pos: V(46, 27, 18), target: V(25.5, 26, 1.5), fov: 26 }, 'zoom']]), { inDur: 0.2, inAng: 35 }),
-  { opts: { cat: (u, t) => ({ ...STAND(V(90, 28, 30))(u, t), pupil: 0.35 + 0.65 * E.out(clamp((u - 0.75) / 0.6)), glow: 0.5 }) },
+add('dark', 5.2, 8.15, Night, whip(keys([[0, { pos: V(50, 27, 16), target: V(25, 25.5, 0), fov: 28 }], [2.95, { pos: V(40, 26.6, 9), target: V(25, 26, 0.5), fov: 26 }, 'zoom']]), { inDur: 0.2, inAng: 35 }),
+  { opts: { cat: (u, t) => ({ at: V(0, 0, 0), look: V(80, 27, 20), lookK: 0.3, pupil: 0.35 + 0.65 * E.out(clamp((u - 0.75) / 0.6)), glow: 0.5 }) },
     Overlay: ({ u }) => <Tag text="☾ CIRCLE" x={540} y={420} u={u} a={1.3} size={66} /> });
-const EYES_CAM = keys([[0, { pos: V(-13, 4, 42), target: V(-13, 0, 0), fov: 30 }], [3.3, { pos: V(-13, 2, 30), target: V(-13, 0, 0), fov: 30 }, 'zoom']]);
+const EYES_CAM = keys([[0, { pos: V(0, 14, 62), target: V(0, 12, 0), fov: 30 }], [3.3, { pos: V(0, 13, 48), target: V(0, 12, 0), fov: 30 }, 'zoom']]);
 add('x135', 8.15, 11.5, Eyes, whip(EYES_CAM, { inDur: 0.2, inAng: -35 }),
   { opts: { cat: (u) => E.io(clamp((u - 1.0) / 1.6)), human: () => 0.25 },
     Overlay: ({ u }) => <Label text={'×' + Math.round(lerp(1, 135, E.io(clamp((u - 1.2) / 1.6))))} sub="bigger" y={330} u={u} a={1.15} size={170} /> });
-add('x15', 11.5, 13.5, Eyes, keys([[0, { pos: V(4, 3, 50), target: V(4, 0, 0), fov: 30 }], [2.0, { pos: V(13, 2, 32), target: V(13, 0, 0), fov: 30 }, 'zoom']]),
+add('x15', 11.5, 13.5, Eyes, keys([[0, { pos: V(0, 2, 62), target: V(0, 2, 0), fov: 30 }], [2.0, { pos: V(0, -11, 48), target: V(0, -12, 0), fov: 30 }, 'zoom']]),
   { opts: { cat: () => 1, human: (u) => lerp(0.17, 0.66, E.io(clamp((u - 0.45) / 1.2))) },
     Overlay: ({ u }) => <Label text="×15" sub="yours" y={330} u={u} a={0.9} size={170} /> });
-add('tight', 13.5, 15.65, Eyes, whip(keys([[0, { pos: V(0, 6, 62), target: V(0, 0, 0), fov: 32 }], [2.15, { pos: V(0, 4, 54), target: V(0, 0, 0), fov: 32 }, 'zoom']]), { inDur: 0.2, inAng: 30 }),
+add('tight', 13.5, 15.65, Eyes, whip(keys([[0, { pos: V(14, 4, 110), target: V(0, 0, 0), fov: 32 }], [2.15, { pos: V(8, 2, 96), target: V(0, 0, 0), fov: 32 }, 'zoom']]), { inDur: 0.2, inAng: 30 }),
   { opts: { cat: (u) => 0.6 * (1 - E.io(clamp((u - 0.3) / 1.0))), human: (u) => lerp(0.55, 0.17, E.io(clamp((u - 0.3) / 1.0))) },
-    Overlay: ({ u }) => <><Tag text="SLIT" x={300} y={1240} u={u} a={1.4} size={60} /><Tag text="CIRCLE" x={780} y={1240} u={u} a={1.4} size={60} /></> });
+    Overlay: ({ u }) => <><Tag text="SLIT" x={830} y={640} u={u} a={1.4} size={60} /><Tag text="CIRCLE" x={830} y={1290} u={u} a={1.4} size={60} /></> });
 // out day and night: prowling at night, then noon glare
 const prowl = (u) => ({ pos: V(-60 + 30 * u, 0, 0), yaw: 0 });
 add('prowl', 15.65, 17.65, Garden, whip(keys([[0, { pos: V(10, 14, 80), target: V(-40, 14, 0), fov: 30 }], [2.0, { pos: V(30, 12, 62), target: V(-20, 14, 0), fov: 28 }, 'zoom']]), { inDur: 0.2, inAng: -30 }),
@@ -178,10 +180,10 @@ add('noon', 17.65, 19.45, Garden, keys([[0, { pos: V(56, 26, 30), target: V(25, 
     Overlay: ({ u }) => <Tag text="NOT DAZZLED" x={540} y={420} u={u} a={0.5} size={62} /> });
 // the hunter in the grass
 const CROUCH = (u, t, extra = {}) => ({ at: V(0, 0, 0), height: -7, pitch: -0.05, look: V(90, 6, 0), lookK: 0.9, pupil: 0.25, tailUp: -0.25, ...extra });
-add('grass', 19.45, 22.45, Garden, whip(keys([[0, { pos: V(46, 16, 22), target: V(24, 19, 1), fov: 28 }], [3.0, { pos: V(38, 18, 13), target: V(25, 19.5, 1.5), fov: 24 }, 'zoom']]), { inDur: 0.2, inAng: 35 }),
-  { opts: { thick: true, cat: (u, t) => CROUCH(u, t, { pupil: 0.08 }), rot: 0.8 }, Overlay: ({ u }) => <Tag text="VERTICAL = SHARP" x={540} y={420} u={u} a={1.3} size={58} /> });
+add('grass', 19.45, 22.45, Garden, whip(keys([[0, { pos: V(62, 19, 18), target: V(25, 19, 1), fov: 28 }], [3.0, { pos: V(46, 19.5, 10), target: V(25, 19.2, 1), fov: 24 }, 'zoom']]), { inDur: 0.2, inAng: 35 }),
+  { opts: { thick: true, cat: (u, t) => CROUCH(u, t, { pupil: 0.08, look: V(90, 18, 10), lookK: 0.4 }), rot: 0.8 }, Overlay: ({ u }) => <Tag text="VERTICAL = SHARP" x={540} y={420} u={u} a={1.3} size={58} /> });
 const MOUSE_AT = V(95, 0, 2);
-add('aim', 22.45, 25.65, Garden, whip(keys([[0, { pos: V(-40, 30, 70), target: V(45, 8, 0), fov: 30 }], [2.3, { pos: V(-20, 24, 58), target: V(55, 8, 0), fov: 30 }, 'io'], [3.2, { pos: V(10, 20, 54), target: V(80, 8, 0), fov: 30 }, 'zoom']]), { inDur: 0.2, inAng: -35 }),
+add('aim', 22.45, 25.65, Garden, whip(keys([[0, { pos: V(-50, 48, 90), target: V(45, 8, 0), fov: 30 }], [2.3, { pos: V(-30, 40, 78), target: V(55, 8, 0), fov: 30 }, 'io'], [3.2, { pos: V(0, 34, 72), target: V(80, 8, 0), fov: 30 }, 'zoom']]), { inDur: 0.2, inAng: -35 }),
   { opts: { rot: 0.8, mouse: () => ({ pos: MOUSE_AT, yaw: Math.PI }),
     cat: (u, t) => { const j = clamp((u - 2.35) / 0.45), k = E.out(j); return CROUCH(u, t, { at: V(70 * k, 22 * Math.sin(Math.PI * j), 0), height: -7 * (1 - Math.min(1, j * 3)), pitch: -0.05 - 0.4 * Math.sin(Math.PI * j), look: MOUSE_AT, pupil: 0.15 + 0.7 * clamp((u - 2.0) / 0.4) }); } },
     Overlay: ({ u }) => <Label text="HOW FAR?" y={360} u={u} a={0.6} b={2.3} size={96} /> });
@@ -194,7 +196,7 @@ add('round', 31.7, 32.45, Garden, keys([[0, { pos: V(118, 98, 32), target: V(88,
   { opts: { tiger: (u, t) => ({ at: V(0, 0, -50), look: V(300, 95, 60) }), rot: 1.4 }, Overlay: ({ u }) => <Tag text="ROUND" x={540} y={420} u={u} a={0.1} size={66} /> });
 // the stare: back at the window; push in, land on the opening frame
 add('stare', 32.45, END, Window, (u, t) => { const k = E.quart(clamp(u / (END - 32.45))); const a = HOOK(0); return { ...a, pos: a.pos.clone().add(V(34 * (1 - k), 4 * (1 - k), 30 * (1 - k))), fov: 30 }; },
-  { opts: { cat: (u, t) => ({ ...STAND(V(80, 27, 34))(u, t), pupil: 0.05, squint: 0.15 * (1 - clamp(u / 2)) }) }, minSamples: 2 });
+  { opts: { cat: (u, t) => ({ at: V(0, 0, 0), ...AHEAD, pupil: 0.05, squint: 0.15 * (1 - clamp(u / 2)) }) }, minSamples: 2 });
 
 export const PP_FRAMES = 1057;
 export const Pupils = makeShort({ key: 'pp', shots: S, load, look: { bloom: 0.35, grain: 0.18 } });
