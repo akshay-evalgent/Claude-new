@@ -257,6 +257,22 @@ def build_audio(out):
     with wave.open(out, "w") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
 
+# ------------------------------------------------------------------ rain (ballast2: 3D scene has no rain)
+def rain_amount(t):
+    S = [g["start"] for g in T["segments"]]; E = [g["end"] for g in T["segments"]]
+    if t < S[6] + 0.3 or t >= E[13] + 0.12: return 0.0
+    if S[11] + 2.8 <= t < S[11] + 4.3: return 0.0          # wobble-toy insert
+    if S[10] <= t < E[10] + 0.12: return 0.5               # back at the dock, lighter rain
+    return min(1.0, (t - S[6] - 0.3) / 0.5)
+def draw_rain(img, f, amt):
+    import random
+    rnd = random.Random(12345); d = ImageDraw.Draw(img)
+    for i in range(int(220 * amt)):
+        x0 = rnd.uniform(-200, W); y0 = rnd.uniform(0, H); sp = rnd.uniform(1700, 2600) / FPS; ln = rnd.uniform(40, 110)
+        y = (y0 + f * sp) % (H + 200) - 100; x = x0 + (y - y0) * 0.18
+        a = int(rnd.uniform(55, 120) * amt)
+        d.line([(x, y), (x + ln * 0.18, y + ln)], fill=(215, 225, 240, a), width=2)
+
 # ------------------------------------------------------------------ main
 def main():
     out_frames = os.path.join(D, "final_frames"); os.makedirs(out_frames, exist_ok=True)
@@ -277,6 +293,8 @@ def main():
             for c in caps:
                 if c["start"] <= t < c["end"]: draw_why_caption(img, c, t)
         else:
+            if NAME == "ballast2" and rain_amount(t) > 0:
+                lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); draw_rain(lay, f, rain_amount(t)); img.alpha_composite(lay)
             for c in caps:
                 if c["start"] <= t < c["end"]: draw_tm_caption(img, c, t)
         img.convert("RGB").save(os.path.join(out_frames, f"f_{f:05d}.jpg"), quality=93)

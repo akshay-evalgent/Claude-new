@@ -8,3 +8,6 @@ node_modules/
 mix.wav
 render.log
 *_final.mp4
+assets/ph/
+atlas/
+__pycache__/

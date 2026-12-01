@@ -1,0 +1,14 @@
+{
+  "id": "akkikmr/shorts-blender-gpu-test-p100",
+  "title": "shorts-blender-gpu-test-p100",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaP100",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
