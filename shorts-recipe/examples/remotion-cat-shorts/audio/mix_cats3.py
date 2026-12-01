@@ -92,7 +92,8 @@ CUTS = {'dn': [2.55, 4.2, 5.4, 6.95, 9.4, 11.0, 13.1, 14.65, 16.85, 19.2, 20.3, 
         'fx': [2.05, 3.8, 5.7, 7.2, 8.75, 10.45, 12.1, 13.8, 15.35, 16.4, 18.3, 19.8, 21.9, 24.35, 26.05, 28.5, 30.85],
         'bx': [1.75, 3.9, 6.0, 8.45, 10.15, 13.6, 16.75, 19.75, 22.25, 23.95, 27.4, 29.3, 31.3, 32.9],
         'tg': [2.98, 4.42, 5.52, 8.1, 11.05, 12.02, 14.13, 16.65, 18.7, 21.87, 25.35, 27.7, 29.5, 31.65],
-        'hb': [], 'pp': []}[KEY]
+        'hb': [2.9, 4.25, 5.75, 8.15, 10.9, 13.85, 17.35, 19.75, 21.95, 23.9, 26.35, 27.45, 30.05],
+        'pp': [2.55, 5.2, 8.15, 11.5, 13.5, 15.65, 17.65, 19.45, 22.45, 25.65, 28.95, 31.7, 32.45]}[KEY]
 # a real swish (bamboo, a stick, a coat hanger, a shirt) on every cut, the fast ones louder
 SW = [('fs719637', 0.0, 0.49), ('fs719636', 0.0, 0.55), ('fs855844', 0.0, 0.62), ('fs352719', 0.0, 0.6), ('fs257713', 0.0, 0.47), ('fs391448', 0.6, 1.4)]
 for i, tc in enumerate(CUTS + [DUR]):
@@ -140,6 +141,34 @@ elif KEY == 'tg':
     place(fx, rec('fs461180', 0.0, 2.0, 0.01, 0.3), 30.5, -11)
     place(fx, rec('fs764684', 0.9, 2.2, 0.01, 0.3), 31.55, -11)                                       # sandpaper
     place_wrap(fx, rec('fs502051', 9.0, 12.0, 0.3, 0.6), 32.3, -18)                                   # purring across the loop point
+elif KEY == 'hb':
+    place(amb, room * spans([(0, 2.9), (4.25, 10.9), (13.85, 17.35), (19.75, 23.9), (26.35, DUR + 1)]), 0.0)
+    place(amb, room * spans([(2.9, 4.25), (10.9, 13.85), (17.35, 19.75), (23.9, 26.35)]) * db(-8), 0.0)      # scent vision: quieter
+    place(fx, rec('fs843098', 5.0, 8.2, 0.2, 0.4), 0.0, -14)                                         # purring as it bunts
+    for tt in [0.4, 1.9, 4.1, 8.9, 26.55]: place(fx, rec('fs843665', 0.0, 0.6, 0.01, 0.15), tt, -10, 0.15)   # fur rubbing on the hand
+    for tt in [2.92, 10.92]: place(fx, rec('fs423512', 0.0, 0.3, 0.002, 0.1), tt, -12, -0.2)          # a light switch: "if you could see it"
+    place(fx, rec('fs850104', 0.0, 1.0, 0.01, 0.15), 4.35, -11)                                       # a trill
+    place(fx, rec('fs843098', 20.0, 23.0, 0.2, 0.4), 8.2, -16)
+    place(fx, rec('fs200336', 1.0, 2.6, 0.02, 0.3), 13.95, -11, 0.2)                                  # two cats: a trill and purring
+    place(fx, rec('fs843098', 40.0, 43.4, 0.3, 0.4), 14.0, -15, -0.2)
+    place(fx, rec('fs843665', 0.0, 0.6, 0.01, 0.15), 20.85, -7)                                       # the headbutt into the lens
+    place(fx, rec('fs668825', 0.0, 0.86, 0.01, 0.15), 21.15, -11)                                     # a trill: "you're one of us"
+    place(fx, rec('fs843098', 50.0, 52.0, 0.3, 0.3), 22.0, -14)                                       # purring: trust
+    place(fx, rec('fs832062', 3.0, 5.8, 0.2, 0.4), 23.95, -11)                                        # hands washed under a tap
+    place(fx, rec('fs637486', 0.0, 1.7, 0.005, 0.2), 27.5, -9, 0.3)                                   # the front door and keys
+    place(fx, rec('fs855106', 0.4, 3.0, 0.02, 0.3), 28.0, -10, -0.2)                                  # paws running on the floor
+    place_wrap(fx, rec('fs843098', 60.0, 62.6, 0.4, 0.6), 29.9, -15)                                  # purring across the loop point
+elif KEY == 'pp':
+    place(amb, room * spans([(0, 2.55), (32.45, DUR + 1)]), 0.0)
+    place(amb, room * spans([(8.15, 15.65)]) * db(-6), 0.0)                                            # the studio: hushed
+    place(amb, tile_bed('fs659927', 20.0, 140.0, -14) * spans([(2.55, 5.2), (17.65, 32.45)]), 0.0)      # a garden by day: birds
+    place(amb, tile_bed('fs436528', 1.0, 50.0, -16) * spans([(5.2, 8.15), (15.65, 17.65)]), 0.0)       # night: crickets
+    place(fx, rec('fs502051', 1.0, 3.6, 0.3, 0.5), 0.0, -17)
+    place(fx, rec('fs364712', 0.0, 2.0, 0.05, 0.3), 19.6, -12, 0.2)                                   # stalking in the grass
+    place(fx, rec('fs364712', 2.6, 4.4, 0.05, 0.3), 22.6, -13, -0.2)
+    place(fx, rec('fs525268', 0.0, 1.5, 0.01, 0.3), 24.75, -8)                                         # the pounce
+    place(fx, rec('fs496131', 5.5, 8.6, 0.1, 0.5), 29.5, -9, 0.1)                                     # a real tiger growling
+    place_wrap(fx, rec('fs502051', 9.0, 12.0, 0.3, 0.6), 33.4, -17)                                   # purring across the loop point
 elif KEY == 'bx':
     place(amb, room * spans([(0, 23.95), (27.4, DUR + 1)]), 0.0)
     place(amb, tile_bed('fs22973', 0.5, 9.0, -17) * spans([(23.95, 27.4)]), 0.0)                    # a shelter: cats and dogs

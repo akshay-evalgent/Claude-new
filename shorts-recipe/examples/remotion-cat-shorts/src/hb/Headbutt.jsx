@@ -23,6 +23,12 @@ async function load() {
   const hb = new THREE.Box3().setFromObject(hs); const hc = hb.getCenter(new THREE.Vector3()); hs.position.set(-hc.x, -hb.min.y, -hc.z); hand.add(hs);
   const handScent = makeScent(0xffa236);
   hs.traverse((o) => { if (o.isMesh) { o.material.roughness = 0.55; o.castShadow = o.receiveShadow = true; addScentGlow(o.material, handScent, 'hand'); } });
+  hand.position.copy(HAND_AT); hand.rotation.copy(HAND_ROT); hand.updateMatrixWorld(true);
+  { const v = new THREE.Vector3(), cand = []; let sd = 21; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+    hand.traverse((o) => { if (!o.isMesh) return; const P = o.geometry.attributes.position; for (let i = 0; i < P.count; i += 7) { v.fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld); if (v.x < HAND_AT.x - 18 && v.y > HAND_AT.y - 6) cand.push(v.clone()); } });
+    cand.sort(() => r() - 0.5); const pick = []; for (const c of cand) { if (pick.every((q) => q.distanceTo(c) > 2.2)) pick.push(c); if (pick.length >= 18) break; }
+    pick.sort((a, b) => a.x - b.x); SMEAR.length = 0; pick.forEach((q) => SMEAR.push(q));
+    console.log('INFO smear', SMEAR.length, JSON.stringify(SMEAR.slice(0, 3).map((q) => q.toArray().map((x) => +x.toFixed(1))))); }
   const ch = await loadGLB('dining_chair_02/dining_chair_02_1k.gltf'); const chair = ch.scene; chair.scale.setScalar(100);
   const chairScent = makeScent(0xffa236); chair.traverse((o) => { if (o.isMesh) addScentGlow(o.material, chairScent, 'chair'); });
   const sn = await loadGLB('si/sneakers.glb'); const pair = sn.scene; pair.scale.setScalar(100); pair.updateMatrixWorld(true);
@@ -37,12 +43,11 @@ function Sun({ pos = [180, 260, 140], I = 3, color = 0xfff0dc, r = 140 }) {
     shadow-camera-left={-r} shadow-camera-right={r} shadow-camera-top={r} shadow-camera-bottom={-r} shadow-camera-far={1500} />;
 }
 // the hand: palm down, fingers pointing back at the cat (-x), at cat-head height
-const HAND_AT = V(61.5, 22.5, 0.5);
+const HAND_AT = V(63, 28.5, -5);
 const HAND_ROT = new THREE.Euler(-Math.PI / 2, Math.PI / 2, 0, 'YXZ');
 // where a cat's face leaves scent on the hand: the back of the fingers and the knuckles (a smear, revealed in order)
-const SMEAR = [];
-for (let i = 0; i < 18; i++) { const a = i / 17; SMEAR.push(V(HAND_AT.x - 29 + 14 * a, HAND_AT.y + 1.6 + 0.6 * Math.sin(a * 3), -4.5 + 9 * ((i * 7) % 18) / 17)); }
-function setSmear(sc, amount, k) { sc.pts.forEach((p, i) => { const on = i < SMEAR.length ? clamp(amount * SMEAR.length - i) : 0; const q = SMEAR[i] || V(0, -1e5, 0); p.set(q.x, on > 0 ? q.y : -1e5, q.z, 1.2 + 1.6 * on); }); sc.k.value = k; }
+const SMEAR = [];   // filled at load with points on the hand's surface near the fingers
+function setSmear(sc, amount, k) { sc.pts.forEach((p, i) => { const on = i < SMEAR.length ? clamp(amount * SMEAR.length - i) : 0; const q = SMEAR[i] || V(0, -1e5, 0); p.set(q.x, on > 0 ? q.y : -1e5, q.z, 0.9 + 1.0 * on); }); sc.k.value = k; }
 // the chair leg the cat has rubbed
 const CHAIR_AT = V(-30, 0, -40);
 function setChair(sc, k) { const L = [V(-30 + 19, 12, -40 + 19), V(-30 + 19, 20, -40 + 19), V(-30 + 19, 28, -40 + 19), V(-30 - 19, 16, -40 + 19), V(-30 - 19, 24, -40 + 19)];
@@ -72,9 +77,9 @@ function Room({ A, shot }) {
     const c = o.cat ? o.cat(u, t, A.cat) : { at: V(-300, 0, 0) };
     poseCat(A.cat, { pos: c.at || V(0, 0, 0), yaw: c.yaw ?? 0, look: c.look, lookK: c.lookK ?? 0.9, headTilt: c.tilt ?? 0, height: c.height ?? 0, walk: c.walk, tail: { up: 0.75, curl: 0.25, tip: 0.6, sway: 0.15, phase: t * 1.3 }, pupil: c.pupil ?? 0.35 });
     setFace(A.cat, { open: 0, squint: c.squint ?? 0.25 }); setGlands(A.cat, { ...(c.glands || {}), k: o.glandK ?? lerp(1.2, 2.6, sv) });
-    setSmear(A.handScent, o.mark ? o.mark(u) : 0, lerp(0.9, 3.2, sv) * (o.fade ? 1 - o.fade(u) : 1));
+    setSmear(A.handScent, o.mark ? o.mark(u) : 0, lerp(0.7, 1.5, sv) * (o.fade ? 1 - o.fade(u) : 1));
     setChair(A.chairScent, o.chair ? lerp(0, 3, sv) : 0);
-    if (o.hand) { const h = o.hand(u, t); A.hand.position.copy(HAND_AT).add(h.off || V(0, 0, 0)); A.hand.rotation.copy(HAND_ROT); }
+    if (o.hand) { const h = o.hand(u, t); A.hand.position.copy(HAND_AT).add(h.off || V(0, 0, 0)); }
   });
   const sv0 = o.sv ? o.sv(0.5) : 0;
   return (
@@ -92,12 +97,12 @@ function Room({ A, shot }) {
 }
 // water falling on the back of the hand (washing)
 function Water({ u0 }) {
-  const D = useMemo(() => { const n = 160; const m = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshPhysicalMaterial({ color: 0xbfe4ff, roughness: 0.05, transmission: 0.8, thickness: 0.3, ior: 1.33, emissive: 0x3060a0, emissiveIntensity: 0.6 }), n);
-    const it = []; let sd = 3; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647); for (let i = 0; i < n; i++) it.push({ x: HAND_AT.x - 22 + 6 * (r() - 0.5), z: 0.5 + 6 * (r() - 0.5), ph: r(), s: 0.25 + 0.3 * r() });
+  const D = useMemo(() => { const n = 160; const m = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshPhysicalMaterial({ color: 0xeaf6ff, roughness: 0.03, transparent: true, opacity: 0.45, clearcoat: 1, envMapIntensity: 2, emissive: 0x6080a0, emissiveIntensity: 0.25 }), n);
+    const it = []; let sd = 3; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647); for (let i = 0; i < n; i++) it.push({ x: HAND_AT.x - 26 + 7 * (r() - 0.5), z: -1 + 7 * (r() - 0.5), ph: r(), s: 0.14 + 0.16 * r() });
     const stream = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.9, 60, 16, 1, true), new THREE.MeshPhysicalMaterial({ color: 0xd8f0ff, roughness: 0.02, transmission: 0.9, thickness: 0.5, ior: 1.33, transparent: true, opacity: 0.85, emissive: 0x2a5aa0, emissiveIntensity: 0.5 }));
     stream.visible = false; return { m, it, stream }; }, []);
   const M = new THREE.Matrix4(), q = new THREE.Quaternion();
-  useTick((t) => { D.it.forEach((p, i) => { const k = ((t * 2.2 + p.ph) % 1); const y = HAND_AT.y + 2.4 + 40 * (1 - k); M.compose(V(p.x + 4 * (p.ph - 0.5), y, p.z), q, new THREE.Vector3(0.35, 2.4, 0.35).multiplyScalar(p.s * 1.4)); D.m.setMatrixAt(i, M); }); D.m.instanceMatrix.needsUpdate = true; });
+  useTick((t) => { D.it.forEach((p, i) => { const k = ((t * 2.2 + p.ph) % 1); const y = HAND_AT.y - 3 + 40 * (1 - k); M.compose(V(p.x + 4 * (p.ph - 0.5), y, p.z), q, new THREE.Vector3(0.5, 4.5, 0.5).multiplyScalar(p.s)); D.m.setMatrixAt(i, M); }); D.m.instanceMatrix.needsUpdate = true; });
   return <><primitive object={D.m} /><primitive object={D.stream} /></>;
 }
 // two cats rubbing heads (allorubbing): the orange cat and the silver tabby, side by side, facing opposite ways
@@ -155,13 +160,13 @@ const add = (id, t0, t1, Scene, cam, extra = {}) => S.push({ id, t0, t1, Scene, 
 const END = 936 / 30;
 // the bunt into the hand: a bump every 1.5 s; the hand gives a little
 const BUNT = (period = 1.5, ph = 0) => (u, t, cat) => { const { push, rub } = bunt(((u + ph) / period) % 1);
-  return { at: V(-1 + 3.2 * push, 0, 0.3 * rub), look: V(34, 25 + 3 * push, 0.5 + 1.5 * rub), lookK: 1, tilt: -0.45 * rub, squint: 0.35 + 0.4 * push, glands: { cheek: 0.6 * rub, forehead: 0.6 * push, chin: 0 } }; };
+  return { at: V(2.5 + 5 * push, 0, -1 + 0.6 * rub), look: V(42, 24 + 2 * push, -1 + 1.5 * rub), lookK: 1, tilt: -0.45 * rub, squint: 0.35 + 0.4 * push, glands: { cheek: 0.6 * rub, forehead: 0.6 * push, chin: 0 } }; };
 const HAND_GIVE = (period = 1.5, ph = 0) => (u) => { const { push } = bunt(((u + ph) / period) % 1); return { off: V(1.2 * push, 0.6 * push, 0) }; };
-const HOOK = keys([[0, { pos: V(34, 29, 46), target: V(30, 24.5, 0), fov: 30 }], [2.9, { pos: V(36, 28, 38), target: V(30.5, 24.5, 0), fov: 28 }, 'zoom']]);
+const HOOK = keys([[0, { pos: V(30, 31, 64), target: V(33, 24.5, -1), fov: 30 }], [2.9, { pos: V(33, 30, 54), target: V(34, 24.5, -1), fov: 28 }, 'zoom']]);
 add('hook', 0, 2.9, Room, whip(HOOK, { outDur: 0.16, outAng: 30, dur: 2.9 }), { opts: { hand: HAND_GIVE(), cat: BUNT(), mark: () => 0 }, minSamples: 2 });
-add('mark', 2.9, 4.25, Room, whip(keys([[0, { pos: V(46, 40, 26), target: V(41, 24, 0), fov: 30 }], [1.35, { pos: V(44, 36, 20), target: V(40, 24, 0), fov: 28 }, 'zoom']]), { inDur: 0.18, inAng: -30 }),
+add('mark', 2.9, 4.25, Room, whip(keys([[0, { pos: V(44, 42, 38), target: V(36, 24, 0), fov: 30 }], [1.35, { pos: V(42, 38, 30), target: V(36, 24, 0), fov: 28 }, 'zoom']]), { inDur: 0.18, inAng: -30 }),
   { opts: { hand: HAND_GIVE(1.5, 0.75), cat: BUNT(1.5, 0.75), mark: (u) => 0.3 + 0.7 * clamp(u / 0.9), sv: () => 0.85 }, Overlay: ({ u }) => <Tag text="MARKED" x={540} y={420} u={u} a={0.35} size={70} bg="rgba(255,150,40,0.85)" /> });
-const GL = (u, t, cat) => ({ at: V(0, 0, 0), look: V(60, 26, 18), lookK: 0.55, tilt: 0.05 * Math.sin(t), squint: 0.3, glands: { cheek: clamp((u + 4.25 - 5.85) / 0.3), chin: clamp((u + 4.25 - 6.55) / 0.3), forehead: clamp((u + 4.25 - 7.15) / 0.3) } });
+const GL = (u, t, cat) => ({ at: V(0, 0, 0), look: V(60, 26, 18), lookK: 0.55, tilt: 0.05 * Math.sin(t), squint: 0.3, glands: { cheek: clamp((t - 5.85) / 0.3), chin: clamp((t - 6.55) / 0.3), forehead: clamp((t - 7.15) / 0.3) } });
 add('glands1', 4.25, 5.75, Room, whip(orbit({ c: V(25, 25, 0), r0: 46, r1: 38, a0: 60, a1: 75, h0: 4, h1: 3, fov0: 28, fov1: 26, dur: 1.5, en: 'zoom' }), { inDur: 0.18, inAng: 30 }),
   { opts: { cat: GL, sv: () => 0.3, glandK: 4 }, Overlay: ({ u }) => <Label text="SCENT GLANDS" y={360} u={u} a={0.4} size={100} /> });
 add('glands2', 5.75, 8.15, Room, orbit({ c: V(25, 25, 1), r0: 34, r1: 30, a0: 80, a1: 120, h0: 5, h1: 3, fov0: 28, fov1: 26, dur: 2.4, en: 'io' }),
@@ -169,10 +174,10 @@ add('glands2', 5.75, 8.15, Room, orbit({ c: V(25, 25, 1), r0: 34, r1: 30, a0: 80
     <Pin shot={shot} t={t} u={u} a={0.15} at={glandAt(A.cat, 'cheekL')} text="CHEEKS" dx={190} dy={150} size={56} dot="#ffa236" />
     <Pin shot={shot} t={t} u={u} a={0.85} at={glandAt(A.cat, 'chin')} text="CHIN" dx={-150} dy={190} size={56} dot="#ffa236" />
     <Pin shot={shot} t={t} u={u} a={1.45} at={glandAt(A.cat, 'forehead')} text="FOREHEAD" dx={-120} dy={-200} size={56} dot="#ffa236" /></> });
-add('bump', 8.15, 10.9, Room, whip(keys([[0, { pos: V(40, 30, 26), target: V(33, 25, 1), fov: 28 }], [2.75, { pos: V(36, 29, 21), target: V(32, 25, 1), fov: 26 }, 'zoom']]), { inDur: 0.18, inAng: 30 }),
+add('bump', 8.15, 10.9, Room, whip(keys([[0, { pos: V(42, 33, 50), target: V(35, 25, -1), fov: 28 }], [2.75, { pos: V(39, 31, 42), target: V(35, 25, -1), fov: 26 }, 'zoom']]), { inDur: 0.18, inAng: 30 }),
   { opts: { hand: HAND_GIVE(2.6), cat: BUNT(2.6), mark: (u) => clamp(u / 2.4), sv: () => 0.35 } });
-add('see', 10.9, 13.85, Room, whip(keys([[0, { pos: V(44, 36, 18), target: V(44, 24, 0), fov: 30 }], [2.95, { pos: V(78, 70, 120), target: V(20, 18, -10), fov: 32 }, 'zoom']]), { inDur: 0.18, inAng: -30 }),
-  { opts: { hand: () => ({}), cat: (u, t) => ({ at: V(-20, 0, 25), yaw: 0.3, look: V(40, 22, 0), lookK: 0.5, glands: { cheek: 1, chin: 1, forehead: 1 } }), mark: () => 1, chair: true, sv: (u) => E.out(clamp(u / 0.5)) } });
+add('see', 10.9, 13.85, Room, whip(keys([[0, { pos: V(40, 38, 24), target: V(37, 24, -1), fov: 30 }], [2.95, { pos: V(43, 44, 42), target: V(37, 24, -1), fov: 30 }, 'zoom']]), { inDur: 0.18, inAng: -30 }),
+  { opts: { hand: () => ({}), cat: () => ({ at: V(-300, 0, 0) }), mark: () => 1, sv: () => 1 } });
 const PAIR_CAM = orbit({ c: V(25, 22, 0), r0: 72, r1: 58, a0: -25, a1: 15, h0: 38, h1: 30, fov0: 30, fov1: 28, dur: 3.5, en: 'zoom' });
 add('two', 13.85, 17.35, Pair, whip(PAIR_CAM, { inDur: 0.2, inAng: 35 }), { opts: {} });
 add('family', 17.35, 19.75, Pair, whip(orbit({ c: V(25, 22, 0), r0: 70, r1: 58, a0: 120, a1: 150, h0: 30, h1: 22, fov0: 30, fov1: 28, dur: 2.4, en: 'zoom' }), { inDur: 0.2, inAng: -35 }),
@@ -183,15 +188,15 @@ add('pov', 19.75, 21.95, Room, (u) => { const b = Math.exp(-((u - 1.15) ** 2) / 
   { opts: { cat: POV_CAT, rot: 2.6 }, Overlay: ({ u }) => <Tag text="YOU'RE ONE OF US" x={540} y={420} u={u} a={1.25} size={66} bg="rgba(255,150,40,0.85)" /> });
 add('trust', 21.95, 23.9, Room, whip(keys([[0, { pos: V(44, 26, 14), target: V(27, 25, 0), fov: 28 }], [1.95, { pos: V(40, 26, 9), target: V(27, 25.5, 0), fov: 26 }, 'zoom']]), { inDur: 0.18, inAng: 30 }),
   { opts: { rot: 2.6, cat: (u) => ({ at: V(0, 0, 0), look: V(60, 26, 6), lookK: 0.6, squint: 0.2 + 0.75 * Math.sin(clamp((u - 0.5) / 1.1) * Math.PI) }) }, Overlay: ({ u }) => <Label text="TRUST" y={360} u={u} a={1.1} size={120} /> });
-add('wash', 23.9, 26.35, Room, whip(keys([[0, { pos: V(52, 44, 30), target: V(42, 24, 0), fov: 30 }], [2.45, { pos: V(48, 38, 24), target: V(41, 24, 0), fov: 28 }, 'zoom']]), { inDur: 0.18, inAng: -30 }),
+add('wash', 23.9, 26.35, Room, whip(keys([[0, { pos: V(46, 44, 40), target: V(37, 24, -1), fov: 30 }], [2.45, { pos: V(44, 40, 32), target: V(37, 24, -1), fov: 28 }, 'zoom']]), { inDur: 0.18, inAng: -30 }),
   { opts: { hand: () => ({}), mark: () => 1, fade: (u) => E.io(clamp((u - 0.3) / 1.8)), sv: () => 0.9, water: true }, Overlay: ({ u }) => <Tag text="EVERY DAY" x={540} y={420} u={u} a={0.4} size={66} /> });
-add('topup', 26.35, 27.45, Room, keys([[0, { pos: V(42, 32, 30), target: V(33, 24, 0), fov: 28 }], [1.1, { pos: V(40, 30, 26), target: V(33, 24, 0), fov: 27 }, 'zoom']]),
+add('topup', 26.35, 27.45, Room, keys([[0, { pos: V(38, 33, 52), target: V(34, 25, -1), fov: 28 }], [1.1, { pos: V(37, 32, 46), target: V(34, 25, -1), fov: 27 }, 'zoom']]),
   { opts: { hand: HAND_GIVE(1.1, 0.1), cat: BUNT(1.1, 0.1), mark: (u) => clamp(u / 0.9), sv: () => 0.55 } });
 add('home', 27.45, 30.05, Home, whip(keys([[0, { pos: V(46, 16, 58), target: V(-40, 12, 0), fov: 32 }], [2.6, { pos: V(38, 14, 46), target: V(-20, 13, 0), fov: 30 }, 'zoom']]), { inDur: 0.2, inAng: 35 }),
   { opts: { s: (u) => 40 + 95 * u, rot: 1.2 } });
 // the loop: the cat arrives at the hand; land on the opening frame
 add('loop', 30.05, END, Room, (u, t) => { const k = E.quart(clamp(u / (END - 30.05))); const a = HOOK(0); return { ...a, pos: a.pos.clone().add(V(14 * (1 - k), 8 * (1 - k), 22 * (1 - k))), roll: 0.4 * (1 - k) }; },
-  { opts: { hand: () => ({}), cat: (u) => { const k = E.out(clamp(u / (END - 30.05))); return { at: V(-26 + 25 * k, 0, 0), look: V(34, 25, 0.5), lookK: 1, squint: 0.35 }; } }, minSamples: 3 });
+  { opts: { hand: () => ({}), cat: (u) => { const k = E.out(clamp(u / (END - 30.05))); return { at: V(-24 + 26.5 * k, 0, -1), look: V(42, 24, -1), lookK: 1, squint: 0.35 }; } }, minSamples: 3 });
 
 export const HB_FRAMES = 936;
 export const Headbutt = makeShort({ key: 'hb', shots: S, load, look: { bloom: 0.45, bloomThreshold: 0.8, grain: 0.2 } });
