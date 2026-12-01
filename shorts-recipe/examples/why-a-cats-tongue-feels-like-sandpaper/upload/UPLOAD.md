@@ -54,7 +54,14 @@ why is my cat's tongue rough, cat tongue sandpaper, cat tongue papillae, cat gro
 
 As with the channel, the thumbnail is a frame from the video: the subject big, with the caption showing. No added text or logo.
 
-THUMB_TABLE
+| File | Frame | Use |
+|---|---|---|
+| `thumbnail-vertical.jpg` | A field of pale curved hooks on a pink tongue, caption "Your cat's tongue" | **Main pick.** Strange and close up; it's the shot the video opens and loops on |
+| `thumbnail-alt-290-hooks.jpg` | The whole tongue covered in hooks, "290 HOOKS" | Number angle |
+| `thumbnail-alt-hollow.jpg` | One hook's tip, a hollow little spoon; "HOLLOW" | Surprise angle |
+| `thumbnail-alt-brush-sponge.jpg` | Hooks with spit in their tips; "BRUSH + SPONGE" | Science angle |
+| `thumbnail-alt-grooming.jpg` | The cat licking its paw, "24% of its waking hours" | The cat itself |
+| `thumbnail-16x9.jpg` | Main pick, pillarboxed on a blurred copy | Only if a 16:9 image is asked for |
 
 Set it in the YouTube app: after selecting the video, tap the pencil icon on the preview, choose **Thumbnail**, then scrub to the frame or tap **Add from gallery**.
 
