@@ -33,11 +33,15 @@ else:
     import math, json
     n = int(math.ceil(json.load(open("ballast/timings.json"))["duration"] * 24)) + 1
     half = n // 2
-    p1 = subprocess.Popen(f"{B} -b -P ballast2/scene.py -- {args} --frames 0 {half} > {T}/r1.log 2>&1", shell=True)
-    p2 = subprocess.Popen(f"{B} -b -P ballast2/scene.py -- {args} --frames {half} {n} > {T}/r2.log 2>&1", shell=True)
-    while p1.poll() is None or p2.poll() is None:
-        time.sleep(60); print("frames", len(glob.glob(f"{T}/frames/f_*.jpg")), "/", n, f"{time.time()-t0:.0f}s", flush=True)
-    sh(f"grep -E 'FRAME|rror|Traceback' {T}/r1.log | tail -5; grep -E 'FRAME|rror|Traceback' {T}/r2.log | tail -5")
+    p1 = subprocess.Popen(f"{B} -b -P ballast2/scene.py -- {args} --frames 0 {n} > {T}/r1.log 2>&1", shell=True)
+    k = 0
+    while p1.poll() is None:
+        time.sleep(30); k += 1
+        mem = subprocess.run("free -m | awk '/Mem/{print $3\"/\"$2\"MB\"}'; nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader | head -1", shell=True, capture_output=True, text=True).stdout.split("\n")
+        print("frames", len(glob.glob(f"{T}/frames/f_*.jpg")), "/", n, f"{time.time()-t0:.0f}s", "ram", mem[0], "gpu", mem[1] if len(mem) > 1 else "", flush=True)
+        if k % 10 == 1: print(subprocess.run(f"tail -c 400 {T}/r1.log", shell=True, capture_output=True, text=True).stdout, flush=True)
+    print("blender exit", p1.returncode, flush=True)
+    sh(f"grep -E 'FRAME|rror|Traceback' {T}/r1.log | tail -5; true")
     sh(f"ffmpeg -v error -y -framerate 24 -start_number 0 -i {T}/frames/f_%05d.jpg -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p {W}/frames.mp4 && ls -la {W}")
     print("total", time.time() - t0)
 sh(f"cp {T}/*.log {W}/ 2>/dev/null; ls {W}")
