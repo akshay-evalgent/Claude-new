@@ -5,7 +5,8 @@ Two original test Shorts, each copying the format of a channel we studied. The t
 | File | Format copied | Length |
 |---|---|---|
 | `waterheater_short.mp4` | **The Why Side**: photoreal 3D, hidden danger in an everyday object | 44 s |
-| `ship_ballast_short.mp4` | **Timeless Momentz**: cartoon skit, "they laughed at him", real fact at the end | 62 s |
+| `ship_ballast_short.mp4` | **Timeless Momentz**: cartoon skit, "they laughed at him", real fact at the end (v1, three.js) | 62 s |
+| `ship_v2_short.mp4` | Same story and voice, rebuilt in Blender: toon characters with faces and lip-sync, real harbor, ships, storm, see-through ballast tanks | 62 s |
 
 Both are 1080×1920, 24 fps, H.264 + AAC, ready to upload as Shorts.
 
@@ -47,7 +48,9 @@ The real story: cargo ships really do fill themselves with seawater. An empty sh
 The race, the bet, the dollar, the tugboat and the harbor boss are invented for the story.
 ```
 
-**Thumbnail:** `ship_thumbnail_B.jpg` ("Nowhere?") is the stronger one. `ship_thumbnail_A.jpg` ("On Purpose?") is the spare.
+**Thumbnail:** `ship_thumbnail_B.jpg` ("Nowhere?") is the stronger one. `ship_thumbnail_A.jpg` ("On Purpose?") is the spare. For v2, use `ship_v2_thumbnail.jpg` ("Nowhere?" over the angry rival captain in the storm).
+
+**v1 vs v2:** if you test only one, upload v2, which is much closer to Timeless Momentz quality. If you upload both, post them on separate test channels so they don't compete.
 
 ---
 
