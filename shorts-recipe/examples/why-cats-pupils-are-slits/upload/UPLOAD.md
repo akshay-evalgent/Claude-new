@@ -54,7 +54,15 @@ why are cats pupils slits, cat pupils, cat eyes, cat eyes dilate, cat vision, ca
 
 As with the channel, the thumbnail is a frame from the video: the subject big, with the caption showing. No added text or logo.
 
-THUMB_TABLE
+| File | Frame | Use |
+|---|---|---|
+| `thumbnail-vertical.jpg` | The cat in bright sun, both pupils thin glowing slits, "☀ SLIT" | **Main pick.** The whole face and the strange eyes in one frame |
+| `thumbnail-alt-hook.jpg` | One slit eye, very close, "Your cat's pupils" | The opening and loop frame |
+| `thumbnail-alt-x135.jpg` | A pupil blown wide and black, "×135 bigger" | Number angle |
+| `thumbnail-alt-slit-vs-circle.jpg` | A cat eye and a human eye side by side, "SLIT" and "CIRCLE" | Comparison angle |
+| `thumbnail-alt-vertical-sharp.jpg` | A slit eye by a blade of grass, "VERTICAL = SHARP" | Science angle |
+| `thumbnail-alt-night.jpg` | The cat in the dark, pupils wide, "☾ CIRCLE" | Mood angle |
+| `thumbnail-16x9.jpg` | Main pick, pillarboxed on a blurred copy | Only if a 16:9 image is asked for |
 
 Set it in the YouTube app: after selecting the video, tap the pencil icon on the preview, choose **Thumbnail**, then scrub to the frame or tap **Add from gallery**.
 

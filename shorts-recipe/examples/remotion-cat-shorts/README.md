@@ -1,9 +1,12 @@
 # Remotion cat shorts: the shared project
 
-One Remotion project renders three shorts:
+One Remotion project renders six shorts:
 - `Donut`: [Why Cats Sleep Curled Up Like A Donut](../why-cats-sleep-curled-up-like-a-donut/)
 - `Flehmen`: [Why Cats Make That Face At Your Shoes](../why-cats-make-that-face-at-your-shoes/)
 - `Boxes`: [Why Cats Sit In Boxes](../why-cats-sit-in-boxes/)
+- `Tongue`: [Why A Cat's Tongue Feels Like Sandpaper](../why-a-cats-tongue-feels-like-sandpaper/)
+- `Headbutt`: [Why Cats Headbutt You](../why-cats-headbutt-you/)
+- `Pupils`: [Why Cats' Pupils Are Slits](../why-cats-pupils-are-slits/)
 
 ## Stack
 
