@@ -54,7 +54,14 @@ why do cats headbutt, cat headbutt, cat bunting, cat rubbing face on me, cat sce
 
 As with the channel, the thumbnail is a frame from the video: the subject big, with the caption showing. No added text or logo.
 
-THUMB_TABLE
+| File | Frame | Use |
+|---|---|---|
+| `thumbnail-vertical.jpg` | The cat staring into the lens with its cheeks glowing, "CHEEKS" label | **Main pick.** A cat face looking at the viewer, and the glow makes you ask what it is |
+| `thumbnail-alt-one-of-us.jpg` | The cat's face right at the lens, "YOU'RE ONE OF US" | Feel-good angle |
+| `thumbnail-alt-marked.jpg` | A hand glowing where the cat rubbed it, "MARKED" | Mystery angle |
+| `thumbnail-alt-family-smell.jpg` | Two cats nose to nose, glowing in the dark | Science angle |
+| `thumbnail-alt-bunt.jpg` | The cat bunting a hand, the first frame | The moment itself |
+| `thumbnail-16x9.jpg` | Main pick, pillarboxed on a blurred copy | Only if a 16:9 image is asked for |
 
 Set it in the YouTube app: after selecting the video, tap the pencil icon on the preview, choose **Thumbnail**, then scrub to the frame or tap **Add from gallery**.
 
