@@ -169,7 +169,7 @@ def grass_tufts(name, ground, coll, density=0.6, clear=1.6, tint=(1.0, 0.78, 0.4
     """Scatter grass_medium_01 clumps over a ground (geometry nodes), keeping a strip |y| < clear open
     for the runners, thinning out with distance."""
     root = S.import_gltf("grass_medium_01", coll, (0, 0, -500.0))
-    src = [o for o in root.children if o.type == "MESH" and o.name.split("_")[3] in ("large", "mid", "small")]   # leafy clumps only
+    src = [o for o in root.children if o.type == "MESH" and o.name.split("_")[3] in ("large", "mid")]   # leafy clumps only
     for o in src:
         for slot in o.material_slots:
             mm = slot.material
@@ -248,7 +248,7 @@ def build_all():
     R["dusk"] = dirt_ground("Plains", "dusk", coll, tint=(0.8, 0.62, 0.45), size=6.0)
     R["track"] = track(coll)
     R["hill"] = hill(coll)
-    grass_tufts("SavGrass", R["sav"], coll, density=3.0, seed=3)
+    grass_tufts("SavGrass", R["sav"], coll, density=3.0, seed=3, clear=3.2)
     grass_tufts("DuskGrass", R["dusk"], coll, density=3.0, seed=9, tint=(1.0, 0.7, 0.42))
     grass_tufts("HillGrass", R["hill"], coll, density=2.0, seed=5, tint=(0.95, 0.85, 0.5), clear=5.5, radius=35.0)
     return R

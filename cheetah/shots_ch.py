@@ -416,7 +416,8 @@ def cam_plan(rig):
 
     def thirty_cam(u, fr):
         p = P["cat_thirty"][fr]
-        return p + Vector((0.6, -4.2, 0.0)) + Vector((0, 0.9 * ease((u - 0.6) / 0.4), -0.05)), p + Vector((0.6, 0, -0.2)), 32.0, 0.0
+        k = ease((u - 0.6) / 0.4)
+        return p + Vector((0.6, -4.2, 0.0)) + Vector((0, 0.9 * k, -0.05 + 0.35 * k)), p + Vector((0.6, 0, -0.2 - 0.15 * k)), 32.0, 0.0
 
     return {
         "cheetah": (follow("cat_cheetah", Vector((3.0, -2.9, -0.28)), Vector((2.1, -2.5, -0.28)), Vector((0.1, 0, -0.12)), Vector((0.1, 0, -0.12)), 30), 0.25),
