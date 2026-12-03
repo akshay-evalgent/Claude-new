@@ -1,12 +1,15 @@
 # Remotion cat shorts: the shared project
 
-One Remotion project renders six shorts:
+One Remotion project renders nine shorts (six about cats, then three on other topics):
 - `Donut`: [Why Cats Sleep Curled Up Like A Donut](../why-cats-sleep-curled-up-like-a-donut/)
 - `Flehmen`: [Why Cats Make That Face At Your Shoes](../why-cats-make-that-face-at-your-shoes/)
 - `Boxes`: [Why Cats Sit In Boxes](../why-cats-sit-in-boxes/)
 - `Tongue`: [Why A Cat's Tongue Feels Like Sandpaper](../why-a-cats-tongue-feels-like-sandpaper/)
 - `Headbutt`: [Why Cats Headbutt You](../why-cats-headbutt-you/)
 - `Pupils`: [Why Cats' Pupils Are Slits](../why-cats-pupils-are-slits/)
+- `Ice`: [Why Ice Is Slippery](../why-ice-is-slippery/)
+- `Hibernate`: [What If Humans Could Hibernate](../what-if-humans-could-hibernate/)
+- `Mind`: [Play Video Games With Your Mind](../play-video-games-with-your-mind/)
 
 ## Stack
 
@@ -19,7 +22,7 @@ One Remotion project renders six shorts:
 | Poly Haven | HDRIs (CC0) |
 | ambientCG | PBR texture sets: colour, normal, roughness (CC0) |
 | Smithsonian 3D | the sneakers (CC0, Open Access) |
-| Sketchfab via the Objaverse mirror on Hugging Face | cat scans, the rigged cat, the cat skull (CC BY 4.0) |
+| Sketchfab via the Objaverse mirror on Hugging Face | cat scans, the rigged cat, the cat skull; for the last three shorts a boot scan, a skate, a bear, a heart, a lemur, a tree trunk, astronauts, a game controller, a keyboard, a monitor, an MRI scanner and a brain (CC BY 4.0), and NASA's Mars (CC0). Each short's README credits its models. |
 
 Versions are pinned in `package.json`.
 

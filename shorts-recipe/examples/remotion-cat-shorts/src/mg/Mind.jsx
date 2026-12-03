@@ -195,9 +195,9 @@ function sheetMesh(A, mri) {
   console.log('INFO table', JSON.stringify(zs.map((z, i) => [z, +tops[i].toFixed(1), hws[i]])));
   const at = (arr, z) => { const f = clamp((z - Z0) / 8, 0, zs.length - 1); const i = Math.min(zs.length - 2, Math.floor(f)); return lerp(arr[i], arr[i + 1], f - i); };
   const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-  const NX = 140, NZ = 260, W = 64; const geo = new THREE.PlaneGeometry(W, Z1 - Z0, NX, NZ); geo.rotateX(-Math.PI / 2); geo.translate(0, 0, (Z0 + Z1) / 2);
+  const NX = 140, NZ = 260, W = 58; const geo = new THREE.PlaneGeometry(W, Z1 - Z0, NX, NZ); geo.rotateX(-Math.PI / 2); geo.translate(0, 0, (Z0 + Z1) / 2);
   const P = geo.attributes.position; const H = new Float32Array(P.count);
-  for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i); const T = at(tops, z), hw = Math.max(28, at(hws, z)) - 1;   // the rays miss part of the table's width in places, so never narrower than 28
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i); const T = at(tops, z), hw = Math.max(29, at(hws, z)) - 1;   // the rays miss part of the table's width in places, so never narrower than 29
     const base = T + 0.35 - Math.min(6, 2.6 * Math.max(0, Math.abs(x) - hw));                 // a short overhang at the sides, not a hanging flap
     const zc = clamp(z / 95, 0, 1); const r = lerp(8.2, 4.6, zc); const c = 9 + 1.6 * zc; const h = 2 * r + 3.2 * Math.exp(-(((z - 50) / 17) ** 2));
     const g1 = h * Math.exp(-(((x - c) / (1.05 * r)) ** 2)), g2 = h * Math.exp(-(((x + c) / (1.05 * r)) ** 2));
