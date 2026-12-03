@@ -191,11 +191,11 @@ def ground(M, coll):
     d = -MOAT_D
     bx += [((-ox, oy0, d - 0.05), (ox, iy0, d), 0), ((-ox, iy1, d - 0.05), (ox, oy1, d), 0),
            ((-ox, iy0, d - 0.05), (-ix, iy1, d), 0), ((ix, iy0, d - 0.05), (ox, iy1, d), 0)]
-    t = 0.05
-    bx += [((-ix, iy0 - t, d), (ix, iy0, 0.0), 0), ((-ix, iy1, d), (ix, iy1 + t, 0.0), 0),
-           ((-ix - t, iy0 - t, d), (-ix, iy1 + t, 0.0), 0), ((ix, iy0 - t, d), (ix + t, iy1 + t, 0.0), 0),
-           ((-ox, oy0, d), (ox, oy0 + t, 0.0), 0), ((-ox, oy1 - t, d), (ox, oy1, 0.0), 0),
-           ((-ox, oy0, d), (-ox + t, oy1, 0.0), 0), ((ox - t, oy0, d), (ox, oy1, 0.0), 0)]
+    t, z0 = 0.05, -0.004                 # wall tops just under the lawn, so the lids cover them cleanly
+    bx += [((-ix, iy0 - t, d), (ix, iy0, z0), 0), ((-ix, iy1, d), (ix, iy1 + t, z0), 0),
+           ((-ix - t, iy0 - t, d), (-ix, iy1 + t, z0), 0), ((ix, iy0 - t, d), (ix + t, iy1 + t, z0), 0),
+           ((-ox, oy0, d), (ox, oy0 + t, z0), 0), ((-ox, oy1 - t, d), (ox, oy1, z0), 0),
+           ((-ox, oy0, d), (-ox + t, oy1, z0), 0), ((ox - t, oy0, d), (ox, oy1, z0), 0)]
     out["trench"] = boxes("Trench", bx, [M["mud"]], coll)
     # water: one ring of quads, raised during the fill
     me = bpy.data.meshes.new("MoatWater")

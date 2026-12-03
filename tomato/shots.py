@@ -84,7 +84,7 @@ def cam_plan(rig):
         "still": (70, lambda u: (lerp(STILL_CAM, STILL_CAM + V(0, 0.16, -0.005), ease(u)), HB + V(0.0, 0.0, 0.004), HB), 2.4, 0.04),
         "scarecrow": (22, lambda u: ((0.28, -0.86, 0.72), V(0.0, 1.05, 1.3)), None, 0.15),
         "lights": (24, lambda u: (lerp((-0.2, -0.25, 1.0), (-0.14, -0.3, 1.02), u), V(1.9, -1.0, 1.55)), None, 0.1),
-        "sprinklers": (22, lambda u: (lerp((1.05, 2.95, 0.8), (1.0, 2.9, 0.84), u), V(-0.35, 1.7, 0.45)), None, 0.1),
+        "sprinklers": (24, lambda u: (lerp((1.3, 3.1, 1.15), (1.24, 3.05, 1.17), u), V(-0.3, 1.4, 0.45)), None, 0.1),
         "anyway": (24, lambda u: (lerp((0.72, 1.35, 1.78), (0.68, 1.3, 1.76), u), V(-0.14, 0.59, 1.47)), 3.0, 0.08),
         "moat": (24, lambda u: (seg(u, [(0.0, V(-0.5, -6.8, 2.6)), (0.25, V(-0.55, -6.9, 2.75)), (0.9, V(-1.6, -8.6, 6.4))]),
                                 seg(u, [(0.0, V(-1.8, -2.6, 0.4)), (0.25, V(-1.75, -2.55, 0.4)), (0.9, V(-0.3, 0.2, 0.0))])), None, 0.05),
@@ -532,12 +532,12 @@ def perform(rig):
             elif kind == "down":
                 a_.hand("Right", a_.W(0.34, -0.17, tbl + 0.04 - a_.hips_w.z), pole=(-1.0, -0.2, -1.0), dir_world=fwd(a_.yaw)); head(a_.arm, -34, 6, 0)
             elif kind in ("reach", "pull"):
-                h_ = pw + V(0, 0, 0.03 if kind == "reach" else 0.1) + fwd(a_.yaw) * 0.02
+                h_ = pw + V(0, 0, 0.03 if kind == "reach" else 0.06) + fwd(a_.yaw) * (0.02 if kind == "reach" else 0.07)
                 st["h"] = h_
                 a_.hand("Right", h_, pole=(-1.0, -0.6, -0.5), dir_world=V(0, 0, -1) if kind == "reach" else V(0, 0, 1))
                 head(a_.arm, -36, 8, 0)
             else:
-                h_ = a_.W(0.34, -0.14, 0.36)
+                h_ = a_.W(0.38, -0.09, 0.3)
                 st["h"] = h_
                 a_.hand("Right", h_ + V(0, 0, -0.04), pole=(-1.0, -0.5, -0.6), dir_world=V(0, 0, 1) + fwd(a_.yaw) * 0.3)
                 head(a_.arm, -12 if kind == "up" else -9, 0, 4)

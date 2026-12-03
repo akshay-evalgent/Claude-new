@@ -239,10 +239,10 @@ def build():
         fdp = dict(HA["fd"], loc=Vector())
         pt = CA.half_eaten(fdp, pc, "PocketTomato")
         pt.location = mouth + n_ * 0.014 + V(0, 0, -0.022)
-        pt.rotation_euler = (0.3, 0.0, math.radians(-100))
+        pt.rotation_euler = (0.25, math.radians(-90), math.radians(-10))     # bite up, the skin facing out
         CA._parent_keep(pt, night["arm"], "mixamorig:Spine2")
         held = CA.half_eaten(fdp, pc, "HeldTomato")
-        held.rotation_euler = (0.2, 0.0, math.radians(-110))
+        held.rotation_euler = (0.25, 0.0, math.radians(70))                  # the bite towards the camera
         rig["pocket_tomato"], rig["held_tomato"] = pt, held
         shots.perform(rig)
         want = rig["want"]
@@ -279,8 +279,8 @@ def build():
         sun.keyframe_insert("rotation_euler", frame=fr)
         sun.data.keyframe_insert("energy", frame=fr); sun.data.keyframe_insert("color", frame=fr)
         moon.data.energy = {"night": 0.7, "ir": 0.03}.get(v, 0.0); moon.data.keyframe_insert("energy", frame=fr)
-        for lo in irl:
-            lo.data.energy = 420.0 if v == "ir" else 0.0; lo.data.keyframe_insert("energy", frame=fr)
+        for lo, en in zip(irl, (340.0, 190.0)):
+            lo.data.energy = en if v == "ir" else 0.0; lo.data.keyframe_insert("energy", frame=fr)
         sc.view_settings.exposure = EXPOSURE[v]
         sc.view_settings.keyframe_insert("exposure", frame=fr)
 
