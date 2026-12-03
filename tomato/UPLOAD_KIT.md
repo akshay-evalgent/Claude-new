@@ -41,9 +41,9 @@ Backups: `How a Tomato Garden Becomes a Bank Vault` (the channel's "How a ... Be
 tomatoes, tomato garden, vegetable garden, garden pest, tomato thief, scarecrow, sprinkler, moat, bank vault, lasers, security camera, night vision, sleepwalking, funny, how it's built, 3d animation
 ```
 
-**Thumbnail:** `thumbnail.jpg` (1080x1920): THUMB_DESC
+**Thumbnail:** `thumbnail.jpg` (1080x1920): the bitten tomato hanging in the foreground of the bush, you behind it in your striped pyjamas, with "bite" on screen
 - Custom upload (YouTube Partner Program and verified channels; YouTube Studio on a computer).
-- Without custom upload: pick the same moment in the frame picker: THUMB_TIME.
+- Without custom upload: pick the same moment in the frame picker: 0:01.
 
 **Pinned comment**
 
