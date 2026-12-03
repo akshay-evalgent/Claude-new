@@ -339,7 +339,7 @@ def stride_bar(rig, call):
     ticks and a "2.5 m" label above it."""
     plants = rig["plants"]["stride"]
     a, b = ends("stride")
-    pick = [k for k, (fr, side, p) in enumerate(plants) if fr > F("stride", 0.25)]
+    pick = [k for k, (fr, side, p) in enumerate(plants) if fr > F("stride", 0.38)]
     if len(pick) < 1:
         return
     k = pick[0]
@@ -358,14 +358,16 @@ def stride_bar(rig, call):
     bar.location = (p1.x, oy, 0.0)
     ticks = []
     for nm, x in (("TickA", p1.x), ("TickB", p2.x)):
-        t = S.box(nm, (x - 0.012, oy - 0.47, 0.0), (x + 0.012, oy - 0.31, 0.06), mat, rig["props_coll"])
+        t = S.box(nm, (-0.012, -0.08, 0.0), (0.012, 0.08, 0.06), mat, rig["props_coll"])
+        t.location = (x, oy - 0.39, 0.0)
         ticks.append(t)
+    rig["stride_bar"] = (fr2, (p1.x + p2.x) / 2)
     key_scale(bar, 1, (0, 1, 1)); key_scale(bar, fr1, (0, 1, 1)); key_scale(bar, fr2, (L, 1, 1))
     pop(ticks[0], fr1 - 1); pop(ticks[1], fr2)
     for o in [bar] + ticks:
         _camera_only(o)
     rig["want"]([bar] + ticks, ["stride"])
-    txt = FD.callout("StrideLabel", "2.5 m", ((p1.x + p2.x) / 2, oy - 0.45, 0.3), 0.3, WHITE, rig["props_coll"])
+    txt = FD.callout("StrideLabel", "2.5 m", ((p1.x + p2.x) / 2, oy - 0.45, 0.3), 0.38, WHITE, rig["props_coll"])
     for o in txt:
         _camera_only(o)
         pop(o, fr2)
@@ -404,6 +406,14 @@ def cam_plan(rig):
         loc.z = PL.floor_z("hill", loc) + 0.5
         return loc, p + Vector((0.3, 0, -0.1)), 30.0, 0.0
 
+    def stride_cam(u, fr):
+        """Track him, then settle on the stride bar as the measured step lands; he runs out of frame."""
+        p = P["stride"][fr]
+        fr2, mid = rig.get("stride_bar", (10 ** 6, 0.0))
+        k = ease((fr - (fr2 - 10)) / 12.0)
+        x = (p.x + 0.6) * (1 - k) + (mid + 0.3) * k
+        return Vector((x, p.y - 5.9, 1.0)), Vector((x, p.y, 0.5)), 26.0, 0.0
+
     def thirty_cam(u, fr):
         p = P["cat_thirty"][fr]
         return p + Vector((0.6, -4.2, 0.0)) + Vector((0, 0.9 * ease((u - 0.6) / 0.4), -0.05)), p + Vector((0.6, 0, -0.2)), 32.0, 0.0
@@ -419,7 +429,7 @@ def cam_plan(rig):
         "land": (follow("land", Vector((0.2, -4.6, -0.1)), Vector((0.2, -4.6, -0.1)), Vector((0.15, 0, -0.15)), Vector((0.15, 0, -0.15)), 34), 0.2),
         "rest": (lambda u, fr: (lerp((0.9, 403.2, 1.05), (0.6, 403.8, 1.0), ease(u)), Vector((0.0, 407.0, 0.75)), 38.0, 0.0), 0.1),
         "contact": (follow("contact", Vector((0.35, -1.5, -0.8)), Vector((0.3, -1.3, -0.82)), Vector((0.25, 0, -0.88)), Vector((0.25, 0, -0.9)), 42), 0.08),
-        "stride": (follow("stride", Vector((0.6, -7.8, 0.2)), Vector((0.8, -7.8, 0.2)), Vector((0.6, 0, -0.35)), Vector((0.8, 0, -0.35)), 26), 0.2),
+        "stride": (stride_cam, 0.2),
         "record": (follow("record", Vector((0.8, -5.0, 0.1)), Vector((0.3, -4.3, 0.05)), Vector((0.3, 0, 0.0)), Vector((0.2, 0, 0.0)), 34), 0.3),
         "twice": (follow("twice", Vector((0.4, -6.5, 0.1)), Vector((0.9, -6.5, 0.1)), Vector((0.4, 0.7, -0.15)), Vector((0.9, 0.7, -0.15)), 28), 0.3),
         "thirty": (thirty_cam, 0.2),
