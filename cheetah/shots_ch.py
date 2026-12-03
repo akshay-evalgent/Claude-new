@@ -397,6 +397,13 @@ def cam_plan(rig):
         tgt = Vector((cx + 6.0, pc.y - 0.45 + 0.3 * k, 0.45))
         return loc, tgt, 28.0, 0.0
 
+    def hill_cam(u, fr):
+        """Beside and a little ahead of him on the slope, kept 0.5 m above the ground under the camera."""
+        p = P["hill"][fr]
+        loc = p + lerp(Vector((2.6, -4.4, 0)), Vector((1.8, -3.8, 0)), ease(u))
+        loc.z = PL.floor_z("hill", loc) + 0.5
+        return loc, p + Vector((0.3, 0, -0.1)), 30.0, 0.0
+
     def thirty_cam(u, fr):
         p = P["cat_thirty"][fr]
         return p + Vector((0.6, -4.2, 0.0)) + Vector((0, 0.9 * ease((u - 0.6) / 0.4), -0.05)), p + Vector((0.6, 0, -0.2)), 32.0, 0.0
@@ -404,7 +411,7 @@ def cam_plan(rig):
     return {
         "cheetah": (follow("cat_cheetah", Vector((3.0, -2.9, -0.28)), Vector((2.1, -2.5, -0.28)), Vector((0.1, 0, -0.12)), Vector((0.1, 0, -0.12)), 30), 0.25),
         "you": (follow("you", Vector((4.8, -2.4, -0.05)), Vector((3.6, -1.9, -0.1)), Vector((0.0, 0, 0.1)), Vector((0.0, 0, 0.1)), 40), 0.3),
-        "hill": (follow("hill", Vector((2.6, -4.4, -0.55)), Vector((1.8, -3.8, -0.45)), Vector((0.4, 0, 0.2)), Vector((0.3, 0, 0.2)), 30), 0.3),
+        "hill": (hill_cam, 0.3),
         "fibres": (follow("fibres", Vector((0.1, -2.5, -0.35)), Vector((0.15, -2.1, -0.4)), Vector((0.1, 0, -0.42)), Vector((0.1, 0, -0.45)), 40), 0.25),
         "cat": (follow("cat_cat", Vector((2.0, -2.6, -0.12)), Vector((1.6, -2.3, -0.12)), Vector((0.35, 0, -0.12)), Vector((0.35, 0, -0.12)), 32), 0.25),
         "bound": (follow("bound", Vector((0.4, -5.6, 0.0)), Vector((0.6, -5.2, 0.0)), Vector((0.3, 0, -0.2)), Vector((0.3, 0, -0.2)), 30), 0.3),
