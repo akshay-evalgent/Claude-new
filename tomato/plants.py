@@ -233,6 +233,9 @@ def bitten_mesh(key, r, col, seed=0, depth=0.75, side=(1, 0, 0.15)):
     return me
 
 
+STEMS = {}          # plant name -> main stem points (world), for hanging extra trusses
+
+
 RIPE = {"red": (0.32, 0.006, 0.002), "red2": (0.28, 0.01, 0.002), "orange": (0.6, 0.12, 0.01),
         "turning": (0.42, 0.3, 0.04), "green": (0.16, 0.32, 0.05)}
 
@@ -366,6 +369,7 @@ def plant(name, coll, base, seed, height=1.25, n_trusses=3, ripeness=("red", "re
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
     me.materials.append(stem_material()); me.materials.append(leaf_material())
     o = S.new_obj(name, me, coll); o.location = base
+    STEMS[name] = [base + p for p in pts]
     return o, fruits
 
 
@@ -394,3 +398,38 @@ def fruit_object(fd, coll, name, bitten=False, bite_seed=0):
     o = S.new_obj(name, me, coll)
     o.location = fd["loc"]; o.rotation_euler = (0, 0, fd["yaw"])
     return o
+
+
+def clear_view(o, segs, radius=0.08, spheres=()):
+    """Pluck the leaflets of plant object o that come within `radius` of any sight line (world (a, b)
+    segments) or inside any (centre, radius) sphere, so a camera can see through the bush."""
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    inv = o.matrix_world.inverted()
+    segl = [(inv @ Vector(a), inv @ Vector(b)) for a, b in segs]
+    sph = [(inv @ Vector(c), r) for c, r in spheres]
+
+    def near(p):
+        for a, b in segl:
+            ab = b - a
+            t = max(0.0, min(1.0, (p - a).dot(ab) / max(1e-9, ab.length_squared)))
+            if (a + ab * t - p).length < radius:
+                return True
+        return any((p - c).length < r for c, r in sph)
+    bm.faces.ensure_lookup_table()
+    seen, kill = set(), []
+    for f in bm.faces:
+        if f.index in seen or f.material_index != 1:
+            continue
+        isl, stack = [], [f]
+        seen.add(f.index)
+        while stack:
+            g = stack.pop(); isl.append(g)
+            for e in g.edges:
+                for h in e.link_faces:
+                    if h.index not in seen and h.material_index == 1:
+                        seen.add(h.index); stack.append(h)
+        if any(near(g.calc_center_median()) for g in isl):
+            kill += isl
+    bmesh.ops.delete(bm, geom=kill, context="FACES_ONLY")
+    bm.to_mesh(o.data); bm.free()
+    return len(kill)

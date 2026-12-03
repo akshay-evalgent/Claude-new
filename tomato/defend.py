@@ -180,7 +180,7 @@ def droplet_material():
     b.inputs["Transmission Weight"].default_value = 0.92
     b.inputs["IOR"].default_value = 1.33
     b.inputs["Emission Color"].default_value = (0.75, 0.85, 1.0, 1)
-    b.inputs["Emission Strength"].default_value = 0.08
+    b.inputs["Emission Strength"].default_value = 0.2
     return m
 
 
@@ -525,7 +525,7 @@ def spray_group():
     gone = m("LESS_THAN", z, -0.25)
     dele = N.new("GeometryNodeDeleteGeometry"); dele.domain = "POINT"
     L.new(sp.outputs[0], dele.inputs["Geometry"]); L.new(gone, dele.inputs["Selection"])
-    ico = N.new("GeometryNodeMeshIcoSphere"); ico.inputs["Radius"].default_value = 0.005; ico.inputs["Subdivisions"].default_value = 1
+    ico = N.new("GeometryNodeMeshIcoSphere"); ico.inputs["Radius"].default_value = 0.0065; ico.inputs["Subdivisions"].default_value = 1
     iop = N.new("GeometryNodeInstanceOnPoints"); L.new(dele.outputs[0], iop.inputs["Points"]); L.new(ico.outputs["Mesh"], iop.inputs["Instance"])
     sc = N.new("ShaderNodeCombineXYZ")
     L.new(m("ADD", 0.7, m("MULTIPLY", tau, 0.6)), sc.inputs[0]); L.new(m("ADD", 0.7, m("MULTIPLY", tau, 0.6)), sc.inputs[1])
@@ -535,7 +535,7 @@ def spray_group():
     return ng
 
 
-def sprinkler(M, coll, at, yaw, seed, n=2600):
+def sprinkler(M, coll, at, yaw, seed, n=4200):
     """garden_sprinkler_01 with its bar across the object's local Y, and the fan of water over it."""
     root = bpy.data.objects.new("Sprinkler%d" % seed, None); S.link(root, coll)
     root.location = at; root.rotation_euler = (0, 0, math.radians(yaw))
@@ -804,6 +804,9 @@ def security_cam(M, coll, at, look, name):
     return root, piv, led
 
 
+CAM1_AT, CAM1_LOOK = Vector((Y.FX + 0.04, Y.FY0 - 0.04, 2.62)), Vector((-0.45, -0.55, 0.45))
+
+
 def build_all(M, F):
     """Everything; F(shot, u) gives frames. Returns a dict of handles for staging and performance."""
     materials(M)
@@ -819,6 +822,6 @@ def build_all(M, F):
     D["vault"], D["door"], D["wheel"] = vault_door(M, coll)
     D["bridge"] = plank_bridge(M, coll)
     D["lasers"] = lasers(M, coll)
-    D["cam1"] = security_cam(M, coll, (0.95, Y.WY0 + 0.05, PORTAL_H + 0.12), (-0.7, 0.7, 0.3), "SecCam1")
+    D["cam1"] = security_cam(M, coll, CAM1_AT, CAM1_LOOK, "SecCam1")
     D["cam2"] = security_cam(M, coll, (-Y.WX + 0.05, -0.35, 2.36), (-0.4, -0.2, 1.35), "SecCam2")
     return D
