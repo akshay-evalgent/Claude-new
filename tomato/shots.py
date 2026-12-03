@@ -64,36 +64,37 @@ def seg(u, pts):
 
 
 # ============================================================================= cameras
-FIND_CAM = V(-1.2, -0.02, 0.98)        # in the bush behind the bitten tomato, looking out at you
-STILL_CAM = V(0.692, -1.52, 0.86)      # outside the fence, through a gap between two pickets
-MORNING_CAM = (V(-0.72, 0.13, 0.28), V(-0.8, 0.1, 1.12))
+FIND_CAM = V(-1.2, 0.02, 0.72)         # low in the bush: the bitten tomato, and your face above it
+STILL_CAM = V(0.692, -1.5, 0.88)       # outside the fence, through a gap between two pickets
+MORNING_CAM = (V(-0.95, 1.25, 1.45), V(-0.93, 1.21, 1.43))   # in the bed, past the bite to you
 def cam_plan(rig):
     """name -> (lens or fn(u), fn(u) -> (loc, look[, focus point]), fstop, shake)."""
     HA, HB, HC = rig["HA"]["centre"], rig["HB"]["centre"], rig["HC"]["centre"]
     lamp = rig["lamp_head"]
     c1, c2 = rig["cam1_eye"], rig["cam2_eye"]
     face_you = rig.get("you_face", V(-0.45, -0.12, 1.62))
-    face_find = rig.get("find_face", V(-0.32, -0.5, 1.58))
+    face_find = rig.get("find_face", V(-0.39, -0.43, 1.38)) + V(0, 0, 0.12)
+    face_mn = rig.get("morning_face", V(-0.38, 0.6, 1.38)) + V(0, 0, 0.12)
     gag_face = rig.get("gag_face", V(-3.0, -6.78, 1.2))
     return {
         "grab": (40, lambda u: (lerp((-0.42, -0.72, 0.96), (-0.47, -0.64, 0.94), u), HA + V(0.03, 0, 0.03)), 3.2, 0.05),
-        "find": (24, lambda u: (lerp(FIND_CAM, FIND_CAM + V(0.03, -0.02, 0.02), u), (HA * 0.45 + face_find * 0.55),
-                                lerp(HA, face_find, ease((u - 0.2) * 2.5))), 2.4, 0.06),
+        "find": (24, lambda u: (lerp(FIND_CAM, FIND_CAM + V(0.03, -0.015, 0.01), u), (HA * 0.55 + face_find * 0.45),
+                                lerp(HA, face_find, ease((u - 0.3) * 2.5))), 2.4, 0.06),
         "fence": (24, lambda u: (lerp((2.7, -3.9, 1.75), (2.45, -3.65, 2.05), u), V(0.0, -0.1, 0.62)), None, 0.1),
-        "still": (45, lambda u: (lerp(STILL_CAM, STILL_CAM + V(0, 0.2, 0), ease(u)), HB + V(0.0, 0.0, 0.01), HB), 2.0, 0.04),
+        "still": (70, lambda u: (lerp(STILL_CAM, STILL_CAM + V(0, 0.16, -0.005), ease(u)), HB + V(0.0, 0.0, 0.004), HB), 2.4, 0.04),
         "scarecrow": (22, lambda u: ((0.28, -0.86, 0.72), V(0.0, 1.05, 1.3)), None, 0.15),
-        "lights": (26, lambda u: (lerp((0.22, -0.52, 1.12), (0.3, -0.58, 1.16), u), lamp + V(-0.15, 0.15, -0.2)), None, 0.1),
-        "sprinklers": (22, lambda u: (lerp((1.95, 3.05, 2.35), (1.88, 2.98, 2.3), u), V(0.0, 0.9, 0.35)), None, 0.1),
-        "anyway": (30, lambda u: (lerp((0.43, 1.62, 1.75), (0.41, 1.56, 1.73), u), V(0.0, 0.44, 1.48)), 3.0, 0.08),
-        "moat": (24, lambda u: (lerp((4.9, -7.7, 7.2), (4.6, -7.3, 7.7), u), V(0.0, 0.6, 0.0)), None, 0.05),
+        "lights": (24, lambda u: (lerp((-0.35, 1.6, 1.05), (-0.3, 1.52, 1.08), u), V(1.9, -0.8, 1.8)), None, 0.1),
+        "sprinklers": (22, lambda u: (lerp((1.05, 2.95, 0.8), (1.0, 2.9, 0.84), u), V(-0.35, 1.7, 0.45)), None, 0.1),
+        "anyway": (24, lambda u: (lerp((0.72, 1.35, 1.78), (0.68, 1.3, 1.76), u), V(-0.14, 0.59, 1.47)), 3.0, 0.08),
+        "moat": (24, lambda u: (seg(u, [(0.0, V(-0.5, -6.8, 2.6)), (0.25, V(-0.55, -6.9, 2.75)), (0.9, V(-1.6, -8.6, 6.4))]),
+                                seg(u, [(0.0, V(-1.8, -2.6, 0.4)), (0.25, V(-1.75, -2.55, 0.4)), (0.9, V(-0.3, 0.2, 0.0))])), None, 0.05),
         "wall": (20, lambda u: (lerp((-3.65, -4.85, 0.65), (-3.5, -4.7, 0.75), u), V(0.4, 0.3, 1.2)), None, 0.1),
         "vault": (20, lambda u: (lerp((-2.95, -5.2, 1.6), (-2.8, -5.05, 1.55), u), V(-0.75, -1.9, 1.2)), None, 0.08),
         "lasers": (18, lambda u: (lerp((2.6, 4.45, 3.45), (2.5, 4.3, 3.3), u), V(-0.4, 0.4, 0.85)), None, 0.05),
-        "morning": (24, lambda u: (seg(u, [(0.0, MORNING_CAM[0]), (0.5, MORNING_CAM[1])]),
-                                   seg(u, [(0.0, V(-0.3, 0.6, 0.06)), (0.5, V(-0.4, 0.58, 1.42))])), None, 0.08),
+        "morning": (21, lambda u: (lerp(MORNING_CAM[0], MORNING_CAM[1], u), HC * 0.5 + face_mn * 0.5, face_mn), 4.0, 0.08),
         "camera": (26, lambda u: (lerp((1.35, -1.8, 2.82), (1.42, -1.82, 2.8), u), V(2.05, -0.75, 2.25)), None, 0.08),
         "footage": (16, lambda u: (c1, rig["cam1_look"]), None, 0.0),
-        "you": (lambda u: 16 + 34 * ease((u - 0.08) / 0.3), lambda u: (c2, lerp(rig["cam2_look"], face_you, ease((u - 0.08) / 0.3))), None, 0.0),
+        "you": (lambda u: 16 + 34 * ease((u - 0.08) / 0.3), lambda u: (c2, lerp(rig["cam2_look"], face_you + V(0, 0, 0.09), ease((u - 0.08) / 0.3))), None, 0.0),
         "gag": (30, lambda u: (lerp((-2.96, -5.42, 1.24), (-2.98, -5.62, 1.23), ease(u)), lerp(gag_face + V(0, 0, -0.08), gag_face + V(0, 0, -0.04), u)), 3.5, 0.06),
     }
 
@@ -318,10 +319,10 @@ def perform(rig):
         def body(a_, lean=lean, st=st):
             stand(a_, (8, 0, -6), "hang", lean=lean)
             a_.plant(GZ, 0.12, 0.05)
-            g = a_.W(0.3, -0.2, 0.62)
+            g = a_.W(0.32, 0.27, 0.5)
             st["g"] = g
-            a_.hand("Right", g + V(0, 0, -0.04), pole=(-1.0, -0.5, -0.6), dir_world=fwd(a_.yaw) * 0.3 + V(0, 0, 1))
-            a_.hand("Left", a_.W(0.02, 0.2, 0.03), pole=(1.0, 0.8, 0.0), dir_world=fwd(a_.yaw) * 0.4 + left(a_.yaw) * -0.5 + V(0, 0, -1))
+            a_.hand("Left", g + V(0, 0, -0.04), pole=(1.0, -0.5, -0.6), dir_world=fwd(a_.yaw) * 0.6 + V(0, 0, 1))
+            a_.hand("Right", a_.W(0.02, -0.2, 0.03), pole=(-1.0, 0.8, 0.0), dir_world=fwd(a_.yaw) * 0.4 + left(a_.yaw) * 0.5 + V(0, 0, -1))
             fingers(a_.arm, 0.7)
         N.pose(fr, pa, 180.0, body)
         N.face(fr, glare=1.0)
@@ -399,6 +400,8 @@ def perform(rig):
             fingers(a_.arm, 0.75 if ph <= 1 else 0.2)
         N.pose(fr, pmn, ymn, body)
         N.face(fr, **({"drowsy": 1.0} if ph == 0 else {"shock": 0.9}))
+        if u == 0.55:
+            rig["morning_face"] = N.head_world() + fwd(ymn) * 0.06
         if u <= drop_u:
             key_obj(rig["mug2"], fr, st["g"], grip_quat(V(0, 0, 1), left(ymn)))
     # the mug falls and tips over
@@ -534,10 +537,10 @@ def perform(rig):
                 a_.hand("Right", h_, pole=(-1.0, -0.6, -0.5), dir_world=V(0, 0, -1) if kind == "reach" else V(0, 0, 1))
                 head(a_.arm, -36, 8, 0)
             else:
-                h_ = a_.W(0.36, -0.06, 0.52)
+                h_ = a_.W(0.34, -0.14, 0.36)
                 st["h"] = h_
                 a_.hand("Right", h_ + V(0, 0, -0.04), pole=(-1.0, -0.5, -0.6), dir_world=V(0, 0, 1) + fwd(a_.yaw) * 0.3)
-                head(a_.arm, -4 if kind == "up" else -2, 6, 4)
+                head(a_.arm, -12 if kind == "up" else -9, 0, 4)
             fingers(a_.arm, 0.8 if kind in ("pull", "up", "stare") else 0.4)
         N.pose(fr, seat, yg2, body, seated=True)
         expr = {"watch": {"shock": 1.0}, "down": {"baffled": 0.7}, "reach": {"baffled": 0.8}, "pull": {"baffled": 0.9},

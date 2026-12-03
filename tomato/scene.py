@@ -118,7 +118,7 @@ def ir_lamps(rig):
 
 
 # ============================================================================= hero tomatoes
-def hero(name, plant, node, d, coll, ripe="red", r=0.045, seed=0, drop=0.13, reach=0.3):
+def hero(name, plant, node, d, coll, ripe="red", r=0.045, seed=0, drop=0.13, reach=0.3, bite_yaw=None):
     """An extra tomato on its own truss off `plant`'s main stem at `node`, hanging out along d. The
     truss is a curve hooked to the fruit's pivot (at the fruit's top), so you can pull the fruit away
     and it springs back. Returns {pivot, pivot_rest, centre, intact, bitten, objs}."""
@@ -147,7 +147,8 @@ def hero(name, plant, node, d, coll, ripe="red", r=0.045, seed=0, drop=0.13, rea
     objs = {}
     for k, bit in (("intact", False), ("bitten", True)):
         o = PL.fruit_object(fd, coll, name + ("Bit" if bit else ""), bitten=bit, bite_seed=seed)
-        o.parent = piv; o.location = (0, 0, -r * 0.94); o.rotation_euler = (0, 0, yaw)
+        o.parent = piv; o.location = (0, 0, -r * 0.94)
+        o.rotation_euler = (0, 0, math.radians(bite_yaw) if (bit and bite_yaw is not None) else yaw)
         objs[k] = o
     return {"pivot": piv, "pivot_rest": top.copy(), "centre": cen, "intact": objs["intact"], "bitten": objs["bitten"],
             "truss": st, "fd": fd, "bite_at": None}
@@ -165,9 +166,9 @@ def build():
         for j, fd in enumerate(fr):
             PL.fruit_object(fd, gcoll, "Fr%d_%d" % (i, j))
     # hero tomatoes: plants are Tomato<bed><k>, bed 0 on the left (x < 0)
-    HA = hero("HeroA", "Tomato00", 10, (1.0, 0.05, 0), gcoll, "red", 0.046, 1)
-    HB = hero("HeroB", "Tomato10", 10, (-1.0, 0.0, 0), gcoll, "red2", 0.044, 2)
-    HC = hero("HeroC", "Tomato01", 11, (1.0, -0.15, 0), gcoll, "red", 0.045, 3)
+    HA = hero("HeroA", "Tomato00", 10, (1.0, 0.05, 0), gcoll, "red", 0.046, 1, bite_yaw=10.0)
+    HB = hero("HeroB", "Tomato10", 10, (-1.0, 0.0, 0), gcoll, "red2", 0.044, 2, bite_yaw=-112.0)
+    HC = hero("HeroC", "Tomato01", 11, (1.0, -0.15, 0), gcoll, "red", 0.045, 3, bite_yaw=70.0)
     HD = hero("HeroD", "Tomato00", 12, (1.0, 0.3, 0), gcoll, "red", 0.044, 4, drop=0.12, reach=0.3)
     rig = {"R": R, "M": M, "D": D, "HA": HA, "HB": HB, "HC": HC, "HD": HD, "fcurves": fcurves}
     swaps = {}
@@ -178,7 +179,7 @@ def build():
     # ---------------------------------------------------------------- props
     import cast as CA
     pc = S.collection("Props")
-    rig["mug"], _ = CA.mug(pc, "Mug")
+    rig["mug"], _ = CA.mug(pc, "Mug", (0.82, 0.78, 0.68))
     rig["mug2"], _ = CA.mug(pc, "Mug2", (0.12, 0.3, 0.5))
     rig["hammer"], _ = CA.tool("cross_pein_hammer", pc)
     rig["spade"], _ = CA.tool("rusted_spade_01", pc)
@@ -285,16 +286,56 @@ def build():
 
     for name, t0, t1, v in SHOTS:
         view_keys(f(t0), v)
+    fills(rig)
+    # the bitten tomato turns its bite to each shot's camera (across the cut nobody can tell)
+    bA = HA["bitten"]
+    for fr, yaw in ((1, 10.0), (F("find", 0.0), 150.0)):
+        bA.rotation_euler = (0, 0, math.radians(yaw)); bA.keyframe_insert("rotation_euler", frame=fr)
+    constant(bA)
     # the motion light clicks on
     lens = D["lens"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
     for fr, on in ((1, 0.0), (F("lights", 0.3), 1.0), (F("lights", 1.0) + 1, 0.0)):
         flood.data.energy = 650.0 * on; flood.data.keyframe_insert("energy", frame=fr)
-        lens.default_value = 60.0 * on; lens.keyframe_insert("default_value", frame=fr)
+        lens.default_value = 4.0 * on; lens.keyframe_insert("default_value", frame=fr)
     for idb in [sun, sun.data, moon.data, sc, flood.data, w_.node_tree, D["lens"].node_tree] + [lo.data for lo in irl]:
         constant(idb)
     sc.frame_start, sc.frame_end = 1, f(END) - 1
     sc.render.fps = FPS
     return rig
+
+
+def fills(rig):
+    """Soft fill lights for the close-ups whose faces fall in the plants' (or the house's) shade; each is
+    on only during its shot and never seen by the camera."""
+    import shots as SH
+    up = V(0, 0, 0.12)
+    ff = rig.get("find_face", V(-0.39, -0.43, 1.38)) + up
+    fm = rig.get("morning_face", V(-0.38, 0.6, 1.38)) + up
+    fg = rig.get("gag_face", V(-2.97, -6.58, 1.2)) + up * 0.5
+    lad = rig["ladder_stand"] + V(0, 0, 1.55)
+    lap = rig["laptop"].location
+
+    def toward(face, cam, dist, lift):
+        d = cam - face; d.z = 0; d.normalize()
+        return face + d * dist + V(0, 0, lift)
+    spec = {
+        "find": [(toward(ff, SH.FIND_CAM, 1.2, 0.5), ff, 60.0, 1.4, (1.0, 0.9, 0.78))],
+        "morning": [(toward(fm, SH.MORNING_CAM[0], 1.2, 0.5), fm, 60.0, 1.4, (1.0, 0.9, 0.78))],
+        "anyway": [(V(0.4, 1.6, 2.0), V(0.0, 0.44, 1.5), 45.0, 1.4, (1.0, 0.9, 0.78))],
+        "camera": [(V(3.3, -1.8, 3.0), lad, 70.0, 1.2, (1.0, 0.78, 0.6))],
+        "gag": [(V(lap.x, lap.y - 0.05, lap.z + 0.2), fg, 6.0, 0.3, (0.7, 0.82, 1.0)),
+                (V(-2.55, -5.5, 1.9), fg, 12.0, 1.2, (1.0, 0.88, 0.74))],
+        "still": [(V(0.4, -1.0, 1.3), rig["HB"]["centre"], 12.0, 0.8, (1.0, 0.9, 0.78))],
+    }
+    for shot, items in spec.items():
+        for i, (loc, tgt, e, size, col) in enumerate(items):
+            ld = bpy.data.lights.new("Fill_%s%d" % (shot, i), "AREA"); ld.shape = "DISK"; ld.size = size; ld.color = col
+            o = bpy.data.objects.new(ld.name, ld); S.link(o)
+            o.location = loc; o.rotation_euler = (tgt - loc).to_track_quat("-Z", "Y").to_euler()
+            o.visible_camera = False
+            for fr, en in ((1, 0.0), (F(shot, 0.0), e), (F(shot, 1.0) + 1, 0.0)):
+                ld.energy = en; ld.keyframe_insert("energy", frame=fr)
+            constant(ld)
 
 
 def clear_sightlines(rig):
@@ -303,13 +344,17 @@ def clear_sightlines(rig):
     HA, HB, HC, HD = (rig[k]["centre"] for k in ("HA", "HB", "HC", "HD"))
     face_find = rig.get("find_face", V(-0.26, -0.5, 1.55))
     face_you = rig.get("you_face", V(-0.4, -0.12, 1.62))
-    face_mn = V(-0.3, 0.6, 1.5)
+    face_find = face_find + V(0, 0, 0.12)
+    face_mn = rig.get("morning_face", V(-0.38, 0.6, 1.38)) + V(0, 0, 0.12)
     m0, m1 = SH.MORNING_CAM
+    fnd = [(SH.FIND_CAM, face_find), (SH.FIND_CAM, HA), (SH.FIND_CAM, HA * 0.5 + face_find * 0.5)]
+    mrn = [(m0, face_mn), (m1, face_mn), (m0, HC), (m1, HC), (m0, HC * 0.5 + face_mn * 0.5)]
     jobs = {
-        "Tomato00": ([(V(-0.42, -0.72, 0.96), HA), (V(-0.47, -0.64, 0.94), HA), (SH.FIND_CAM, face_find), (SH.FIND_CAM, HA),
-                      (rig["cam2_eye"], face_you), (rig["cam1_eye"], HD)], [(SH.FIND_CAM, 0.22)]),
-        "Tomato10": ([(SH.STILL_CAM, HB), (SH.STILL_CAM + V(0, 0.2, 0), HB)], []),
-        "Tomato01": ([(m0, face_mn), (m1, face_mn), (m1, HC), (m0, V(-0.3, 0.6, 0.05))], [(m0, 0.2), (m1, 0.2)]),
+        "Tomato00": ([(V(-0.42, -0.72, 0.96), HA), (V(-0.47, -0.64, 0.94), HA), (rig["cam2_eye"], face_you), (rig["cam1_eye"], HD)] + fnd,
+                     [(SH.FIND_CAM, 0.26)]),
+        "Tomato10": ([(SH.STILL_CAM, HB), (SH.STILL_CAM + V(0, 0.16, 0), HB)], []),
+        "Tomato01": (fnd + mrn, [(m0, 0.25), (m1, 0.25)]),
+        "Tomato02": (mrn, [(m0, 0.3), (m1, 0.3)]),
     }
     for name, (segs, sph) in jobs.items():
         o = bpy.data.objects[name]
@@ -321,7 +366,7 @@ def clear_sightlines(rig):
         for a, b in allsegs:
             ab = b - a
             t = max(0.0, min(1.0, (p - a).dot(ab) / max(1e-9, ab.length_squared)))
-            if (a + ab * t - p).length < 0.08 and t < 0.9:
+            if (a + ab * t - p).length < 0.1 and t < 0.92:
                 o.hide_render = True
                 break
 
@@ -430,6 +475,12 @@ def stage(rig):
     want(tree(rig["ladder"]), ["camera"])
     want(tree(rig["laptop"]), ["gag"])
     want([rig["anyway_fruit"]], ["anyway"])
+    # cages right by a close-up's lens are left out of that shot
+    import shots as SH
+    for c_ in R["cages"]:
+        for shot, cam in (("morning", SH.MORNING_CAM[0]), ("find", SH.FIND_CAM)):
+            if (c_.location.to_2d() - cam.to_2d()).length < 0.45:
+                want([c_], [n for n in NAMES if n != shot])
     # the bites people find each morning
     rig["swap"](rig["HB"], F("still", 0.0))
     rig["swap"](rig["HC"], F("morning", 0.0))
@@ -484,7 +535,7 @@ def render_settings(w_, h_, samples):
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "stills"
     args = sys.argv[2:]
-    build()
+    rig = build()
     sc = bpy.context.scene
     if mode == "stills":
         w_, h_, smp = 360, 640, 16
@@ -495,17 +546,34 @@ def main():
         render_settings(w_, h_, smp)
         out = os.path.join(SCRATCH, "stills"); os.makedirs(out, exist_ok=True)
         frames = []
+        tests = {}
         for a in args or NAMES:
-            if a.isdigit():
+            if "@" in a:
+                spec, lo, lk, ln = a.split("@")
+                n_, u = spec.split(":")
+                fr = F(n_, float(u))
+                frames.append((fr, "test_%s_%s" % (n_, "_".join(lo.split(",")))))
+                tests[len(frames) - 1] = (n_, Vector(eval(lo)), Vector(eval(lk)), float(ln))
+            elif a.isdigit():
                 frames.append((int(a), a))
             elif ":" in a:
                 n_, u = a.split(":"); frames.append((F(n_, float(u)), a.replace(":", "_")))
             else:
                 frames.append((F(a, 0.5), a))
-        for fr, tag in frames:
+        for i, (fr, tag) in enumerate(frames):
             sc.frame_set(fr)
+            mk, keep = None, None
+            if i in tests:
+                n_, lo, lk, ln = tests[i]
+                cd = bpy.data.cameras.new("TestCam%d" % i); cd.sensor_fit = "VERTICAL"; cd.sensor_height = 24.0
+                cd.clip_start = 0.01; cd.clip_end = 600; cd.lens = ln
+                tc = bpy.data.objects.new("TestCam%d" % i, cd); sc.collection.objects.link(tc)
+                tc.location = lo; tc.rotation_euler = (lk - lo).to_track_quat("-Z", "Y").to_euler()
+                mk = next(m for m in sc.timeline_markers if m.name == n_); keep = mk.camera; mk.camera = tc; sc.camera = tc
             sc.render.filepath = os.path.join(out, f"{fr:04d}_{tag}.png")
             bpy.ops.render.render(write_still=True)
+            if mk:
+                mk.camera = keep
     elif mode in ("preview", "render"):
         w_, h_, smp = int(args[0]), int(args[1]), int(args[2])
         render_settings(w_, h_, smp)
@@ -519,6 +587,21 @@ def main():
         sc.render.use_placeholder = True
         sc.render.filepath = os.path.join(out, "f####")
         bpy.ops.render.render(animation=True)
+    elif mode == "probe":
+        bpy.context.view_layer.update()
+        for k, v in sorted(rig.items()):
+            if isinstance(v, Vector):
+                print("PROBE", k, tuple(round(c, 3) for c in v))
+            elif isinstance(v, dict) and "centre" in v:
+                print("PROBE", k, tuple(round(c, 3) for c in v["centre"]))
+        for nm in args:
+            o = bpy.data.objects.get(nm)
+            if o:
+                print("PROBE obj", nm, tuple(round(c, 3) for c in o.matrix_world.translation))
+        for nm in ("Sprinkler1", "Sprinkler2", "Scarecrow", "SecCam1", "SecCam2"):
+            o = bpy.data.objects.get(nm)
+            if o:
+                print("PROBE obj", nm, tuple(round(c, 3) for c in o.matrix_world.translation))
     elif mode == "save":
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(SCRATCH, "tomato.blend"))
     print("done")

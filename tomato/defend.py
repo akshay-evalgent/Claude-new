@@ -180,7 +180,7 @@ def droplet_material():
     b.inputs["Transmission Weight"].default_value = 0.92
     b.inputs["IOR"].default_value = 1.33
     b.inputs["Emission Color"].default_value = (0.75, 0.85, 1.0, 1)
-    b.inputs["Emission Strength"].default_value = 0.2
+    b.inputs["Emission Strength"].default_value = 0.12
     return m
 
 
@@ -525,17 +525,23 @@ def spray_group():
     gone = m("LESS_THAN", z, -0.25)
     dele = N.new("GeometryNodeDeleteGeometry"); dele.domain = "POINT"
     L.new(sp.outputs[0], dele.inputs["Geometry"]); L.new(gone, dele.inputs["Selection"])
-    ico = N.new("GeometryNodeMeshIcoSphere"); ico.inputs["Radius"].default_value = 0.0065; ico.inputs["Subdivisions"].default_value = 1
+    ico = N.new("GeometryNodeMeshIcoSphere"); ico.inputs["Radius"].default_value = 0.0022; ico.inputs["Subdivisions"].default_value = 1
     iop = N.new("GeometryNodeInstanceOnPoints"); L.new(dele.outputs[0], iop.inputs["Points"]); L.new(ico.outputs["Mesh"], iop.inputs["Instance"])
+    # each drop is drawn as a short streak along its velocity (a 1/50 s shutter's worth of travel)
+    vel = N.new("ShaderNodeCombineXYZ"); L.new(vx, vel.inputs[0]); L.new(vy, vel.inputs[1])
+    L.new(m("SUBTRACT", vz, m("MULTIPLY", tau, 9.81)), vel.inputs[2])
+    al = N.new("FunctionNodeAlignRotationToVector"); al.axis = "Z"
+    L.new(vel.outputs[0], al.inputs["Vector"])
+    L.new(al.outputs[0], iop.inputs["Rotation"])
     sc = N.new("ShaderNodeCombineXYZ")
-    L.new(m("ADD", 0.7, m("MULTIPLY", tau, 0.6)), sc.inputs[0]); L.new(m("ADD", 0.7, m("MULTIPLY", tau, 0.6)), sc.inputs[1])
-    L.new(m("ADD", 1.2, m("MULTIPLY", tau, 2.5)), sc.inputs[2])     # stretched along z a little (streaks)
+    L.new(m("ADD", 0.7, m("MULTIPLY", tau, 0.4)), sc.inputs[0]); L.new(m("ADD", 0.7, m("MULTIPLY", tau, 0.4)), sc.inputs[1])
+    L.new(m("ADD", 11.0, m("MULTIPLY", tau, 3.0)), sc.inputs[2])
     L.new(sc.outputs[0], iop.inputs["Scale"])
     L.new(iop.outputs[0], go.inputs[0])
     return ng
 
 
-def sprinkler(M, coll, at, yaw, seed, n=4200):
+def sprinkler(M, coll, at, yaw, seed, n=6000):
     """garden_sprinkler_01 with its bar across the object's local Y, and the fan of water over it."""
     root = bpy.data.objects.new("Sprinkler%d" % seed, None); S.link(root, coll)
     root.location = at; root.rotation_euler = (0, 0, math.radians(yaw))
