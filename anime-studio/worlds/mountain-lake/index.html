@@ -49,12 +49,14 @@ h1 span { display: block; font-size: 0.3em; letter-spacing: 0.06em; margin-top: 
 body.ready #load { display: none; }
 body:not(.ready) #enter { display: none; }
 
-.hint { align-self: center; display: none; gap: 14px; flex-wrap: wrap; justify-content: center; background: var(--glass); border: 1px solid var(--glass-line); border-radius: 999px; padding: 9px 16px; font: 500 12.5px/1.2 var(--ui); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.foot { display: none; align-items: flex-end; justify-content: center; gap: 12px; }
+body.entered .foot { display: flex; }
+#jump { display: none; flex: none; width: 76px; height: 76px; background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.hint { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; background: var(--glass); border: 1px solid var(--glass-line); border-radius: 999px; padding: 9px 16px; font: 500 12.5px/1.2 var(--ui); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .hint b { font-weight: 700; color: var(--sun); }
 body.entered .card { opacity: 0; transform: translateY(12px); pointer-events: none; position: absolute; }
-body.entered .hint { display: flex; }
 .hint .touch { display: none; }
-@media (hover: none) { .hint .keys { display: none; } .hint .touch { display: inline; } }
+@media (hover: none) { .hint .keys { display: none; } .hint .touch { display: inline; } #jump { display: block; } .foot { justify-content: space-between; } }
 
 .scrim { position: fixed; inset: auto 0 0 0; height: 64%; pointer-events: none; background: linear-gradient(to top, rgba(16, 26, 58, 0.66), rgba(16, 26, 58, 0)); transition: opacity 0.5s; }
 body.entered .scrim, body.clean .scrim { opacity: 0; }
@@ -74,21 +76,25 @@ body.flash #flash { opacity: 1; }
       <button id="mood-dusk" data-mood="dusk" aria-pressed="false">Golden hour</button>
       <button id="mood-night" data-mood="night" aria-pressed="false">Night</button>
     </div>
-    <div class="seg"><button id="lines" aria-pressed="true">Ink lines</button></div>
+    <div class="seg"><button id="view" aria-pressed="false">First person</button><button id="lines" aria-pressed="true">Ink lines</button></div>
   </div>
   <div class="card">
     <div class="kana">Background 01 · 山の湖</div>
     <h1>山の湖<span>Mountain Lake</span></h1>
-    <p>Your reference photo, repainted as a cel-shaded world you can walk through. Wade the pond, climb the terraces, watch the peak turn pink at golden hour.</p>
+    <p>Your reference photo, repainted as a cel-shaded world. A young shinobi walks it for you: wade the pond, sprint the terraces, watch the peak turn pink at golden hour.</p>
     <div id="load">Loading…</div>
     <button id="enter">Step into the scene</button>
   </div>
-  <div class="hint">
-    <span class="keys"><b>Drag</b> look around</span><span class="keys"><b>W A S D</b> walk</span><span class="keys"><b>← →</b> turn</span><span class="keys"><b>Shift</b> run</span><span class="keys"><b>H</b> hide controls</span>
-    <span class="touch"><b>Left thumb</b> walk · <b>right thumb</b> look</span>
+  <div class="foot">
+    <div class="hint">
+      <span class="keys"><b>Drag</b> camera</span><span class="keys"><b>W A S D</b> move</span><span class="keys"><b>Shift</b> ninja run</span><span class="keys"><b>Space</b> jump</span><span class="keys"><b>Scroll</b> zoom</span><span class="keys"><b>V</b> first person</span><span class="keys"><b>H</b> hide controls</span>
+      <span class="touch"><b>Left thumb</b> move, push far to sprint · <b>right thumb</b> camera</span>
+    </div>
+    <button id="jump">Jump</button>
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script src="hero.js"></script>
 <script src="world.js"></script>
 </body>
 </html>

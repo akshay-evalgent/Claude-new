@@ -213,6 +213,7 @@ const U = {
   uCloudLit: { value: v3([1, 1, 1]) }, uCloudMid: { value: v3([0.86, 0.9, 0.97]) }, uCloudSh: { value: v3([0.58, 0.66, 0.84]) },
   uData: { value: dataTex }, uShade: { value: shadeTex }, uTreeSh: { value: treeShTex },
   uS0: { value: S0 }, uN0: { value: N0 }, uHalf: { value: HALF },
+  uChar: { value: new THREE.Vector4(0, 0, 0, 0) },      // hero x, z, ground height, height above ground
 };
 
 const COMMON = /* glsl */`
@@ -220,6 +221,7 @@ precision highp float;
 precision highp sampler2D;
 uniform float uTime, uClip, uFogD, uNight, uS0, uN0, uHalf;
 uniform vec3 uSunDir, uSunCol, uShCol, uFogCol;
+uniform vec4 uChar;
 uniform sampler2D uData, uShade, uTreeSh;
 float hash21(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
 float vnoise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
@@ -235,6 +237,11 @@ float cloudShadow(vec2 p){ return 1.0 - 0.42*smoothstep(0.52, 0.6, fbm(p*0.0032 
 float treeShadow(vec2 p){
   float inside = step(abs(p.x), uHalf)*step(abs(p.y), uHalf);
   return mix(1.0, smoothstep(0.42, 0.58, texture2D(uTreeSh, p/(2.0*uHalf)+0.5).r), inside);
+}
+float charShadow(vec2 p){
+  vec2 sd = -uSunDir.xz/max(uSunDir.y, 0.2), a = uChar.xy + sd*uChar.w, ba = sd*1.5, pa = p - a;
+  float h = clamp(dot(pa, ba)/max(dot(ba, ba), 1e-4), 0.0, 1.0);
+  return smoothstep(0.22, 0.27, length(pa - ba*h) + 0.07*h);
 }
 float bakedShade(vec2 p){
   float inside = step(abs(p.x), uHalf)*step(abs(p.y), uHalf);
@@ -347,7 +354,7 @@ void main(){
   float ndl = dot(n, uSunDir);
   float lit = smoothstep(0.0, 0.10, ndl - 0.10 + (nz-0.5)*0.12);
   alb *= mix(vec3(0.88,0.89,0.96), vec3(1.0), smoothstep(0.42, 0.5, ndl + (nz-0.5)*0.1));
-  lit *= smoothstep(0.35, 0.6, vMat.w)*treeShadow(p)*cloudShadow(p);
+  lit *= smoothstep(0.35, 0.6, vMat.w)*treeShadow(p)*charShadow(p)*cloudShadow(p);
   gl_FragColor = vec4(applyFog(lightMix(alb, lit), vWp), 1.0);
 }`,
 }));
@@ -555,11 +562,13 @@ void main(){
   vec2 w = wrapXZ(aOff.xy);
   vec4 dat = dataAt(w);
   float marsh = dat.b*smoothstep(0.25, 0.6, vnoise(w*0.35) + dat.b*0.5);
-  float hgt = (0.20 + 0.24*aOff.z)*(1.0 + 1.4*marsh*(0.3 + aOff.w))*edgeFade(w)*smoothstep(0.35, 0.6, dat.g);
+  float hgt = (0.20 + 0.24*aOff.z)*(1.0 + 1.4*marsh*(0.3 + aOff.w))*edgeFade(w)*smoothstep(0.7, 2.2, distance(w, uCam))*smoothstep(0.35, 0.6, dat.g);
   float a = aOff.w*6.283, c = cos(a), s = sin(a);
   vec3 lp = position; lp.xz = mat2(c, -s, s, c)*lp.xz*(0.62 + marsh*0.45); lp.y *= hgt;
   float gust = vnoise(w*0.05 + uTime*vec2(0.42, 0.22));
   float sw = (sin(uTime*2.3 + w.x*0.45 + w.y*0.3 + aOff.z*6.0)*0.07 + (gust - 0.42)*0.5)*aT*aT*hgt;
+  vec2 away = w - uChar.xy; float push = (1.0 - smoothstep(0.15, 0.85, length(away)))*(1.0 - smoothstep(0.2, 0.8, uChar.w))*aT;
+  lp.xz += normalize(away + 1e-4)*push*0.28; lp.y *= 1.0 - 0.45*push;
   vWp = vec3(w.x + lp.x + sw, dat.r + lp.y - 0.04, w.y + lp.z + sw*0.45);
   vRoot = w; vT = aT; vMarsh = dat.b; vRnd = aOff.z;
   gl_Position = projectionMatrix*viewMatrix*vec4(vWp, 1.0);
@@ -571,7 +580,7 @@ void main(){
   vec3 base = grassAlbedo(vRoot, marsh);
   vec3 tip = base*1.08 + vec3(0.04, 0.06, 0.0) + step(0.88, vRnd)*vec3(0.07,0.08,0.02);
   vec3 alb = mix(base*0.86, tip, smoothstep(0.1, 0.95, vT));
-  float lit = smoothstep(0.0, 0.10, uSunDir.y - 0.10)*bakedShade(vRoot)*treeShadow(vRoot)*cloudShadow(vRoot);
+  float lit = smoothstep(0.0, 0.10, uSunDir.y - 0.10)*bakedShade(vRoot)*treeShadow(vRoot)*charShadow(vRoot)*cloudShadow(vRoot);
   gl_FragColor = vec4(applyFog(lightMix(alb, lit), vWp), 0.0);
 }`,
   }));
@@ -603,7 +612,7 @@ void main(){
   float pet = 0.34 + 0.14*cos(atan(q.y, q.x)*5.0);
   if (r > pet) discard;
   vec3 alb = mix(vec3(1.0,0.8,0.2), vC, smoothstep(0.08, 0.12, r));
-  float lit = smoothstep(0.0, 0.10, uSunDir.y - 0.10)*bakedShade(vRoot)*treeShadow(vRoot)*cloudShadow(vRoot);
+  float lit = smoothstep(0.0, 0.10, uSunDir.y - 0.10)*bakedShade(vRoot)*treeShadow(vRoot)*charShadow(vRoot)*cloudShadow(vRoot);
   gl_FragColor = vec4(applyFog(lightMix(alb, lit), vWp), 0.0);
 }`,
   }));
@@ -776,52 +785,87 @@ function setMood(name) {
   treeShTex.needsUpdate = true;
 }
 
-/* ------------------------------------------------------------------ walking */
+/* ------------------------------------------------------------------ hero + controls */
 const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const player = { x: 0, z: -6.5, y: 0, yaw: -0.13, pitch: 0.07, bob: 0 };
-player.y = meshHeight(player.x, player.z);
+const hero = { x: 0, z: -6.5, y: 0, vx: 0, vz: 0, vy: 0, facing: Math.PI, speed: 0, phase: 0, air: 0, onGround: true };
+hero.y = meshHeight(hero.x, hero.z);
+const rig = window.buildHero({ U, COMMON, scene, groundAt: meshHeight });
+const cam = { yaw: -0.13, pitch: -0.2, dist: 3.9, tx: hero.x, ty: hero.y, tz: hero.z, first: false, free: null, bob: 0 };
 const keys = new Set();
-let entered = false, dragging = false, lastX = 0, lastY = 0, manual = false;
-const look = (dx, dy, k) => { player.yaw -= dx * k; player.pitch = clamp(player.pitch - dy * k, -1.2, 1.3); };
-window.addEventListener('keydown', (e) => { if (e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter')) return; keys.add(e.code); if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault(); if (e.code === 'KeyH') document.body.classList.toggle('clean'); });
+let entered = false, dragging = false, lastX = 0, lastY = 0, wantJump = false;
+const look = (dx, dy, k) => { cam.yaw -= dx * k; cam.pitch = clamp(cam.pitch - dy * k, -1.2, cam.first ? 1.3 : 0.55); };
+const setView = (first) => { cam.first = first; cam.pitch = clamp(cam.pitch, -1.2, first ? 1.3 : 0.55); rig.setVisible(!first); const b = $('#view'); if (b) b.setAttribute('aria-pressed', first ? 'true' : 'false'); };
+window.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter')) return;
+  if (e.code === 'Space' && !e.repeat) wantJump = true;
+  keys.add(e.code); if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
+  if (e.code === 'KeyH') document.body.classList.toggle('clean'); if (e.code === 'KeyV' && !e.repeat) setView(!cam.first);
+});
 window.addEventListener('keyup', (e) => keys.delete(e.code));
 window.addEventListener('blur', () => keys.clear());
 canvas.addEventListener('mousedown', (e) => { if (!entered) return; dragging = true; lastX = e.clientX; lastY = e.clientY; document.body.classList.add('drag'); });
 window.addEventListener('mouseup', () => { dragging = false; document.body.classList.remove('drag'); });
 window.addEventListener('mousemove', (e) => { if (!dragging) return; look(e.clientX - lastX, e.clientY - lastY, 0.0042); lastX = e.clientX; lastY = e.clientY; });
+canvas.addEventListener('wheel', (e) => { if (!entered) return; cam.dist = clamp(cam.dist * (e.deltaY > 0 ? 1.1 : 0.9), 2.2, 11); e.preventDefault(); }, { passive: false });
 const touch = { move: null, look: null, mx: 0, mz: 0 };
 canvas.addEventListener('touchstart', (e) => { if (!entered) return; for (const t of e.changedTouches) { if (t.clientX < window.innerWidth * 0.45 && !touch.move) touch.move = { id: t.identifier, x: t.clientX, y: t.clientY }; else if (!touch.look) touch.look = { id: t.identifier, x: t.clientX, y: t.clientY }; } e.preventDefault(); }, { passive: false });
 canvas.addEventListener('touchmove', (e) => {
   for (const t of e.changedTouches) {
-    if (touch.move && t.identifier === touch.move.id) { touch.mx = clamp((t.clientX - touch.move.x) / 60, -1, 1); touch.mz = clamp((t.clientY - touch.move.y) / 60, -1, 1); }
+    if (touch.move && t.identifier === touch.move.id) { touch.mx = clamp((t.clientX - touch.move.x) / 55, -1.7, 1.7); touch.mz = clamp((t.clientY - touch.move.y) / 55, -1.7, 1.7); }
     if (touch.look && t.identifier === touch.look.id) { look(t.clientX - touch.look.x, t.clientY - touch.look.y, 0.005); touch.look.x = t.clientX; touch.look.y = t.clientY; }
   } e.preventDefault();
 }, { passive: false });
 const touchEnd = (e) => { for (const t of e.changedTouches) { if (touch.move && t.identifier === touch.move.id) { touch.move = null; touch.mx = touch.mz = 0; } if (touch.look && t.identifier === touch.look.id) touch.look = null; } };
 canvas.addEventListener('touchend', touchEnd); canvas.addEventListener('touchcancel', touchEnd);
 
+const WALK = 3.2, RUN = 8.6;
 function step(dt, time) {
-  if (!entered) { if (!reduceMotion && !manual) { player.yaw = -0.13 + 0.10 * Math.sin(time * 0.13); player.pitch = 0.07 + 0.02 * Math.sin(time * 0.09); } return; }
+  if (!entered && !reduceMotion && !cam.free) cam.yaw = -0.13 + 0.16 * Math.sin(time * 0.13);
   let f = 0, s = 0;
-  if (keys.has('KeyW') || keys.has('ArrowUp')) f += 1; if (keys.has('KeyS') || keys.has('ArrowDown')) f -= 1;
-  if (keys.has('KeyD')) s += 1; if (keys.has('KeyA')) s -= 1;
-  if (keys.has('ArrowLeft') || keys.has('KeyQ')) player.yaw += dt * 1.7; if (keys.has('ArrowRight') || keys.has('KeyE')) player.yaw -= dt * 1.7;
-  f -= touch.mz; s += touch.mx;
-  const len = Math.hypot(f, s); if (len > 1) { f /= len; s /= len; }
-  const wading = player.y < -0.05;
-  const sp = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 10 : 4.4) * (wading ? 0.55 : 1);
-  const sy = Math.sin(player.yaw), cy = Math.cos(player.yaw);
-  let nx = player.x + (-sy * f + cy * s) * sp * dt, nz = player.z + (-cy * f - sy * s) * sp * dt;
+  if (entered) {
+    if (keys.has('KeyW') || keys.has('ArrowUp')) f += 1; if (keys.has('KeyS') || keys.has('ArrowDown')) f -= 1;
+    if (keys.has('KeyD')) s += 1; if (keys.has('KeyA')) s -= 1;
+    if (keys.has('ArrowLeft') || keys.has('KeyQ')) cam.yaw += dt * 1.7; if (keys.has('ArrowRight') || keys.has('KeyE')) cam.yaw -= dt * 1.7;
+    f -= touch.mz; s += touch.mx;
+  }
+  const len = Math.hypot(f, s), sprint = keys.has('ShiftLeft') || keys.has('ShiftRight') || Math.hypot(touch.mx, touch.mz) > 1.35;
+  if (len > 1) { f /= len; s /= len; }
+  const wading = hero.y < -0.05;
+  const sp = (sprint ? RUN : WALK) * (wading ? 0.6 : 1);
+  const sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw), k = Math.min(1, dt * (hero.onGround ? 10 : 3));
+  hero.vx += ((-sy * f + cy * s) * sp - hero.vx) * k; hero.vz += ((-cy * f - sy * s) * sp - hero.vz) * k;
+  let nx = hero.x + hero.vx * dt, nz = hero.z + hero.vz * dt;
   const gx = Math.floor(nx / CS), gz = Math.floor(nz / CS);
   for (let i = gx - 1; i <= gx + 1; i++) for (let j = gz - 1; j <= gz + 1; j++) {
     const c = COLL.get(i + ',' + j); if (!c) continue;
-    for (let k = 0; k < c.length; k += 3) { const d = Math.hypot(nx - c[k], nz - c[k + 1]); if (d < c[k + 2] && d > 1e-4) { nx = c[k] + (nx - c[k]) / d * c[k + 2]; nz = c[k + 1] + (nz - c[k + 1]) / d * c[k + 2]; } }
+    for (let q = 0; q < c.length; q += 3) { const d = Math.hypot(nx - c[q], nz - c[q + 1]); if (d < c[q + 2] && d > 1e-4) { nx = c[q] + (nx - c[q]) / d * c[q + 2]; nz = c[q + 1] + (nz - c[q + 1]) / d * c[q + 2]; } }
   }
   const r = Math.hypot(nx, nz); if (r > 322) { nx *= 322 / r; nz *= 322 / r; }
-  player.x = nx; player.z = nz;
+  hero.x = nx; hero.z = nz;
+  hero.speed = Math.hypot(hero.vx, hero.vz);
+  if (hero.speed > 0.3) { let da = Math.atan2(hero.vx, hero.vz) - hero.facing; da = Math.atan2(Math.sin(da), Math.cos(da)); hero.facing += da * Math.min(1, dt * 12); }
+  hero.phase += dt * 2 * Math.PI * hero.speed / mix(1.75, 3.3, sstep(4.4, 7.6, hero.speed));
+  // jump + ground
   const ground = Math.max(meshHeight(nx, nz), -0.75);
-  player.y += (ground - player.y) * Math.min(1, dt * 12);
-  if (len > 0.05 && !reduceMotion) player.bob += dt * sp * 1.6;
+  if (wantJump && hero.onGround && entered) { hero.vy = 5.6; hero.onGround = false; }
+  wantJump = false;
+  if (hero.onGround) hero.y += (ground - hero.y) * Math.min(1, dt * 14);
+  else { hero.vy -= 15 * dt; hero.y += hero.vy * dt; if (hero.y <= ground && hero.vy < 0) { hero.y = ground; hero.vy = 0; hero.onGround = true; } }
+  hero.air += ((hero.onGround ? 0 : 1) - hero.air) * Math.min(1, dt * 14);
+  rig.update(hero, dt, time);
+  const kc = Math.min(1, dt * 9);
+  cam.tx += (hero.x - cam.tx) * kc; cam.tz += (hero.z - cam.tz) * kc; cam.ty += (hero.y - cam.ty) * Math.min(1, dt * 6);
+  if (hero.speed > 0.4 && hero.onGround && !reduceMotion) cam.bob += dt * hero.speed * 1.6;
+}
+function placeCamera() {
+  const ground = Math.max(meshHeight(hero.x, hero.z), -0.75);
+  U.uChar.value.set(hero.x, hero.z, ground, Math.max(hero.y - ground, 0));
+  if (cam.free) { camera.position.set(cam.free.x, cam.free.y, cam.free.z); camera.rotation.set(cam.free.pitch, cam.free.yaw, 0); return; }
+  if (cam.first) { camera.position.set(hero.x, hero.y + 1.5 + Math.sin(cam.bob) * 0.03, hero.z); camera.rotation.set(cam.pitch, cam.yaw, 0); return; }
+  const cp = Math.cos(cam.pitch), fx = -Math.sin(cam.yaw) * cp, fy = Math.sin(cam.pitch), fz = -Math.cos(cam.yaw) * cp;
+  const ty = cam.ty + 1.2, cx = cam.tx - fx * cam.dist, cz = cam.tz - fz * cam.dist;
+  const cy = Math.max(ty - fy * cam.dist, Math.max(meshHeight(cx, cz), 0) + 0.35);
+  camera.position.set(cx, cy, cz); camera.lookAt(cam.tx, ty + 0.3, cam.tz);
 }
 
 /* ------------------------------------------------------------------ frame */
@@ -829,8 +873,7 @@ const fwd = new THREE.Vector3(), upv = new THREE.Vector3(), tgt = new THREE.Vect
 const bias = new THREE.Matrix4().set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
 function renderFrame(time) {
   U.uTime.value = time;
-  camera.position.set(player.x, player.y + 1.7 + Math.sin(player.bob) * 0.035, player.z);
-  camera.rotation.set(player.pitch, player.yaw, 0);
+  placeCamera();
   camera.updateMatrixWorld();
   uCam.value.set(camera.position.x, camera.position.z);
   // mirrored camera for the lake
@@ -855,6 +898,7 @@ function renderFrame(time) {
 await stage('Casting light…');
 setMood('day');
 resize();
+rig.reset(hero);
 
 let last = performance.now(), clock = 0, slow = 0, frozen = false;
 function loop(now) {
@@ -877,14 +921,24 @@ document.querySelectorAll('[data-mood]').forEach((b) => b.addEventListener('clic
   document.body.classList.add('flash');
   setTimeout(() => { setMood(b.dataset.mood); document.body.classList.remove('flash'); }, 170);
 }));
+$('#view').addEventListener('click', () => setView(!cam.first));
+$('#jump').addEventListener('click', () => { wantJump = true; });
 $('#lines').addEventListener('click', (e) => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on ? 'true' : 'false'); finalMat.uniforms.uLines.value = on ? 1 : 0; });
 
 /* frame-exact hooks so a renderer (Remotion, Playwright) can drive shots from this world */
 window.animeWorld = {
   setMood, moods: Object.keys(MOODS),
   freeze(v = true) { frozen = v; last = performance.now(); },
-  setCamera({ x = player.x, z = player.z, yaw = player.yaw, pitch = player.pitch, height } = {}) { player.x = x; player.z = z; player.yaw = yaw; player.pitch = pitch; player.y = height === undefined ? Math.max(meshHeight(x, z), -0.75) : height - 1.7; player.bob = 0; manual = true; },
-  render(time = clock) { renderFrame(time); },
+  // free camera for shots; setCamera(null) hands it back to the follow camera
+  setCamera(c) { if (!c) { cam.free = null; return; } const { x = camera.position.x, z = camera.position.z, yaw = cam.yaw, pitch = cam.pitch, height } = c; cam.free = { x, z, yaw, pitch, y: height === undefined ? Math.max(meshHeight(x, z), -0.75) + 1.7 : height }; },
+  followCamera({ yaw = cam.yaw, pitch = cam.pitch, dist = cam.dist } = {}) { cam.free = null; cam.yaw = yaw; cam.pitch = pitch; cam.dist = dist; },
+  // pose the hero exactly: speed picks idle / jog / sprint, phase is the stride angle, air 0..1 is the jump tuck
+  setHero({ x = hero.x, z = hero.z, facing = hero.facing, speed = 0, phase = 0, air = 0, lift = 0 } = {}) {
+    Object.assign(hero, { x, z, facing, speed, phase, air, vx: 0, vz: 0, vy: 0, onGround: true }); hero.y = Math.max(meshHeight(x, z), -0.75) + lift;
+    cam.tx = x; cam.ty = hero.y - lift; cam.tz = z; rig.reset(hero, clock);
+  },
+  setView,
+  render(time = clock, dt = 1 / 30) { if (frozen) rig.update(hero, dt, time); renderFrame(time); },
   heightAt: meshHeight,
 };
 })().catch((err) => { const el = document.querySelector('#load'); if (el) el.textContent = 'This scene needs WebGL 2. ' + err.message; console.error(err); });
