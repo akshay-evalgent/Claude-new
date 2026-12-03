@@ -414,6 +414,9 @@ def stage(rig):
                 kp.interpolation = "QUAD"; kp.easing = "EASE_IN"
     # ---------------------------------------------------------------- motion light, sprinklers
     want(tree(D["light"]), from_("lights"))
+    # the lamp head would fill the frame of the close shot of the camera going up on the same post
+    want([o for o in tree(D["light"]) if not o.name.startswith(("LightPost", "FloodSpot", "MotionLight"))],
+         [n for n in NAMES if n != "camera"])
     for root, spray, md in D["sprinklers"]:
         want([o for o in tree(root) if o is not spray], from_("sprinklers"))
         want([spray], ["sprinklers"])
