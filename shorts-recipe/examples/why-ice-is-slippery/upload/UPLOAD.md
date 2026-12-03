@@ -56,7 +56,13 @@ why is ice slippery, ice physics, is ice slippery because of pressure, ice frict
 
 As with the channel, the thumbnail is a frame from the video: the subject big, with the caption showing. No added text or logo.
 
-THUMB_TABLE
+| File | Frame | Use |
+|---|---|---|
+| `thumbnail-vertical.jpg` | 285 (9.5 s) | **Main pick.** The boot on the lake with cracks running out from under it, and "THOUSANDS OF KG" |
+| `thumbnail-alt-slip.jpg` | 75 (2.5 s) | The foot flying up as the leg goes down: the slip itself |
+| `thumbnail-alt-crystal.jpg` | 500 (16.7 s) | The ice crystal, "COMPUTER SIMULATION · 2025": a science angle |
+| `thumbnail-alt-molecule.jpg` | 620 (20.7 s) | One water molecule, close up |
+| `thumbnail-16x9.jpg` | Main pick, pillarboxed on a blurred copy | Only if a 16:9 image is asked for |
 
 Set it in the YouTube app: after selecting the video, tap the pencil icon on the preview, choose **Thumbnail**, then scrub to the frame or tap **Add from gallery**.
 
