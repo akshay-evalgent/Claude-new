@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anime Mountain Lake</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+/* Layout: full-bleed painted scene; a title card sits low-left like an episode card, controls float top-right. */
+:root {
+  --ink: #101a3a;            /* outline navy, also the page ground behind the canvas */
+  --paper: #fff8e6;          /* warm cel-white for type */
+  --sky: #5fb4f0;
+  --sun: #ffd35a;            /* the one accent: title underline, pressed controls */
+  --glass: rgba(16, 26, 58, 0.55);
+  --glass-line: rgba(255, 248, 230, 0.28);
+  --display: "Dela Gothic One", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Arial Black", sans-serif;
+  --ui: "Zen Kaku Gothic New", "Hiragino Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; margin: 0; }
+body { background: var(--ink); color: var(--paper); font-family: var(--ui); overflow: hidden; -webkit-user-select: none; user-select: none; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; cursor: grab; }
+body.drag #c { cursor: grabbing; }
+
+.ui { position: fixed; inset: 0; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between;
+  padding-block: calc(env(safe-area-inset-top, 0px) + 14px) calc(env(safe-area-inset-bottom, 0px) + 16px);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.ui > * { pointer-events: auto; }
+body.clean .ui { display: none; }
+
+.bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; align-items: center; }
+.seg { display: flex; background: var(--glass); border: 1px solid var(--glass-line); border-radius: 999px; padding: 3px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+button { font: 700 13px/1 var(--ui); letter-spacing: 0.02em; color: var(--paper); background: transparent; border: 0; border-radius: 999px; padding: 9px 14px; cursor: pointer; }
+button:hover { background: rgba(255, 248, 230, 0.14); }
+button:focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
+button[aria-pressed="true"] { background: var(--sun); color: var(--ink); }
+
+.card { align-self: flex-start; max-width: min(560px, 100%); display: flex; flex-direction: column; gap: 12px; text-shadow: 0 2px 0 rgba(16, 26, 58, 0.55); transition: opacity 0.5s, transform 0.5s; }
+.kana { font: 700 13px/1 var(--ui); letter-spacing: 0.34em; text-transform: uppercase; }
+h1 { margin: 0; font: 400 clamp(46px, 11vw, 104px)/0.98 var(--display); text-wrap: balance; -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; text-shadow: 5px 5px 0 var(--ink); }
+h1 span { display: block; font-size: 0.3em; letter-spacing: 0.06em; margin-top: 0.5em; -webkit-text-stroke: 1px var(--ink); text-shadow: 2px 2px 0 var(--ink); }
+.card p { margin: 0; font: 500 15px/1.55 var(--ui); max-width: 44ch; }
+#enter { align-self: flex-start; font-size: 15px; padding: 14px 24px; background: var(--sun); color: var(--ink); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); text-shadow: none; }
+#enter:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); background: var(--sun); }
+#enter[hidden] { display: none; }
+#load { font: 700 13px/1 var(--ui); letter-spacing: 0.08em; }
+body.ready #load { display: none; }
+body:not(.ready) #enter { display: none; }
+
+.hint { align-self: center; display: none; gap: 14px; flex-wrap: wrap; justify-content: center; background: var(--glass); border: 1px solid var(--glass-line); border-radius: 999px; padding: 9px 16px; font: 500 12.5px/1.2 var(--ui); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.hint b { font-weight: 700; color: var(--sun); }
+body.entered .card { opacity: 0; transform: translateY(12px); pointer-events: none; position: absolute; }
+body.entered .hint { display: flex; }
+.hint .touch { display: none; }
+@media (hover: none) { .hint .keys { display: none; } .hint .touch { display: inline; } }
+
+.scrim { position: fixed; inset: auto 0 0 0; height: 64%; pointer-events: none; background: linear-gradient(to top, rgba(16, 26, 58, 0.66), rgba(16, 26, 58, 0)); transition: opacity 0.5s; }
+body.entered .scrim, body.clean .scrim { opacity: 0; }
+#flash { position: fixed; inset: 0; background: var(--paper); opacity: 0; pointer-events: none; transition: opacity 0.16s; }
+body.flash #flash { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .card, .scrim, #flash { transition: none; } }
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Walkable anime mountain lake scene"></canvas>
+<div class="scrim"></div>
+<div id="flash"></div>
+<div class="ui">
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Time of day">
+      <button id="mood-day" data-mood="day" aria-pressed="true">Day</button>
+      <button id="mood-dusk" data-mood="dusk" aria-pressed="false">Golden hour</button>
+      <button id="mood-night" data-mood="night" aria-pressed="false">Night</button>
+    </div>
+    <div class="seg"><button id="lines" aria-pressed="true">Ink lines</button></div>
+  </div>
+  <div class="card">
+    <div class="kana">Background 01 · 山の湖</div>
+    <h1>山の湖<span>Mountain Lake</span></h1>
+    <p>Your reference photo, repainted as a cel-shaded world you can walk through. Wade the pond, climb the terraces, watch the peak turn pink at golden hour.</p>
+    <div id="load">Loading…</div>
+    <button id="enter">Step into the scene</button>
+  </div>
+  <div class="hint">
+    <span class="keys"><b>Drag</b> look around</span><span class="keys"><b>W A S D</b> walk</span><span class="keys"><b>← →</b> turn</span><span class="keys"><b>Shift</b> run</span><span class="keys"><b>H</b> hide controls</span>
+    <span class="touch"><b>Left thumb</b> walk · <b>right thumb</b> look</span>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script src="world.js"></script>
+</body>
+</html>
