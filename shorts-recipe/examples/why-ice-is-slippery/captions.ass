@@ -1,0 +1,59 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Short,Nunito ExtraBold,74,&H00FFFFFF,&H00FFFFFF,&H64000000,&H78000000,-1,0,0,0,100,100,0,0,1,2.2,3,2,80,80,384,1
+Style: Prompt,Nunito ExtraBold,56,&H00FFFFFF,&H00FFFFFF,&H50000000,&H8C000000,-1,0,0,0,100,100,0,0,1,2.0,3,8,90,90,600,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.02,0:00:00.60,Short,,0,0,0,,Everything you
+Dialogue: 0,0:00:00.60,0:00:00.98,Short,,0,0,0,,were taught
+Dialogue: 0,0:00:00.98,0:00:01.86,Short,,0,0,0,,about why ice
+Dialogue: 0,0:00:01.86,0:00:02.46,Short,,0,0,0,,is slippery
+Dialogue: 0,0:00:02.46,0:00:03.80,Short,,0,0,0,,is probably wrong
+Dialogue: 0,0:00:04.12,0:00:05.13,Short,,0,0,0,,The old answer
+Dialogue: 0,0:00:05.13,0:00:05.56,Short,,0,0,0,,your weight
+Dialogue: 0,0:00:05.56,0:00:06.69,Short,,0,0,0,,melts the ice
+Dialogue: 0,0:00:06.69,0:00:07.52,Short,,0,0,0,,But to do that
+Dialogue: 0,0:00:07.52,0:00:07.78,Short,,0,0,0,,you'd have
+Dialogue: 0,0:00:07.78,0:00:08.14,Short,,0,0,0,,to weigh
+Dialogue: 0,0:00:08.14,0:00:08.62,Short,,0,0,0,,thousands
+Dialogue: 0,0:00:08.62,0:00:09.60,Short,,0,0,0,,of kilograms
+Dialogue: 0,0:00:10.02,0:00:11.10,Short,,0,0,0,,Friction, then?
+Dialogue: 0,0:00:11.10,0:00:11.80,Short,,0,0,0,,Sliding does
+Dialogue: 0,0:00:11.80,0:00:12.68,Short,,0,0,0,,warm the ice
+Dialogue: 0,0:00:12.68,0:00:13.08,Short,,0,0,0,,but ice
+Dialogue: 0,0:00:13.08,0:00:13.64,Short,,0,0,0,,is slippery
+Dialogue: 0,0:00:13.64,0:00:14.24,Short,,0,0,0,,before you
+Dialogue: 0,0:00:14.24,0:00:15.08,Short,,0,0,0,,even move
+Dialogue: 0,0:00:15.38,0:00:17.00,Short,,0,0,0,,In 2025
+Dialogue: 0,0:00:17.00,0:00:17.16,Short,,0,0,0,,physicists
+Dialogue: 0,0:00:17.16,0:00:17.94,Short,,0,0,0,,simulated
+Dialogue: 0,0:00:17.94,0:00:18.76,Short,,0,0,0,,the surface
+Dialogue: 0,0:00:19.12,0:00:19.80,Short,,0,0,0,,Water molecules
+Dialogue: 0,0:00:19.80,0:00:20.70,Short,,0,0,0,,are lopsided
+Dialogue: 0,0:00:20.70,0:00:22.06,Short,,0,0,0,,like tiny magnets
+Dialogue: 0,0:00:22.43,0:00:22.92,Short,,0,0,0,,The molecules
+Dialogue: 0,0:00:22.92,0:00:23.46,Short,,0,0,0,,in your shoe
+Dialogue: 0,0:00:23.46,0:00:23.90,Short,,0,0,0,,tug on
+Dialogue: 0,0:00:23.90,0:00:24.50,Short,,0,0,0,,the top layers
+Dialogue: 0,0:00:24.50,0:00:25.00,Short,,0,0,0,,of ice
+Dialogue: 0,0:00:25.00,0:00:25.52,Short,,0,0,0,,and scramble
+Dialogue: 0,0:00:25.52,0:00:26.08,Short,,0,0,0,,the crystal
+Dialogue: 0,0:00:26.08,0:00:26.80,Short,,0,0,0,,into a slick
+Dialogue: 0,0:00:26.80,0:00:28.00,Short,,0,0,0,,liquid-like film
+Dialogue: 0,0:00:28.00,0:00:28.66,Short,,0,0,0,,even at minus
+Dialogue: 0,0:00:28.66,0:00:30.42,Short,,0,0,0,,263 degrees
+Dialogue: 0,0:00:30.96,0:00:31.42,Short,,0,0,0,,Scientists
+Dialogue: 0,0:00:31.42,0:00:32.28,Short,,0,0,0,,are still arguing
+Dialogue: 0,0:00:32.28,0:00:33.08,Short,,0,0,0,,about it
+Dialogue: 0,0:00:33.08,0:00:33.66,Short,,0,0,0,,So next time
+Dialogue: 0,0:00:33.66,0:00:34.16,Short,,0,0,0,,you slip
+Dialogue: 0,0:00:34.16,0:00:34.93,Short,,0,0,0,,remember
+Dialogue: 1,0:00:26.30,0:00:32.75,Prompt,,0,0,0,,{\fad(300,250)}Send this to someone\Nwho fell on ice this week

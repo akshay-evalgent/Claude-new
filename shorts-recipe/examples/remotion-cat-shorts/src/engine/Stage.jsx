@@ -6,7 +6,7 @@
 //  - labels and HUDs are HTML on top (crisp text), projected from the same camera function the shot uses.
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { EffectComposer, DepthOfField, Bloom, ToneMapping, Vignette, Noise, ChromaticAberration, BrightnessContrast, HueSaturation } from '@react-three/postprocessing';
-import { ToneMappingMode, BlendFunction } from 'postprocessing';
+import { ToneMappingMode, BlendFunction, Effect } from 'postprocessing';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, delayRender, continueRender, staticFile, getInputProps } from 'remotion';
 import { useEffect, useLayoutEffect, useRef, useState, useMemo } from 'react';
 import * as THREE from 'three';
@@ -107,14 +107,26 @@ function SizeFix({ w, h }) {
   return null;
 }
 // post: depth of field (focus from the shot's camera), bloom, ACES tone mapping, vignette, grain
+// exposure as an effect (the renderer runs without tone mapping, so its own exposure setting does nothing)
+class ExposureEffect extends Effect {
+  constructor() { super('Exposure', 'uniform float k; void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor) { outputColor = vec4(inputColor.rgb * k, inputColor.a); }', { uniforms: new Map([['k', new THREE.Uniform(1)]]) }); }
+}
 function Post({ look }) {
+  const ex = useMemo(() => new ExposureEffect(), []); ex.uniforms.get('k').value = look.exposure ?? 1;
   const dof = useRef();
   const comp = useRef();
-  useFrame(() => { clock.composer = comp.current; const e = dof.current; if (!e) return; e.cocMaterial.focusDistance = clock.focus; e.cocMaterial.focusRange = clock.range; e.bokehScale = clock.bokeh; }, 0);
+  // look.farDof: blur only what lies beyond the focus. The near-field pass of this DoF effect leaves black holes under the
+  // software GL renderer when something sits in front of the focus, so for shots with a foreground it is switched off.
+  useFrame(() => { clock.composer = comp.current; const e = dof.current; if (!e) return;
+    if (look.farDof && !e.userData?.far) { e.userData = { far: true }; e.setFragmentShader(e.fragmentShader.replace('result=mix(result,colorNear,cocNearFar.x);', '')
+      // where every far-field weight is zero the bokeh pass divides 0 by 0; that NaN turns the pixel (and its blur) black
+      .replace('vec4 result=inputColor', 'if(any(isnan(colorFar))||any(isinf(colorFar))||!(colorFar.r>=0.0&&colorFar.g>=0.0&&colorFar.b>=0.0&&colorFar.a>=0.0)){colorFar=vec4(0.0);}vec4 result=inputColor'));  }
+    e.cocMaterial.focusDistance = clock.focus; e.cocMaterial.focusRange = clock.range; e.bokehScale = clock.bokeh; }, 0);
   useEffect(() => { const id = setInterval(() => { clock.composer = comp.current; }, 16); return () => { clearInterval(id); clock.composer = null; }; }, []);
   const only = getInputProps().fx; const on = (k) => !only || only.includes(k);
   return (
     <EffectComposer ref={comp} multisampling={look.msaa ?? 4} enableNormalPass={false}>
+      {(look.exposure ?? 1) !== 1 ? <primitive object={ex} /> : <></>}
       {on('dof') ? <DepthOfField ref={dof} focusDistance={100} focusRange={30} bokehScale={3} resolutionScale={0.75} /> : <></>}
       {on('bloom') ? <Bloom intensity={look.bloom ?? 0.35} luminanceThreshold={look.bloomThreshold ?? 0.9} luminanceSmoothing={0.2} mipmapBlur /> : <></>}
       {on('ca') ? <ChromaticAberration offset={new THREE.Vector2(0.0006, 0.0004)} radialModulation modulationOffset={0.3} /> : <></>}
@@ -122,7 +134,9 @@ function Post({ look }) {
       {on('hue') ? <HueSaturation saturation={look.sat ?? 0.04} /> : <></>}
       {on('bc') ? <BrightnessContrast contrast={look.contrast ?? 0.06} /> : <></>}
       {on('vig') ? <Vignette offset={0.32} darkness={look.vignette ?? 0.42} /> : <></>}
-      {on('noise') ? <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={look.grain ?? 0.22} /> : <></>}
+      {/* soft-light grain takes a square root of the colour: where contrast has pushed a dark channel below zero that is NaN and the
+          pixel turns black (dark blue denim). Overlay grain has no square root; the newer shorts (farDof) use it. */}
+      {on('noise') ? <Noise premultiply blendFunction={look.farDof ? BlendFunction.OVERLAY : BlendFunction.SOFT_LIGHT} opacity={look.grain ?? 0.22} /> : <></>}
     </EffectComposer>
   );
 }
@@ -149,7 +163,7 @@ export function makeShort({ key, shots, load, look = {}, Overlay }) {
             <SizeFix w={width} h={height} />
             <shot.Scene key={shot.id} A={A} shot={shot} />
             <ShotCam shot={shot} />
-            {!getInputProps().noPost && <Post look={{ ...look, ...(shot.look || {}) }} />}
+            {!getInputProps().noPost && <Post look={{ ...look, ...(shot.look || {}), exposure: shot.exposure ?? look.exposure }} />}
             <Driver frame={frame} fps={fps} n={n} shutter={shot.shutter ?? 0.5} acc={acc} onDone={done} post={!getInputProps().noPost} />
           </Canvas>
         )}

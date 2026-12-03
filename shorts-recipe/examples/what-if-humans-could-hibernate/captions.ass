@@ -1,0 +1,57 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Short,Nunito ExtraBold,74,&H00FFFFFF,&H00FFFFFF,&H64000000,&H78000000,-1,0,0,0,100,100,0,0,1,2.2,3,2,80,80,384,1
+Style: Prompt,Nunito ExtraBold,56,&H00FFFFFF,&H00FFFFFF,&H50000000,&H8C000000,-1,0,0,0,100,100,0,0,1,2.0,3,8,90,90,600,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.02,0:00:00.42,Short,,0,0,0,,What if you
+Dialogue: 0,0:00:00.42,0:00:00.88,Short,,0,0,0,,could sleep
+Dialogue: 0,0:00:00.88,0:00:01.52,Short,,0,0,0,,from November
+Dialogue: 0,0:00:01.52,0:00:02.10,Short,,0,0,0,,to April
+Dialogue: 0,0:00:02.10,0:00:02.90,Short,,0,0,0,,without eating
+Dialogue: 0,0:00:02.90,0:00:04.04,Short,,0,0,0,,a single bite?
+Dialogue: 0,0:00:04.50,0:00:04.50,Short,,0,0,0,,Bears
+Dialogue: 0,0:00:04.50,0:00:05.58,Short,,0,0,0,,already do
+Dialogue: 0,0:00:05.89,0:00:07.10,Short,,0,0,0,,A black bear's
+Dialogue: 0,0:00:07.10,0:00:07.40,Short,,0,0,0,,heart slows
+Dialogue: 0,0:00:07.40,0:00:08.04,Short,,0,0,0,,from about
+Dialogue: 0,0:00:08.04,0:00:09.34,Short,,0,0,0,,55 beats a minute
+Dialogue: 0,0:00:09.34,0:00:10.84,Short,,0,0,0,,to as few as 9
+Dialogue: 0,0:00:11.13,0:00:11.64,Short,,0,0,0,,It breathes
+Dialogue: 0,0:00:11.64,0:00:12.16,Short,,0,0,0,,about once
+Dialogue: 0,0:00:12.16,0:00:12.52,Short,,0,0,0,,a minute
+Dialogue: 0,0:00:12.52,0:00:13.20,Short,,0,0,0,,and goes up
+Dialogue: 0,0:00:13.20,0:00:14.04,Short,,0,0,0,,to seven months
+Dialogue: 0,0:00:14.04,0:00:15.22,Short,,0,0,0,,without eating
+Dialogue: 0,0:00:15.22,0:00:15.86,Short,,0,0,0,,drinking
+Dialogue: 0,0:00:15.86,0:00:16.85,Short,,0,0,0,,or peeing
+Dialogue: 0,0:00:16.85,0:00:17.52,Short,,0,0,0,,Even a primate
+Dialogue: 0,0:00:17.52,0:00:18.25,Short,,0,0,0,,does it
+Dialogue: 0,0:00:18.25,0:00:19.00,Short,,0,0,0,,a tiny lemur
+Dialogue: 0,0:00:19.00,0:00:19.62,Short,,0,0,0,,in Madagascar
+Dialogue: 0,0:00:19.62,0:00:20.14,Short,,0,0,0,,sleeps
+Dialogue: 0,0:00:20.14,0:00:21.08,Short,,0,0,0,,for seven months
+Dialogue: 0,0:00:21.08,0:00:21.90,Short,,0,0,0,,on fat stored
+Dialogue: 0,0:00:21.90,0:00:22.78,Short,,0,0,0,,in its tail
+Dialogue: 0,0:00:23.11,0:00:23.90,Short,,0,0,0,,Now the European
+Dialogue: 0,0:00:23.90,0:00:24.70,Short,,0,0,0,,Space Agency
+Dialogue: 0,0:00:24.70,0:00:25.34,Short,,0,0,0,,is studying
+Dialogue: 0,0:00:25.34,0:00:26.34,Short,,0,0,0,,how to hibernate
+Dialogue: 0,0:00:26.34,0:00:26.80,Short,,0,0,0,,astronauts
+Dialogue: 0,0:00:26.80,0:00:27.36,Short,,0,0,0,,on the way
+Dialogue: 0,0:00:27.36,0:00:28.25,Short,,0,0,0,,to Mars
+Dialogue: 0,0:00:28.25,0:00:29.00,Short,,0,0,0,,burning a quarter
+Dialogue: 0,0:00:29.00,0:00:29.70,Short,,0,0,0,,of their normal
+Dialogue: 0,0:00:29.70,0:00:30.32,Short,,0,0,0,,energy
+Dialogue: 0,0:00:30.60,0:00:31.00,Short,,0,0,0,,So if you
+Dialogue: 0,0:00:31.00,0:00:31.80,Short,,0,0,0,,hate winter
+Dialogue: 0,0:00:31.80,0:00:32.90,Short,,0,0,0,,ask yourself
+Dialogue: 1,0:00:24.70,0:00:28.00,Prompt,,0,0,0,,{\fad(300,250)}Send this to someone\Nwho hates winter

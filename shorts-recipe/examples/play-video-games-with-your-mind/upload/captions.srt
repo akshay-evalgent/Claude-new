@@ -1,0 +1,47 @@
+1
+00:00:00,020 --> 00:00:00,890
+No controller.
+
+2
+00:00:01,210 --> 00:00:02,070
+No keyboard.
+
+3
+00:00:02,330 --> 00:00:03,310
+Just your brain.
+
+4
+00:00:04,340 --> 00:00:08,950
+Scientists at Yale let people steer a character in a video game using only their thoughts.
+
+5
+00:00:09,380 --> 00:00:14,780
+Each player lay in an MRI scanner that took a new picture of their brain every two seconds,
+
+6
+00:00:14,780 --> 00:00:17,730
+and a computer turned that activity into movement.
+
+7
+00:00:18,000 --> 00:00:22,430
+Older systems like this were so hard that about a third of people never learned them.
+
+8
+00:00:22,680 --> 00:00:25,160
+Yale's trick: instead of forcing new patterns,
+
+9
+00:00:25,160 --> 00:00:28,510
+it followed the well-worn routes the brain already uses.
+
+10
+00:00:28,930 --> 00:00:30,790
+Players learned it in under an hour.
+
+11
+00:00:31,020 --> 00:00:32,790
+Today it takes a giant scanner.
+
+12
+00:00:33,080 --> 00:00:33,800
+One day, maybe:

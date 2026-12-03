@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild one of the Remotion cat shorts. usage: build_short.sh <dn|fx|bx|tg|hb|pp>
+# Rebuild one of the Remotion shorts. usage: build_short.sh <dn|fx|bx|tg|hb|pp|ic|hi|mg>
 # Needs: node 20+, python3, ffmpeg, curl, a chrome-headless-shell binary in $CHROME,
 # pip packages: kokoro-onnx soundfile scipy numpy.
 set -euo pipefail
@@ -11,12 +11,17 @@ case $KEY in
   tg) COMP=Tongue;  N=995;  SLUG=why-a-cats-tongue-feels-like-sandpaper; FIRST="Your cat's tongue is covered in tiny hooks." ;;
   hb) COMP=Headbutt; N=936; SLUG=why-cats-headbutt-you;                  FIRST="When your cat headbutts you, it's not just being cute." ;;
   pp) COMP=Pupils;  N=1057; SLUG=why-cats-pupils-are-slits;              FIRST="Your cat's pupils can do something yours can't." ;;
+  ic) COMP=Ice;     N=1048; SLUG=why-ice-is-slippery;                    FIRST="Everything you were taught about why ice is slippery is probably wrong." ;;
+  hi) COMP=Hibernate; N=987; SLUG=what-if-humans-could-hibernate;        FIRST="What if you could sleep from November to April without eating a single bite?" ;;
+  mg) COMP=Mind;    N=1014; SLUG=play-video-games-with-your-mind;        FIRST="No controller." ;;
+  *) echo "unknown key: $KEY" >&2; exit 1 ;;
 esac
 SPEED=0.9; case $KEY in tg|hb) SPEED=0.85 ;; esac
 S="$P/../$SLUG"; WORK="${WORK:-$S/build}"; mkdir -p "$WORK/sounds" "$WORK/fonts" "$WORK/stems"
 DUR=$(python3 -c "print(round($N/30, 6))")
 
-# 0. Real sound effects (all CC0): Freesound previews and a BigSoundBank room tone
+# 0. Real sound effects: Freesound previews (CC0, plus two CC BY 4.0 MRI recordings), a BigSoundBank room tone,
+#    and a Yellowstone grizzly recording from the U.S. National Park Service (public domain)
 [ -s "$WORK/sounds/2387.wav" ] || curl -sSL -o "$WORK/sounds/2387.wav" "https://bigsoundbank.com/UPLOAD/bwf-en/2387.wav"
 for p in 719/719637_15601358 719/719636_15601358 855/855844_5287430 352/352719_6513636 257/257713_4028838 391/391448_7280678 \
          627/627793_1038119 157/157778_739478 626/626659_10360787 112/112846_1965075 801/801960_5287430 502/502051_8644110 271/271010_2276808 \
@@ -24,10 +29,17 @@ for p in 719/719637_15601358 719/719636_15601358 855/855844_5287430 352/352719_6
          334/334215_4290188 459/459447_5324256 465/465450_4596196 742/742620_13724895 466/466211_9855691 440/440866_1751509 22/22973_57789 418/418160_8165240 \
          844/844503_5287430 461/461180_9676429 467/467080_9801024 213/213347_2737063 764/764684_16538157 257/257349_1951924 511/511967_8472935 \
          843/843098_17358115 850/850104_18444603 668/668825_14585550 843/843665_12419669 637/637486_612689 855/855106_71257 832/832062_14023482 423/423512_8326967 200/200336_3159560 \
-         659/659927_13767047 436/436528_8938826 364/364712_2531187 496/496131_10765102 525/525268_2456299; do
+         659/659927_13767047 436/436528_8938826 364/364712_2531187 496/496131_10765102 525/525268_2456299 \
+         563/563745_4980667 488/488508_9195864 420/420392_8376753 675/675895_2524442 168/168712_853134 737/737896_13973196 593/593623_12589944 \
+         262/262635_3175560 546/546871_4803028 818/818918_15684938 260/260707_4539217 779/779044_10900574 \
+         432/432997_897016 457/457767_9570326 393/393843_3082984 580/580931_10842165 616/616836_97550 243/243638_3557295 417/417532_2530593 \
+         524/524286_3248005 131/131302_2394357 \
+         740/740413_14631530 535/535545_9771749 390/390450_6931751 502/502653_7729311 347/347174_6324381 427/427455_7137780 708/708208_14710317 \
+         442/442835_1042209 336/336851_3581276 336/336852_3581276 688/688301_14970017 682/682128_10938187; do
   id=$(basename "$p" | cut -d_ -f1)
   [ -s "$WORK/sounds/fs$id.wav" ] || { curl -sSL -o "$WORK/sounds/fs$id.mp3" "https://cdn.freesound.org/previews/$p-hq.mp3" && ffmpeg -nostdin -v error -y -i "$WORK/sounds/fs$id.mp3" -ac 2 -ar 48000 "$WORK/sounds/fs$id.wav"; }
 done
+[ -s "$WORK/sounds/nps_griz_voc.wav" ] || { curl -sSL -o "$WORK/sounds/nps_griz_voc.mp3" "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLGrizzlyBearVocalizations20160520Android1.mp3" && ffmpeg -nostdin -v error -y -i "$WORK/sounds/nps_griz_voc.mp3" -ac 2 -ar 48000 "$WORK/sounds/nps_griz_voc.wav"; }
 # 0b. Visual assets (Poly Haven, ambientCG, Smithsonian 3D, Sketchfab models via Objaverse) into public/
 python3 "$P/scripts/fetch_assets.py"
 
@@ -54,7 +66,8 @@ fi
 (cd "$P" && node scripts/render.mjs "$COMP" "$WORK/frames" 60 3)
 
 # 3. Music (16 bars) + real sound effects + voice, mastered to about -11.5 LUFS (no fade at the end: the loop)
-python3 "$P/audio/mix_cats3.py" "$WORK/vo.wav" "$WORK/sounds" "$S/words.json" "$WORK/mix_raw.wav" "$WORK/stems" "$KEY"
+MIX=mix_cats3.py; case $KEY in ic|hi|mg) MIX=mix_n3.py ;; esac
+python3 "$P/audio/$MIX" "$WORK/vo.wav" "$WORK/sounds" "$S/words.json" "$WORK/mix_raw.wav" "$WORK/stems" "$KEY"
 M=$(ffmpeg -nostdin -hide_banner -i "$WORK/mix_raw.wav" -af "volume=7dB,alimiter=limit=0.85:attack=3:release=60:level=false,loudnorm=I=-11:TP=-1.0:LRA=6:print_format=json" -f null - 2>&1 | python3 -c "
 import sys, json
 s=sys.stdin.read(); j=json.loads(s[s.rindex('{'):s.rindex('}')+1]); print(j['input_i'], j['input_tp'], j['input_lra'], j['input_thresh'])")

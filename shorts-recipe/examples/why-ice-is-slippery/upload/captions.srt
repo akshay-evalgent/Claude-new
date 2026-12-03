@@ -1,0 +1,51 @@
+1
+00:00:00,020 --> 00:00:03,750
+Everything you were taught about why ice is slippery is probably wrong.
+
+2
+00:00:04,120 --> 00:00:06,550
+The old answer: your weight melts the ice.
+
+3
+00:00:06,690 --> 00:00:09,550
+But to do that, you'd have to weigh thousands of kilograms.
+
+4
+00:00:10,020 --> 00:00:10,830
+Friction, then?
+
+5
+00:00:11,100 --> 00:00:12,680
+Sliding does warm the ice,
+
+6
+00:00:12,680 --> 00:00:15,030
+but ice is slippery before you even move.
+
+7
+00:00:15,380 --> 00:00:18,710
+In 2025, physicists simulated the surface.
+
+8
+00:00:19,120 --> 00:00:20,700
+Water molecules are lopsided,
+
+9
+00:00:20,700 --> 00:00:22,010
+like tiny magnets.
+
+10
+00:00:22,430 --> 00:00:26,800
+The molecules in your shoe tug on the top layers of ice and scramble the crystal into a slick,
+
+11
+00:00:26,800 --> 00:00:30,370
+liquid-like film, even at minus 263 degrees.
+
+12
+00:00:30,960 --> 00:00:32,990
+Scientists are still arguing about it.
+
+13
+00:00:33,080 --> 00:00:34,933
+So next time you slip, remember:
