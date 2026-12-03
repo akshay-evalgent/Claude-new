@@ -4,7 +4,7 @@ A 34-second vertical short (16 shots), made with **Remotion + React Three Fiber*
 
 - **A gamer's desk:** a real DualSense controller model and a mechanical keyboard model (both CC BY 4.0) fly off the desk, leaving a monitor (CC BY 4.0) running the game.
 - **The game, built in code:** a neon arena with a little avatar that collects glowing orbs. The camera chases it, and when it's steered by an older system it stalls against a wall.
-- **A real MRI scanner model** ("MRI Machine", CC BY 4.0) in a tiled scanner room from a Poly Haven HDRI. The patient lies under a hospital sheet that drapes over the real table (found by casting rays onto the model), with a pair of real scanned sneakers sticking out (Smithsonian Open Access, CC0).
+- **A real MRI scanner model** ("MRI Machine", CC BY 4.0) in a tiled scanner room from a Poly Haven HDRI. The patient lies under a hospital sheet that drapes over the real table (its shape found by casting rays onto the model) and slides into the bore on a cradle, with a pair of real scanned sneakers sticking out (Smithsonian Open Access, CC0).
 - **A real brain model** ("Human brain, Cerebrum & Brainstem", CC BY 4.0) with sparks of activity, a scan plane that sweeps it every 2 seconds, jagged red "forced" patterns and smooth teal "well-worn routes" that run along its surface.
 - **A desire path** worn through a lawn (ambientCG grass and ground, 150,000 grass blades), for the "well-worn routes" idea.
 - **Camera:** a new move about every 2 seconds (crash zooms, whip pans, chase cameras), with real motion blur from averaged sub-frames, depth of field, bloom, filmic tone mapping and grain (`@react-three/postprocessing`).
@@ -63,7 +63,7 @@ The game's coin and menu blips are game sounds, as they would be in a real game.
   - Participants steered an avatar through a virtual arena, first with a joystick, then "purely by thinking", in an fMRI scanner that "read a new brain scan every two seconds and instantly translated it into the avatar's movement direction".
   - Older fMRI neurofeedback BCIs: "About a third of users never gain control, regardless of how many hours they practice", and they "require up to 10 long training sessions per person". The one-third figure is about those fMRI systems, which is how the script uses it ("older systems like this").
   - The new mappings follow the brain's existing activity patterns (its "neural manifold"); participants "learned to control the avatar with less than an hour of training — and sometimes much faster". A mapping outside those patterns produced no learning in the same time.
-- **On screen.** The game, arena and avatar are built for the video, not the study's own game. The "giant scanner" line is the narration's point that this needs an MRI scanner today; "One day, maybe" is the loop line, not a claim from the study.
+- **On screen.** The game, arena and avatar are built for the video, not the study's own game. The scanner model's table stops short of the ring, so a sliding cradle is added to carry the patient into the bore, as on a real scanner. The "giant scanner" line is the narration's point that this needs an MRI scanner today; "One day, maybe" is the loop line, not a claim from the study.
 
 ## How it was made
 

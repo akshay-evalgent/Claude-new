@@ -182,35 +182,47 @@ function BrainScene({ A, shot }) {
 }
 
 // ------------------------------------------------------------------ the MRI room
-// a hospital sheet draped over a patient lying on the MRI table: the table's top surface is found by casting rays down
-// onto the real model, then the sheet is a height field over it (two tapered legs with raised knees, hips and a torso
-// that continues into the bore), with soft wrinkles; past the table's edge it hangs down.
-function sheetMesh(A, mri) {
-  const ray = new THREE.Raycaster(); const Z0 = -100, Z1 = 104, zs = [], tops = [], hws = [];
-  mri.updateMatrixWorld(true);
-  for (let z = Z0; z <= Z1 + 0.1; z += 8) { let hw = 0; const ys = [];
-    for (let x = -40; x <= 40; x += 2) { ray.set(V(x, 200, z), V(0, -1, 0)); const hit = ray.intersectObject(mri, true).find((h) => h.point.y > 80 && h.point.y < 106);
-      if (hit) { ys.push(hit.point.y); hw = Math.max(hw, Math.abs(x)); } }
-    ys.sort((p, q) => p - q); zs.push(z); tops.push(ys.length ? ys[Math.floor(ys.length * 0.8)] : 94.6); hws.push(hw || 20); }
-  console.log('INFO table', JSON.stringify(zs.map((z, i) => [z, +tops[i].toFixed(1), hws[i]])));
-  const at = (arr, z) => { const f = clamp((z - Z0) / 8, 0, zs.length - 1); const i = Math.min(zs.length - 2, Math.floor(f)); return lerp(arr[i], arr[i + 1], f - i); };
+// a hospital sheet draped over a patient lying on the MRI table. The model's table is a cantilevered slab, turned about 6°
+// from the z axis, that stops short of the ring; rays cast down onto the real model find its centre line, its dished top
+// and where it ends, and a sliding cradle (in the table's own material) carries on from there into the bore, as on a real
+// scanner. The sheet is a height field over table and cradle: two tapered legs with raised knees, hips, and a torso that
+// goes on into the bore, with soft wrinkles; past the edges it hangs down a little.
+const tableAxis = (z) => 3 + 0.099 * (97 - z);   // x of the table's (and the bore's) centre line at depth z
+function sheetAndCradle(A, mri) {
+  const ray = new THREE.Raycaster(); mri.updateMatrixWorld(true);
+  let zEnd = 104, sum = 0, n = 0;
+  for (let z = 104; z >= -20; z -= 2) { ray.set(V(tableAxis(z), 200, z), V(0, -1, 0)); const h = ray.intersectObject(mri, true).find((q) => q.point.y > 80 && q.point.y < 100);
+    if (!h) break; zEnd = z; sum += h.point.y; n++; }
+  const T0 = n ? sum / n : 89;
+  console.log('INFO table centre top', T0.toFixed(2), 'ends at z', zEnd);
+  const Z0 = -76, Z1 = 104, ZC = -80;
+  // the cradle: from under the end of the table into the bore (the bore narrows to a radius of about 26 around y≈94), in the
+  // table's cream (a plain material: the model's own uses a texture atlas that a box would sample wrongly)
+  const cz0 = zEnd + 8, len = cz0 - ZC, th = 4.5, chw = 19;
+  const cr = new THREE.Mesh(new THREE.BoxGeometry(2 * chw, th, len), new THREE.MeshStandardMaterial({ color: 0xdcd8c6, roughness: 0.5 }));
+  const zm = (cz0 + ZC) / 2; cr.position.set(tableAxis(zm), T0 - 0.25 - th / 2, zm); cr.rotation.y = -Math.atan(0.099); cr.castShadow = cr.receiveShadow = true;
   const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-  const NX = 140, NZ = 260, W = 58; const geo = new THREE.PlaneGeometry(W, Z1 - Z0, NX, NZ); geo.rotateX(-Math.PI / 2); geo.translate(0, 0, (Z0 + Z1) / 2);
+  const NX = 120, NZ = 260, W = 44; const geo = new THREE.PlaneGeometry(W, Z1 - Z0, NX, NZ); geo.rotateX(-Math.PI / 2); geo.translate(0, 0, (Z0 + Z1) / 2);
   const P = geo.attributes.position; const H = new Float32Array(P.count);
-  for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i); const T = at(tops, z), hw = Math.max(29, at(hws, z)) - 1;   // the rays miss part of the table's width in places, so never narrower than 29
-    const base = T + 0.35 - Math.min(6, 2.6 * Math.max(0, Math.abs(x) - hw));                 // a short overhang at the sides, not a hanging flap
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i), ax = Math.abs(x);
+    const onTable = sstep(zEnd - 2, zEnd + 4, z);                                   // 1 on the table, 0 on the cradle
+    const hw = lerp(18.5, 21, onTable), T = T0 + 0.35 - 0.25 * (1 - onTable);
+    const top = T + onTable * 3.8 * sstep(8, 21, Math.min(ax, hw));                // the table's top is dished, rising to a rim at the edges
+    const base = top - Math.min(7, 2.6 * Math.max(0, ax - hw)) * (1 - sstep(90, 99, z));   // a short overhang at the sides (none where the rail ends at the foot)
     const zc = clamp(z / 95, 0, 1); const r = lerp(8.2, 4.6, zc); const c = 9 + 1.6 * zc; const h = 2 * r + 3.2 * Math.exp(-(((z - 50) / 17) ** 2));
     const g1 = h * Math.exp(-(((x - c) / (1.05 * r)) ** 2)), g2 = h * Math.exp(-(((x + c) / (1.05 * r)) ** 2));
     const legs = Math.max(g1, g2) + 0.45 * Math.min(g1, g2);
-    const torso = 19 * Math.exp(-((x / 18) ** 4)); const body = lerp(legs, torso, sstep(-4, -32, z));
+    const torso = 18 * Math.exp(-((x / 17) ** 4)); const body = lerp(legs, torso, sstep(-4, -32, z));
     const wr = 0.45 * noise3(x * 0.11, z * 0.05, 1.3) + 0.22 * noise3(x * 0.33, z * 0.17, 4.1);
-    H[i] = Math.max(base, T + 0.35 + body + wr * clamp(body / 4, 0, 1)) - 2.4 * Math.max(0, z - 98); }
-  // soften the fold at the table's edge (a few passes of a small blur across the sheet)
+    const foot = 2.4 * Math.max(0, z - 98), head = 2.4 * Math.max(0, Z0 + 6 - z);           // the ends fold down onto the table, not below it
+    H[i] = Math.max(base, T + body + wr * clamp(body / 4, 0, 1) - foot) - head; }
+  // soften the folds at the edges (a few passes of a small blur across the sheet)
   for (let pass = 0; pass < 3; pass++) for (let j = 0; j <= NZ; j++) { const row = j * (NX + 1); const tmp = H.slice(row, row + NX + 1);
     for (let k = 1; k < NX; k++) H[row + k] = 0.25 * tmp[k - 1] + 0.5 * tmp[k] + 0.25 * tmp[k + 1]; }
-  for (let i = 0; i < P.count; i++) P.setY(i, H[i]);
+  for (let i = 0; i < P.count; i++) { P.setY(i, H[i]); P.setX(i, P.getX(i) + tableAxis(P.getZ(i))); }   // lay it along the table's centre line
   geo.computeVertexNormals();
-  const m = new THREE.Mesh(geo, pbrMat(A.denim, { rep: [6, 18], color: 0xdbe6ee, rough: 0.92 })); m.material.side = THREE.DoubleSide; m.castShadow = m.receiveShadow = true; return m; }
+  const m = new THREE.Mesh(geo, pbrMat(A.denim, { rep: [5, 18], color: 0xdbe6ee, rough: 0.92 })); m.material.side = THREE.DoubleSide; m.castShadow = m.receiveShadow = true;
+  return { sheet: m, cradle: cr }; }
 function makeMRI(A) {
   const g = new THREE.Group();
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), pbrMat(A.tiles, { rep: [10, 10], color: 0xd8dde2, rough: 0.35 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; g.add(fl);
@@ -219,8 +231,8 @@ function makeMRI(A) {
   const side = new THREE.Mesh(new THREE.PlaneGeometry(1200, 340), wm); side.position.set(-420, 170, 0); side.rotation.y = Math.PI / 2; g.add(side);
   const mri = A.mri; mri.rotation.y = 0.468; mri.position.x = 26; g.add(mri);
   // a patient lying on the table, feet out of the bore: legs under a hospital sheet, sneakers sticking out
-  const P = new THREE.Group(); P.add(sheetMesh(A, mri));
-  const sh = A.shoes; sh.rotation.set(-Math.PI / 2, 0, 0); sh.position.set(0, 95.5 + 14.6, 113); P.add(sh); g.add(P);
+  const SC = sheetAndCradle(A, mri); g.add(SC.cradle); const P = new THREE.Group(); P.add(SC.sheet);
+  const sh = A.shoes; sh.rotation.set(-Math.PI / 2, 0, 0); sh.position.set(tableAxis(113), 95.5 + 14.6, 113); P.add(sh); g.add(P);
   g.userData = { mri, patient: P };
   return g;
 }
