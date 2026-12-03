@@ -1,6 +1,6 @@
 // #44 "What if humans could hibernate?" Black bears: heart from about 55 beats a minute down to as few as 9, about one breath
 // a minute, up to seven months without eating, drinking or urinating (Tøien et al., Science 2011; bear.org). The fat-tailed dwarf
-// lemur, the only primate known to hibernate, sleeps about seven months in tree holes on fat stored in its tail (Dausmann et al.,
+// lemur, the first primate found to hibernate, sleeps about seven months in tree holes on fat stored in its tail (Dausmann et al.,
 // Nature 2004). The European Space Agency is studying hibernating astronauts for Mars missions, at about a quarter of normal energy.
 // Models (CC BY unless noted): a messy bed, a grizzly (darkened, posed lying down), a human heart, a ring-tailed lemur as a
 // stand-in, a hollow tree trunk, an astronaut, NASA's Mars (CC0). Poly Haven HDRIs and ambientCG textures (CC0). Units: cm.
@@ -26,7 +26,9 @@ function fit(root, len, { tint = null, sink = 0, rough = null } = {}) {
   root.updateMatrixWorld(true); let b = new THREE.Box3().setFromObject(root, true); const k = len / Math.max(...b.getSize(V(0, 0, 0)).toArray());
   root.scale.multiplyScalar(k); root.updateMatrixWorld(true); b = new THREE.Box3().setFromObject(root, true); const c = b.getCenter(V(0, 0, 0));
   root.position.x -= c.x; root.position.z -= c.z; root.position.y -= b.min.y + sink; root.updateMatrixWorld(true);
-  root.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.frustumCulled = false; for (const m of [].concat(o.material)) { if (tint) m.color.multiply(new THREE.Color(tint)); if (rough != null) { m.roughness = Math.max(m.roughness ?? 0, rough); m.metalness = 0; } } } });
+  root.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.frustumCulled = false; for (const m of [].concat(o.material)) { if (tint) m.color.multiply(new THREE.Color(tint)); if (rough != null) { m.roughness = Math.max(m.roughness ?? 0, rough); m.metalness = 0; } }
+    if (rough != null) { const conv = (m) => { if (!m.isMeshStandardMaterial || m.isMeshPhysicalMaterial) return m; const p = new THREE.MeshPhysicalMaterial(); THREE.MeshStandardMaterial.prototype.copy.call(p, m); p.defines = { STANDARD: '', PHYSICAL: '' }; p.specularIntensity = 0.3; return p; };
+      o.material = Array.isArray(o.material) ? o.material.map(conv) : conv(o.material); } } });
   const g = new THREE.Group(); g.add(root); g.userData.size = new THREE.Box3().setFromObject(root, true).getSize(V(0, 0, 0)); return g;
 }
 // head down, forelegs reaching forward; the bear is then sunk into its bed of leaves so it lies on its belly
@@ -60,20 +62,49 @@ function fatTail(lm) {
   for (const m of lm.children) { const P = m.geometry.attributes.position; const idx = []; for (let t = 0; t < P.count; t += 3) { const lo = Math.min(P.getY(t), P.getY(t + 1), P.getY(t + 2)); const d = Math.hypot(P.getX(t) - cx, P.getZ(t) - cz); if (!(lo > cutY && d < 0.12 * H)) idx.push(t, t + 1, t + 2); } m.geometry.setIndex(idx); }
   const box = new THREE.Box3().setFromObject(lm); const c = box.getCenter(V(0, 0, 0)); const out = V(cx - c.x, 0, cz - c.z).normalize(); const side = V(-out.z, 0, out.x);
   const R = Math.max(box.max.x - box.min.x, box.max.z - box.min.z) / 2;
-  const pts = [V(cx, cutY - 0.5, cz), V(cx, cutY * 0.55, cz).addScaledVector(out, 3), V(c.x, 2.6, c.z).addScaledVector(out, R * 0.9).addScaledVector(side, R * 0.35),
+  const pts = [V(cx, cutY - 1.2, cz), V(cx, cutY * 0.55, cz).addScaledVector(out, 3), V(c.x, 2.6, c.z).addScaledVector(out, R * 0.9).addScaledVector(side, R * 0.35),
     V(c.x, 2.4, c.z).addScaledVector(side, R * 0.75), V(c.x, 2.2, c.z).addScaledVector(out, -R * 0.75).addScaledVector(side, R * 0.55)];
   const curve = new THREE.CatmullRomCurve3(pts); const geo = new THREE.TubeGeometry(curve, 80, 1, 20, false); const P = geo.attributes.position;
-  // taper: radius 2.9 cm at the base, plump in the middle, 1.1 cm at the tip
+  // taper: 3.6 cm at the base (it covers the scan's tail stub), carrot-shaped, 1.15 cm at the tip
   const frames = curve.computeFrenetFrames(80, false);
-  for (let i = 0; i < P.count; i++) { const seg = Math.floor(i / 21); const u = seg / 80; const p0 = curve.getPointAt(Math.min(1, u)); const r = (2.9 + 0.8 * Math.sin(Math.PI * Math.min(1, u * 1.6))) * (1 - 0.62 * u ** 1.5);
+  for (let i = 0; i < P.count; i++) { const seg = Math.floor(i / 21); const u = seg / 80; const p0 = curve.getPointAt(Math.min(1, u)); const r = 3.6 * (1 - 0.68 * u ** 1.3);
     const v = V(P.getX(i), P.getY(i), P.getZ(i)).sub(p0); P.setXYZ(i, p0.x + v.x * r, p0.y + v.y * r, p0.z + v.z * r); }
   geo.computeVertexNormals();
-  const fur = textTex(256, 256, (g, w, h) => { g.fillStyle = '#80776c'; g.fillRect(0, 0, w, h); for (let k = 0; k < 2600; k++) { const x = h3(k, 1, 7) * w, y = h3(k, 2, 7) * h, l = 4 + 8 * h3(k, 3, 7); const s = 90 + 60 * h3(k, 4, 7);
-    g.strokeStyle = `rgba(${s},${s - 8},${s - 18},0.5)`; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + l, y + 2 * (h3(k, 5, 7) - 0.5)); g.stroke(); } });
-  fur.wrapS = fur.wrapT = THREE.RepeatWrapping; fur.repeat.set(6, 1);
-  const furM = new THREE.MeshStandardMaterial({ map: fur, bumpMap: fur, bumpScale: 0.6, roughness: 1, color: 0xb8aea2 });
+  // fur coloured like the scan's own rump: average the lemur's texture at the vertices just below the cut
+  let base = [150, 104, 70];
+  const lmM = lm.children.map((m) => m.material).find((m) => m && m.map && m.map.image);
+  if (lmM) { const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g2 = cv.getContext('2d'); g2.drawImage(lmM.map.image, 0, 0, 256, 256); const D = g2.getImageData(0, 0, 256, 256).data;
+    const acc = [0, 0, 0]; let na = 0;
+    for (const m of lm.children) { if (m.material !== lmM || !m.geometry.attributes.uv) continue; const MP = m.geometry.attributes.position, UV = m.geometry.attributes.uv;
+      for (let i = 0; i < MP.count; i++) { const y = MP.getY(i); if (y < cutY && y > cutY - 0.12 * H && Math.hypot(MP.getX(i) - cx, MP.getZ(i) - cz) < 0.16 * H) {
+        const uu = ((UV.getX(i) % 1) + 1) % 1, vv = ((UV.getY(i) % 1) + 1) % 1; const px = Math.floor(uu * 255), py = Math.floor((lmM.map.flipY ? 1 - vv : vv) * 255); const q = (py * 256 + px) * 4;
+        acc[0] += D[q]; acc[1] += D[q + 1]; acc[2] += D[q + 2]; na++; } } }
+    if (na > 20) base = acc.map((x) => x / na); console.log('INFO lemur rump colour', na, JSON.stringify(base.map(Math.round))); }
+  const col = (k) => `rgb(${Math.min(255, base[0] * k) | 0},${Math.min(255, base[1] * k) | 0},${Math.min(255, base[2] * k) | 0})`;
+  // hairs laid along the tail (texture x runs along it), dark at the roots and lighter at the tips; one tile covers ~25 cm of
+  // tail, so a texel is about a pixel on screen
+  const L = curve.getLength(); const TW = 1024, TH = 512;
+  const hairs = (g, w, h, n, seed, colour) => { for (let k = 0; k < n; k++) { const x = h3(k, 1, seed) * w, y = h3(k, 2, seed) * h, l = 7 + 15 * h3(k, 3, seed), a = 0.22 * (h3(k, 5, seed) - 0.5);
+    g.strokeStyle = colour(k); g.lineWidth = 0.8 + 0.9 * h3(k, 6, seed); g.lineCap = 'round';
+    for (const dx of [0, -w]) for (const dy of [0, -h, h]) { if ((dx && x + l < w) || (dy < 0 && y < h - 6) || (dy > 0 && y > 6)) continue;
+      g.beginPath(); g.moveTo(x + dx, y + dy); g.lineTo(x + dx + l * Math.cos(a), y + dy + l * Math.sin(a)); g.stroke(); } } };
+  const fur = textTex(TW, TH, (g, w, h) => { g.fillStyle = col(0.5); g.fillRect(0, 0, w, h); hairs(g, w, h, 70000, 9, (k) => { const v = 0.55 + 0.75 * h3(k, 4, 9); return col(v); }); });
+  fur.wrapS = fur.wrapT = THREE.RepeatWrapping; fur.repeat.set(Math.max(1, Math.round(L / 25)), 1); fur.anisotropy = 8;
+  const furM = new THREE.MeshPhysicalMaterial({ map: fur, bumpMap: fur, bumpScale: 2.5, roughness: 1, specularIntensity: 0.25, color: 0xffffff });
   const tail = new THREE.Mesh(geo, furM); tail.castShadow = tail.receiveShadow = true; lm.add(tail);
-  for (const [u, r] of [[0, 2.9], [1, 1.1]]) { const cap = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), furM); cap.position.copy(curve.getPointAt(u)); cap.castShadow = true; lm.add(cap); }
+  const R0 = 3.6, R1 = 1.15;
+  for (const [u, r] of [[0, R0], [1, R1]]) { const cap = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), furM); cap.position.copy(curve.getPointAt(u)); cap.castShadow = true; lm.add(cap); }
+  // shell fur for a soft outline: six slightly larger copies, each keeping only the hairs that reach that far out. The alpha
+  // texture has no mipmaps so the hairs stay crisp instead of averaging into a smooth skin.
+  const NS = 6, FL = 0.45;
+  const strands = textTex(TW, TH, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); hairs(g, w, h, 16000, 21, (k) => { const v = Math.floor(255 * (0.2 + 0.8 * h3(k, 7, 21))); return `rgb(${v},${v},${v})`; }); });
+  strands.wrapS = strands.wrapT = THREE.RepeatWrapping; strands.repeat.copy(fur.repeat); strands.generateMipmaps = false; strands.minFilter = THREE.LinearFilter; strands.colorSpace = THREE.NoColorSpace; strands.needsUpdate = true;
+  const nrm = geo.attributes.normal;
+  for (let k = 0; k < NS; k++) { const d = (k + 1) / NS * FL; const sg = geo.clone(); const SP = sg.attributes.position;
+    for (let i = 0; i < SP.count; i++) SP.setXYZ(i, SP.getX(i) + nrm.getX(i) * d, SP.getY(i) + nrm.getY(i) * d, SP.getZ(i) + nrm.getZ(i) * d);
+    const sm = new THREE.MeshPhysicalMaterial({ map: fur, color: new THREE.Color(1, 1, 1).multiplyScalar(0.8 + 0.35 * (k + 1) / NS), alphaMap: strands, alphaTest: 0.12 + 0.8 * (k + 1) / (NS + 1), roughness: 1, specularIntensity: 0.2 });
+    const sh = new THREE.Mesh(sg, sm); sh.receiveShadow = true; lm.add(sh);
+    for (const [u, r] of [[0, R0], [1, R1]]) { const cs = new THREE.Mesh(new THREE.SphereGeometry(r + d, 24, 16), sm); cs.position.copy(curve.getPointAt(u)); cs.receiveShadow = true; lm.add(cs); } }
   lm.userData.tailAt = curve.getPointAt(0.45);
   return lm;
 }
@@ -192,20 +223,20 @@ const ENT = V(0, -0.18, -1).normalize();
 function makeDen(A) {
   const g = new THREE.Group(); const C = V(0, 70, 0);
   const geo = new THREE.SphereGeometry(1, 160, 100); const P = geo.attributes.position;
-  for (let i = 0; i < P.count; i++) { const n = V(P.getX(i), P.getY(i), P.getZ(i)); const r = 240 * (1 + 0.14 * noise3(n.x * 1.7, n.y * 1.7, n.z * 1.7) + 0.06 * noise3(n.x * 5, n.y * 5, n.z * 5) + 0.025 * noise3(n.x * 13, n.y * 13, n.z * 13)) * (n.y > 0 ? 0.72 : 1);
+  for (let i = 0; i < P.count; i++) { const n = V(P.getX(i), P.getY(i), P.getZ(i)); const r = 240 * (1 + 0.14 * noise3(n.x * 1.7, n.y * 1.7, n.z * 1.7) + 0.06 * noise3(n.x * 5, n.y * 5, n.z * 5) + 0.025 * noise3(n.x * 13, n.y * 13, n.z * 13)) * (1 - 0.28 * THREE.MathUtils.smoothstep(n.y, 0, 0.45));
     const p = C.clone().addScaledVector(n, r); p.y = Math.max(p.y, 0); P.setXYZ(i, p.x, p.y, p.z); }
   // the cave mouth: cut per pixel (a smooth, ragged rim) instead of dropping whole triangles (which leaves stair steps)
   const cut = new Float32Array(P.count); for (let i = 0; i < P.count; i++) { const d = V(P.getX(i), P.getY(i), P.getZ(i)).sub(C).normalize();
     cut[i] = d.dot(ENT) + 0.035 * noise3(d.x * 6, d.y * 6, d.z * 6) + 0.012 * noise3(d.x * 19, d.y * 19, d.z * 19); }
   geo.setAttribute('aCut', new THREE.BufferAttribute(cut, 1)); geo.computeVertexNormals();
-  const rockM = pbrMat(A.rock, { rep: [7, 4], color: 0x8a7f74, rough: 0.95, normal: 1.4, side: THREE.BackSide });
+  const rockM = pbrMat(A.rock, { rep: [7, 4], color: 0x8a7f74, rough: 0.95, normal: 1.4, side: THREE.BackSide, phys: true, specularIntensity: 0.25 });
   rockM.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aCut; varying float vCut;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvCut = aCut;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vCut;').replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif (vCut > 0.925) discard;'); };
   const shell = new THREE.Mesh(geo, rockM); shell.receiveShadow = true; g.add(shell);
   // floor and a bed of dry grass and leaves around the bear
-  const groundM = pbrMat(A.ground, { rep: [5, 5], color: 0x75705a, rough: 0.95, normal: 1.2 });
+  const groundM = pbrMat(A.ground, { rep: [5, 5], color: 0x75705a, rough: 0.95, normal: 1.2, phys: true, specularIntensity: 0.15 });
   const fl = new THREE.Mesh(new THREE.CircleGeometry(330, 64), groundM); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.4; fl.receiveShadow = true; g.add(fl);
-  const nest = new THREE.Mesh(new THREE.CircleGeometry(1, 96, 0), pbrMat(A.ground, { rep: [3, 3], color: 0xa48556, rough: 1, normal: 1.6 }));
+  const nest = new THREE.Mesh(new THREE.CircleGeometry(1, 96, 0), pbrMat(A.ground, { rep: [3, 3], color: 0xa48556, rough: 1, normal: 1.6, phys: true, specularIntensity: 0.15 }));
   { const NP = nest.geometry.attributes.position; for (let i = 0; i < NP.count; i++) { const x = NP.getX(i), y = NP.getY(i); const r = Math.hypot(x, y); const a = Math.atan2(y, x);
     const z = 16 * Math.max(0, 1 - r) ** 0.6 * (0.6 + 0.4 * noise3(x * 3, y * 3, 1)) + 3 * noise3(x * 11, y * 11, 4) * (1 - r); NP.setXYZ(i, x * 120 * (1 + 0.1 * Math.sin(a * 5)), y * 80, Math.max(0, z)); }
     nest.geometry.computeVertexNormals(); nest.rotation.x = -Math.PI / 2; nest.position.y = 0.5; nest.receiveShadow = true; g.add(nest); }
@@ -394,7 +425,7 @@ add('hook', 0, 2.1, Bedroom, HOOK, { minSamples: 2 });
 add('cal', 2.1, 4.5, Bedroom, whip(keys([[0, { pos: V(150, 168, -40), target: V(136, 162, -160), fov: 34 }], [2.4, { pos: V(142, 164, -78), target: V(136, 162, -160), fov: 34 }, 'zoom']]), { inDur: 0.18, inAng: 30 }),
   { Overlay: ({ u }) => <Tag text="NOV → APR" x={540} y={420} u={u} a={1.3} size={70} /> });
 const BEARC = V(0, 40, 0);
-add('bear', 4.5, 5.9, Den, whip(keys([[0, { pos: V(190, 74, 160), target: V(30, 38, -40), fov: 34 }], [1.4, { pos: V(160, 62, 126), target: V(30, 38, -40), fov: 34 }, 'zoom']]), { inDur: 0.2, inAng: -34 }),
+add('bear', 4.5, 5.9, Den, whip(keys([[0, { pos: V(150, 66, 122), target: V(30, 38, -40), fov: 42 }], [1.4, { pos: V(130, 58, 104), target: V(30, 38, -40), fov: 40 }, 'zoom']]), { inDur: 0.2, inAng: -34 }),
   { Overlay: ({ u }) => <Label text="BEARS ALREADY DO" y={400} u={u} a={0.1} size={84} />, exposure: 1.35 });
 add('heart', 5.9, 8.4, HeartScene, whip(keys([[0, { pos: V(0, 2, 44), target: V(0, 0, 0), fov: 30, near: 1 }], [2.5, { pos: V(4, 0, 34), target: V(0, 0, 0), fov: 30, near: 1 }, 'zoom']]), { inDur: 0.18, inAng: 30 }),
   { Overlay: ({ u, t }) => <ECG u={u} t={t} /> });
@@ -407,7 +438,7 @@ add('months', 13.4, 14.5, Den, whip(keys([[0, { pos: V(40, 90, 200), target: V(0
 add('nofood', 14.5, 16.85, Den, whip(keys([[0, { pos: V(240, 340, 14), target: V(0, 18, 0), fov: 34 }], [2.35, { pos: V(200, 285, 10), target: V(4, 18, 0), fov: 34 }, 'zoom']]), { inDur: 0.18, inAng: 30 }),
   { exposure: 1.4, opts: { drift: () => 1 }, Overlay: ({ u }) => <><Tag text="✕ NO FOOD" x={540} y={360} u={u} a={0.05} size={64} bg="rgba(150,30,30,0.8)" /><Tag text="✕ NO WATER" x={540} y={460} u={u} a={0.72} size={64} bg="rgba(150,30,30,0.8)" /><Tag text="✕ NO PEEING" x={540} y={560} u={u} a={1.36} size={64} bg="rgba(150,30,30,0.8)" /></> });
 add('lemur', 16.85, 19.6, Hollow, whip(keys([[0, { pos: V(260, 160, 420), target: V(0, 120, 0), fov: 34 }], [2.75, { pos: V(90, 120, 170), target: V(0, 100, 0), fov: 34 }, 'zoom']]), { inDur: 0.18, inAng: -30 }),
-  { Overlay: ({ u }) => <Label text="MADAGASCAR" sub="the only primate known to hibernate" y={400} u={u} a={0.9} size={96} /> });
+  { Overlay: ({ u }) => <Label text="MADAGASCAR" sub="the first primate found to hibernate" y={400} u={u} a={0.9} size={96} /> });
 add('tail', 19.6, 23.1, Hollow, whip(keys([[0, { pos: V(44, 98, 150), target: V(0, 80, 0), fov: 28 }], [3.5, { pos: V(26, 90, 112), target: V(0, 78, 0), fov: 28 }, 'zoom']]), { inDur: 0.16, inAng: 28 }),
   { opts: { torch: [70, 130, 200], torchI: 6 }, Overlay: ({ u, t, shot }) => <><Label text="FAT-TAILED DWARF LEMUR" y={360} u={u} a={0.1} b={1.6} size={62} /><Pin shot={shot} t={t} at={TAIL_AT} text="FAT STORE" u={u} a={1.7} dx={-170} dy={190} size={58} /></> });
 add('esa', 23.1, 25.7, Ship, whip(keys([[0, { pos: V(0, 40, 340), target: V(0, -10, -300), fov: 38 }], [2.6, { pos: V(0, 20, 230), target: V(0, -20, -300), fov: 38 }, 'zoom']]), { inDur: 0.2, inAng: -32 }),
