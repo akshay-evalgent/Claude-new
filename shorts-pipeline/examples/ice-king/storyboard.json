@@ -1,14 +1,45 @@
 {
   "title": "The man who sold ice to the tropics",
-  "style": "flat vector cartoon illustration, thick black outlines, cel shading, simple shapes, limited palette of icy teal, cream, coral red and navy",
-  "negative": "photo, 3d render, blurry, text, watermark, extra fingers",
+  "style": "Flat 2D cartoon illustration in a modern indie animation style: bold uneven black ink outlines, scratchy pen hatching on hair, stubble, wood grain and fabric folds, flat colour fills with subtle risograph grain, limited palette of salmon pink, cobalt blue, emerald green and mustard yellow, cobalt-blue shadows, caricatured faces with big expressive features, pink skin, softly blurred detailed background",
+  "negative": "photo, 3d render, realistic, blurry, warped face, extra fingers, text, watermark, frozen frame",
   "characters": {
     "tudor": {
-      "look": "young man of twenty-two with wavy auburn hair and long sideburns, navy tailcoat with brass buttons, cream cravat, tall grey top hat"
+      "look": "Frederic Tudor, a lanky young man of twenty-two with a long pointed nose, wavy auburn hair and long sideburns, thick eyebrows, navy blue tailcoat with brass buttons, cream cravat, tall grey top hat"
+    },
+    "tudor_old": {
+      "base": "tudor",
+      "look": "Frederic Tudor thirty years older: grey hair and grey sideburns, a few wrinkles, a little stouter, the same navy blue tailcoat with brass buttons, cream cravat and tall grey top hat, a gold watch chain"
     },
     "sailor": {
-      "look": "burly old sailor with a white beard, teal striped shirt and a red knit cap",
+      "look": "a burly old sailor with a bulbous red nose, bushy white beard and eyebrows, cobalt and white striped shirt, red knit cap, a gold earring",
       "voice": "am_fenrir"
+    },
+    "heckler": {
+      "look": "a skinny Boston townsman with buck teeth, a thin moustache, a mustard yellow scarf and a dented brown bowler hat"
+    },
+    "customer": {
+      "look": "a plump cheerful woman with rosy cheeks and black curls, an emerald green dress, and a huge straw sun hat with a pink flower",
+      "voice": "af_bella"
+    },
+    "barkeeper": {
+      "look": "a tall bald barkeeper with a huge black handlebar moustache, a white shirt with rolled sleeves and a red waistcoat"
+    }
+  },
+  "places": {
+    "wharf": {
+      "look": "a snowy Boston wharf in 1806: wooden piers, tall ships with furled sails, stacks of barrels and crates, brick warehouses, grey winter sky, snow drifting"
+    },
+    "pond": {
+      "look": "a wide frozen pond in New England winter: pine trees, a wooden ice house with a sloped roof, sledges, saws and stacked ice blocks, pale blue light"
+    },
+    "cell": {
+      "look": "a damp stone debtors' prison cell: iron bars, a straw cot, a tin cup, a small barred window with a shaft of light"
+    },
+    "bar": {
+      "look": "a sunny open-air bar on a Caribbean island: palm trees, bamboo counter, rows of bottles, a hand-painted sign, turquoise sea behind"
+    },
+    "calcutta": {
+      "look": "a busy river port in Calcutta in 1833: white domes and colonnades, palm trees, wooden boats, bright turbans and saris, hot golden sun"
     }
   },
   "voices": {
@@ -19,98 +50,98 @@
     {
       "text": "He is loading a ship with frozen pond water.",
       "shots": [
-        {"image": "Extreme close-up of a confident young man smiling, a winter harbour behind him", "cast": ["tudor"], "camera": "pull_out", "out": "zoom", "until": "loading a ship"},
-        {"image": "Dock workers carrying huge blocks of ice up a gangplank onto a wooden sailing brig, snowy harbour, wide shot", "camera": "pan_right", "out": "cut"}
+        {"image": "Extreme close-up of the young man's face filling the frame, the snowy harbour blurred behind him", "cast": ["tudor"], "place": "wharf", "expression": "smug half-lidded grin, one eyebrow raised, chin up, supremely pleased with himself", "camera": "pull_out", "out": "zoom", "until": "loading a ship"},
+        {"image": "Wide shot of dock workers straining to carry huge glassy blocks of ice up a gangplank onto a wooden sailing brig, breath steaming", "place": "wharf", "camera": "pan_right", "out": "cut"}
       ]
     },
     {
       "text": "And he is sailing it to the Caribbean.",
       "shots": [
-        {"image": "A wooden brig under full sail on a bright sea, a palm-fringed island on the horizon under a hot sun", "camera": "push_in", "out": "whip"}
+        {"image": "A wooden brig under full sail on a bright cobalt sea, the hold glinting with ice, a palm-fringed island on the horizon under a huge hot yellow sun", "camera": "push_in", "out": "whip"}
       ]
     },
     {
       "text": "It is 1806, in Boston. Frederic Tudor is twenty-two, and the whole town thinks he has lost his mind.",
       "shots": [
-        {"image": "High view over a snowy harbour town with tall ships at the wharves and a frozen pond in the distance", "camera": "tilt_down", "out": "cut", "until": "in Boston.", "graphic": {"text": "1806\nBOSTON", "style": "title"}},
-        {"image": "A young man standing proudly on a snowy wharf beside a stack of ice blocks, hands on hips, full figure", "cast": ["tudor"], "camera": "push_in", "out": "whip", "until": "twenty-two,"},
-        {"image": "A crowd of townspeople in winter coats and bonnets laughing and pointing, medium shot", "camera": "pan_left", "out": "cut"}
+        {"image": "High view over the snowy harbour town, tall ships at the wharves, chimney smoke, a frozen pond in the distance", "place": "wharf", "camera": "tilt_down", "out": "cut", "until": "in Boston.", "graphic": {"text": "1806\nBOSTON", "style": "title"}},
+        {"image": "Low angle of the young man standing proudly on the wharf with one boot on a stack of ice blocks, hands on hips, full figure", "cast": ["tudor"], "place": "wharf", "expression": "chest puffed out, nose in the air, smug closed-mouth grin", "camera": "push_in", "out": "whip", "until": "twenty-two,"},
+        {"image": "Medium close-up of the townsman doubled over laughing and pointing straight at the camera, other townspeople laughing behind him", "cast": ["heckler"], "place": "wharf", "expression": "howling laugh, eyes squeezed shut, mouth wide open showing buck teeth, tears flying", "camera": "pan_left", "out": "cut"}
       ]
     },
     {
       "who": "sailor",
       "text": "Sir, it's ice. It melts!",
       "shots": [
-        {"image": "Close-up of an old sailor shouting, holding up a dripping block of ice", "cast": ["sailor"], "camera": "push_in", "out": "zoom"}
+        {"image": "Close-up of the old sailor holding a dripping block of ice up to the camera, the wharf behind him", "cast": ["sailor"], "place": "wharf", "expression": "cheeks puffed out, eyebrows knotted, glaring, about to explode", "then": {"expression": "screaming, huge round eyes with tiny pupils, mouth stretched wide open showing teeth and tongue, beard flying", "at": 0.35}, "camera": "push_in", "out": "zoom"}
       ]
     },
     {
       "text": "A newspaper calls it a slippery speculation.",
       "shots": [
-        {"image": "Close-up of two hands holding an old folded newspaper with a small drawing of an ice block on the page", "camera": "push_in", "out": "cut"}
+        {"image": "Close-up of two hands holding an old folded newspaper with a cartoon of a top-hatted man slipping on an ice block, ink smudges, coffee cup beside it", "camera": "push_in", "out": "cut"}
       ]
     },
     {
       "text": "They are right. Most of the ice melts, and Tudor lands in debtors' prison.",
       "shots": [
-        {"image": "Blocks of ice melting into puddles on a sunny tropical dock, barrels and palm trees around", "camera": "pull_out", "out": "whip", "until": "ice melts,"},
-        {"image": "A young man sitting behind iron bars in a stone cell, chin on his fist, still thinking", "cast": ["tudor"], "camera": "push_in", "out": "cut"}
+        {"image": "Blocks of ice melting into big puddles on a sunny tropical dock, steam rising, barrels and palm trees, a seagull staring at the puddle", "place": "bar", "camera": "pull_out", "out": "whip", "until": "ice melts,"},
+        {"image": "Medium shot of the young man sitting on the straw cot behind iron bars, top hat crumpled beside him", "cast": ["tudor"], "place": "cell", "expression": "slumped, droopy tired eyes, chin on his fist, mouth turned down", "then": {"expression": "one eyebrow shoots up and a sly scheming grin spreads across his face, eyes glinting", "at": 0.5}, "camera": "push_in", "out": "cut"}
       ]
     },
     {
       "text": "But here is what Tudor saw. The ice costs him almost nothing. The pond makes more every winter.",
       "shots": [
-        {"image": "Extreme close-up of a young man's determined eyes under the brim of a top hat", "cast": ["tudor"], "camera": "push_in", "out": "zoom", "until": "Tudor saw."},
-        {"image": "Men with horses sawing square blocks from a wide frozen pond, pine trees, blue winter light, wide shot", "camera": "pan_right", "out": "cut", "until": "almost nothing."},
-        {"image": "A frozen pond under gently falling snow, fresh ice gleaming, pine trees behind", "camera": "tilt_up", "out": "cut"}
+        {"image": "Extreme close-up of the young man's eyes under the brim of his top hat, a tiny reflection of an ice block in each pupil", "cast": ["tudor"], "expression": "intense narrowed eyes, calculating, one corner of the mouth curling up", "camera": "push_in", "out": "zoom", "until": "Tudor saw."},
+        {"image": "Wide shot of men with horses sawing square blocks from the frozen pond, pine trees, blue winter light", "place": "pond", "camera": "pan_right", "out": "cut", "until": "almost nothing."},
+        {"image": "The frozen pond under gently falling snow, fresh ice gleaming, the ice house behind, a gold coin glinting in the ice", "place": "pond", "camera": "tilt_up", "out": "cut"}
       ]
     },
     {
       "text": "And in the tropics, nobody has ever had a cold drink.",
       "shots": [
-        {"image": "Sweating people in a sunny tropical market fanning themselves, warm drinks on a table, medium shot", "camera": "pan_left", "out": "whip"}
+        {"image": "Medium shot of the moustached barkeeper fanning himself with a palm leaf at the bar, sweat pouring, warm drinks on the counter, wilting customers behind", "cast": ["barkeeper"], "place": "bar", "expression": "miserable, melting with heat, tongue hanging out, eyes half closed", "camera": "pan_left", "out": "whip"}
       ]
     },
     {
       "text": "So he packs the ice in sawdust, and gives the first blocks away for free.",
       "shots": [
-        {"image": "Square ice blocks packed in heaps of golden sawdust inside a wooden ship's hold", "camera": "push_in", "out": "cut", "until": "in sawdust,"},
-        {"image": "A young man in a top hat handing a glass full of ice to a surprised barkeeper at a tropical bar", "cast": ["tudor"], "camera": "pull_out", "out": "zoom", "graphic": {"text": "FREE", "style": "tag", "pos": [0.5, 0.26], "at": 1.1}}
+        {"image": "Square ice blocks packed in heaps of golden sawdust inside a dark wooden ship's hold, a lantern glowing", "camera": "push_in", "out": "cut", "until": "in sawdust,"},
+        {"image": "Over the bar counter: the young man in his top hat thrusting a frosty glass full of ice toward the moustached barkeeper", "cast": ["tudor", "barkeeper"], "place": "bar", "expression": {"tudor": "smug half-lidded grin", "barkeeper": "suspicious squint, one eye narrowed, moustache drooping"}, "then": {"expression": "the barkeeper's eyes bulge out and his jaw drops in amazement, moustache springing up; the young man keeps his smug grin", "at": 0.5}, "camera": "pull_out", "out": "zoom", "graphic": {"text": "FREE", "style": "tag", "pos": [0.5, 0.26], "at": 1.1}}
       ]
     },
     {
       "who": "customer",
       "text": "One more. And make it cold!",
       "shots": [
-        {"image": "Close-up of a delighted woman in a wide sun hat holding up an empty glass", "camera": "push_in", "out": "cut"}
+        {"image": "Close-up of the cheerful woman at the bar holding up an empty glass toward the camera", "cast": ["customer"], "place": "bar", "expression": "eyes closed in bliss, rosy cheeks, dreamy smile", "then": {"expression": "eyes wide open and sparkling, shouting with her mouth wide open, glass thrust high", "at": 0.4}, "camera": "push_in", "out": "cut"}
       ]
     },
     {
       "text": "Once you have had a cold drink in the heat, you never go back.",
       "shots": [
-        {"image": "A long line of people waiting outside a small ice house under palm trees, wide shot", "camera": "pan_right", "out": "whip", "until": "in the heat,"},
-        {"image": "Close-up of glasses full of ice clinking together in a toast, sunlight sparkling", "camera": "push_in", "out": "cut"}
+        {"image": "Wide shot of a long winding queue of sweaty people waiting outside a small ice house under palm trees, a sign with an ice block on it", "place": "bar", "camera": "pan_right", "out": "whip", "until": "in the heat,"},
+        {"image": "Close-up of three glasses full of ice clinking together in a toast, droplets flying, sunlight sparkling", "camera": "push_in", "out": "cut"}
       ]
     },
     {
       "text": "By 1833, his ships reach Calcutta. Four months at sea, and the ice arrives.",
       "shots": [
-        {"image": "A tall sailing ship arriving at a river port in India, white domes and palm trees behind, wide shot", "camera": "tilt_down", "out": "cut", "until": "reach Calcutta.", "graphic": {"text": "1833\nCALCUTTA", "style": "title"}},
-        {"image": "A sailing ship climbing a huge dark wave in a storm, rain and lightning", "camera": "pan_left", "out": "zoom", "until": "at sea,"},
-        {"image": "Dock workers unloading solid gleaming ice blocks while a crowd stares in wonder, hot sun", "camera": "push_in", "out": "cut"}
+        {"image": "A tall sailing ship arriving at the river port, crowds on the ghats, wide shot", "place": "calcutta", "camera": "tilt_down", "out": "cut", "until": "reach Calcutta.", "graphic": {"text": "1833\nCALCUTTA", "style": "title"}},
+        {"image": "The sailing ship climbing a huge dark wave in a storm, rain lashing, lightning, the old sailor clinging to the rigging", "cast": ["sailor"], "expression": "terrified, eyes bulging, teeth chattering, cap blown sideways", "camera": "pan_left", "out": "zoom", "until": "at sea,"},
+        {"image": "Dock workers lifting a solid gleaming ice block out of a crate while the crowd leans in, hot sun", "place": "calcutta", "camera": "push_in", "out": "cut"}
       ]
     },
     {
       "text": "They call him the Ice King.",
       "shots": [
-        {"image": "Low angle of a grey-haired gentleman in a top hat and navy tailcoat sitting on a throne made of ice blocks", "camera": "tilt_up", "out": "zoom"}
+        {"image": "Low angle of the older gentleman lounging on a throne made of ice blocks, a crown of icicles on his top hat, a glass of iced lemonade in hand", "cast": ["tudor_old"], "expression": "the same smug half-lidded grin, one eyebrow raised, chin up", "camera": "tilt_up", "out": "zoom"}
       ]
     },
     {
       "text": "He never sold ice. He sold the first cold drink.",
       "shots": [
-        {"image": "A single square block of ice on a rough wooden table, plain background", "camera": "push_in", "out": "cut", "until": "sold ice."},
-        {"image": "A tall glass of lemonade full of ice glowing in warm sunlight, plain background", "camera": "pull_out", "out": "cut"}
+        {"image": "A single square block of ice on a rough wooden table, plain pale background", "camera": "push_in", "out": "cut", "until": "sold ice."},
+        {"image": "Close-up of the older gentleman raising a tall glass of iced lemonade to the camera, sunlight glowing through it", "cast": ["tudor_old"], "expression": "warm knowing wink and a smug grin", "camera": "pull_out", "out": "cut"}
       ]
     }
   ]

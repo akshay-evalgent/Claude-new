@@ -60,14 +60,29 @@ def cmd_make(args) -> int:
         return 0
 
     out_size = (timeline["width"], timeline["height"])
+    shot_info = {s["id"]: s for s in sbmod.all_shots(sb)}
+
+    def camera(entry):
+        then = shot_info[entry["id"]].get("then")
+        return motion.CameraSource(stills[entry["id"]], entry, out_size, timeline["fps"],
+                                   then_image=stills.get(f"{entry['id']}_then") if then else None,
+                                   then_at=then["at"] if then else 0.45)
+
     if args.motion == "wan":
         options = {"seed": args.seed}
         if args.video_model:
             options["model"] = args.video_model
         clips = motion.wan_clips(sb, timeline, stills, build, log=_log, **options)
         sources = [motion.ClipSource(clips[s["id"]], out_size, chained=s["out"] == "chain") for s in timeline["shots"]]
+    elif args.motion == "hf-wan":
+        clips = motion.hosted_clips(sb, timeline, stills, build, log=_log, seed=args.seed, animate=args.animate)
+        sources = [motion.ClipSource(clips[s["id"]], out_size, chained=s["out"] == "chain") if clips.get(s["id"]) else camera(s)
+                   for s in timeline["shots"]]
+        fallback = sum(1 for s in timeline["shots"] if not clips.get(s["id"]))
+        if fallback:
+            _log(f"motion: {fallback} shots use camera moves instead of animation")
     else:
-        sources = [motion.CameraSource(stills[s["id"]], s, out_size, timeline["fps"]) for s in timeline["shots"]]
+        sources = [camera(s) for s in timeline["shots"]]
 
     fonts_dir, font_names = fonts.ensure(log=_log)
     (build / "captions.ass").write_text(captions.build_ass(timeline, font_names), encoding="utf-8")
@@ -102,8 +117,11 @@ def main(argv: list[str] | None = None) -> int:
     make.add_argument("storyboard")
     make.add_argument("--build", help="working folder (default: build/<name>)")
     make.add_argument("--out", help="output MP4 (default: <build>/<name>.mp4)")
-    make.add_argument("--images", choices=["placeholder", "sd-cpu", "flux2-klein"], default="placeholder")
-    make.add_argument("--motion", choices=["camera", "wan"], default="camera")
+    make.add_argument("--images", choices=["placeholder", "sd-cpu", "hf-klein", "flux2-klein"], default="placeholder")
+    make.add_argument("--motion", choices=["camera", "hf-wan", "wan"], default="camera")
+    make.add_argument("--animate", choices=["all", "characters", "then"], default="all",
+                      help="with --motion hf-wan, which shots the video model animates (the rest use camera moves): "
+                           "all, shots with characters, or only shots whose acting changes")
     make.add_argument("--image-model", help="override the image model id")
     make.add_argument("--video-model", help="override the video model id")
     make.add_argument("--speed", type=float, default=1.0, help="speaking speed")

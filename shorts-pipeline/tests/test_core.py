@@ -120,3 +120,67 @@ def test_upsample_doubles_length_and_keeps_pitch():
     assert len(up) == 4800
     spectrum = np.abs(np.fft.rfft(up))
     assert abs(np.argmax(spectrum) * 48000 / 4800 - 1000) < 15
+
+
+def _raw():
+    return json.loads(EXAMPLE.read_text())
+
+
+def test_every_character_shot_acts():
+    sb = storyboard.load(EXAMPLE)
+    for shot in storyboard.all_shots(sb):
+        if shot["cast"]:
+            assert shot.get("expression"), f"{shot['id']} has characters but no expression"
+    assert sum(1 for s in storyboard.all_shots(sb) if s.get("then")) >= 4
+
+
+def test_places_base_expression_and_then_are_checked():
+    bad = _raw()
+    bad["characters"]["tudor_old"]["base"] = "nobody"
+    shot = bad["beats"][0]["shots"][0]
+    shot["place"] = "moon"
+    shot["expression"] = {"sailor": "grin"}
+    bad["beats"][3]["shots"][0]["then"] = {"at": 0.95, "expression": "scream"}
+    bad["beats"][4]["shots"][0]["then"] = {}
+    with pytest.raises(storyboard.StoryboardError) as err:
+        storyboard.prepare(bad)
+    text = str(err.value)
+    for part in ("`base`", "place 'moon'", "expression for 'sailor'", "then.at", "`then` needs"):
+        assert part in text
+
+
+def test_guided_prompt_names_references_in_order():
+    sb = storyboard.load(EXAMPLE)
+    shot = next(s for s in storyboard.all_shots(sb) if len(s["cast"]) == 2 and s.get("place"))
+    refs = storyboard.references(sb, shot)
+    assert refs == [("character", "tudor"), ("character", "barkeeper"), ("place", "bar")]
+    prompt = storyboard.guided_prompt(sb, shot)
+    assert "reference image 1: Frederic Tudor" in prompt and "reference image 3" in prompt
+    assert "barkeeper: suspicious squint" in prompt and "Keep each character's face" in prompt
+    assert "same framing" in storyboard.then_prompt(sb, shot)
+
+
+def test_then_image_swaps_in_on_the_camera_path(tmp_path):
+    import cv2
+
+    from shortgen import motion
+
+    a, b = tmp_path / "a.png", tmp_path / "b.png"
+    cv2.imwrite(str(a), np.zeros((240, 135, 3), np.uint8))
+    cv2.imwrite(str(b), np.full((240, 135, 3), 255, np.uint8))
+    entry = {"camera": "push_in", "frames": 20}
+    source = motion.CameraSource(a, entry, (90, 160), 24, then_image=b, then_at=0.5)
+    assert source.frame(0, 20).mean() == 0 and source.frame(19, 20).mean() == 255
+    assert source.framing(1.0).mean() == 0 and source.framing(1.0, end_state=True).mean() == 255
+
+
+def test_clip_choice_and_prompt():
+    from shortgen import motion
+
+    sb = storyboard.load(EXAMPLE)
+    shots = storyboard.all_shots(sb)
+    assert sum(motion.wants_clip(s, "then") for s in shots) == sum(1 for s in shots if s.get("then"))
+    assert sum(motion.wants_clip(s, "all") for s in shots) == len(shots)
+    sailor = next(s for s in shots if s.get("then") and s["cast"] == ["sailor"])
+    prompt = motion.clip_prompt(sb, sailor)
+    assert "cheeks puffed" in prompt and "Then, in one snappy cartoon beat: screaming" in prompt

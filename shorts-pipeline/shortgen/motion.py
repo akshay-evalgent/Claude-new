@@ -1,10 +1,15 @@
 """Motion: turns each shot's key frame into moving frames.
 
 Backends
-  camera  moves a virtual camera over the still (push, pull, pan, tilt); runs on a CPU
-  wan     Wan first-and-last-frame video model (Apache-2.0) on a GPU: the model animates the
-          characters between the camera's start and end framing; with `out: chain` the clip
-          ends on the next shot's opening frame, so two scenes join in one continuous move
+  camera   moves a virtual camera over the still (push, pull, pan, tilt); runs on a CPU. A shot with a
+           `then` end state snaps to its second frame part way through, on the same camera path
+  hf-wan   Wan 2.2 first-and-last-frame model (Apache-2.0) on a free Hugging Face Space: the model
+           animates the characters from the shot's opening framing to its closing one (or to the `then`
+           end state); clips are upscaled with Real-ESRGAN on the CPU
+  wan      the Wan 2.1 first-and-last-frame model on your own GPU (24 GB class)
+
+With either Wan backend, `out: chain` ends a clip on the next shot's opening frame, so two scenes join in
+one continuous move. A shot the video model cannot make (quota used up, an error) falls back to `camera`.
 """
 from __future__ import annotations
 
@@ -14,7 +19,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-BACKENDS = ("camera", "wan")
+BACKENDS = ("camera", "hf-wan", "wan")
 CAMERA_PHRASE = {
     "static": "the camera holds still", "push_in": "the camera pushes in smoothly", "pull_out": "the camera pulls back smoothly",
     "pan_left": "the camera pans left", "pan_right": "the camera pans right",
@@ -67,15 +72,25 @@ def crop(canvas_img: np.ndarray, rect: tuple[float, float, float], out_size: tup
     return cv2.warpAffine(canvas_img, m, (w, h), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT)
 
 
+def _read(path: Path) -> np.ndarray:
+    img = cv2.imread(str(path), cv2.IMREAD_COLOR)
+    if img is None:
+        raise RuntimeError(f"could not read the key frame {path}")
+    return img
+
+
 class CameraSource:
-    """A still with a moving camera."""
+    """A still with a moving camera; with an end-state image, the picture changes part way through."""
     chained = False
 
-    def __init__(self, image: Path, shot: dict, out_size: tuple[int, int], fps: int):
-        img = cv2.imread(str(image), cv2.IMREAD_COLOR)
-        if img is None:
-            raise RuntimeError(f"could not read the key frame {image}")
-        self.img, self.shot, self.out_size = img, shot, out_size
+    def __init__(self, image: Path, shot: dict, out_size: tuple[int, int], fps: int,
+                 then_image: Path | None = None, then_at: float = 0.45):
+        self.img = _read(image)
+        self.then_img = _read(then_image) if then_image else None
+        if self.then_img is not None and self.then_img.shape != self.img.shape:
+            self.then_img = cv2.resize(self.then_img, (self.img.shape[1], self.img.shape[0]), interpolation=cv2.INTER_AREA)
+        self.then_at = then_at
+        self.shot, self.out_size = shot, out_size
         self.seconds = shot["frames"] / fps
 
     def rect(self, p: float):
@@ -83,7 +98,14 @@ class CameraSource:
                            self.seconds, self.shot.get("focus"))
 
     def frame(self, i: int, n: int) -> np.ndarray:
-        return crop(self.img, self.rect(i / max(1, n - 1)), self.out_size)
+        p = i / max(1, n - 1)
+        img = self.then_img if self.then_img is not None and p >= self.then_at else self.img
+        return crop(img, self.rect(p), self.out_size)
+
+    def framing(self, p: float, end_state: bool = False) -> np.ndarray:
+        """The picture at progress p, from the end-state image when asked and there is one."""
+        img = self.then_img if end_state and self.then_img is not None else self.img
+        return crop(img, self.rect(p), self.out_size)
 
 
 class ClipSource:
@@ -107,6 +129,115 @@ class ClipSource:
 
     def frame(self, i: int, n: int) -> np.ndarray:
         return self.frames[round(i * (len(self.frames) - 1) / max(1, n - 1))]
+
+
+def clip_prompt(sb: dict, shot: dict) -> str:
+    """What the video model should animate: the action, the acting and how it changes, and the camera."""
+    from .storyboard import _expression_text
+
+    parts = ["2D cartoon animation", (shot.get("motion") or shot["image"]).rstrip(".")]
+    if _expression_text(shot):
+        parts.append("Expression: " + _expression_text(shot))
+    if shot.get("then"):
+        change = "; ".join(t.rstrip(".") for t in (shot["then"].get("expression"), shot["then"].get("action")) if t)
+        parts.append(f"Then, in one snappy cartoon beat: {change}")
+    parts.append(CAMERA_PHRASE[shot["camera"]])
+    parts.append("Lively, exaggerated character acting. Keep the drawing style, ink outlines, faces and colours unchanged")
+    return ". ".join(parts) + "."
+
+
+def _endpoints(sb, timeline, images, index):
+    """The opening and closing pictures of a shot's clip, as BGR arrays at the output size."""
+    entry = timeline["shots"][index]
+    out_size = (timeline["width"], timeline["height"])
+    shot = _shot_index(sb)[entry["id"]]
+    source = CameraSource(images[entry["id"]], entry, out_size, timeline["fps"], images.get(f"{entry['id']}_then"))
+    first = source.framing(0.0)
+    chained = entry["out"] == "chain" and index + 1 < len(timeline["shots"])
+    if chained:
+        nxt = timeline["shots"][index + 1]
+        last = CameraSource(images[nxt["id"]], nxt, out_size, timeline["fps"]).framing(0.0)
+    else:
+        last = source.framing(1.0, end_state=bool(shot.get("then")))
+    return first, last, chained
+
+
+def _shot_index(sb):
+    from .storyboard import all_shots
+
+    return {s["id"]: s for s in all_shots(sb)}
+
+
+ANIMATE = ("all", "characters", "then")
+
+
+def wants_clip(shot: dict, animate: str) -> bool:
+    """Which shots get a video-model clip: all, those with characters, or only those whose acting changes (`then`)."""
+    if animate == "characters":
+        return bool(shot.get("cast"))
+    if animate == "then":
+        return bool(shot.get("then"))
+    return True
+
+
+def hosted_clips(sb: dict, timeline: dict, images: dict[str, Path], build: Path, log=print, seed: int = 0,
+                 animate: str = "all") -> dict[str, Path | None]:
+    """Clips from the free Wan 2.2 Space, upscaled to the output size. Returns {shot id: clip, or None to use the camera}.
+    A free Hugging Face account has 5 GPU minutes a day (about 6 to 8 clips); finished clips are kept, so running
+    the same command the next day carries on where it stopped."""
+    from . import hosted
+    from .upscale import upscale_clip
+
+    out_dir = build / "clips"
+    (out_dir / "ends").mkdir(parents=True, exist_ok=True)
+    shots = _shot_index(sb)
+    out_size = (timeline["width"], timeline["height"])
+    result: dict[str, Path | None] = {}
+    stopped = None
+    chosen = [e for e in timeline["shots"] if wants_clip(shots[e["id"]], animate)]
+    todo = [e for e in chosen if not (out_dir / f"{e['id']}_hd.mp4").exists()]
+    if todo:
+        log(f"motion: {len(todo)} of {len(chosen)} clips to make on {hosted.VIDEO_SPACE}")
+    for index, entry in enumerate(timeline["shots"]):
+        sid = entry["id"]
+        if not wants_clip(shots[sid], animate):
+            result[sid] = None
+            continue
+        hd, raw = out_dir / f"{sid}_hd.mp4", out_dir / f"{sid}.mp4"
+        if hd.exists():
+            result[sid] = hd
+            continue
+        if not raw.exists():
+            if stopped:
+                result[sid] = None
+                continue
+            first, last, _ = _endpoints(sb, timeline, images, index)
+            ends = []
+            for name, img in (("a", first), ("b", last)):
+                path = out_dir / "ends" / f"{sid}_{name}.png"
+                cv2.imwrite(str(path), cv2.resize(img, (576, 1024), interpolation=cv2.INTER_AREA))
+                ends.append(path)
+            seconds = entry["frames"] / timeline["fps"]
+            try:
+                hosted.clip(ends[0], ends[1], clip_prompt(sb, shots[sid]), raw, seconds, seed + index,
+                            negative=sb.get("negative", ""))
+            except hosted.QuotaError as exc:
+                stopped = str(exc)
+                log("  the free GPU allowance on Hugging Face is used up for today; the remaining shots use camera moves. "
+                    "Finished clips are kept: run the same command once the allowance resets (24 hours after it was "
+                    "first used) to animate the rest.")
+                result[sid] = None
+                continue
+            except RuntimeError as exc:
+                log(f"  clip {sid} failed, using the camera instead: {str(exc)[:160]}")
+                result[sid] = None
+                continue
+            if seconds > hosted.CLIP_SECONDS[1]:
+                log(f"  {sid} is {seconds:.1f}s; the model makes {hosted.CLIP_SECONDS[1]}s at most, so the clip is slowed to fit")
+        upscale_clip(raw, hd, out_size)
+        result[sid] = hd
+        log(f"  clip {index + 1}/{len(timeline['shots'])} {sid}")
+    return result
 
 
 # ---------------------------------------------------------------- Wan on a GPU
@@ -144,23 +275,20 @@ def wan_clips(sb: dict, timeline: dict, images: dict[str, Path], build: Path, lo
         width, height = _wan_size(pipe, *out_size, max_area)
         order = [s["id"] for s in timeline["shots"]]
 
-        def framing(entry: dict, p: float):
-            source = CameraSource(images[entry["id"]], entry, out_size, timeline["fps"])
-            rgb = cv2.cvtColor(source.frame(round(p * (entry["frames"] - 1)), entry["frames"]), cv2.COLOR_BGR2RGB)
-            return Image.fromarray(rgb).resize((width, height), Image.LANCZOS)
+        def pil(bgr):
+            return Image.fromarray(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)).resize((width, height), Image.LANCZOS)
 
         for count, entry in enumerate(todo, 1):
             shot = shots[entry["id"]]
             position = order.index(entry["id"])
-            chained = entry["out"] == "chain" and position + 1 < len(order)
-            first = framing(entry, 0.0)
-            last = framing(timeline["shots"][position + 1], 0.0) if chained else framing(entry, 1.0)
+            first, last, _ = _endpoints(sb, timeline, images, position)
+            first, last = pil(first), pil(last)
             seconds = entry["frames"] / timeline["fps"]
             frames16 = math.ceil(seconds * 16)
             num_frames = min(81, max(17, 4 * math.ceil((frames16 - 1) / 4) + 1))
             if frames16 > 81:
                 log(f"  {entry['id']} is {seconds:.1f}s; the model makes 5s at most, so the clip is slowed to fit")
-            prompt = f"{(shot.get('motion') or shot['image']).rstrip('.')}. {CAMERA_PHRASE[shot['camera']]}. {sb['style']}"
+            prompt = clip_prompt(sb, shot)
             frames = pipe(image=first, last_image=last, prompt=prompt,
                           negative_prompt=sb.get("negative") or "blurry, distorted, warped faces, extra fingers, text, watermark, frozen frame",
                           height=height, width=width, num_frames=num_frames, num_inference_steps=steps, guidance_scale=5.5,

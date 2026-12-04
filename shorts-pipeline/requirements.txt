@@ -4,8 +4,10 @@ soundfile
 numpy
 opencv-python-headless
 pillow
-# only for --images sd-cpu
+# --images hf-klein and --motion hf-wan: free Hugging Face Spaces, Real-ESRGAN upscaling on the CPU
+gradio_client>=1.3
 torch
+# only for --images sd-cpu and the local flux2-klein backend
 diffusers>=0.35
 transformers
 accelerate

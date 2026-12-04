@@ -4,7 +4,8 @@ Turns one JSON storyboard into a finished 9:16 short: spoken narration with char
 picture every two seconds or so, camera moves, whip-pan and zoom transitions, word-synced yellow
 captions, title cards, sound effects and a quiet backing bed.
 
-Everything it uses is free and open: no accounts, no API keys, no paid tiers.
+Everything it uses is free and open. The full-quality pictures and animation run either on your own GPU
+or, with a free Hugging Face account, on the model authors' public Spaces (no GPU needed here).
 
 It was built from a shot-by-shot breakdown of a 100-second history short (68 shots, 1.5 s average,
 three voices, 106 caption events, 38 effect hits). The format rules it follows come from that breakdown.
@@ -16,9 +17,10 @@ three voices, 106 caption events, 38 effect hits). The format rules it follows c
 | Script and storyboard | any local model through Ollama, or any chat model, using `shortgen/storyboard_prompt.md` | your model's | CPU or GPU |
 | Voices and word timing | Kokoro-82M | Apache-2.0 | CPU |
 | Key frames, preview quality | Stable Diffusion 1.5 LCM (`SimianLuo/LCM_Dreamshaper_v7`) | MIT | CPU, about 40 s a picture |
-| Key frames, full quality | FLUX.2 [klein] 4B, with a reference sheet per character | Apache-2.0 | GPU, about 13 GB |
+| Key frames, full quality | FLUX.2 [klein] 4B, drawn from a reference sheet per character and a plate per place | Apache-2.0 | free Hugging Face Space (`hf-klein`) or a GPU with about 13 GB (`flux2-klein`) |
 | Motion, preview quality | built-in virtual camera over each still | this repo | CPU |
-| Motion, full quality | Wan 2.1 first-and-last-frame model (`Wan-AI/Wan2.1-FLF2V-14B-720P-diffusers`) | Apache-2.0 | GPU, 24 GB class |
+| Motion, full quality | Wan 2.2 first-and-last-frame model on a free Space (`hf-wan`), or Wan 2.1 FLF2V 14B on your GPU (`wan`) | Apache-2.0 | free Hugging Face Space, or GPU, 24 GB class |
+| Upscaling to 1080x1920 | Real-ESRGAN `realesr-animevideov3` (made for cartoons) | BSD-3-Clause | CPU, about 7 s a picture, 3 s a video frame |
 | Captions and title cards | ASS subtitles burned in by ffmpeg (libass); Poppins and DM Serif Display fonts | LGPL/GPL; OFL | CPU |
 | Sound effects and bed | synthesised in `shortgen/audio.py` | this repo | CPU |
 | Assembly and loudness | ffmpeg (x264, AAC, loudnorm to -14 LUFS) | LGPL/GPL | CPU |
@@ -58,7 +60,32 @@ Render it with generated pictures on the CPU (about 20 minutes for the 25 pictur
 
 The video lands in `build/ice-king/ice-king.mp4`. Models and fonts download on first use.
 
-## Full quality (GPU)
+## Full quality on free hosted GPUs
+
+```bash
+export HF_TOKEN=hf_...   # a free Hugging Face access token (read access is enough)
+```
+
+```bash
+.venv/bin/python -m shortgen make examples/ice-king/storyboard.json --images hf-klein --motion hf-wan
+```
+
+- `hf-klein` calls the public FLUX.2 [klein] 4B Space. It first draws a model sheet for each character
+  (front, three-quarter, head close-up) and a plate for each place, then draws every shot with those
+  sheets and plates as reference images, so faces, clothes and settings stay the same from shot to shot.
+  A shot with a `then` end state gets a second picture made by editing the first: same framing, new face.
+- `hf-wan` calls the public Wan 2.2 first-and-last-frame Space, which animates from each shot's opening
+  picture to its closing one (the `then` picture when there is one). Clips come back at 480x848 and are
+  upscaled with Real-ESRGAN.
+- **The free allowance is small.** A free Hugging Face account gets 5 GPU minutes a day, reset 24 hours
+  after first use; PRO gets 40. One picture costs about 10 seconds of it and one clip about 40, so a
+  60-second short (about 30 pictures, 25 clips) takes several days on a free account or one day on PRO.
+  Everything finished is kept: when the allowance runs out the command stops (pictures) or falls back to
+  camera moves (clips), and running the same command later carries on where it stopped.
+- `--animate then` animates only the shots whose acting changes and uses camera moves for the rest,
+  which fits a free account far better. `--animate characters` animates every shot with a character.
+
+## Full quality (your own GPU)
 
 ```bash
 .venv/bin/pip install -r requirements-gpu.txt
@@ -68,8 +95,7 @@ The video lands in `build/ice-king/ice-king.mp4`. Models and fonts download on f
 .venv/bin/python -m shortgen make examples/ice-king/storyboard.json --images flux2-klein --motion wan
 ```
 
-- `flux2-klein` first draws one reference sheet per entry in `characters`, then passes those sheets
-  with every shot that lists the character in `cast`, so faces and clothes stay the same.
+- `flux2-klein` does the same as `hf-klein` with the model loaded locally.
 - `wan` gives the video model the camera's opening and closing framing of each shot and lets it animate
   what happens between them. A shot with `"out": "chain"` ends on the next shot's opening frame, which
   is how the reference short moves from scene to scene without a cut.
@@ -86,7 +112,9 @@ Every stage caches its output in the build folder, so a rerun only redoes what c
 - `--stop-after voice` speaks the lines and writes `timeline.json` (every cut, word and graphic with its time).
 - `--stop-after images` also makes the pictures and `contact_sheet.jpg`.
 - Any file at `build/<name>/images/<shot id>.png` is kept. Delete a picture to regenerate it, or drop in
-  one made elsewhere. The same holds for `build/<name>/clips/<shot id>.mp4` with `--motion wan`.
+  one made elsewhere. Character sheets are in `images/characters/` and place plates in `images/places/`:
+  redraw a sheet you do not like and delete the shots that use it. The same holds for clips in
+  `build/<name>/clips/`.
 - `--music track.mp3` loops your own track quietly under the voice. `--bed none` removes the built-in bed.
   `--sfx 0` removes the effects; `--sfx 2` doubles the caption pops.
 
@@ -120,8 +148,17 @@ Every stage caches its output in the build folder, so a rerun only redoes what c
 - `graphic`: on-screen text for a shot. `{"text": "1806\nBOSTON", "style": "title"}` is a serif title card;
   `{"text": "$15", "style": "tag", "pos": [0.5, 0.3], "at": 1.0}` is a large tag at a position (fractions of
   the frame) that appears `at` seconds into the shot.
-- `motion` (optional, used by `--motion wan`): what moves in the shot, when it differs from `image`.
-- `style` goes on every picture. Keep it under about 25 words: the CPU image model reads 77 tokens in all.
+- `place` names an entry in `places`, a setting that recurs; its plate is a reference for every shot set there.
+- `expression`: the acting, as text, or `{"tudor": "...", "barkeeper": "..."}` for two characters.
+  Name the eyes, eyebrows, mouth and one body cue; see [EXPRESSIONS.md](EXPRESSIONS.md).
+- `then`: what the face or action becomes part way through the shot, for anticipation and release:
+  `{"expression": "screaming, huge round eyes with tiny pupils, mouth wide open", "at": 0.35}`.
+  `at` is a fraction of the shot (0.15 to 0.85).
+- A character with `"base": "tudor"` is the same person changed (older, in disguise); its sheet is drawn
+  from the base character's sheet.
+- `motion` (optional, used by the Wan backends): what moves in the shot, when it differs from `image`.
+- `style` goes on every picture. With `sd-cpu` keep it under about 25 words (that model reads 77 tokens);
+  the FLUX.2 backends read long prompts.
 - Voices are Kokoro voice names: `am_michael`, `am_fenrir`, `am_puck`, `af_heart`, `af_bella`, `bm_george`, `bf_emma` and others.
 
 ## Writing a storyboard
@@ -144,7 +181,12 @@ models invent dates, numbers and quotes.
 
 Run end to end on a 4-core CPU with no GPU: voices, word timing, timeline, placeholder and `sd-cpu`
 pictures, camera motion, transitions, captions, effects, mix and encode. `tests/` covers the storyboard
-rules, timing, captions, effects and mixing (`pytest`).
+rules, timing, captions, effects, mixing, prompts and end-state swaps (`pytest`).
+
+Tried one call at a time against the hosted Spaces: a character sheet, a close-up drawn from it, a `then`
+edit of that close-up (smug grin to scream, same framing and face), a wide shot with the same character,
+a Wan clip animating the grin into the scream, and Real-ESRGAN on pictures and clip frames. A complete
+`hf-klein` + `hf-wan` render has not finished yet: the free allowance ran out partway through.
 
 Not run, because the build machine had no GPU and no Ollama: `--images flux2-klein`, `--motion wan` and
 `shortgen write`. They follow the current diffusers and Ollama documentation, and the model ids and
@@ -155,8 +197,11 @@ voice); judge the voices, the effects and the built-in bed by ear before publish
 
 ## Limits
 
-- `--motion camera` moves a camera over still pictures. Characters do not move; that needs `--motion wan`.
+- `--motion camera` moves a camera over still pictures. Characters do not move, though a `then` end state
+  snaps in part way through; real animation needs `--motion hf-wan` or `--motion wan`.
+- Hosted Spaces can change their inputs or go offline; `shortgen/hosted.py` holds the two calls.
 - `sd-cpu` pictures are generated at 432x768 and enlarged, and the model has no character reference,
   so a character's face changes between shots. It is a preview path.
 - The video model makes at most five seconds a clip; a longer shot is slowed to fit. Keep shots under five seconds.
 - Kokoro reads plainly. It does not shout, laugh or act; write character lines that work when read straight.
+  The faces do the acting.

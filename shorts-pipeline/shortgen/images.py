@@ -1,13 +1,17 @@
-"""Key frames: one still image per shot.
+"""Key frames: one still image per shot (and a second one for shots with a `then` end state).
 
 Backends
   placeholder  flat colour cards with the prompt written on them; instant, for checking timing
-  sd-cpu       Stable Diffusion 1.5 (LCM, Dreamshaper) on a CPU; slow and rough, needs no GPU
-  flux2-klein  FLUX.2 [klein] 4B (Apache-2.0) on a GPU with about 13 GB of memory; uses a reference
-               sheet per character so faces and clothes stay the same from shot to shot
+  sd-cpu       Stable Diffusion 1.5 (LCM, Dreamshaper) on a CPU; rough preview, faces change between shots
+  hf-klein     FLUX.2 [klein] 4B (Apache-2.0) on a free Hugging Face Space; needs HF_TOKEN, no GPU of your own
+  flux2-klein  the same model on your own GPU (about 13 GB)
 
-A file already present at <build>/images/<shot id>.png is always kept, so any image can be replaced
-by hand or made in another tool.
+The two klein backends keep characters and places consistent: each character gets a model sheet and each
+place an establishing plate, and every shot is drawn with those as reference images. A `then` end state is
+made by editing the shot's own frame, so framing and faces stay put while the expression changes.
+Frames come out at 576x1024 and are upscaled with Real-ESRGAN to the camera canvas.
+
+A file already present at <build>/images/<shot id>.png is always kept, so any image can be replaced by hand.
 """
 from __future__ import annotations
 
@@ -15,10 +19,11 @@ import hashlib
 import textwrap
 from pathlib import Path
 
-from .storyboard import all_shots, image_prompt
+from .storyboard import all_shots, guided_prompt, image_prompt, references, then_prompt
 
-BACKENDS = ("placeholder", "sd-cpu", "flux2-klein")
-CANVAS_SCALE = 1.25  # stills are stored larger than the frame so the camera has room to move
+BACKENDS = ("placeholder", "sd-cpu", "hf-klein", "flux2-klein")
+CANVAS_SCALE = 1.25        # stills are stored larger than the frame so the camera has room to move
+MODEL_SIZE = (576, 1024)   # 9:16 at the hosted Space's 1024-pixel limit
 
 
 def canvas_size(sb: dict) -> tuple[int, int]:
@@ -40,9 +45,19 @@ def _seed(base: int, key: str) -> int:
     return (base + int(hashlib.sha1(key.encode()).hexdigest()[:6], 16)) % (2 ** 31)
 
 
+def wanted(sb: dict) -> list[tuple[str, dict, bool]]:
+    """Every image the storyboard needs: (file stem, shot, is end state)."""
+    out = []
+    for shot in all_shots(sb):
+        out.append((shot["id"], shot, False))
+        if shot.get("then"):
+            out.append((f"{shot['id']}_then", shot, True))
+    return out
+
+
 # ---------------------------------------------------------------- placeholder
 
-def _placeholder(sb, shots, out_dir, size, log, **_):
+def _placeholder(sb, jobs, out_dir, size, log, **_):
     from PIL import Image, ImageDraw, ImageFont
 
     palette = ["#F4A6A0", "#3F63C8", "#3C9A6A", "#E3B23C", "#F7C9B6", "#22314F"]
@@ -50,40 +65,42 @@ def _placeholder(sb, shots, out_dir, size, log, **_):
         font = ImageFont.truetype("DejaVuSans-Bold.ttf", size[0] // 22)
     except OSError:
         font = ImageFont.load_default()
-    for i, shot in enumerate(shots):
+    for i, (stem, shot, is_then) in enumerate(jobs):
         img = Image.new("RGB", size, palette[i % len(palette)])
         draw = ImageDraw.Draw(img)
         for y in range(0, size[1], size[1] // 12):  # a grid, so camera moves are visible
             draw.line([(0, y), (size[0], y)], fill=palette[(i + 3) % len(palette)], width=3)
         for x in range(0, size[0], size[0] // 8):
             draw.line([(x, 0), (x, size[1])], fill=palette[(i + 3) % len(palette)], width=3)
-        text = f"{shot['id']}  [{shot['camera']} / {shot['out']}]\n\n" + "\n".join(textwrap.wrap(shot["image"], 30))
+        body = then_prompt(sb, shot).split(":", 1)[1].split(".")[0] if is_then else shot["image"]
+        text = f"{stem}  [{shot['camera']} / {shot['out']}]\n\n" + "\n".join(textwrap.wrap(body, 30))
         box = draw.multiline_textbbox((0, 0), text, font=font, spacing=12)
         pos = ((size[0] - box[2]) // 2, (size[1] - box[3]) // 2)
         draw.rectangle([pos[0] - 30, pos[1] - 30, pos[0] + box[2] + 30, pos[1] + box[3] + 30], fill="#FFFFFF")
         draw.multiline_text(pos, text, font=font, fill="#111111", spacing=12)
-        img.save(out_dir / f"{shot['id']}.png")
+        img.save(out_dir / f"{stem}.png")
 
 
 # ---------------------------------------------------------------- Stable Diffusion on a CPU
 
-def _sd_cpu(sb, shots, out_dir, size, log, seed=0, steps=6, model="SimianLuo/LCM_Dreamshaper_v7", **_):
+def _sd_cpu(sb, jobs, out_dir, size, log, seed=0, steps=6, model="SimianLuo/LCM_Dreamshaper_v7", **_):
     import torch
     from diffusers import DiffusionPipeline
 
     pipe = DiffusionPipeline.from_pretrained(model, torch_dtype=torch.float32, safety_checker=None)
     pipe.set_progress_bar_config(disable=True)
-    for i, shot in enumerate(shots, 1):
-        prompt = image_prompt(sb, shot, style_first=True)
+    for i, (stem, shot, is_then) in enumerate(jobs, 1):
+        prompt = image_prompt(sb, {**shot, "expression": shot["then"].get("expression") or shot["then"].get("action")} if is_then else shot,
+                              style_first=True)
         image = pipe(prompt=prompt, width=432, height=768, num_inference_steps=steps, guidance_scale=8.0,
                      generator=torch.Generator().manual_seed(_seed(seed, shot["id"]))).images[0]
-        _cover(image, size).save(out_dir / f"{shot['id']}.png")
-        log(f"  image {i}/{len(shots)} {shot['id']}")
+        _cover(image, size).save(out_dir / f"{stem}.png")
+        log(f"  image {i}/{len(jobs)} {stem}")
 
 
-# ---------------------------------------------------------------- FLUX.2 [klein] on a GPU
+# ---------------------------------------------------------------- FLUX.2 [klein]: hosted or local
 
-def _flux2_klein(sb, shots, out_dir, size, log, seed=0, steps=4, model="black-forest-labs/FLUX.2-klein-4B", **_):
+def _local_klein(model: str, steps: int):
     import torch
     from diffusers import Flux2KleinPipeline
     from PIL import Image
@@ -91,65 +108,125 @@ def _flux2_klein(sb, shots, out_dir, size, log, seed=0, steps=4, model="black-fo
     pipe = Flux2KleinPipeline.from_pretrained(model, torch_dtype=torch.bfloat16)
     pipe.enable_model_cpu_offload()
 
-    def generate(prompt, key, width, height, refs=None):
+    def generate(prompt, out, width, height, seed, refs=()):
         kwargs = dict(prompt=prompt, width=width, height=height, guidance_scale=1.0, num_inference_steps=steps,
-                      generator=torch.Generator(device="cpu").manual_seed(_seed(seed, key)))
+                      generator=torch.Generator(device="cpu").manual_seed(seed))
         if refs:
-            kwargs["image"] = refs
-        return pipe(**kwargs).images[0]
+            kwargs["image"] = [Image.open(p).convert("RGB") for p in refs]
+        pipe(**kwargs).images[0].save(out)
+        return out
 
-    # one reference sheet per character, reused for every shot that character is in
-    ref_dir = out_dir / "characters"
-    ref_dir.mkdir(exist_ok=True)
-    refs = {}
-    for name, char in sb["characters"].items():
-        path = ref_dir / f"{name}.png"
+    return generate
+
+
+def _hosted_klein():
+    from . import hosted
+
+    def generate(prompt, out, width, height, seed, refs=()):
+        return hosted.image(prompt, out, width, height, seed, list(refs))
+
+    return generate
+
+
+def _klein(sb, jobs, out_dir, size, log, generate, seed=0):
+    from PIL import Image
+
+    from .upscale import upscale_to
+
+    raw = out_dir / "raw"
+    sheets, plates = out_dir / "characters", out_dir / "places"
+    for folder in (raw, sheets, plates):
+        folder.mkdir(exist_ok=True)
+    style = sb.get("style", "").rstrip(".")
+    needed_chars = {name for _, shot, _ in jobs for name in shot.get("cast", [])}
+    needed_chars |= {sb["characters"][n]["base"] for n in needed_chars if sb["characters"][n].get("base")}
+    needed_places = {shot["place"] for _, shot, _ in jobs if shot.get("place")}
+
+    # model sheets: characters without a base first, so a base sheet exists before the people built on it
+    for name in sorted(needed_chars, key=lambda n: bool(sb["characters"][n].get("base"))):
+        path, char = sheets / f"{name}.png", sb["characters"][name]
+        if path.exists():
+            continue
+        views = "full body front view, three-quarter view, and a head close-up"
+        if char.get("base"):
+            prompt = (f"Character model sheet on a plain pale background: the same person as in the reference image, now {char['look'].rstrip('.')}. "
+                      f"Show them three times side by side: {views}. Keep the face recognisably the same person. {style}. No text, no labels.")
+            generate(prompt, path, 1024, 768, _seed(seed, "char:" + name), [sheets / f"{char['base']}.png"])
+        else:
+            prompt = (f"Character model sheet on a plain pale background, the same character three times side by side: {views}. "
+                      f"{char['look'].rstrip('.')}. {style}. No text, no labels.")
+            generate(prompt, path, 1024, 768, _seed(seed, "char:" + name))
+        log(f"  character sheet {name}")
+    for name in sorted(needed_places):
+        path = plates / f"{name}.png"
         if not path.exists():
-            prompt = (f"Character reference sheet on a plain light background, full body, front view and three-quarter view: "
-                      f"{char['look'].rstrip('.')}. {sb['style']}")
-            generate(prompt, f"char:{name}", 1024, 1024).save(path)
-            log(f"  character sheet {name}")
-        refs[name] = Image.open(path).convert("RGB")
+            prompt = f"Establishing view with no people in it: {sb['places'][name]['look'].rstrip('.')}. {style}. No text."
+            generate(prompt, path, *MODEL_SIZE, _seed(seed, "place:" + name))
+            log(f"  place plate {name}")
 
-    for i, shot in enumerate(shots, 1):
-        cast = [refs[name] for name in shot.get("cast", [])]
-        prompt = image_prompt(sb, shot)
-        if cast:
-            prompt = "Keep each character exactly as drawn in the reference images (same face, hair and clothes). " + prompt
-        image = generate(prompt, shot["id"], 768, 1360, cast or None)
-        _cover(image, size).save(out_dir / f"{shot['id']}.png")
-        log(f"  image {i}/{len(shots)} {shot['id']}")
+    # shots first, then end states (an end state edits its shot's frame)
+    for i, (stem, shot, is_then) in enumerate(sorted(jobs, key=lambda j: j[2]), 1):
+        target = raw / f"{stem}.png"
+        if not target.exists():
+            if is_then:
+                base_frame = raw / f"{shot['id']}.png"
+                refs = [base_frame] + [sheets / f"{n}.png" for n in shot.get("cast", [])][:3]
+                generate(then_prompt(sb, shot), target, *MODEL_SIZE, _seed(seed, stem), refs)
+            else:
+                refs = [(sheets if kind == "character" else plates) / f"{name}.png" for kind, name in references(sb, shot)]
+                generate(guided_prompt(sb, shot), target, *MODEL_SIZE, _seed(seed, stem), refs)
+        upscale_to(Image.open(target), size).save(out_dir / f"{stem}.png")
+        log(f"  image {i}/{len(jobs)} {stem}")
 
 
-_RUN = {"placeholder": _placeholder, "sd-cpu": _sd_cpu, "flux2-klein": _flux2_klein}
+def _hf_klein(sb, jobs, out_dir, size, log, seed=0, **_):
+    from . import hosted
+
+    try:
+        _klein(sb, jobs, out_dir, size, log, _hosted_klein(), seed=seed)
+    except hosted.QuotaError as exc:
+        done = len(list(out_dir.glob("*.png")))
+        raise RuntimeError(
+            f"the free GPU allowance on Hugging Face is used up ({done} pictures finished and kept). A free account has "
+            f"5 GPU minutes a day, reset 24 hours after it was first used; a PRO account has 40. Run the same command "
+            f"again then and it carries on where it stopped. ({exc})") from exc
+
+
+def _flux2_klein(sb, jobs, out_dir, size, log, seed=0, steps=4, model="black-forest-labs/FLUX.2-klein-4B", **_):
+    _klein(sb, jobs, out_dir, size, log, _local_klein(model, steps), seed=seed)
+
+
+_RUN = {"placeholder": _placeholder, "sd-cpu": _sd_cpu, "hf-klein": _hf_klein, "flux2-klein": _flux2_klein}
 
 
 def ensure_images(sb: dict, build: Path, backend: str, log=print, **options) -> dict[str, Path]:
-    """Make the missing key frames. Returns {shot id: image path}."""
+    """Make the missing key frames. Returns {file stem: image path}; end states are under '<shot id>_then'."""
     if backend not in _RUN:
         raise ValueError(f"unknown image backend {backend!r}; choose from {', '.join(BACKENDS)}")
     out_dir = build / "images"
     out_dir.mkdir(parents=True, exist_ok=True)
-    shots = all_shots(sb)
-    missing = [s for s in shots if not (out_dir / f"{s['id']}.png").exists()]
+    jobs = wanted(sb)
+    missing = [j for j in jobs if not (out_dir / f"{j[0]}.png").exists()]
     if missing:
-        log(f"images: making {len(missing)} of {len(shots)} with {backend}")
+        log(f"images: making {len(missing)} of {len(jobs)} with {backend}")
         _RUN[backend](sb, missing, out_dir, canvas_size(sb), log, **{k: v for k, v in options.items() if v is not None})
-    return {s["id"]: out_dir / f"{s['id']}.png" for s in shots}
+    return {stem: out_dir / f"{stem}.png" for stem, _, _ in jobs}
 
 
 def contact_sheet(sb: dict, images: dict[str, Path], out: Path, columns: int = 8) -> Path:
     """All key frames on one sheet, for a quick look before rendering."""
     from PIL import Image, ImageDraw
 
-    shots = all_shots(sb)
+    stems = [stem for stem, _, _ in wanted(sb)]
+    shots = {s["id"]: s for s in all_shots(sb)}
     tw, th = 216, 384
-    rows = (len(shots) + columns - 1) // columns
+    rows = (len(stems) + columns - 1) // columns
     sheet = Image.new("RGB", (columns * tw, rows * (th + 22)), "#111111")
     draw = ImageDraw.Draw(sheet)
-    for i, shot in enumerate(shots):
+    for i, stem in enumerate(stems):
+        shot = shots[stem.removesuffix("_then")]
         x, y = (i % columns) * tw, (i // columns) * (th + 22)
-        sheet.paste(Image.open(images[shot["id"]]).convert("RGB").resize((tw, th)), (x, y + 22))
-        draw.text((x + 4, y + 4), f"{shot['id']} {shot['camera']}>{shot['out']}", fill="#FFFFFF")
+        sheet.paste(Image.open(images[stem]).convert("RGB").resize((tw, th)), (x, y + 22))
+        draw.text((x + 4, y + 4), f"{stem} {shot['camera']}>{shot['out']}", fill="#FFFFFF")
     sheet.save(out, quality=88)
     return out

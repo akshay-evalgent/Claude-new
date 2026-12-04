@@ -6,7 +6,11 @@ Return one JSON object and nothing else. It must follow this shape exactly:
   "title": "short working title",
   "style": "one sentence that fixes the look of every picture: medium, line, palette, light",
   "characters": {
-    "short_name": {"look": "face, hair, clothes and colours, specific enough to redraw", "voice": "am_fenrir"}
+    "short_name": {"look": "face, hair, clothes and colours, specific enough to redraw", "voice": "am_fenrir"},
+    "short_name_old": {"base": "short_name", "look": "the same person years later: what changed"}
+  },
+  "places": {
+    "place_name": {"look": "a place that recurs: its era, landmarks, props, light and weather"}
   },
   "voices": {"narrator": "am_michael"},
   "beats": [
@@ -14,7 +18,10 @@ Return one JSON object and nothing else. It must follow this shape exactly:
       "who": "narrator",
       "text": "One spoken sentence.",
       "shots": [
-        {"image": "what the picture shows", "cast": ["short_name"], "camera": "push_in", "out": "whip", "until": "exact words from the sentence"},
+        {"image": "what the picture shows", "cast": ["short_name"], "place": "place_name",
+         "expression": "smug half-lidded grin, one eyebrow raised, chin up",
+         "then": {"expression": "eyes bulging, jaw dropped", "at": 0.45},
+         "camera": "push_in", "out": "whip", "until": "exact words from the sentence"},
         {"image": "the next picture", "camera": "pull_out", "out": "cut"}
       ]
     }
@@ -37,6 +44,19 @@ Rules for the pictures
   The last shot of a beat has no `until`.
 - `image` describes one clear subject, its action, the place and the framing (close-up, wide, low angle). Do not describe the style there.
 - List in `cast` every named character who appears in the shot. Describe unnamed extras inside `image`.
+- Name a `place` for every shot set somewhere that recurs, so it looks the same each time.
+- Mostly close-ups and medium close-ups; faces fill the frame. Wide shots are for places and crowds. Props are thrust at the camera.
+
+Rules for acting (this matters most)
+- Every shot with a character has an `expression` that names parts of the face: eyes (half-lidded, squeezed shut,
+  bulging, tiny pupils), eyebrows (one raised, knotted), mouth (wide open showing teeth and tongue, smirk, tiny "o"),
+  cheeks (puffed), plus one body cue (chin up, pointing at the camera, slumped). Never just "happy" or "angry".
+  Exaggerate like a caricature. With two characters, give each one: {"name": "...", "other": "..."}.
+- Give the hero a signature look (for example a smug half-lidded grin) and repeat its exact wording in the hook,
+  at the turn and in the last shot.
+- Use `then` on 4 to 6 shots for anticipation and release: the shot opens on the build-up (cheeks puffed, squinting,
+  slumped) and changes part way through (`at`, 0.15 to 0.85) to the release (a scream, jaw drop, sly grin).
+- After a bold claim, cut to someone reacting to it: laughing, gasping, deadpan.
 - `camera` is one of: static, push_in, pull_out, pan_left, pan_right, tilt_up, tilt_down. Vary it from shot to shot.
 - `out` is how the shot hands over to the next one: cut, whip (fast sideways blur), zoom (punch through) or chain
   (one continuous move into the next scene). Use whip, zoom or chain for about half of the changes.
