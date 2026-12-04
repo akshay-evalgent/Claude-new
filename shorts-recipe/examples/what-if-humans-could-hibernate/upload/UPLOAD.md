@@ -56,7 +56,13 @@ human hibernation, what if humans could hibernate, bear hibernation, black bear 
 
 As with the channel, the thumbnail is a frame from the video: the subject big, with the caption showing. No added text or logo.
 
-THUMB_TABLE
+| File | Frame | What it shows |
+|---|---|---|
+| `thumbnail-vertical.jpg` | 715 (23.8 s) | **Main pick.** The pod corridor with Mars in the porthole, under "EUROPEAN SPACE AGENCY · studying human hibernation" |
+| `thumbnail-alt-heart.jpg` | 215 (7.2 s) | The heart and ECG at "55 BPM" |
+| `thumbnail-alt-bear.jpg` | 160 (5.3 s) | The bear in its den, "BEARS ALREADY DO" |
+| `thumbnail-alt-calendar.jpg` | 90 (3.0 s) | The calendar on "JANUARY 2027" |
+| `thumbnail-16x9.jpg` | the main pick, pillarboxed | Only if a 16:9 thumbnail is asked for |
 
 Set it in the YouTube app: after selecting the video, tap the pencil icon on the preview, choose **Thumbnail**, then scrub to the frame or tap **Add from gallery**.
 
