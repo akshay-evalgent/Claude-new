@@ -214,14 +214,18 @@ const U = {
   uData: { value: dataTex }, uShade: { value: shadeTex }, uTreeSh: { value: treeShTex },
   uS0: { value: S0 }, uN0: { value: N0 }, uHalf: { value: HALF },
   uChar: { value: new THREE.Vector4(0, 0, 0, 0) },      // hero x, z, ground height, height above ground
+  // effects: their clock, two energy lights (xyz + intensity, rgb + range) and twelve lake ripples (x, z, birth, amplitude)
+  uFxT: { value: 0 },
+  uFxL: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uFxC: { value: [new THREE.Vector4(0, 0, 0, 1), new THREE.Vector4(0, 0, 0, 1)] },
+  uRip: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) },
 };
 
 const COMMON = /* glsl */`
 precision highp float;
 precision highp sampler2D;
-uniform float uTime, uClip, uFogD, uNight, uS0, uN0, uHalf;
+uniform float uTime, uClip, uFogD, uNight, uS0, uN0, uHalf, uFxT;
 uniform vec3 uSunDir, uSunCol, uShCol, uFogCol;
-uniform vec4 uChar;
+uniform vec4 uChar, uFxL[2], uFxC[2];
 uniform sampler2D uData, uShade, uTreeSh;
 float hash21(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
 float vnoise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
@@ -248,7 +252,17 @@ float bakedShade(vec2 p){
   return mix(1.0, smoothstep(0.35, 0.6, texture2D(uShade, (p/uS0 + uN0 + 0.5)/(2.0*uN0+1.0)).r), inside);
 }
 vec3 lightMix(vec3 alb, float lit){ return alb*mix(uShCol, uSunCol, lit); }
-vec3 applyFog(vec3 c, vec3 wp){ float d = distance(wp, cameraPosition); float f = 1.0 - exp(-pow(d*uFogD, 1.25)); return mix(c, uFogCol, f*0.94); }
+vec3 fxLight(vec3 c, vec3 wp){                       // energy from techniques spills onto everything nearby
+  vec3 add = vec3(0.0);
+  for (int i = 0; i < 2; i++) {
+    if (uFxL[i].w <= 0.0) continue;
+    float d = distance(wp, uFxL[i].xyz)/uFxC[i].w;
+    add += uFxC[i].rgb*uFxL[i].w/(1.0 + d*d*4.0)*(1.0 - smoothstep(1.5, 3.0, d));
+  }
+  add = add/(1.0 + add*0.6);                         // soft cap so a hand-held orb tints a face rather than bleaching it
+  return c + c*add*0.6 + add*0.04;
+}
+vec3 applyFog(vec3 c, vec3 wp){ c = fxLight(c, wp); float d = distance(wp, cameraPosition); float f = 1.0 - exp(-pow(d*uFogD, 1.25)); return mix(c, uFogCol, f*0.94); }
 vec3 grassAlbedo(vec2 p, float marsh){
   float n1 = fbm(p*0.03 + 2.7);
   float n2 = vnoise(p*vec2(0.55, 0.16) + n1*4.0);
@@ -654,13 +668,23 @@ const water = new THREE.Mesh(new THREE.PlaneGeometry(2 * HALF, 2 * HALF).rotateX
   uniforms: { ...U, uRefl: { value: reflRT.texture }, uReflMat },
   vertexShader: `varying vec3 vWp; void main(){ vWp = position; gl_Position = projectionMatrix*viewMatrix*vec4(position,1.0); }`,
   fragmentShader: COMMON + /* glsl */`
-uniform sampler2D uRefl; uniform mat4 uReflMat; varying vec3 vWp;
+uniform sampler2D uRefl; uniform mat4 uReflMat; uniform vec4 uRip[12]; varying vec3 vWp;
 void main(){
   vec2 p = vWp.xz; vec4 dat = dataAt(p);
   float depth = -dat.r; if (depth < -0.3) discard;
   vec3 V = normalize(cameraPosition - vWp); float dist = distance(cameraPosition, vWp);
   vec2 dn = vec2(vnoise(p*0.55 + vec2(uTime*0.25, uTime*0.11)), vnoise(p*0.55 + vec2(7.3 - uTime*0.19, 3.1 + uTime*0.14))) - 0.5;
   dn += 0.5*(vec2(vnoise(p*1.9 + uTime*0.4), vnoise(p*1.9 + 5.0 - uTime*0.35)) - 0.5);
+  // ring waves from footsteps and impacts: a travelling wave packet that bends the reflection, with a cel foam crest
+  float crest = 0.0;
+  for (int i = 0; i < 12; i++) {
+    vec4 r = uRip[i]; float age = uFxT - r.z;
+    if (r.w <= 0.0 || age < 0.0) continue;
+    vec2 dv = p - r.xy; float d = length(dv), x = d - age*2.6 - 0.15;
+    float env = exp(-x*x*1.6)*exp(-age*0.9)*r.w, w = sin(x*7.0)*env;
+    dn += dv/(d + 1e-3)*w*0.45;
+    crest = max(crest, smoothstep(0.32, 0.4, w + (vnoise(p*3.0 + r.z)*0.2 - 0.1)));
+  }
   vec4 rc = uReflMat*vec4(vWp, 1.0);
   vec2 ruv = clamp(rc.xy/rc.w + dn*vec2(0.012, 0.030)/(1.0 + dist*0.012), 0.002, 0.998);
   vec3 refl = texture2D(uRefl, ruv).rgb;
@@ -675,6 +699,7 @@ void main(){
   vec3 H = normalize(uSunDir + V); float sp = pow(max(H.y + dn.x*0.05, 0.0), 220.0);
   col += uSunCol*step(0.75, vnoise(p*3.0 + uTime*1.2))*smoothstep(0.35, 0.6, sp)*0.9;
   // soft shoreline lap
+  col = mix(col, mix(uShCol, uSunCol, 0.85)*vec3(0.92, 0.97, 1.0), crest*0.8);
   float lap = smoothstep(0.16, 0.0, depth - 0.05 - 0.05*sin(uTime*1.3 + (dn.x + dn.y)*9.0));
   col = mix(col, mix(uSunCol, vec3(1.0), 0.5)*mix(uShCol, vec3(1.0), 0.75), lap*0.75);
   gl_FragColor = vec4(applyFog(col, vWp), 0.0);
@@ -683,31 +708,83 @@ void main(){
 scene.add(water);
 
 /* ------------------------------------------------------------------ post: bloom, ink lines, paper */
+// HDR where the GPU allows it, so energy cores can go far past white and bloom like light
+const HDR = renderer.capabilities.isWebGL2 && !!renderer.extensions.get('EXT_color_buffer_float');
+const RT = { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, type: HDR ? THREE.HalfFloatType : THREE.UnsignedByteType };
 const depthTex = new THREE.DepthTexture(4, 4);
-const sceneRT = new THREE.WebGLRenderTarget(4, 4, { samples: 4, depthTexture: depthTex, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
-const bloomA = new THREE.WebGLRenderTarget(4, 4, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
-const bloomB = new THREE.WebGLRenderTarget(4, 4, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+const sceneRT = new THREE.WebGLRenderTarget(4, 4, { ...RT, samples: 4, depthTexture: depthTex });
+const bloomA = new THREE.WebGLRenderTarget(4, 4, RT), bloomB = new THREE.WebGLRenderTarget(4, 4, RT);
+const bloomC = new THREE.WebGLRenderTarget(4, 4, RT), bloomD = new THREE.WebGLRenderTarget(4, 4, RT);
 const fsScene = new THREE.Scene(), fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const fsMesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); fsMesh.frustumCulled = false; fsScene.add(fsMesh);
 const FS_VS = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
-const brightMat = new THREE.ShaderMaterial({ uniforms: { t: { value: null } }, vertexShader: FS_VS, depthTest: false,
-  fragmentShader: `uniform sampler2D t; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb; float l = dot(c, vec3(0.3,0.59,0.11)); gl_FragColor = vec4(c*smoothstep(0.72, 1.0, l), 1.0); }` });
+const brightMat = new THREE.ShaderMaterial({ uniforms: { t: { value: null }, uK: { value: HDR ? new THREE.Vector2(0.82, 1.5) : new THREE.Vector2(0.72, 1.0) } }, vertexShader: FS_VS, depthTest: false,
+  fragmentShader: `uniform sampler2D t; uniform vec2 uK; varying vec2 vUv; void main(){ vec3 c = min(texture2D(t, vUv).rgb, vec3(6.0)); float l = dot(c, vec3(0.3,0.59,0.11)); gl_FragColor = vec4(c*smoothstep(uK.x, uK.y, l), 1.0); }` });
 const blurMat = new THREE.ShaderMaterial({ uniforms: { t: { value: null }, d: { value: new THREE.Vector2() } }, vertexShader: FS_VS, depthTest: false,
   fragmentShader: `uniform sampler2D t; uniform vec2 d; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb*0.227;
   c += (texture2D(t, vUv + d*1.38).rgb + texture2D(t, vUv - d*1.38).rgb)*0.316; c += (texture2D(t, vUv + d*3.23).rgb + texture2D(t, vUv - d*3.23).rgb)*0.070; gl_FragColor = vec4(c, 1.0); }` });
+/* The compositor: everything an anime studio does in After Effects after the cels are painted.
+   ink lines → depth of field → bloom (two levels) + god rays → highlight roll-off + grade →
+   impact frames → speed lines → screen shockwaves → flash → paper grain, vignette, letterbox. */
 const finalMat = new THREE.ShaderMaterial({
-  uniforms: { tColor: { value: null }, tDepth: { value: depthTex }, tBloom: { value: null }, uPx: { value: new THREE.Vector2() }, uNear: { value: 0.3 }, uFar: { value: 7000 }, uLines: { value: 1 }, uThick: { value: 1 }, uNight: U.uNight },
+  uniforms: {
+    tColor: { value: null }, tDepth: { value: depthTex }, tBloom: { value: null }, tBloom2: { value: null },
+    uPx: { value: new THREE.Vector2() }, uNear: { value: 0.3 }, uFar: { value: 7000 }, uLines: { value: 1 }, uThick: { value: 1 }, uNight: U.uNight,
+    uAspect: { value: 1 }, uTime: { value: 0 },
+    uImpact: { value: 0 }, uImpactMode: { value: 0 }, uImpactDepth: { value: 10 },
+    uSpeed: { value: 0 }, uSpeedMode: { value: 0 }, uSpeedDir: { value: new THREE.Vector2(1, 0) }, uFocus: { value: new THREE.Vector2(0.5, 0.5) },
+    uZoom: { value: 0 }, uCA: { value: 0 }, uLetter: { value: 0 }, uFlash: { value: new THREE.Vector4(1, 1, 1, 0) },
+    uShock: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] },
+    uDof: { value: new THREE.Vector3(1, 1, 0) }, uRays: { value: new THREE.Vector3(0.5, 0.5, 0) }, uRayCol: { value: new THREE.Vector3(1, 1, 1) },
+    uGrade: { value: new THREE.Vector4(1, 1, 0, 0) },
+  },
   vertexShader: FS_VS, depthTest: false,
   fragmentShader: /* glsl */`
 precision highp float; precision highp sampler2D;
-uniform sampler2D tColor, tDepth, tBloom; uniform vec2 uPx; uniform float uNear, uFar, uLines, uThick, uNight; varying vec2 vUv;
+uniform sampler2D tColor, tDepth, tBloom, tBloom2;
+uniform vec2 uPx, uSpeedDir, uFocus;
+uniform float uNear, uFar, uLines, uThick, uNight, uAspect, uTime, uImpact, uImpactMode, uImpactDepth, uSpeed, uSpeedMode, uZoom, uCA, uLetter;
+uniform vec4 uFlash, uShock[3], uGrade;
+uniform vec3 uDof, uRays, uRayCol;
+varying vec2 vUv;
 float lin(float d){ return uNear*uFar/(uFar - d*(uFar - uNear)); }
 float h21(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
+float maxc(vec3 c){ return max(c.r, max(c.g, c.b)); }
 void main(){
-  vec4 c = texture2D(tColor, vUv);
+  // ---- lens: zoom punch toward the focus point, then screen-space shockwaves bend the image
+  vec2 uv = uFocus + (vUv - uFocus)*(1.0 - uZoom);
+  float ringGlow = 0.0;
+  for (int i = 0; i < 3; i++) {
+    vec4 s = uShock[i]; if (s.w <= 0.0) continue;
+    vec2 d = uv - s.xy; d.x *= uAspect; float r = length(d), x = r - s.z;
+    float band = exp(-x*x/0.0012)*s.w;
+    uv -= (d/(r + 1e-4))/vec2(uAspect, 1.0)*band*0.028*sign(x + 1e-4);
+    ringGlow += band;
+  }
+  // ---- colour, with chromatic aberration growing toward the frame edge
+  vec4 c = texture2D(tColor, uv);
+  if (uCA > 0.0) { vec2 o = (uv - 0.5)*uCA*2.0; c.r = texture2D(tColor, uv + o).r; c.b = texture2D(tColor, uv - o).b; }
+  float zc = lin(texture2D(tDepth, uv).x);
+  // ---- depth of field (golden-angle disc gather) for close-ups
+  float coc = 0.0;
+  if (uDof.z > 0.0) {
+    coc = clamp((abs(zc - uDof.x) - uDof.y*0.5)/(uDof.y*2.0 + 1e-3), 0.0, 1.0);
+    if (coc > 0.02) {
+      vec3 acc = c.rgb; float wsum = 1.0;
+      for (int i = 1; i < 24; i++) {
+        float fi = float(i), r = sqrt(fi/24.0)*coc*uDof.z, a = fi*2.39996;
+        vec2 suv = uv + vec2(cos(a), sin(a))*r*uPx;
+        float zs = lin(texture2D(tDepth, suv).x);
+        float w = clamp((abs(zs - uDof.x) - uDof.y*0.5)/(uDof.y*2.0 + 1e-3), 0.0, 1.0) + 0.05;   // sharp neighbours don't bleed into blur
+        acc += texture2D(tColor, suv).rgb*w; wsum += w;
+      }
+      c.rgb = acc/wsum;
+    }
+  }
+  // ---- ink lines from depth discontinuities (terrain only; characters carry their own hull outline)
   vec2 o = uPx*uThick;
-  vec2 u1 = vUv + vec2(o.x, 0.0), u2 = vUv - vec2(o.x, 0.0), u3 = vUv + vec2(0.0, o.y), u4 = vUv - vec2(0.0, o.y);
-  float dc = texture2D(tDepth, vUv).x, d1 = texture2D(tDepth, u1).x, d2 = texture2D(tDepth, u2).x, d3 = texture2D(tDepth, u3).x, d4 = texture2D(tDepth, u4).x;
+  vec2 u1 = uv + vec2(o.x, 0.0), u2 = uv - vec2(o.x, 0.0), u3 = uv + vec2(0.0, o.y), u4 = uv - vec2(0.0, o.y);
+  float dc = texture2D(tDepth, uv).x, d1 = texture2D(tDepth, u1).x, d2 = texture2D(tDepth, u2).x, d3 = texture2D(tDepth, u3).x, d4 = texture2D(tDepth, u4).x;
   float lap = abs(d1 + d2 - 2.0*dc) + abs(d3 + d4 - 2.0*dc);
   float dm = dc, am = c.a;
   if (d1 < dm) { dm = d1; am = texture2D(tColor, u1).a; }
@@ -716,19 +793,66 @@ void main(){
   if (d4 < dm) { dm = d4; am = texture2D(tColor, u4).a; }
   float z = lin(dm);
   float e = smoothstep(0.07, 0.2, lap*z/uNear)*smoothstep(0.8, 0.97, am);
-  e *= mix(0.85, 0.45, smoothstep(120.0, 900.0, z))*uLines;
+  e *= mix(0.85, 0.45, smoothstep(120.0, 900.0, z))*uLines*(1.0 - coc);
   vec3 col = c.rgb;
-  vec3 ink = col*0.30 + vec3(0.02, 0.03, 0.09);
-  col = mix(col, ink, e);
-  vec3 bl = texture2D(tBloom, vUv).rgb;
-  col = 1.0 - (1.0 - col)*(1.0 - bl*0.55);
+  col = mix(col, col*0.30 + vec3(0.02, 0.03, 0.09), e);
+  // ---- light: two bloom levels, god rays, then a soft shoulder so energy burns to white instead of clipping
+  vec3 bl = texture2D(tBloom, uv).rgb*0.5 + texture2D(tBloom2, uv).rgb*0.35;
+  if (uRays.z > 0.0) {
+    vec2 dl = (uRays.xy - uv)/32.0, su = uv; vec3 ra = vec3(0.0); float dec = 1.0;
+    for (int i = 0; i < 32; i++) { su += dl; ra += texture2D(tBloom2, su).rgb*dec; dec *= 0.94; }
+    bl += ra/32.0*uRayCol*uRays.z*1.4;
+  }
+  col += bl*max(1.0 - 0.45*col, 0.3);
+  col += vec3(0.8, 0.9, 1.0)*ringGlow*0.12;
+  col = mix(col, vec3(maxc(col)), smoothstep(2.0, 6.0, maxc(col))*0.5);
+  vec3 over = max(col - 0.9, 0.0); col = min(col, 0.9) + over/(1.0 + over/0.12);
   float l = dot(col, vec3(0.3, 0.59, 0.11));
-  col = mix(vec3(l), col, 1.10);
+  col = mix(vec3(l), col, 1.10*uGrade.x);
+  col = (col - 0.5)*uGrade.y + 0.5;
+  col = clamp(col, 0.0, 1.0);
   col = col*col*(3.0 - 2.0*col)*0.25 + col*0.75;
+  vec3 ink = vec3(0.04, 0.035, 0.08), paperC = vec3(0.98, 0.95, 0.88);
+  // ---- impact frames: two-tone stills that flash for a frame or two at the moment of contact
+  vec3 lineCol = vec3(1.0);
+  if (uImpact > 0.5) {
+    float ch = (1.0 - smoothstep(0.1, 0.16, abs(c.a - 0.5))) + (1.0 - smoothstep(0.015, 0.03, abs(c.a - 0.95)));
+    ch = clamp(ch, 0.0, 1.0)*(1.0 - smoothstep(uImpactDepth, uImpactDepth*1.6, zc));
+    float hot = smoothstep(2.2, 4.5, maxc(c.rgb));                // only true energy cores burn through
+    float lum = dot(col, vec3(0.3, 0.59, 0.11));
+    if (uImpactMode < 0.5) { col = mix(paperC, ink, max(ch, e)); col = mix(col, paperC, hot); lineCol = ink; }
+    else if (uImpactMode < 1.5) { col = vec3(smoothstep(0.62, 0.38, lum)); col = mix(col, vec3(1.0), ch); col = mix(col, ink, hot); lineCol = vec3(1.0); }
+    else { col = mix(vec3(0.78, 0.04, 0.07), vec3(1.0, 0.72, 0.55), smoothstep(0.6, 0.9, lum)*0.8); col = mix(col, ink, max(ch, e)); col = mix(col, vec3(1.0, 0.97, 0.9), hot); lineCol = ink; }
+  }
+  // ---- speed lines: radial concentration lines or parallel streaks, redrawn on twos
+  if (uSpeed > 0.0) {
+    float fr = floor(uTime*12.0);
+    vec2 d = vUv - uFocus; d.x *= uAspect;
+    float m = 0.0;
+    if (uSpeedMode < 0.5) {
+      float r = length(d), a = atan(d.y, d.x)/6.2832 + 0.5, cells = 150.0;
+      float id = floor(a*cells), n = h21(vec2(id, fr)), f = abs(fract(a*cells) - 0.5);
+      float r0 = mix(0.85, 0.2, uSpeed) + n*0.25;
+      m = step(1.0 - 0.45*uSpeed, n)*(1.0 - smoothstep(0.08, 0.2 + 0.25*n, f))*smoothstep(r0, r0 + 0.25, r);
+    } else {
+      vec2 dir = normalize(uSpeedDir*vec2(uAspect, 1.0)), nrm = vec2(-dir.y, dir.x);
+      float ac = dot(d, nrm), al = dot(d, dir), id = floor(ac*110.0), n = h21(vec2(id, fr));
+      float seg = fract(al*0.9 + n*7.31 + fr*0.137);
+      m = step(1.0 - 0.32*uSpeed, n)*(1.0 - smoothstep(0.1, 0.32, abs(fract(ac*110.0) - 0.5)))*smoothstep(0.0, 0.15, seg)*(1.0 - smoothstep(0.35, 0.6, seg));
+      m *= smoothstep(0.05, 0.25, abs(ac));
+    }
+    col = mix(col, lineCol, m*0.85);
+  }
+  // ---- flash frames
+  col = mix(col, uFlash.rgb, clamp(uFlash.w, 0.0, 1.0));
+  // ---- paper grain + vignette
   vec2 px = vUv/uPx;
   float paper = h21(floor(px*0.75)) - 0.5 + 0.6*(h21(floor(px*0.21) + 9.0) - 0.5);
   col *= 1.0 + paper*0.035;
   vec2 q = vUv - 0.5; col *= 1.0 - 0.34*pow(length(q)*1.22, 3.0);
+  // ---- cinema letterbox (2.39:1)
+  float bar = min(max(0.0, (1.0 - uAspect/2.39)*0.5), 0.12)*uLetter;
+  col = mix(col, vec3(0.0), step(vUv.y, bar) + step(1.0 - bar, vUv.y));
   gl_FragColor = vec4(col, 1.0);
 }`,
 });
@@ -738,7 +862,8 @@ function resize() {
   const w = Math.max(canvas.clientWidth, 2), h = Math.max(canvas.clientHeight, 2);
   renderer.setPixelRatio(pixelRatio); renderer.setSize(w, h, false);
   const W = Math.floor(w * pixelRatio), H = Math.floor(h * pixelRatio);
-  sceneRT.setSize(W, H); reflRT.setSize(W >> 1, H >> 1); bloomA.setSize(W >> 2, H >> 2); bloomB.setSize(W >> 2, H >> 2);
+  sceneRT.setSize(W, H); reflRT.setSize(W >> 1, H >> 1); bloomA.setSize(W >> 2, H >> 2); bloomB.setSize(W >> 2, H >> 2); bloomC.setSize(W >> 3, H >> 3); bloomD.setSize(W >> 3, H >> 3);
+  finalMat.uniforms.uAspect.value = w / h;
   camera.aspect = mirrorCam.aspect = w / h; camera.fov = mirrorCam.fov = w < h ? 74 : 58;
   camera.updateProjectionMatrix(); mirrorCam.updateProjectionMatrix();
   finalMat.uniforms.uPx.value.set(1 / W, 1 / H); finalMat.uniforms.uThick.value = Math.max(1, pixelRatio * 0.9);
@@ -753,6 +878,13 @@ const MOODS = {
   night: { sun: [0.42, 0.58, 0.40], sunCol: [0.27, 0.40, 0.70], sh: [0.07, 0.11, 0.27], skyZ: [0.02, 0.04, 0.15], skyH: [0.10, 0.19, 0.40], fog: [0.08, 0.13, 0.29], fogD: 0.00085, cl: [0.50, 0.58, 0.82], cm: [0.24, 0.30, 0.54], cs: [0.10, 0.13, 0.29], night: 1 },
 };
 let mood = 'day';
+// the fight dims sun and sky while power gathers; grade scales copies of the mood's colors
+function applyGrade({ sun: ks = 1, sky: kk = 1, sat = 1, contrast = 1 } = {}) {
+  const m = MOODS[mood], sc = (u, a, k) => u.value.set(a[0] * k, a[1] * k, a[2] * k);
+  sc(U.uSunCol, m.sunCol, ks); sc(U.uShCol, m.sh, mix(1, ks, 0.5)); sc(U.uSkyZ, m.skyZ, kk); sc(U.uSkyH, m.skyH, kk); sc(U.uFogCol, m.fog, kk);
+  sc(U.uCloudLit, m.cl, kk); sc(U.uCloudMid, m.cm, kk); sc(U.uCloudSh, m.cs, kk);
+  finalMat.uniforms.uGrade.value.set(sat, contrast, 0, 0);
+}
 function setMood(name) {
   const m = MOODS[name]; if (!m) return; mood = name;
   sun.set(m.sun[0], m.sun[1], m.sun[2]).normalize();
@@ -786,10 +918,26 @@ function setMood(name) {
 }
 
 /* ------------------------------------------------------------------ hero + controls */
+let fightOn = false, fightT = 0, playing = false, soundOn = true, lastInfo = null, calloutKey = '';
 const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hero = { x: 0, z: -6.5, y: 0, vx: 0, vz: 0, vy: 0, facing: Math.PI, speed: 0, phase: 0, air: 0, onGround: true };
 hero.y = meshHeight(hero.x, hero.z);
 const rig = window.buildHero({ U, COMMON, scene, groundAt: meshHeight });
+// the rival waits out on the lake, standing on the water, arms crossed
+const rivalRig = window.buildHero({ U, COMMON, scene, groundAt: meshHeight, style: 'rival' });
+const RIVAL_HOME = { x: 8 + 0.588 * 13, z: -35 - 0.809 * 13, facing: Math.atan2(-0.588, 0.809) };
+const rival = { x: RIVAL_HOME.x, y: 0, z: RIVAL_HOME.z, facing: RIVAL_HOME.facing, speed: 0, phase: 0, air: 0, act: { a: 'cross' }, wind: 0.2 };
+let rivalRipple = 0;
+function rivalIdle(dt, time) {
+  const dx = hero.x - rival.x, dz = hero.z - rival.z, near = Math.hypot(dx, dz) < 30;
+  let da = (near ? Math.atan2(dx, dz) : RIVAL_HOME.facing) - rival.facing; da = Math.atan2(Math.sin(da), Math.cos(da));
+  rival.facing += da * Math.min(1, dt * 2);
+  rivalRig.update(rival, dt, time);
+  if (time - rivalRipple > 1.7) { rivalRipple = time; fxs.ripple(time, rival.x, rival.z, 0.5); }
+  fxs.prune(time);
+}
+const fxs = window.createFX({ U, COMMON, scene });
+const sfx = window.createSFX();
 const cam = { yaw: -0.13, pitch: -0.2, dist: 3.9, tx: hero.x, ty: hero.y, tz: hero.z, first: false, free: null, bob: 0 };
 const keys = new Set();
 let entered = false, dragging = false, lastX = 0, lastY = 0, wantJump = false;
@@ -800,6 +948,11 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'Space' && !e.repeat) wantJump = true;
   keys.add(e.code); if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
   if (e.code === 'KeyH') document.body.classList.toggle('clean'); if (e.code === 'KeyV' && !e.repeat) setView(!cam.first);
+  if (fightOn) {
+    if (e.code === 'Space' && !e.repeat) { wantJump = false; playing ? pause() : play(); }
+    if (e.code === 'Escape') exitFight();
+    if (e.code === 'ArrowRight' || e.code === 'ArrowLeft') { pause(); seek(fightT + (e.code === 'ArrowRight' ? 1 : -1) / 24); }
+  } else if (e.code === 'KeyF' && !e.repeat) enterFight();
 });
 window.addEventListener('keyup', (e) => keys.delete(e.code));
 window.addEventListener('blur', () => keys.clear());
@@ -872,8 +1025,17 @@ function placeCamera() {
 const fwd = new THREE.Vector3(), upv = new THREE.Vector3(), tgt = new THREE.Vector3();
 const bias = new THREE.Matrix4().set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
 function renderFrame(time) {
-  U.uTime.value = time;
-  placeCamera();
+  if (fightOn) {
+    const info = fight.evaluate(fightT);
+    fitFov(); lastInfo = info;
+    U.uTime.value = 40 + info.s; U.uFxT.value = info.s; finalMat.uniforms.uTime.value = fightT;
+    fxs.update(info.s, camera);
+  } else {
+    U.uTime.value = time; U.uFxT.value = time;
+    placeCamera();
+    camera.updateMatrixWorld();
+    fxs.update(time, camera);
+  }
   camera.updateMatrixWorld();
   uCam.value.set(camera.position.x, camera.position.z);
   // mirrored camera for the lake
@@ -892,20 +1054,84 @@ function renderFrame(time) {
   blurMat.uniforms.t.value = bloomB.texture; blurMat.uniforms.d.value.set(0, 1 / bloomA.height); pass(blurMat, bloomA);
   blurMat.uniforms.t.value = bloomA.texture; blurMat.uniforms.d.value.set(2 / bloomA.width, 0); pass(blurMat, bloomB);
   blurMat.uniforms.t.value = bloomB.texture; blurMat.uniforms.d.value.set(0, 2 / bloomA.height); pass(blurMat, bloomA);
-  finalMat.uniforms.tColor.value = sceneRT.texture; finalMat.uniforms.tBloom.value = bloomA.texture; pass(finalMat, null);
+  // a wider, softer second level for the halo around big energy
+  blurMat.uniforms.t.value = bloomA.texture; blurMat.uniforms.d.value.set(1 / bloomC.width, 0); pass(blurMat, bloomD);
+  blurMat.uniforms.t.value = bloomD.texture; blurMat.uniforms.d.value.set(0, 1 / bloomC.height); pass(blurMat, bloomC);
+  blurMat.uniforms.t.value = bloomC.texture; blurMat.uniforms.d.value.set(2.5 / bloomC.width, 0); pass(blurMat, bloomD);
+  blurMat.uniforms.t.value = bloomD.texture; blurMat.uniforms.d.value.set(0, 2.5 / bloomC.height); pass(blurMat, bloomC);
+  finalMat.uniforms.tColor.value = sceneRT.texture; finalMat.uniforms.tBloom.value = bloomA.texture; finalMat.uniforms.tBloom2.value = bloomC.texture; pass(finalMat, null);
 }
 
 await stage('Casting light…');
 setMood('day');
 resize();
 rig.reset(hero);
+rivalRig.reset(rival);
+
+/* ------------------------------------------------------------------ the duel: a directed fight sequence on the lake */
+const fh = {}, fr = {};
+const callEl = $('#callout');
+function showCallout(c) {
+  if (!callEl) return;
+  if (!c) { callEl.style.opacity = '0'; calloutKey = ''; return; }
+  const key = c.jp + c.kind;
+  if (key !== calloutKey) { calloutKey = key; callEl.className = 'callout ' + c.kind; callEl.querySelector('.jp').textContent = c.jp; callEl.querySelector('.en').textContent = c.en; }
+  const soft = c.kind === 'title' || c.kind === 'end', inT = soft ? 0.5 : 0.07, outT = soft ? 0.5 : 0.18;
+  const a = Math.min(1, c.age / inT, c.left / outT);
+  const punch = soft ? 1 + 0.04 * (1 - Math.min(1, c.age / 2.5)) : 1 + 0.55 * Math.exp(-c.age * 16) - 0.04 * Math.min(1, c.age);
+  callEl.style.opacity = String(Math.max(0, a));
+  callEl.style.transform = `translate(-50%, -50%) scale(${punch.toFixed(4)})`;
+}
+const fight = window.createFight({ fx: fxs, heroRig: rig, rivalRig, camera, post: finalMat.uniforms, U, groundAt: meshHeight, hero: fh, rival: fr, grade: applyGrade, callout: showCallout });
+function fitFov() {             // shots are framed for 16:9; narrower screens widen the lens to keep the action in frame
+  if (camera.aspect >= 1.7) return;
+  const h = 2 * Math.atan(Math.tan(camera.fov * Math.PI / 360) * 16 / 9);
+  camera.fov = Math.min(100, 2 * Math.atan(Math.tan(h / 2) / camera.aspect) * 180 / Math.PI); camera.updateProjectionMatrix();
+}
+function resetPost() {
+  const u = finalMat.uniforms;
+  u.uImpact.value = 0; u.uSpeed.value = 0; u.uFlash.value.w = 0; u.uCA.value = 0; u.uZoom.value = 0; u.uLetter.value = 0; u.uDof.value.z = 0; u.uRays.value.z = 0;
+  u.uShock.value.forEach((v) => { v.w = 0; });
+  applyGrade(); showCallout(null);
+}
+const fmt = (t) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
+function syncBar() {
+  const sc = $('#fight-scrub'), tm = $('#fight-time'), pb = $('#fight-play');
+  if (sc && document.activeElement !== sc) sc.value = String(fightT);
+  if (tm) tm.textContent = `${fmt(fightT)} / ${fmt(fight.DURATION)}`;
+  if (pb) { pb.textContent = playing ? 'Pause' : (fightT >= fight.DURATION - 0.01 ? 'Replay' : 'Play'); pb.setAttribute('aria-label', pb.textContent + ' fight'); }
+}
+function play() {
+  if (fightT >= fight.DURATION - 0.01) fightT = 0;
+  playing = true; if (soundOn) sfx.play(fight.sfx, fightT); syncBar();
+}
+function pause() { playing = false; sfx.stop(); syncBar(); }
+function seek(t) { fightT = clamp(t, 0, fight.DURATION); if (playing && soundOn) sfx.play(fight.sfx, fightT); syncBar(); }
+function enterFight({ autoplay = true } = {}) {
+  if (fightOn) return;
+  fight.build(); fightOn = true; fightT = 0; playing = false;
+  document.body.classList.add('fight', 'entered'); entered = true; $('#fight').setAttribute('aria-pressed', 'true');
+  const sc = $('#fight-scrub'); if (sc) sc.max = String(fight.DURATION);
+  if (autoplay) play(); syncBar();
+}
+function exitFight() {
+  if (!fightOn) return;
+  pause(); fightOn = false; fxs.clear(); resetPost();
+  document.body.classList.remove('fight'); $('#fight').setAttribute('aria-pressed', 'false');
+  rig.setVisible(!cam.first); rivalRig.setVisible(true); rig.reset(hero, clock);
+  Object.assign(rival, { x: RIVAL_HOME.x, y: 0, z: RIVAL_HOME.z, facing: RIVAL_HOME.facing }); rivalRig.reset(rival, clock);
+  resize();
+}
 
 let last = performance.now(), clock = 0, slow = 0, frozen = false;
 function loop(now) {
   requestAnimationFrame(loop);
   if (frozen) return;
   const dt = Math.min((now - last) / 1000, 0.1); last = now; clock += dt;
-  step(dt, clock); renderFrame(clock);
+  if (fightOn) {
+    if (playing) { fightT += dt; if (fightT >= fight.DURATION) { fightT = fight.DURATION; pause(); } }
+    renderFrame(clock); syncBar();
+  } else { step(dt, clock); rivalIdle(dt, clock); renderFrame(clock); }
   // quietly drop resolution if the device can't keep up
   slow = dt > 0.04 ? slow + dt : Math.max(0, slow - dt * 0.5);
   if (slow > 2.5 && pixelRatio > 0.7) { pixelRatio = Math.max(0.7, pixelRatio - 0.25); slow = 0; resize(); }
@@ -923,6 +1149,12 @@ document.querySelectorAll('[data-mood]').forEach((b) => b.addEventListener('clic
 }));
 $('#view').addEventListener('click', () => setView(!cam.first));
 $('#jump').addEventListener('click', () => { wantJump = true; });
+$('#fight').addEventListener('click', () => (fightOn ? exitFight() : enterFight()));
+$('#watch').addEventListener('click', () => enterFight());
+$('#fight-play').addEventListener('click', () => (playing ? pause() : play()));
+$('#fight-exit').addEventListener('click', exitFight);
+$('#fight-scrub').addEventListener('input', (e) => { if (playing) pause(); seek(parseFloat(e.target.value)); });
+$('#fight-sound').addEventListener('click', (e) => { soundOn = !soundOn; e.currentTarget.setAttribute('aria-pressed', soundOn ? 'true' : 'false'); if (!soundOn) sfx.stop(); else if (playing) sfx.play(fight.sfx, fightT); });
 $('#lines').addEventListener('click', (e) => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on ? 'true' : 'false'); finalMat.uniforms.uLines.value = on ? 1 : 0; });
 
 /* frame-exact hooks so a renderer (Remotion, Playwright) can drive shots from this world */
@@ -938,7 +1170,14 @@ window.animeWorld = {
     cam.tx = x; cam.ty = hero.y - lift; cam.tz = z; rig.reset(hero, clock);
   },
   setView,
-  render(time = clock, dt = 1 / 30) { if (frozen) rig.update(hero, dt, time); renderFrame(time); },
+  render(time = clock, dt = 1 / 30) { if (frozen && !fightOn) { rig.update(hero, dt, time); rivalIdle(dt, time); } renderFrame(time); },
   heightAt: meshHeight,
+  // the duel, frame-exact: enter({ autoplay: false }), then renderAt(t) for t in 0..duration
+  fight: {
+    get duration() { return fight.DURATION; }, shots: fight.shots, events: () => fight.sfx,
+    enter: enterFight, exit: exitFight, play, pause, seek,
+    renderAt(t) { fightT = clamp(t, 0, fight.DURATION); renderFrame(clock); return lastInfo; },
+    renderWav: () => sfx.renderWav(fight.sfx, fight.DURATION),
+  },
 };
 })().catch((err) => { const el = document.querySelector('#load'); if (el) el.textContent = 'This scene needs WebGL 2. ' + err.message; console.error(err); });

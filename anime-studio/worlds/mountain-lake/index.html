@@ -63,6 +63,34 @@ body.entered .scrim, body.clean .scrim { opacity: 0; }
 #flash { position: fixed; inset: 0; background: var(--paper); opacity: 0; pointer-events: none; transition: opacity 0.16s; }
 body.flash #flash { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .card, .scrim, #flash { transition: none; } }
+
+/* the duel: a player bar replaces the walk hints, and technique names slam onto the screen */
+.card .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+#watch { align-self: flex-start; font-size: 15px; padding: 14px 24px; background: var(--ink); color: var(--paper); border: 2px solid var(--paper); box-shadow: 4px 4px 0 var(--ink); text-shadow: none; }
+#watch:hover { background: var(--ink); transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+body:not(.ready) #watch { display: none; }
+.fightbar { display: none; align-items: center; gap: 10px; align-self: center; width: min(720px, 100%); background: var(--glass); border: 1px solid var(--glass-line); border-radius: 999px; padding: 4px 6px 4px 4px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+body.fight .fightbar { display: flex; }
+body.fight .foot, body.fight .seg.moods { display: none; }
+#fight-play { min-width: 76px; background: var(--sun); color: var(--ink); }
+#fight-scrub { flex: 1; min-width: 60px; accent-color: var(--sun); }
+#fight-time { font: 700 12px/1 var(--ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 520px) { #fight-time { display: none; } }
+.callout { position: fixed; left: 50%; top: 44%; transform: translate(-50%, -50%); opacity: 0; pointer-events: none; text-align: center; white-space: nowrap; will-change: transform, opacity; }
+.callout { top: 70%; }
+.callout .jp { display: block; font: 400 clamp(48px, 10vw, 124px)/1 var(--display); color: var(--paper); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; text-shadow: 6px 6px 0 var(--ink); letter-spacing: 0.04em; }
+.callout .en { display: inline-block; margin-top: 14px; padding: 6px 14px; font: 700 clamp(12px, 1.8vw, 18px)/1 var(--ui); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); background: var(--paper); box-shadow: 4px 4px 0 var(--ink); }
+.callout.bolt .jp { color: #e7dcff; text-shadow: 6px 6px 0 #2a1460, 0 0 34px rgba(160, 110, 255, 0.85); }
+.callout.bolt .en { background: #b99bff; }
+.callout.wind .jp { color: #e6fbff; text-shadow: 6px 6px 0 #0d3550, 0 0 34px rgba(110, 220, 255, 0.85); }
+.callout.wind .en { background: #8fe3ff; }
+.callout.flash .jp { color: #fff; text-shadow: 6px 6px 0 var(--ink), 0 0 26px rgba(255, 255, 255, 0.9); }
+.callout.title { top: auto; bottom: 16%; }
+.callout.end { top: 26%; }
+.callout.title .jp, .callout.end .jp { font-size: clamp(40px, 8vw, 92px); }
+body.fight #c { cursor: default; }
+body.export .ui, body.export .scrim { display: none; }   /* frame export: picture and callouts only */
+
 </style>
 </head>
 <body>
@@ -71,7 +99,8 @@ body.flash #flash { opacity: 1; }
 <div id="flash"></div>
 <div class="ui">
   <div class="bar">
-    <div class="seg" role="group" aria-label="Time of day">
+    <div class="seg"><button id="fight" aria-pressed="false" aria-label="Watch the duel on the lake">Duel</button></div>
+    <div class="seg moods" role="group" aria-label="Time of day">
       <button id="mood-day" data-mood="day" aria-pressed="true">Day</button>
       <button id="mood-dusk" data-mood="dusk" aria-pressed="false">Golden hour</button>
       <button id="mood-night" data-mood="night" aria-pressed="false">Night</button>
@@ -81,20 +110,31 @@ body.flash #flash { opacity: 1; }
   <div class="card">
     <div class="kana">Background 01 · 山の湖</div>
     <h1>山の湖<span>Mountain Lake</span></h1>
-    <p>Your reference photo, repainted as a cel-shaded world. A young shinobi walks it for you: wade the pond, sprint the terraces, watch the peak turn pink at golden hour.</p>
+    <p>Your reference photo, repainted as a cel-shaded world. A young shinobi walks it for you, and a rival waits out on the water. Walk the valley, or watch them settle it in a fully directed duel.</p>
     <div id="load">Loading…</div>
-    <button id="enter">Step into the scene</button>
+    <div class="ctas"><button id="enter">Step into the scene</button><button id="watch">Watch the duel</button></div>
   </div>
   <div class="foot">
     <div class="hint">
-      <span class="keys"><b>Drag</b> camera</span><span class="keys"><b>W A S D</b> move</span><span class="keys"><b>Shift</b> ninja run</span><span class="keys"><b>Space</b> jump</span><span class="keys"><b>Scroll</b> zoom</span><span class="keys"><b>V</b> first person</span><span class="keys"><b>H</b> hide controls</span>
+      <span class="keys"><b>Drag</b> camera</span><span class="keys"><b>W A S D</b> move</span><span class="keys"><b>Shift</b> ninja run</span><span class="keys"><b>Space</b> jump</span><span class="keys"><b>Scroll</b> zoom</span><span class="keys"><b>V</b> first person</span><span class="keys"><b>F</b> duel</span><span class="keys"><b>H</b> hide controls</span>
       <span class="touch"><b>Left thumb</b> move, push far to sprint · <b>right thumb</b> camera</span>
     </div>
     <button id="jump">Jump</button>
   </div>
+  <div class="fightbar" role="group" aria-label="Duel playback">
+    <button id="fight-play">Pause</button>
+    <input id="fight-scrub" type="range" min="0" max="30" step="0.001" value="0" aria-label="Scrub through the duel">
+    <span id="fight-time">0:00.0</span>
+    <button id="fight-sound" aria-pressed="true">Sound</button>
+    <button id="fight-exit">Exit</button>
+  </div>
 </div>
+<div id="callout" class="callout" aria-live="polite"><span class="jp"></span><span class="en"></span></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 <script src="hero.js"></script>
+<script src="fx.js"></script>
+<script src="sfx.js"></script>
+<script src="fight.js"></script>
 <script src="world.js"></script>
 </body>
 </html>
