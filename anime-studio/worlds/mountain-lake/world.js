@@ -206,6 +206,9 @@ const shCtx = shCanvas.getContext('2d');
 const treeShTex = new THREE.CanvasTexture(shCanvas); treeShTex.flipY = false; treeShTex.minFilter = treeShTex.magFilter = THREE.LinearFilter; treeShTex.generateMipmaps = false;
 
 const v3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);
+// sun shadow maps, one framed on each character: they shade the characters themselves and the ground under them
+const SHN = 1024, SHB = 1.35, SHD = 14;
+const shadowRT = [0, 1].map(() => new THREE.WebGLRenderTarget(SHN, SHN, { depthTexture: new THREE.DepthTexture(SHN, SHN), depthBuffer: true }));
 const U = {
   uTime: { value: 0 }, uClip: { value: 0 }, uFogD: { value: 0.00065 }, uNight: { value: 0 },
   uSunDir: { value: sun }, uSunCol: { value: v3([1.1, 1.05, 0.94]) }, uShCol: { value: v3([0.5, 0.58, 0.86]) }, uFogCol: { value: v3([0.66, 0.8, 0.95]) },
@@ -218,6 +221,9 @@ const U = {
   uFxT: { value: 0 },
   uFxL: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uFxC: { value: [new THREE.Vector4(0, 0, 0, 1), new THREE.Vector4(0, 0, 0, 1)] },
   uRip: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) },
+  // characters: realistic (1) or anime (0) look, and their shadow maps
+  uCharReal: { value: 1 }, uShOn: { value: 0 },
+  uShT0: { value: shadowRT[0].depthTexture }, uShT1: { value: shadowRT[1].depthTexture }, uShM0: { value: new THREE.Matrix4() }, uShM1: { value: new THREE.Matrix4() },
 };
 
 const COMMON = /* glsl */`
@@ -226,7 +232,8 @@ precision highp sampler2D;
 uniform float uTime, uClip, uFogD, uNight, uS0, uN0, uHalf, uFxT;
 uniform vec3 uSunDir, uSunCol, uShCol, uFogCol;
 uniform vec4 uChar, uFxL[2], uFxC[2];
-uniform sampler2D uData, uShade, uTreeSh;
+uniform sampler2D uData, uShade, uTreeSh, uShT0, uShT1;
+uniform mat4 uShM0, uShM1; uniform float uShOn;
 float hash21(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
 float vnoise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
   return mix(mix(hash21(i),hash21(i+vec2(1.,0.)),f.x), mix(hash21(i+vec2(0.,1.)),hash21(i+vec2(1.,1.)),f.x), f.y); }
@@ -242,10 +249,27 @@ float treeShadow(vec2 p){
   float inside = step(abs(p.x), uHalf)*step(abs(p.y), uHalf);
   return mix(1.0, smoothstep(0.42, 0.58, texture2D(uTreeSh, p/(2.0*uHalf)+0.5).r), inside);
 }
-float charShadow(vec2 p){
-  vec2 sd = -uSunDir.xz/max(uSunDir.y, 0.2), a = uChar.xy + sd*uChar.w, ba = sd*1.5, pa = p - a;
-  float h = clamp(dot(pa, ba)/max(dot(ba, ba), 1e-4), 0.0, 1.0);
-  return smoothstep(0.22, 0.27, length(pa - ba*h) + 0.07*h);
+// percentage-closer soft shadows: the farther the receiver from the caster, the softer the edge
+float shadowOne(sampler2D t, mat4 m, vec3 wp){
+  vec3 p = (m*vec4(wp, 1.0)).xyz;
+  if (p.x < 0.003 || p.y < 0.003 || p.x > 0.997 || p.y > 0.997) return 1.0;
+  float z = min(p.z, 1.0) - 0.0011, rot = hash21(wp.xz*731.0 + wp.y*53.0)*6.2832, bs = 0.0, bn = 0.0;
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i) + 0.5, a = fi*2.39996 + rot; vec2 o = vec2(cos(a), sin(a))*sqrt(fi/6.0)*(7.0/${SHN.toFixed(1)});
+    float d = texture2D(t, p.xy + o).r; if (d < z && d < 0.9999) { bs += d; bn += 1.0; }
+  }
+  if (bn < 0.5) return 1.0;
+  float pen = clamp((z - bs/bn)*${SHD.toFixed(1)}*0.022/(${(2 * SHB).toFixed(2)}/${SHN.toFixed(1)}), 1.3, 9.0);
+  float lit = 0.0;
+  for (int i = 0; i < 12; i++) {
+    float fi = float(i) + 0.5, a = fi*2.39996 + rot; vec2 o = vec2(cos(a), sin(a))*sqrt(fi/12.0)*pen/${SHN.toFixed(1)};
+    float d = texture2D(t, p.xy + o).r; lit += (d >= z || d >= 0.9999) ? 1.0 : 0.0;
+  }
+  return lit/12.0;
+}
+float charShadowMap(vec3 wp){
+  if (uShOn < 0.5) return 1.0;
+  return min(shadowOne(uShT0, uShM0, wp), shadowOne(uShT1, uShM1, wp));
 }
 float bakedShade(vec2 p){
   float inside = step(abs(p.x), uHalf)*step(abs(p.y), uHalf);
@@ -368,7 +392,7 @@ void main(){
   float ndl = dot(n, uSunDir);
   float lit = smoothstep(0.0, 0.10, ndl - 0.10 + (nz-0.5)*0.12);
   alb *= mix(vec3(0.88,0.89,0.96), vec3(1.0), smoothstep(0.42, 0.5, ndl + (nz-0.5)*0.1));
-  lit *= smoothstep(0.35, 0.6, vMat.w)*treeShadow(p)*charShadow(p)*cloudShadow(p);
+  lit *= smoothstep(0.35, 0.6, vMat.w)*treeShadow(p)*charShadowMap(vWp)*cloudShadow(p);
   gl_FragColor = vec4(applyFog(lightMix(alb, lit), vWp), 1.0);
 }`,
 }));
@@ -594,7 +618,7 @@ void main(){
   vec3 base = grassAlbedo(vRoot, marsh);
   vec3 tip = base*1.08 + vec3(0.04, 0.06, 0.0) + step(0.88, vRnd)*vec3(0.07,0.08,0.02);
   vec3 alb = mix(base*0.86, tip, smoothstep(0.1, 0.95, vT));
-  float lit = smoothstep(0.0, 0.10, uSunDir.y - 0.10)*bakedShade(vRoot)*treeShadow(vRoot)*charShadow(vRoot)*cloudShadow(vRoot);
+  float lit = smoothstep(0.0, 0.10, uSunDir.y - 0.10)*bakedShade(vRoot)*treeShadow(vRoot)*charShadowMap(vWp)*cloudShadow(vRoot);
   gl_FragColor = vec4(applyFog(lightMix(alb, lit), vWp), 0.0);
 }`,
   }));
@@ -626,7 +650,7 @@ void main(){
   float pet = 0.34 + 0.14*cos(atan(q.y, q.x)*5.0);
   if (r > pet) discard;
   vec3 alb = mix(vec3(1.0,0.8,0.2), vC, smoothstep(0.08, 0.12, r));
-  float lit = smoothstep(0.0, 0.10, uSunDir.y - 0.10)*bakedShade(vRoot)*treeShadow(vRoot)*charShadow(vRoot)*cloudShadow(vRoot);
+  float lit = smoothstep(0.0, 0.10, uSunDir.y - 0.10)*bakedShade(vRoot)*treeShadow(vRoot)*charShadowMap(vWp)*cloudShadow(vRoot);
   gl_FragColor = vec4(applyFog(lightMix(alb, lit), vWp), 0.0);
 }`,
   }));
@@ -690,14 +714,16 @@ void main(){
   vec3 refl = texture2D(uRefl, ruv).rgb;
   float fres = mix(0.42, 1.0, pow(1.0 - max(V.y, 0.0), 2.4));
   vec3 body = mix(vec3(0.50,0.74,0.60), vec3(0.09,0.34,0.50), smoothstep(0.0, 1.3, depth));
-  body = lightMix(body, 0.55 + 0.45*cloudShadow(p));
+  float csh = charShadowMap(vWp);
+  body = lightMix(body, (0.55 + 0.45*cloudShadow(p))*mix(0.55, 1.0, csh));
   vec3 col = mix(body, refl*vec3(0.93,0.97,1.0) + vec3(0.0,0.012,0.03), fres);
   // painted ripple strokes and sun glints
   float rip = vnoise(vec2(p.x*0.35 + uTime*0.05, p.y*1.3 - uTime*0.12) + dn*0.8);
   col += vec3(0.10,0.12,0.13)*smoothstep(0.74, 0.78, rip)*(0.35 + 0.65*fres)*(1.0 - uNight*0.6);
   col -= vec3(0.05,0.04,0.02)*smoothstep(0.24, 0.20, rip);
   vec3 H = normalize(uSunDir + V); float sp = pow(max(H.y + dn.x*0.05, 0.0), 220.0);
-  col += uSunCol*step(0.75, vnoise(p*3.0 + uTime*1.2))*smoothstep(0.35, 0.6, sp)*0.9;
+  col += uSunCol*step(0.75, vnoise(p*3.0 + uTime*1.2))*smoothstep(0.35, 0.6, sp)*0.9*csh;
+  col *= mix(0.8, 1.0, csh);
   // soft shoreline lap
   col = mix(col, mix(uShCol, uSunCol, 0.85)*vec3(0.92, 0.97, 1.0), crest*0.8);
   float lap = smoothstep(0.16, 0.0, depth - 0.05 - 0.05*sin(uTime*1.3 + (dn.x + dn.y)*9.0));
@@ -931,7 +957,9 @@ let rivalRipple = 0;
 function rivalIdle(dt, time) {
   const dx = hero.x - rival.x, dz = hero.z - rival.z, near = Math.hypot(dx, dz) < 30;
   let da = (near ? Math.atan2(dx, dz) : RIVAL_HOME.facing) - rival.facing; da = Math.atan2(Math.sin(da), Math.cos(da));
-  rival.facing += da * Math.min(1, dt * 2);
+  if (!rival.homeLock) rival.facing += da * Math.min(1, dt * 2);
+  rival.look = rival.lookLock || (near ? { x: hero.x, y: hero.y + 1.55, z: hero.z } : null);   // he watches you come
+  rival.expr = rival.exprLock || (near && Math.hypot(dx, dz) < 9 ? 'smirk' : 'calm');
   rivalRig.update(rival, dt, time);
   if (time - rivalRipple > 1.7) { rivalRipple = time; fxs.ripple(time, rival.x, rival.z, 0.5); }
   fxs.prune(time);
@@ -1005,6 +1033,9 @@ function step(dt, time) {
   if (hero.onGround) hero.y += (ground - hero.y) * Math.min(1, dt * 14);
   else { hero.vy -= 15 * dt; hero.y += hero.vy * dt; if (hero.y <= ground && hero.vy < 0) { hero.y = ground; hero.vy = 0; hero.onGround = true; } }
   hero.air += ((hero.onGround ? 0 : 1) - hero.air) * Math.min(1, dt * 14);
+  const toRival = Math.hypot(rival.x - hero.x, rival.z - hero.z);
+  hero.expr = hero.exprLock || (hero.speed > 5 ? 'focus' : toRival < 12 ? 'fierce' : 'calm');
+  hero.look = hero.lookLock || (toRival < 20 ? { x: rival.x, y: rival.y + 1.6, z: rival.z } : null);
   rig.update(hero, dt, time);
   const kc = Math.min(1, dt * 9);
   cam.tx += (hero.x - cam.tx) * kc; cam.tz += (hero.z - cam.tz) * kc; cam.ty += (hero.y - cam.ty) * Math.min(1, dt * 6);
@@ -1024,6 +1055,17 @@ function placeCamera() {
 /* ------------------------------------------------------------------ frame */
 const fwd = new THREE.Vector3(), upv = new THREE.Vector3(), tgt = new THREE.Vector3();
 const bias = new THREE.Matrix4().set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
+const shCam = new THREE.OrthographicCamera(-SHB, SHB, SHB, -SHB, 0.05, SHD), shDepth = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide }), shC = new THREE.Vector3();
+shCam.layers.set(1);
+function renderCharShadows() {
+  U.uShOn.value = 1;                                     // by moonlight too
+  [rig, rivalRig].forEach((r, i) => {
+    r.chestPos(shC); shC.y -= 0.25;
+    shCam.position.copy(shC).addScaledVector(U.uSunDir.value, SHD * 0.5); shCam.up.set(0, 1, 0); shCam.lookAt(shC); shCam.updateMatrixWorld();
+    scene.overrideMaterial = shDepth; renderer.setRenderTarget(shadowRT[i]); renderer.clear(); renderer.render(scene, shCam); scene.overrideMaterial = null;
+    U[i ? 'uShM1' : 'uShM0'].value.copy(bias).multiply(shCam.projectionMatrix).multiply(shCam.matrixWorldInverse);
+  });
+}
 function renderFrame(time) {
   if (fightOn) {
     const info = fight.evaluate(fightT);
@@ -1045,6 +1087,7 @@ function renderFrame(time) {
   mirrorCam.lookAt(tgt.set(camera.position.x + fwd.x, -camera.position.y - fwd.y, camera.position.z + fwd.z));
   mirrorCam.updateMatrixWorld(); mirrorCam.matrixWorldInverse.copy(mirrorCam.matrixWorld).invert();
   uReflMat.value.copy(bias).multiply(mirrorCam.projectionMatrix).multiply(mirrorCam.matrixWorldInverse);
+  renderCharShadows();
   U.uClip.value = 1; water.visible = grass.visible = flowers.visible = motes.visible = false; sky.position.copy(mirrorCam.position);
   renderer.setRenderTarget(reflRT); renderer.render(scene, mirrorCam);
   U.uClip.value = 0; water.visible = grass.visible = flowers.visible = motes.visible = true; sky.position.copy(camera.position);
@@ -1155,22 +1198,31 @@ $('#fight-play').addEventListener('click', () => (playing ? pause() : play()));
 $('#fight-exit').addEventListener('click', exitFight);
 $('#fight-scrub').addEventListener('input', (e) => { if (playing) pause(); seek(parseFloat(e.target.value)); });
 $('#fight-sound').addEventListener('click', (e) => { soundOn = !soundOn; e.currentTarget.setAttribute('aria-pressed', soundOn ? 'true' : 'false'); if (!soundOn) sfx.stop(); else if (playing) sfx.play(fight.sfx, fightT); });
+const setLook = (look) => { const real = look !== 'anime'; U.uCharReal.value = real ? 1 : 0; const b = $('#look'); if (b) { b.setAttribute('aria-pressed', real ? 'true' : 'false'); b.textContent = real ? 'Realistic' : 'Anime'; } };
+$('#look').addEventListener('click', () => setLook(U.uCharReal.value > 0.5 ? 'anime' : 'real'));
 $('#lines').addEventListener('click', (e) => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on ? 'true' : 'false'); finalMat.uniforms.uLines.value = on ? 1 : 0; });
 
 /* frame-exact hooks so a renderer (Remotion, Playwright) can drive shots from this world */
 window.animeWorld = {
-  setMood, moods: Object.keys(MOODS),
+  setMood, moods: Object.keys(MOODS), setLook,
   freeze(v = true) { frozen = v; last = performance.now(); },
   // free camera for shots; setCamera(null) hands it back to the follow camera
-  setCamera(c) { if (!c) { cam.free = null; return; } const { x = camera.position.x, z = camera.position.z, yaw = cam.yaw, pitch = cam.pitch, height } = c; cam.free = { x, z, yaw, pitch, y: height === undefined ? Math.max(meshHeight(x, z), -0.75) + 1.7 : height }; },
+  setCamera(c) { if (!c) { cam.free = null; return; } const { x = camera.position.x, z = camera.position.z, yaw = cam.yaw, pitch = cam.pitch, height } = c; cam.free = { x, z, yaw, pitch, y: height === undefined ? Math.max(meshHeight(x, z), -0.75) + 1.7 : height }; if (c.fov) { camera.fov = c.fov; camera.updateProjectionMatrix(); } },
   followCamera({ yaw = cam.yaw, pitch = cam.pitch, dist = cam.dist } = {}) { cam.free = null; cam.yaw = yaw; cam.pitch = pitch; cam.dist = dist; },
   // pose the hero exactly: speed picks idle / jog / sprint, phase is the stride angle, air 0..1 is the jump tuck
-  setHero({ x = hero.x, z = hero.z, facing = hero.facing, speed = 0, phase = 0, air = 0, lift = 0 } = {}) {
-    Object.assign(hero, { x, z, facing, speed, phase, air, vx: 0, vz: 0, vy: 0, onGround: true }); hero.y = Math.max(meshHeight(x, z), -0.75) + lift;
+  setHero({ x = hero.x, z = hero.z, facing = hero.facing, speed = 0, phase = 0, air = 0, lift = 0, act = null, expr = null, look = null } = {}) {
+    Object.assign(hero, { x, z, facing, speed, phase, air, vx: 0, vz: 0, vy: 0, onGround: true, act, exprLock: expr, lookLock: look }); hero.y = Math.max(meshHeight(x, z), -0.75) + lift;
     cam.tx = x; cam.ty = hero.y - lift; cam.tz = z; rig.reset(hero, clock);
   },
+  // pose the rival the same way (he stands on the water); act / expr / look as in the rig
+  setRival({ x = rival.x, z = rival.z, facing = rival.facing, act = { a: 'cross' }, expr = null, look = null } = {}) {
+    Object.assign(rival, { x, z, facing, act, exprLock: expr, lookLock: look, homeLock: true }); rival.y = Math.max(meshHeight(x, z), 0); rivalRig.reset(rival, clock);
+  },
   setView,
-  render(time = clock, dt = 1 / 30) { if (frozen && !fightOn) { rig.update(hero, dt, time); rivalIdle(dt, time); } renderFrame(time); },
+  render(time = clock, dt = 1 / 30) {
+    if (frozen && !fightOn) { if (hero.exprLock) hero.expr = hero.exprLock; if (hero.lookLock) hero.look = hero.lookLock; rig.update(hero, dt, time); rivalIdle(dt, time); }
+    renderFrame(time);
+  },
   heightAt: meshHeight,
   // the duel, frame-exact: enter({ autoplay: false }), then renderAt(t) for t in 0..duration
   fight: {

@@ -73,8 +73,8 @@ window.createFight = function (ctx) {
   function heroAt(s, o = blank()) {
     Object.assign(o, blank()); o.face = FP;
     if (s < 6.0) { at(o, W(-13)); o.act = { a: 'idle', b: 'guard', k: eio(seg(s, 4.9, 5.4)) }; o.wind = 0.45; }
-    else if (s < 7.4) { const u = dashU(s, -13, -0.55, 6.0, 7.4); at(o, W(u)); o.speed = 9; o.phase = (u + 13) / 3.3 * 6.283; o.act = { a: 'strikeR', w: seg(s, 7.2, 7.36) }; }
-    else if (s < 7.6) { at(o, W(mix(-0.55, -1.15, eo(seg(s, 7.4, 7.6))))); o.act = { a: 'strikeR', b: 'guard', k: seg(s, 7.48, 7.6) }; }
+    else if (s < 7.4) { const u = dashU(s, -13, -0.55, 6.0, 7.4); at(o, W(u)); o.speed = 9; o.phase = (u + 13) / 3.3 * 6.283; o.act = { a: 'strikeR', w: seg(s, 7.2, 7.36) }; o.shout = seg(s, 7.1, 7.2); }
+    else if (s < 7.6) { at(o, W(mix(-0.55, -1.15, eo(seg(s, 7.4, 7.6))))); o.act = { a: 'strikeR', b: 'guard', k: seg(s, 7.48, 7.6) }; o.shout = 1 - seg(s, 7.45, 7.6); }
     else if (s < 10.45) { const p = pair(s); at(o, p.h); o.face = p.fh; o.act = { a: 'guard', b: p.m ? (p.m.who === 'H' ? p.m.att : p.m.def) : 'guard', k: p.e }; }
     else if (s < 14.9) {
       const P1 = pair(10.45).h, k = eo(seg(s, 10.45, 11.9));
@@ -108,8 +108,8 @@ window.createFight = function (ctx) {
   function rivalAt(s, o = blank()) {
     Object.assign(o, blank()); o.face = FN;
     if (s < 6.0) { at(o, W(13)); o.act = { a: 'cross', b: 'guard', k: eio(seg(s, 4.9, 5.4)) }; }
-    else if (s < 7.4) { const u = dashU(s, 13, 0.55, 6.0, 7.4); at(o, W(u)); o.speed = 9; o.phase = (13 - u) / 3.3 * 6.283; o.act = { a: 'strikeR', w: seg(s, 7.2, 7.36) }; }
-    else if (s < 7.6) { at(o, W(mix(0.55, 1.15, eo(seg(s, 7.4, 7.6))))); o.act = { a: 'strikeR', b: 'guard', k: seg(s, 7.48, 7.6) }; }
+    else if (s < 7.4) { const u = dashU(s, 13, 0.55, 6.0, 7.4); at(o, W(u)); o.speed = 9; o.phase = (13 - u) / 3.3 * 6.283; o.act = { a: 'strikeR', w: seg(s, 7.2, 7.36) }; o.shout = seg(s, 7.1, 7.2); }
+    else if (s < 7.6) { at(o, W(mix(0.55, 1.15, eo(seg(s, 7.4, 7.6))))); o.act = { a: 'strikeR', b: 'guard', k: seg(s, 7.48, 7.6) }; o.shout = 1 - seg(s, 7.45, 7.6); }
     else if (s < 10.45) { const p = pair(s); at(o, p.r); o.face = p.fr; o.act = { a: 'guard', b: p.m ? (p.m.who === 'R' ? p.m.att : p.m.def) : 'guard', k: p.e }; }
     else if (s < 12.2) {
       const P1 = pair(10.45).r, k = eio(seg(s, 10.6, 11.5));
@@ -133,6 +133,40 @@ window.createFight = function (ctx) {
       at(o, RFIN); o.act = s < 23.9 ? { a: 'guard', b: 'hit', k: seg(s, 23.5, 23.58) } : { a: 'hit', b: 'kneel', k: eio(seg(s, 23.9, 24.45)) };
     }
     return o;
+  }
+  /* faces: expression presets blended over story time (the rig adds blinks, breathing and gaze) */
+  const X = (a, b, k) => ({ a, b, k: eio(clamp(k, 0, 1)) });
+  function flurryFace(s, who) { const m = moveAt(s), e = m ? env(s - m.t) : 0; return X('fierce', 'strain', m ? e * (m.who === who ? 1 : 0.55) : 0); }
+  function heroFace(s) {
+    if (s < 3.6) return 'calm';
+    if (s < 6.0) return X('calm', 'fierce', seg(s, 3.7, 4.15));
+    if (s < 7.4) return 'fierce';
+    if (s < 10.45) return flurryFace(s, 'H');
+    if (s < 11.15) return X('strain', 'pain', seg(s, 10.45, 10.52));
+    if (s < 12.2) return X('pain', 'fierce', seg(s, 11.5, 12.0));
+    if (s < 14.9) return 'fierce';
+    if (s < 16.6) return X('closed', 'fierce', seg(s, 15.75, 15.95));
+    if (s < 18.8) return 'fierce';
+    if (s < 19.5) return X('fierce', 'pain', seg(s, 18.8, 18.86));
+    if (s < 21.2) return X('pain', 'tired', seg(s, 19.6, 20.6));
+    if (s < 22.2) return s < 21.9 ? X('tired', 'closed', seg(s, 21.25, 21.6)) : X('closed', 'fierce', seg(s, 21.9, 22.0));
+    if (s < 24.6) return X('fierce', 'closed', seg(s, 22.4, 22.8));
+    return X('closed', s < 26.2 ? 'calm' : 'smile', s < 26.2 ? seg(s, 24.7, 25.1) : seg(s, 26.2, 26.9));
+  }
+  function rivalFace(s) {
+    if (s < 4.6) return 'smirk';
+    if (s < 6.0) return X('smirk', 'fierce', seg(s, 5.15, 5.55));
+    if (s < 7.4) return 'fierce';
+    if (s < 10.45) return flurryFace(s, 'R');
+    if (s < 12.2) return X('fierce', 'smirk', seg(s, 11.5, 11.9));
+    if (s < 17.4) return X('smirk', 'fierce', seg(s, 12.3, 12.6));
+    if (s < 18.8) return 'fierce';
+    if (s < 19.5) return X('fierce', 'pain', seg(s, 18.8, 18.86));
+    if (s < 21.4) return X('pain', 'tired', seg(s, 19.6, 20.6));
+    if (s < 23.5) return X('tired', 'fierce', seg(s, 21.5, 22.0));
+    if (s < 23.9) return X('fierce', 'shock', seg(s, 23.5, 23.56));
+    if (s < 24.6) return X('shock', 'pain', seg(s, 23.9, 24.1));
+    return X('pain', 'tired', seg(s, 24.7, 25.5));
   }
   const chest = (st, h = 1.15) => V(st.x, st.y + h, st.z);
   const heroChest = (s) => chest(heroAt(s));
@@ -380,8 +414,8 @@ window.createFight = function (ctx) {
     [20.6, 22.0, 'Mist', (s, k) => ({ p: W(mix(2.5, 3.0, k), -2.2, 0.8), l: W(8.2, 0.3, 1.2), fov: 38, rays: ['sun', 0.5] })],
     [22.0, 22.6, 'Flash step', (s) => ({ p: W(3.0, 2.6, 1.35), l: W(8.2, 0.3, 1.25), fov: 40 })],
     [22.6, 23.5, 'Back to back', (s) => ({ p: W(9.6, -8.5, 1.2), l: W(9.6, -0.2, 1.0), fov: 36 })],
-    [23.5, 24.4, 'Cut', (s) => ({ p: W(6.0, -2.0, 0.7), l: W(8.2, 0.3, 1.0), fov: 40 })],
-    [24.4, 25.2, 'Settled', (s) => ({ p: W(13.6, -2.5, 1.2), l: W(11, -0.4, 1.0), fov: 40 })],
+    [23.5, 24.6, 'Cut', (s, k) => { const h = rivalRig.headPos(); return { p: h.clone().addScaledVector(ahead(rs.face), mix(0.62, 0.72, k)).addScaledVector(sideOf(rs.face), 0.2).add(V(0, -0.03, 0)), l: h.clone().add(V(0, -0.02, 0)), fov: 32, dof: [0.66, 0.3, 7] }; }],
+    [24.6, 25.2, 'Settled', (s, k) => { const h = heroRig.headPos(); return { p: h.clone().addScaledVector(ahead(hs.face), 0.7).addScaledVector(sideOf(hs.face), -0.25).add(V(0, -0.02, 0)), l: h.clone().add(V(0, -0.02, 0)), fov: 32, dof: [0.72, 0.35, 7] }; }],
     [25.2, END_S + 1, 'Settled', (s, k) => { const e = eio(seg(s, 25.2, 29.5)); return { p: W(mix(15, 21, e), mix(-3, -16, e), mix(1.4, 10, e)), l: W(mix(10, 9, e), 0, mix(1.0, 0.6, e)), fov: mix(42, 48, e), rays: ['sun', 0.35 * e] }; }],
   ].map(([s0, s1, name, fn]) => ({ s0, s1, name, fn }));
   const CALLOUTS = [
@@ -398,13 +432,14 @@ window.createFight = function (ctx) {
   let lastT = -1, lastS = 0;
   function evaluate(T, dtReal = 1 / 30) {
     T = clamp(T, 0, DURATION);
-    const s = remap(T), sq = remap(Math.floor(T * 12) / 12);                             // limbs animate on twos, like hand-drawn key frames
+    const s = remap(T);                                                                  // full-rate motion: smooth, with smear frames on the fast limbs
     const jumped = Math.abs(T - lastT) > 0.25 || T < lastT, dS = clamp(s - lastS, 0, 1 / 15); lastT = T; lastS = s;
-    for (const [fn, st, rig, out] of [[heroAt, hs, heroRig, ctx.hero], [rivalAt, rs, rivalRig, ctx.rival]]) {
-      fn(s, st); const q = fn(sq, blank());
-      Object.assign(out, { x: st.x, y: st.y, z: st.z, facing: st.face, speed: q.speed, phase: q.phase, air: q.air, act: q.act, shout: q.shout, wind: st.wind, windX: st.windX, windZ: st.windZ });
+    heroAt(s, hs); rivalAt(s, rs);
+    for (const [st, other, rig, out, faceFn] of [[hs, rs, heroRig, ctx.hero, heroFace], [rs, hs, rivalRig, ctx.rival, rivalFace]]) {
+      Object.assign(out, { x: st.x, y: st.y, z: st.z, facing: st.face, speed: st.speed, phase: st.phase, air: st.air, act: st.act, shout: st.shout, wind: st.wind, windX: st.windX, windZ: st.windZ,
+        expr: faceFn(s), look: { x: other.x, y: other.y + 1.56, z: other.z } });
       rig.setVisible(st.vis);
-      if (jumped) rig.reset(out, sq); else rig.update(out, dS, sq);                       // story time drives cloth, so hit-stops hold it still
+      if (jumped) rig.reset(out, s); else rig.update(out, dS, s);                         // story time drives cloth and springs, so hit-stops hold them still
     }
     U.uChar.value.set(hs.x, hs.z, 0, Math.max(hs.y, 0));
     // camera
