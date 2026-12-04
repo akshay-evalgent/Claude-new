@@ -1,0 +1,11 @@
+# Runs on a laptop CPU. Python 3.10 to 3.12 (Kokoro has no 3.13 build yet).
+kokoro>=0.9.4
+soundfile
+numpy
+opencv-python-headless
+pillow
+# only for --images sd-cpu
+torch
+diffusers>=0.35
+transformers
+accelerate

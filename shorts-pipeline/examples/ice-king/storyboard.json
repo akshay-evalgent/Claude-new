@@ -1,0 +1,117 @@
+{
+  "title": "The man who sold ice to the tropics",
+  "style": "flat vector cartoon illustration, thick black outlines, cel shading, simple shapes, limited palette of icy teal, cream, coral red and navy",
+  "negative": "photo, 3d render, blurry, text, watermark, extra fingers",
+  "characters": {
+    "tudor": {
+      "look": "young man of twenty-two with wavy auburn hair and long sideburns, navy tailcoat with brass buttons, cream cravat, tall grey top hat"
+    },
+    "sailor": {
+      "look": "burly old sailor with a white beard, teal striped shirt and a red knit cap",
+      "voice": "am_fenrir"
+    }
+  },
+  "voices": {
+    "narrator": "am_michael",
+    "customer": "af_bella"
+  },
+  "beats": [
+    {
+      "text": "He is loading a ship with frozen pond water.",
+      "shots": [
+        {"image": "Extreme close-up of a confident young man smiling, a winter harbour behind him", "cast": ["tudor"], "camera": "pull_out", "out": "zoom", "until": "loading a ship"},
+        {"image": "Dock workers carrying huge blocks of ice up a gangplank onto a wooden sailing brig, snowy harbour, wide shot", "camera": "pan_right", "out": "cut"}
+      ]
+    },
+    {
+      "text": "And he is sailing it to the Caribbean.",
+      "shots": [
+        {"image": "A wooden brig under full sail on a bright sea, a palm-fringed island on the horizon under a hot sun", "camera": "push_in", "out": "whip"}
+      ]
+    },
+    {
+      "text": "It is 1806, in Boston. Frederic Tudor is twenty-two, and the whole town thinks he has lost his mind.",
+      "shots": [
+        {"image": "High view over a snowy harbour town with tall ships at the wharves and a frozen pond in the distance", "camera": "tilt_down", "out": "cut", "until": "in Boston.", "graphic": {"text": "1806\nBOSTON", "style": "title"}},
+        {"image": "A young man standing proudly on a snowy wharf beside a stack of ice blocks, hands on hips, full figure", "cast": ["tudor"], "camera": "push_in", "out": "whip", "until": "twenty-two,"},
+        {"image": "A crowd of townspeople in winter coats and bonnets laughing and pointing, medium shot", "camera": "pan_left", "out": "cut"}
+      ]
+    },
+    {
+      "who": "sailor",
+      "text": "Sir, it's ice. It melts!",
+      "shots": [
+        {"image": "Close-up of an old sailor shouting, holding up a dripping block of ice", "cast": ["sailor"], "camera": "push_in", "out": "zoom"}
+      ]
+    },
+    {
+      "text": "A newspaper calls it a slippery speculation.",
+      "shots": [
+        {"image": "Close-up of two hands holding an old folded newspaper with a small drawing of an ice block on the page", "camera": "push_in", "out": "cut"}
+      ]
+    },
+    {
+      "text": "They are right. Most of the ice melts, and Tudor lands in debtors' prison.",
+      "shots": [
+        {"image": "Blocks of ice melting into puddles on a sunny tropical dock, barrels and palm trees around", "camera": "pull_out", "out": "whip", "until": "ice melts,"},
+        {"image": "A young man sitting behind iron bars in a stone cell, chin on his fist, still thinking", "cast": ["tudor"], "camera": "push_in", "out": "cut"}
+      ]
+    },
+    {
+      "text": "But here is what Tudor saw. The ice costs him almost nothing. The pond makes more every winter.",
+      "shots": [
+        {"image": "Extreme close-up of a young man's determined eyes under the brim of a top hat", "cast": ["tudor"], "camera": "push_in", "out": "zoom", "until": "Tudor saw."},
+        {"image": "Men with horses sawing square blocks from a wide frozen pond, pine trees, blue winter light, wide shot", "camera": "pan_right", "out": "cut", "until": "almost nothing."},
+        {"image": "A frozen pond under gently falling snow, fresh ice gleaming, pine trees behind", "camera": "tilt_up", "out": "cut"}
+      ]
+    },
+    {
+      "text": "And in the tropics, nobody has ever had a cold drink.",
+      "shots": [
+        {"image": "Sweating people in a sunny tropical market fanning themselves, warm drinks on a table, medium shot", "camera": "pan_left", "out": "whip"}
+      ]
+    },
+    {
+      "text": "So he packs the ice in sawdust, and gives the first blocks away for free.",
+      "shots": [
+        {"image": "Square ice blocks packed in heaps of golden sawdust inside a wooden ship's hold", "camera": "push_in", "out": "cut", "until": "in sawdust,"},
+        {"image": "A young man in a top hat handing a glass full of ice to a surprised barkeeper at a tropical bar", "cast": ["tudor"], "camera": "pull_out", "out": "zoom", "graphic": {"text": "FREE", "style": "tag", "pos": [0.5, 0.26], "at": 1.1}}
+      ]
+    },
+    {
+      "who": "customer",
+      "text": "One more. And make it cold!",
+      "shots": [
+        {"image": "Close-up of a delighted woman in a wide sun hat holding up an empty glass", "camera": "push_in", "out": "cut"}
+      ]
+    },
+    {
+      "text": "Once you have had a cold drink in the heat, you never go back.",
+      "shots": [
+        {"image": "A long line of people waiting outside a small ice house under palm trees, wide shot", "camera": "pan_right", "out": "whip", "until": "in the heat,"},
+        {"image": "Close-up of glasses full of ice clinking together in a toast, sunlight sparkling", "camera": "push_in", "out": "cut"}
+      ]
+    },
+    {
+      "text": "By 1833, his ships reach Calcutta. Four months at sea, and the ice arrives.",
+      "shots": [
+        {"image": "A tall sailing ship arriving at a river port in India, white domes and palm trees behind, wide shot", "camera": "tilt_down", "out": "cut", "until": "reach Calcutta.", "graphic": {"text": "1833\nCALCUTTA", "style": "title"}},
+        {"image": "A sailing ship climbing a huge dark wave in a storm, rain and lightning", "camera": "pan_left", "out": "zoom", "until": "at sea,"},
+        {"image": "Dock workers unloading solid gleaming ice blocks while a crowd stares in wonder, hot sun", "camera": "push_in", "out": "cut"}
+      ]
+    },
+    {
+      "text": "They call him the Ice King.",
+      "shots": [
+        {"image": "Low angle of a grey-haired gentleman in a top hat and navy tailcoat sitting on a throne made of ice blocks", "camera": "tilt_up", "out": "zoom"}
+      ]
+    },
+    {
+      "text": "He never sold ice. He sold the first cold drink.",
+      "shots": [
+        {"image": "A single square block of ice on a rough wooden table, plain background", "camera": "push_in", "out": "cut", "until": "sold ice."},
+        {"image": "A tall glass of lemonade full of ice glowing in warm sunlight, plain background", "camera": "pull_out", "out": "cut"}
+      ]
+    }
+  ]
+}

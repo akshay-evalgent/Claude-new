@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shortgen"
+version = "0.1.0"
+description = "Storyboard JSON to a narrated, captioned vertical cartoon short, on free and open tools."
+requires-python = ">=3.10,<3.13"
+dependencies = ["kokoro>=0.9.4", "soundfile", "numpy", "opencv-python-headless", "pillow"]
+
+[project.optional-dependencies]
+cpu-images = ["torch", "diffusers>=0.35", "transformers", "accelerate"]
+dev = ["pytest"]
+
+[project.scripts]
+shortgen = "shortgen.cli:main"
+
+[tool.setuptools]
+packages = ["shortgen"]
+
+[tool.setuptools.package-data]
+shortgen = ["storyboard_prompt.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

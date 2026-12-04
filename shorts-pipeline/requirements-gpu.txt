@@ -1,0 +1,7 @@
+# For --images flux2-klein and --motion wan. Install a CUDA build of torch first (see pytorch.org).
+-r requirements.txt
+# FLUX.2 [klein] support may be newer than the last diffusers release:
+diffusers @ git+https://github.com/huggingface/diffusers.git
+imageio[ffmpeg]
+sentencepiece
+ftfy

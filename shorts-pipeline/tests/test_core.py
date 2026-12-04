@@ -1,0 +1,122 @@
+"""Tests for the parts that need no models: storyboard rules, timing, captions, effects, mixing."""
+import copy
+import json
+import wave
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from shortgen import audio, captions, storyboard, timeline
+
+EXAMPLE = Path(__file__).parent.parent / "examples" / "ice-king" / "storyboard.json"
+
+
+def fake_voice(sb, tmp_path, seconds_per_word=0.3):
+    """Stand-in for the voice stage: silent clips with evenly spaced words."""
+    out = []
+    for i, beat in enumerate(sb["beats"]):
+        words = beat["text"].split()
+        duration = len(words) * seconds_per_word + 0.1
+        wav = tmp_path / f"b{i}.wav"
+        with wave.open(str(wav), "wb") as wf:
+            wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(24000)
+            tone = (np.sin(np.arange(int(duration * 24000)) * 0.05) * 8000).astype("<i2")
+            wf.writeframes(tone.tobytes())
+        out.append({"wav": str(wav), "duration": duration,
+                    "words": [{"w": w, "start": j * seconds_per_word, "end": j * seconds_per_word + 0.25} for j, w in enumerate(words)]})
+    return out
+
+
+def test_example_storyboard_is_valid():
+    sb = storyboard.load(EXAMPLE)
+    info = storyboard.stats(sb)
+    assert info["shots"] >= 20 and 120 <= info["words"] <= 240
+    assert set(info["speakers"]) == {"narrator", "sailor", "customer"}
+
+
+def test_until_must_be_in_the_line_and_in_order():
+    base = json.loads(EXAMPLE.read_text())
+    bad = copy.deepcopy(base)
+    bad["beats"][0]["shots"][0]["until"] = "words that are not there"
+    with pytest.raises(storyboard.StoryboardError, match="is not in the line"):
+        storyboard.prepare(bad)
+    bad = copy.deepcopy(base)
+    bad["beats"][0]["shots"][0]["until"] = "pond water."
+    with pytest.raises(storyboard.StoryboardError, match="leaving no words"):
+        storyboard.prepare(bad)
+    bad = copy.deepcopy(base)
+    del bad["beats"][0]["shots"][0]["until"]
+    with pytest.raises(storyboard.StoryboardError, match="needs `until`"):
+        storyboard.prepare(bad)
+
+
+def test_unknown_speaker_camera_and_cast_are_reported_together():
+    bad = json.loads(EXAMPLE.read_text())
+    bad["beats"][1]["who"] = "ghost"
+    bad["beats"][1]["shots"][0]["camera"] = "spin"
+    bad["beats"][1]["shots"][0]["cast"] = ["nobody"]
+    with pytest.raises(storyboard.StoryboardError) as err:
+        storyboard.prepare(bad)
+    text = str(err.value)
+    assert "ghost" in text and "spin" in text and "nobody" in text
+
+
+def test_phrase_matching_ignores_case_and_punctuation():
+    words = "It is 1806, in Boston. Frederic Tudor".split()
+    assert storyboard.find_phrase_end(words, "in boston") == 4
+    assert storyboard.find_phrase_end(words, "in Boston.", start=5) == -1
+
+
+def test_timeline_is_gapless_and_cuts_between_words(tmp_path):
+    sb = storyboard.load(EXAMPLE)
+    tl = timeline.build(sb, fake_voice(sb, tmp_path))
+    shots = tl["shots"]
+    assert shots[0]["first_frame"] == 0
+    for a, b in zip(shots, shots[1:]):
+        assert a["first_frame"] + a["frames"] == b["first_frame"]
+    assert shots[-1]["first_frame"] + shots[-1]["frames"] == tl["frames"]
+    assert shots[-1]["out"] == "cut"
+    # the first shot ends after "ship" (fifth word, ends at 4*0.3+0.25) and no later than "with" starts at 1.5
+    assert 1.45 <= shots[0]["end"] <= 1.5
+    assert len(tl["graphics"]) == 3
+    assert all(g["end"] > g["start"] for g in tl["graphics"])
+
+
+def test_caption_groups_are_short_and_do_not_overlap(tmp_path):
+    sb = storyboard.load(EXAMPLE)
+    tl = timeline.build(sb, fake_voice(sb, tmp_path))
+    groups = captions.group_words(tl["words"])
+    assert " ".join(g["text"] for g in groups) == " ".join(b["text"] for b in sb["beats"])
+    for g in groups:
+        assert len(g["text"].split()) <= captions.MAX_WORDS
+        assert g["show_end"] > g["show_start"]
+    for a, b in zip(groups, groups[1:]):
+        assert a["show_end"] <= b["show_start"] + 1e-6
+    ass = captions.build_ass(tl, {"caption": "Poppins ExtraBold", "title": "DM Serif Display"})
+    assert ass.count("Dialogue:") == len(groups) + 3
+    assert "1806\\NBOSTON" in ass
+
+
+def test_effects_are_finite_and_mix_matches_video_length(tmp_path):
+    for name, make in audio.SFX.items():
+        clip = make()
+        assert np.isfinite(clip).all() and 0.2 < np.abs(clip).max() <= 1.6, name
+    sb = storyboard.load(EXAMPLE)
+    tl = timeline.build(sb, fake_voice(sb, tmp_path))
+    events = audio.place_sfx(tl, captions.group_words(tl["words"]))
+    assert {e["name"] for e in events} == {"whoosh", "tick", "pop", "ding"}
+    assert audio.place_sfx(tl, captions.group_words(tl["words"]), density=0) == []
+    info = audio.mix(tl, events, tmp_path / "mix.wav")
+    with wave.open(str(tmp_path / "mix.wav")) as wf:
+        assert wf.getframerate() == 48000 and wf.getnchannels() == 2
+        assert abs(wf.getnframes() / 48000 - tl["duration"]) < 0.01
+    assert info["bed"] == "pad" and info["peak"] <= 0.89
+
+
+def test_upsample_doubles_length_and_keeps_pitch():
+    t = np.arange(2400) / 24000
+    up = audio.upsample2(np.sin(2 * np.pi * 1000 * t).astype(np.float32))
+    assert len(up) == 4800
+    spectrum = np.abs(np.fft.rfft(up))
+    assert abs(np.argmax(spectrum) * 48000 / 4800 - 1000) < 15
