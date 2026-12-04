@@ -56,7 +56,13 @@ brain computer interface, mind controlled video game, play games with your mind,
 
 As with the channel, the thumbnail is a frame from the video: the subject big, with the caption showing. No added text or logo.
 
-THUMB_TABLE
+| File | Frame | What it shows |
+|---|---|---|
+| `thumbnail-vertical.jpg` | 395 (13.2 s) | **Main pick.** The brain filling the frame, lit up, under the "2s · NEW BRAIN SCAN" timer |
+| `thumbnail-alt-yale.jpg` | 690 (23.0 s) | The brain under "YALE'S TRICK" |
+| `thumbnail-alt-scanner.jpg` | 350 (11.7 s) | The fMRI scanner with its label |
+| `thumbnail-alt-keyboard.jpg` | 50 (1.7 s) | The gaming desk, "No keyboard" |
+| `thumbnail-16x9.jpg` | the main pick, pillarboxed | Only if a 16:9 thumbnail is asked for |
 
 Set it in the YouTube app: after selecting the video, tap the pencil icon on the preview, choose **Thumbnail**, then scrub to the frame or tap **Add from gallery**.
 
