@@ -5,7 +5,7 @@ import { selectComposition, renderFrames, openBrowser } from '@remotion/renderer
 import path from 'node:path'; import fs from 'node:fs';
 const [,, id, outDir, chunkS = '60', concS = '3', fromS = '0', toS = ''] = process.argv;
 fs.mkdirSync(outDir, { recursive: true });
-const browserExecutable = path.resolve(process.env.BROWSER || 'scripts/chrome.sh'); const chromiumOptions = { gl: 'swangle' };
+const browserExecutable = path.resolve('chrome.sh'); const chromiumOptions = { gl: 'swangle' };
 const serveUrl = await bundle({ entryPoint: path.resolve('src/index.jsx'), publicDir: path.resolve('public') });
 const composition = await selectComposition({ serveUrl, id, browserExecutable, chromiumOptions, timeoutInMilliseconds: 900000 });
 const N = composition.durationInFrames, to = toS ? +toS : N - 1, chunk = +chunkS;
@@ -34,3 +34,5 @@ for (let a = +fromS; a <= to; a += chunk) {
 }
 console.log('ALL DONE', id);
 fs.writeFileSync(`${outDir}/../${id}_done.txt`, 'done\n');
+// each bundle is about 1.2 GB in /tmp; drop it so repeated renders don't fill the disk
+if (serveUrl.startsWith('/tmp/remotion-webpack-bundle-')) fs.rmSync(serveUrl, { recursive: true, force: true });
