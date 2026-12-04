@@ -1,6 +1,6 @@
 {
   "title": "The man who sold ice to the tropics",
-  "style": "Flat 2D cartoon illustration in a modern indie animation style: bold uneven black ink outlines, scratchy pen hatching on hair, stubble, wood grain and fabric folds, flat colour fills with subtle risograph grain, limited palette of salmon pink, cobalt blue, emerald green and mustard yellow, cobalt-blue shadows, caricatured faces with big expressive features, pink skin, softly blurred detailed background",
+  "style": "Flat 2D cartoon illustration in a modern indie animation style: bold uneven black ink outlines, scratchy pen hatching on hair, stubble, wood grain and fabric folds, flat colour fills with subtle risograph grain, limited palette of salmon pink, cobalt blue, emerald green and mustard yellow, cobalt-blue shadows, thick clean uniform black outlines, flat colour fills with no gradients, simple caricatured faces with big expressive eyes and mouths and few wrinkles, pink skin with rosy cheeks, softly blurred detailed background",
   "negative": "photo, 3d render, realistic, blurry, warped face, extra fingers, text, watermark, frozen frame",
   "characters": {
     "tudor": {
@@ -11,11 +11,11 @@
       "look": "Frederic Tudor thirty years older: grey hair and grey sideburns, a few wrinkles, a little stouter, the same navy blue tailcoat with brass buttons, cream cravat and tall grey top hat, a gold watch chain"
     },
     "sailor": {
-      "look": "a burly old sailor with a bulbous red nose, bushy white beard and eyebrows, cobalt and white striped shirt, red knit cap, a gold earring",
+      "look": "a burly old sailor with a bulbous red nose, bushy white beard and eyebrows, cobalt and white striped shirt, dark wool sailor trousers and boots, red knit cap, a gold earring",
       "voice": "am_fenrir"
     },
     "heckler": {
-      "look": "a skinny Boston townsman with buck teeth, a thin moustache, a mustard yellow scarf and a dented brown bowler hat"
+      "look": "a skinny Boston townsman with buck teeth, a thin moustache, a long brown wool coat, a mustard yellow scarf and a dented brown bowler hat"
     },
     "customer": {
       "look": "a plump cheerful woman with rosy cheeks and black curls, an emerald green dress, and a huge straw sun hat with a pink flower",
