@@ -208,7 +208,8 @@ const treeShTex = new THREE.CanvasTexture(shCanvas); treeShTex.flipY = false; tr
 const v3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);
 // sun shadow maps, one framed on each character: they shade the characters themselves and the ground under them
 const SHN = 1024, SHB = 1.35, SHD = 14;
-const shadowRT = [0, 1].map(() => new THREE.WebGLRenderTarget(SHN, SHN, { depthTexture: new THREE.DepthTexture(SHN, SHN), depthBuffer: true }));
+const SHBS = [SHB, SHB, 1.95, 0.8];                    // hero, rival, horse, dog
+const shadowRT = [0, 1, 2, 3].map(() => new THREE.WebGLRenderTarget(SHN, SHN, { depthTexture: new THREE.DepthTexture(SHN, SHN), depthBuffer: true }));
 const U = {
   uTime: { value: 0 }, uClip: { value: 0 }, uFogD: { value: 0.00065 }, uNight: { value: 0 },
   uSunDir: { value: sun }, uSunCol: { value: v3([1.1, 1.05, 0.94]) }, uShCol: { value: v3([0.5, 0.58, 0.86]) }, uFogCol: { value: v3([0.66, 0.8, 0.95]) },
@@ -224,6 +225,7 @@ const U = {
   // characters: realistic (1) or anime (0) look, and their shadow maps
   uCharReal: { value: 1 }, uShOn: { value: 0 },
   uShT0: { value: shadowRT[0].depthTexture }, uShT1: { value: shadowRT[1].depthTexture }, uShM0: { value: new THREE.Matrix4() }, uShM1: { value: new THREE.Matrix4() },
+  uShT2: { value: shadowRT[2].depthTexture }, uShT3: { value: shadowRT[3].depthTexture }, uShM2: { value: new THREE.Matrix4() }, uShM3: { value: new THREE.Matrix4() },
 };
 
 const COMMON = /* glsl */`
@@ -232,8 +234,8 @@ precision highp sampler2D;
 uniform float uTime, uClip, uFogD, uNight, uS0, uN0, uHalf, uFxT;
 uniform vec3 uSunDir, uSunCol, uShCol, uFogCol;
 uniform vec4 uChar, uFxL[2], uFxC[2];
-uniform sampler2D uData, uShade, uTreeSh, uShT0, uShT1;
-uniform mat4 uShM0, uShM1; uniform float uShOn;
+uniform sampler2D uData, uShade, uTreeSh, uShT0, uShT1, uShT2, uShT3;
+uniform mat4 uShM0, uShM1, uShM2, uShM3; uniform float uShOn;
 float hash21(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
 float vnoise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
   return mix(mix(hash21(i),hash21(i+vec2(1.,0.)),f.x), mix(hash21(i+vec2(0.,1.)),hash21(i+vec2(1.,1.)),f.x), f.y); }
@@ -250,7 +252,7 @@ float treeShadow(vec2 p){
   return mix(1.0, smoothstep(0.42, 0.58, texture2D(uTreeSh, p/(2.0*uHalf)+0.5).r), inside);
 }
 // percentage-closer soft shadows: the farther the receiver from the caster, the softer the edge
-float shadowOne(sampler2D t, mat4 m, vec3 wp){
+float shadowOne(sampler2D t, mat4 m, vec3 wp, float hb){
   vec3 p = (m*vec4(wp, 1.0)).xyz;
   if (p.x < 0.003 || p.y < 0.003 || p.x > 0.997 || p.y > 0.997) return 1.0;
   float z = min(p.z, 1.0) - 0.0011, rot = hash21(wp.xz*731.0 + wp.y*53.0)*6.2832, bs = 0.0, bn = 0.0;
@@ -259,7 +261,7 @@ float shadowOne(sampler2D t, mat4 m, vec3 wp){
     float d = texture2D(t, p.xy + o).r; if (d < z && d < 0.9999) { bs += d; bn += 1.0; }
   }
   if (bn < 0.5) return 1.0;
-  float pen = clamp((z - bs/bn)*${SHD.toFixed(1)}*0.022/(${(2 * SHB).toFixed(2)}/${SHN.toFixed(1)}), 1.3, 9.0);
+  float pen = clamp((z - bs/bn)*${SHD.toFixed(1)}*0.022/(2.0*hb/${SHN.toFixed(1)}), 1.3, 9.0);
   float lit = 0.0;
   for (int i = 0; i < 12; i++) {
     float fi = float(i) + 0.5, a = fi*2.39996 + rot; vec2 o = vec2(cos(a), sin(a))*sqrt(fi/12.0)*pen/${SHN.toFixed(1)};
@@ -269,7 +271,7 @@ float shadowOne(sampler2D t, mat4 m, vec3 wp){
 }
 float charShadowMap(vec3 wp){
   if (uShOn < 0.5) return 1.0;
-  return min(shadowOne(uShT0, uShM0, wp), shadowOne(uShT1, uShM1, wp));
+  return min(min(shadowOne(uShT0, uShM0, wp, ${SHB.toFixed(2)}), shadowOne(uShT1, uShM1, wp, ${SHB.toFixed(2)})), min(shadowOne(uShT2, uShM2, wp, 1.95), shadowOne(uShT3, uShM3, wp, 0.8)));
 }
 float bakedShade(vec2 p){
   float inside = step(abs(p.x), uHalf)*step(abs(p.y), uHalf);
@@ -944,6 +946,7 @@ function setMood(name) {
 }
 
 /* ------------------------------------------------------------------ hero + controls */
+let grassHidden = false;
 let fightOn = false, fightT = 0, playing = false, soundOn = true, lastInfo = null, calloutKey = '';
 const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hero = { x: 0, z: -6.5, y: 0, vx: 0, vz: 0, vy: 0, facing: Math.PI, speed: 0, phase: 0, air: 0, onGround: true };
@@ -954,6 +957,27 @@ const rivalRig = window.buildHero({ U, COMMON, scene, groundAt: meshHeight, styl
 const RIVAL_HOME = { x: 8 + 0.588 * 13, z: -35 - 0.809 * 13, facing: Math.atan2(-0.588, 0.809) };
 const rival = { x: RIVAL_HOME.x, y: 0, z: RIVAL_HOME.z, facing: RIVAL_HOME.facing, speed: 0, phase: 0, air: 0, act: { a: 'cross' }, wind: 0.2 };
 let rivalRipple = 0;
+// a chestnut horse and a red retriever roam the meadow; C switches who you play
+function treePush(x, z, rad) {
+  const gx = Math.floor(x / CS), gz = Math.floor(z / CS);
+  for (let i = gx - 1; i <= gx + 1; i++) for (let j = gz - 1; j <= gz + 1; j++) {
+    const c = COLL.get(i + ',' + j); if (!c) continue;
+    for (let q = 0; q < c.length; q += 3) { const d = Math.hypot(x - c[q], z - c[q + 1]), r = c[q + 2] + rad - 0.3; if (d < r && d > 1e-4) { x = c[q] + (x - c[q]) / d * r; z = c[q + 1] + (z - c[q + 1]) / d * r; } }
+  }
+  return [x, z];
+}
+function walkableAt(x, z) {
+  const h = meshHeight(x, z); if (h < 0.1 || Math.hypot(x, z) > 300) return false;
+  return Math.abs(meshHeight(x + 1, z) - h) + Math.abs(meshHeight(x, z + 1) - h) < 0.75;
+}
+const animals = window.buildAnimals({ U, COMMON, scene, groundAt: meshHeight, walkable: walkableAt, pushOut: treePush });
+const PLAYABLE = ['hero', 'horse', 'dog'], PLAY_NAMES = { hero: 'Shinobi', horse: 'Horse', dog: 'Dog' };
+let control = 'hero';
+(function spawnAnimals() {             // somewhere open and dry, in front of the opening camera
+  const want = [[-3.5, -13.5], [-6, -11], [4, -13], [-8, -6], [6, -4], [-4, 2]];
+  let at = want.find(([x, z]) => walkableAt(x, z) && walkableAt(x + 2, z) && walkableAt(x - 2, z)) || [-4, 2];
+  animals.place('horse', at[0], at[1], 1.2); animals.place('dog', at[0] + 1.4, at[1] + 1.2, 0.6); animals.setHome(at[0], at[1] - 4, 38);
+})();
 function rivalIdle(dt, time) {
   const dx = hero.x - rival.x, dz = hero.z - rival.z, near = Math.hypot(dx, dz) < 30;
   let da = (near ? Math.atan2(dx, dz) : RIVAL_HOME.facing) - rival.facing; da = Math.atan2(Math.sin(da), Math.cos(da));
@@ -970,12 +994,19 @@ const cam = { yaw: -0.13, pitch: -0.2, dist: 3.9, tx: hero.x, ty: hero.y, tz: he
 const keys = new Set();
 let entered = false, dragging = false, lastX = 0, lastY = 0, wantJump = false;
 const look = (dx, dy, k) => { cam.yaw -= dx * k; cam.pitch = clamp(cam.pitch - dy * k, -1.2, cam.first ? 1.3 : 0.55); };
-const setView = (first) => { cam.first = first; cam.pitch = clamp(cam.pitch, -1.2, first ? 1.3 : 0.55); rig.setVisible(!first); const b = $('#view'); if (b) b.setAttribute('aria-pressed', first ? 'true' : 'false'); };
+function setControl(who) {
+  control = PLAYABLE.includes(who) ? who : 'hero';
+  cam.dist = control === 'horse' ? 6.2 : control === 'dog' ? 2.8 : 3.9;
+  rig.setVisible(!(cam.first && control === 'hero'));
+  const b = $('#play'); if (b) { b.textContent = PLAY_NAMES[control]; b.setAttribute('aria-label', 'Playing as ' + PLAY_NAMES[control] + '. Press to switch'); }
+}
+const setView = (first) => { cam.first = first; cam.pitch = clamp(cam.pitch, -1.2, first ? 1.3 : 0.55); rig.setVisible(!(first && control === 'hero')); const b = $('#view'); if (b) b.setAttribute('aria-pressed', first ? 'true' : 'false'); };
 window.addEventListener('keydown', (e) => {
   if (e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter')) return;
   if (e.code === 'Space' && !e.repeat) wantJump = true;
   keys.add(e.code); if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
   if (e.code === 'KeyH') document.body.classList.toggle('clean'); if (e.code === 'KeyV' && !e.repeat) setView(!cam.first);
+  if (e.code === 'KeyC' && !e.repeat && !fightOn) setControl(PLAYABLE[(PLAYABLE.indexOf(control) + 1) % PLAYABLE.length]);
   if (fightOn) {
     if (e.code === 'Space' && !e.repeat) { wantJump = false; playing ? pause() : play(); }
     if (e.code === 'Escape') exitFight();
@@ -1011,6 +1042,9 @@ function step(dt, time) {
   }
   const len = Math.hypot(f, s), sprint = keys.has('ShiftLeft') || keys.has('ShiftRight') || Math.hypot(touch.mx, touch.mz) > 1.35;
   if (len > 1) { f /= len; s /= len; }
+  const syA = Math.sin(cam.yaw), cyA = Math.cos(cam.yaw);
+  const animalInput = { dx: -syA * f + cyA * s, dz: -cyA * f - syA * s, sprint };
+  if (control !== 'hero') { f = 0; s = 0; wantJump = false; }      // the shinobi waits while you play an animal
   const wading = hero.y < -0.05;
   const sp = (sprint ? RUN : WALK) * (wading ? 0.6 : 1);
   const sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw), k = Math.min(1, dt * (hero.onGround ? 10 : 3));
@@ -1022,6 +1056,10 @@ function step(dt, time) {
     for (let q = 0; q < c.length; q += 3) { const d = Math.hypot(nx - c[q], nz - c[q + 1]); if (d < c[q + 2] && d > 1e-4) { nx = c[q] + (nx - c[q]) / d * c[q + 2]; nz = c[q + 1] + (nz - c[q + 1]) / d * c[q + 2]; } }
   }
   const r = Math.hypot(nx, nz); if (r > 322) { nx *= 322 / r; nz *= 322 / r; }
+  for (const a of animals.list) if (a.visible) {                  // walk around the animals, not through them
+    const dx = nx - a.x, dz = nz - a.z, d = Math.hypot(dx, dz), m = a.sp.rad + 0.3;
+    if (d < m && d > 1e-4) { nx = a.x + dx / d * m; nz = a.z + dz / d * m; }
+  }
   hero.x = nx; hero.z = nz;
   hero.speed = Math.hypot(hero.vx, hero.vz);
   if (hero.speed > 0.3) { let da = Math.atan2(hero.vx, hero.vz) - hero.facing; da = Math.atan2(Math.sin(da), Math.cos(da)); hero.facing += da * Math.min(1, dt * 12); }
@@ -1037,15 +1075,22 @@ function step(dt, time) {
   hero.expr = hero.exprLock || (hero.speed > 5 ? 'focus' : toRival < 12 ? 'fierce' : 'calm');
   hero.look = hero.lookLock || (toRival < 20 ? { x: rival.x, y: rival.y + 1.6, z: rival.z } : null);
   rig.update(hero, dt, time);
-  const kc = Math.min(1, dt * 9);
-  cam.tx += (hero.x - cam.tx) * kc; cam.tz += (hero.z - cam.tz) * kc; cam.ty += (hero.y - cam.ty) * Math.min(1, dt * 6);
-  if (hero.speed > 0.4 && hero.onGround && !reduceMotion) cam.bob += dt * hero.speed * 1.6;
+  animals.update(dt, time, { control: control === 'hero' ? null : control, input: animalInput, hero, heroActive: control === 'hero' && entered });
+  const kc = Math.min(1, dt * 9), T = control === 'hero' ? hero : animals.get(control);
+  const lift = control === 'horse' ? 0.55 : control === 'dog' ? -0.75 : 0;
+  cam.tx += (T.x - cam.tx) * kc; cam.tz += (T.z - cam.tz) * kc; cam.ty += (T.y + lift - cam.ty) * Math.min(1, dt * 6);
+  const spd = control === 'hero' ? hero.speed : T.v;
+  if (spd > 0.4 && (control !== 'hero' || hero.onGround) && !reduceMotion) cam.bob += dt * spd * 1.6;
 }
 function placeCamera() {
   const ground = Math.max(meshHeight(hero.x, hero.z), -0.75);
   U.uChar.value.set(hero.x, hero.z, ground, Math.max(hero.y - ground, 0));
   if (cam.free) { camera.position.set(cam.free.x, cam.free.y, cam.free.z); camera.rotation.set(cam.free.pitch, cam.free.yaw, 0); return; }
-  if (cam.first) { camera.position.set(hero.x, hero.y + 1.5 + Math.sin(cam.bob) * 0.03, hero.z); camera.rotation.set(cam.pitch, cam.yaw, 0); return; }
+  if (cam.first) {
+    if (control !== 'hero') { animals.eye(control, camera.position); camera.position.y += Math.sin(cam.bob) * 0.02; }
+    else camera.position.set(hero.x, hero.y + 1.5 + Math.sin(cam.bob) * 0.03, hero.z);
+    camera.rotation.set(cam.pitch, cam.yaw, 0); return;
+  }
   const cp = Math.cos(cam.pitch), fx = -Math.sin(cam.yaw) * cp, fy = Math.sin(cam.pitch), fz = -Math.cos(cam.yaw) * cp;
   const ty = cam.ty + 1.2, cx = cam.tx - fx * cam.dist, cz = cam.tz - fz * cam.dist;
   const cy = Math.max(ty - fy * cam.dist, Math.max(meshHeight(cx, cz), 0) + 0.35);
@@ -1057,13 +1102,18 @@ const fwd = new THREE.Vector3(), upv = new THREE.Vector3(), tgt = new THREE.Vect
 const bias = new THREE.Matrix4().set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
 const shCam = new THREE.OrthographicCamera(-SHB, SHB, SHB, -SHB, 0.05, SHD), shDepth = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide }), shC = new THREE.Vector3();
 shCam.layers.set(1);
+const ZERO4 = new THREE.Matrix4().set(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
 function renderCharShadows() {
   U.uShOn.value = 1;                                     // by moonlight too
-  [rig, rivalRig].forEach((r, i) => {
-    r.chestPos(shC); shC.y -= 0.25;
+  const casters = [(v) => { rig.chestPos(v); v.y -= 0.25; }, (v) => { rivalRig.chestPos(v); v.y -= 0.25; }, (v) => animals.center('horse', v), (v) => animals.center('dog', v)];
+  casters.forEach((at, i) => {
+    const key = 'uShM' + i;
+    if (i >= 2 && (!animals.visible() || fightOn)) { U[key].value.copy(ZERO4); return; }
+    at(shC); const hb = SHBS[i];
+    shCam.left = -hb; shCam.right = hb; shCam.top = hb; shCam.bottom = -hb; shCam.updateProjectionMatrix();
     shCam.position.copy(shC).addScaledVector(U.uSunDir.value, SHD * 0.5); shCam.up.set(0, 1, 0); shCam.lookAt(shC); shCam.updateMatrixWorld();
     scene.overrideMaterial = shDepth; renderer.setRenderTarget(shadowRT[i]); renderer.clear(); renderer.render(scene, shCam); scene.overrideMaterial = null;
-    U[i ? 'uShM1' : 'uShM0'].value.copy(bias).multiply(shCam.projectionMatrix).multiply(shCam.matrixWorldInverse);
+    U[key].value.copy(bias).multiply(shCam.projectionMatrix).multiply(shCam.matrixWorldInverse);
   });
 }
 function renderFrame(time) {
@@ -1090,7 +1140,7 @@ function renderFrame(time) {
   renderCharShadows();
   U.uClip.value = 1; water.visible = grass.visible = flowers.visible = motes.visible = false; sky.position.copy(mirrorCam.position);
   renderer.setRenderTarget(reflRT); renderer.render(scene, mirrorCam);
-  U.uClip.value = 0; water.visible = grass.visible = flowers.visible = motes.visible = true; sky.position.copy(camera.position);
+  U.uClip.value = 0; water.visible = motes.visible = true; grass.visible = flowers.visible = !grassHidden; sky.position.copy(camera.position);
   renderer.setRenderTarget(sceneRT); renderer.render(scene, camera);
   brightMat.uniforms.t.value = sceneRT.texture; pass(brightMat, bloomA);
   blurMat.uniforms.t.value = bloomA.texture; blurMat.uniforms.d.value.set(1 / bloomA.width, 0); pass(blurMat, bloomB);
@@ -1152,14 +1202,14 @@ function pause() { playing = false; sfx.stop(); syncBar(); }
 function seek(t) { fightT = clamp(t, 0, fight.DURATION); if (playing && soundOn) sfx.play(fight.sfx, fightT); syncBar(); }
 function enterFight({ autoplay = true } = {}) {
   if (fightOn) return;
-  fight.build(); fightOn = true; fightT = 0; playing = false;
+  fight.build(); fightOn = true; fightT = 0; playing = false; animals.setVisible(false);
   document.body.classList.add('fight', 'entered'); entered = true; $('#fight').setAttribute('aria-pressed', 'true');
   const sc = $('#fight-scrub'); if (sc) sc.max = String(fight.DURATION);
   if (autoplay) play(); syncBar();
 }
 function exitFight() {
   if (!fightOn) return;
-  pause(); fightOn = false; fxs.clear(); resetPost();
+  pause(); fightOn = false; fxs.clear(); resetPost(); animals.setVisible(true);
   document.body.classList.remove('fight'); $('#fight').setAttribute('aria-pressed', 'false');
   rig.setVisible(!cam.first); rivalRig.setVisible(true); rig.reset(hero, clock);
   Object.assign(rival, { x: RIVAL_HOME.x, y: 0, z: RIVAL_HOME.z, facing: RIVAL_HOME.facing }); rivalRig.reset(rival, clock);
@@ -1191,6 +1241,7 @@ document.querySelectorAll('[data-mood]').forEach((b) => b.addEventListener('clic
   setTimeout(() => { setMood(b.dataset.mood); document.body.classList.remove('flash'); }, 170);
 }));
 $('#view').addEventListener('click', () => setView(!cam.first));
+$('#play').addEventListener('click', () => setControl(PLAYABLE[(PLAYABLE.indexOf(control) + 1) % PLAYABLE.length]));
 $('#jump').addEventListener('click', () => { wantJump = true; });
 $('#fight').addEventListener('click', () => (fightOn ? exitFight() : enterFight()));
 $('#watch').addEventListener('click', () => enterFight());
@@ -1218,9 +1269,13 @@ window.animeWorld = {
   setRival({ x = rival.x, z = rival.z, facing = rival.facing, act = { a: 'cross' }, expr = null, look = null } = {}) {
     Object.assign(rival, { x, z, facing, act, exprLock: expr, lookLock: look, homeLock: true }); rival.y = Math.max(meshHeight(x, z), 0); rivalRig.reset(rival, clock);
   },
-  setView,
+  setView, setControl,
+  showGrass(on = true) { grass.visible = flowers.visible = on; grassHidden = !on; },
+  // pose an animal exactly: { x, z, facing, speed, phase, graze, sit, rear, look:{x,y,z}, snap }; null hands it back to its own mind
+  setAnimal(name, pose) { animals.lock(name, pose ? { snap: true, ...pose } : null); },
+  animals,
   render(time = clock, dt = 1 / 30) {
-    if (frozen && !fightOn) { if (hero.exprLock) hero.expr = hero.exprLock; if (hero.lookLock) hero.look = hero.lookLock; rig.update(hero, dt, time); rivalIdle(dt, time); }
+    if (frozen && !fightOn) { if (hero.exprLock) hero.expr = hero.exprLock; if (hero.lookLock) hero.look = hero.lookLock; rig.update(hero, dt, time); rivalIdle(dt, time); animals.update(dt, time, { control: null, input: { dx: 0, dz: 0 }, hero, heroActive: false }); }
     renderFrame(time);
   },
   heightAt: meshHeight,

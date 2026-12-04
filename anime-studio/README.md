@@ -6,9 +6,9 @@ A code-only pipeline for anime-style scenes: worlds, characters, effects, camera
 
 | World | What it is |
 | --- | --- |
-| [`worlds/mountain-lake`](worlds/mountain-lake) | A Dolomite-style lake valley repainted from a reference photo, explored with a shinobi who can be shown in a realistic style or a cel-shaded anime style. 360°, with day, golden hour and night. A rival waits on the water, and a fully directed 35-second duel plays out on the lake. |
+| [`worlds/mountain-lake`](worlds/mountain-lake) | A Dolomite-style lake valley repainted from a reference photo, explored with a shinobi who can be shown in a realistic style or a cel-shaded anime style. 360°, with day, golden hour and night. A rival waits on the water, a chestnut horse and a red retriever roam the meadow, and a fully directed 35-second duel plays out on the lake. |
 
-Open `worlds/mountain-lake/index.html` in a browser. Drag to orbit the camera, `W A S D` to move, `Shift` for the ninja run, `Space` to jump, scroll to zoom, `V` for first person, `F` to start the duel, `H` to hide the controls. The **Realistic / Anime** button switches the character look. On a phone, the left thumb moves (push far to sprint) and the right thumb turns the camera.
+Open `worlds/mountain-lake/index.html` in a browser. Drag to orbit the camera, `W A S D` to move, `Shift` for the ninja run, `Space` to jump, scroll to zoom, `V` for first person, `F` to start the duel, `C` to switch between playing the shinobi, the horse and the dog, `H` to hide the controls. The **Realistic / Anime** button switches the character look. On a phone, the left thumb moves (push far to sprint) and the right thumb turns the camera.
 
 ## How a world is put together
 
@@ -23,6 +23,12 @@ Open `worlds/mountain-lake/index.html` in a browser. Drag to orbit the camera, `
   - *Shadows*: each character has its own shadow map, which shades the ground, grass, water and the character itself with soft edges.
   - *Anime look*: the same rig switches to banded cel shading with an inverted-hull ink outline (`animeWorld.setLook('anime')`).
 - **Rival** (`hero.js`, `style: 'rival'`): the same rig with a different silhouette (long silver hair swept into a tail, charcoal coat with a stand collar, violet sash, steel shin guards, a scarred cheek, scratched headband). Both rigs share a library of fight poses (guard, strikes, kick, block, hit, hand sign, charge, thrust, slash, kneel) blended on top of locomotion.
+- **Animals** (`animals.js`): a chestnut horse (white blaze, stockings, black snaffle bridle) and a red retriever (white chest, paws and tail tip), modelled on a reference photo.
+  - *Bodies*: lofted, sculpted meshes skinned on the CPU to a skeleton of spine, neck, head, jaw, ears, four legs and a tail. The horse has a strand mane, forelock and tail lit with Kajiya-Kay highlights; the dog has shell fur, a tongue and a leather collar.
+  - *Gaits*: walk, trot, canter and gallop blend by speed. Each leg has its own phase and duty factor, hooves and paws are placed on the terrain with two-bone IK, and the body bobs, pitches and flexes its spine (the dog's gallop is a rotary double-suspension gait). Tails are verlet chains that swish and wag.
+  - *Behaviour*: the horse grazes, wanders and sometimes breaks into a gallop, and turns to watch you when you come close. The dog follows the horse, sits, runs laps around it, trots over to greet the shinobi, and now and then stands up on its hind legs against the horse's shoulder while the horse lowers its head to it, as in the photo.
+  - *Play as an animal*: `C` (or the button next to the duel controls) hands the controls to the horse or the dog. `W A S D` trots, `Shift` gallops, and the camera follows at a distance that fits each animal. `V` gives the animal's own eye view.
+  - *Shadows*: four shadow maps (shinobi, rival, horse, dog), each sized to its caster.
 - **Lens**: a planar reflection for the lake, then an HDR compositor (see below).
 
 ## The duel: anime fight compositing in code
@@ -59,6 +65,10 @@ animeWorld.setLook('anime');                           // 'real' | 'anime' chara
 animeWorld.setHero({ x: -30, z: 20, facing: 1.57, speed: 8.6, phase: 1.3 });   // speed picks idle / jog / sprint
 animeWorld.setHero({ x: 3, z: -10, facing: 0, act: 'guard', expr: 'fierce', look: { x: 0, y: 1.6, z: 0 } });
 animeWorld.setRival({ x: -4, z: -14, facing: 3.1, expr: 'smirk' });               // pose and act the rival too
+animeWorld.setAnimal('horse', { x: -8, z: -6, facing: 0.4, speed: 12, phase: 0.3 });   // pose the horse (or 'dog')
+animeWorld.setAnimal('dog', { x: -7.6, z: -5.3, facing: 3.5, rear: 1 });           // the standing greet
+animeWorld.setAnimal('horse', null);                   // back to its own behaviour
+animeWorld.setControl('horse');                        // 'hero' | 'horse' | 'dog'
 animeWorld.followCamera({ yaw: 0.5, pitch: -0.08, dist: 3 });                  // orbit the hero, or:
 animeWorld.setCamera({ x: 0, z: -6.5, yaw: -0.13, pitch: 0.07 });              // a free camera
 animeWorld.render(frame / 30);                         // draw the frame for this timestamp
@@ -79,6 +89,7 @@ This inlines the world's scripts into one HTML fragment that can be published as
 ## Next
 
 1. Scanned or sculpted characters: the realistic look is still procedural geometry. True film photorealism would need a scanned or sculpted, rigged model (for example a glTF made in Blender or MakeHuman) with baked texture maps, loaded into the same rig and shaders.
-2. Sweat drops, tears and wind-blown cloth for close-ups.
-3. A shot editor: move the `SHOTS` and `MOVES` tables into JSON so fights can be cut without touching code.
-4. More backgrounds from reference photos, sharing the same shaders, palette system and fight engine.
+2. Saddle and riding: let the shinobi mount the horse.
+3. Sweat drops, tears and wind-blown cloth for close-ups.
+4. A shot editor: move the `SHOTS` and `MOVES` tables into JSON so fights can be cut without touching code.
+5. More backgrounds from reference photos, sharing the same shaders, palette system and fight engine.

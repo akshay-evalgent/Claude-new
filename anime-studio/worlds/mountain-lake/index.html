@@ -99,7 +99,7 @@ body.export .ui, body.export .scrim { display: none; }   /* frame export: pictur
 <div id="flash"></div>
 <div class="ui">
   <div class="bar">
-    <div class="seg"><button id="fight" aria-pressed="false" aria-label="Watch the duel on the lake">Duel</button></div>
+    <div class="seg"><button id="fight" aria-pressed="false" aria-label="Watch the duel on the lake">Duel</button><button id="play" aria-label="Playing as Shinobi. Press to switch">Shinobi</button></div>
     <div class="seg moods" role="group" aria-label="Time of day">
       <button id="mood-day" data-mood="day" aria-pressed="true">Day</button>
       <button id="mood-dusk" data-mood="dusk" aria-pressed="false">Golden hour</button>
@@ -110,13 +110,13 @@ body.export .ui, body.export .scrim { display: none; }   /* frame export: pictur
   <div class="card">
     <div class="kana">Background 01 · 山の湖</div>
     <h1>山の湖<span>Mountain Lake</span></h1>
-    <p>Your reference photo, repainted as a cel-shaded world. A young shinobi walks it for you, and a rival waits out on the water. Walk the valley, or watch them settle it in a fully directed duel.</p>
+    <p>Your reference photo, repainted as a cel-shaded world. A young shinobi walks it for you, a horse and a dog roam the meadow, and a rival waits out on the water. Walk the valley, or watch them settle it in a fully directed duel.</p>
     <div id="load">Loading…</div>
     <div class="ctas"><button id="enter">Step into the scene</button><button id="watch">Watch the duel</button></div>
   </div>
   <div class="foot">
     <div class="hint">
-      <span class="keys"><b>Drag</b> camera</span><span class="keys"><b>W A S D</b> move</span><span class="keys"><b>Shift</b> ninja run</span><span class="keys"><b>Space</b> jump</span><span class="keys"><b>Scroll</b> zoom</span><span class="keys"><b>V</b> first person</span><span class="keys"><b>F</b> duel</span><span class="keys"><b>H</b> hide controls</span>
+      <span class="keys"><b>Drag</b> camera</span><span class="keys"><b>W A S D</b> move</span><span class="keys"><b>Shift</b> ninja run</span><span class="keys"><b>Space</b> jump</span><span class="keys"><b>Scroll</b> zoom</span><span class="keys"><b>C</b> play shinobi, horse or dog</span><span class="keys"><b>V</b> first person</span><span class="keys"><b>F</b> duel</span><span class="keys"><b>H</b> hide controls</span>
       <span class="touch"><b>Left thumb</b> move, push far to sprint · <b>right thumb</b> camera</span>
     </div>
     <button id="jump">Jump</button>
@@ -132,6 +132,7 @@ body.export .ui, body.export .scrim { display: none; }   /* frame export: pictur
 <div id="callout" class="callout" aria-live="polite"><span class="jp"></span><span class="en"></span></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 <script src="hero.js"></script>
+<script src="animals.js"></script>
 <script src="fx.js"></script>
 <script src="sfx.js"></script>
 <script src="fight.js"></script>
