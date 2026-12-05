@@ -28,9 +28,10 @@
    "kind": "still",
    "at": "sky2.start-0.05",
    "title": "She falls",
-   "image": "low angle view from below, a woman with long black hair in a pale deerskin dress falling through the night sky out of a blazing round hole of golden light in the clouds, arms spread, hair and dress streaming upward, backlit silhouette rimmed with light, light rays",
+   "image": "low angle view from below, a woman with long black hair in a simple long white dress falling through the night sky out of a blazing round hole of golden light in dark clouds, arms spread, hair and dress streaming upward, backlit, light rays",
    "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
-   "neg": ", land, shore, island, trees, mountains"
+   "neg": ", land, shore, island, trees, mountains",
+   "motion": "A woman in a long white dress falls slowly through the night sky beneath a ring of glowing golden clouds. Her long black hair and dress billow and flow upward in the wind in slow motion, clouds drifting, light rays shifting. Cinematic, photorealistic."
   },
   {
    "id": "sky_ocean",
@@ -39,34 +40,38 @@
    "title": "Nothing but ocean",
    "image": "aerial top-down view from high above, a tiny woman in a pale dress with long black hair falling through the air toward a vast endless black ocean far below, moonlight glittering on the waves, immense scale",
    "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
-   "neg": ", land, shore, island, trees, mountains"
+   "neg": ", land, shore, island, trees, mountains",
+   "motion": "Aerial view looking straight down at a woman in a white dress above a dark churning ocean, white foam swirling and waves rolling, her dress and hair fluttering in the wind. Cinematic, photorealistic."
   },
   {
    "id": "birds_catch",
    "kind": "still",
    "at": "sky4.start-0.15",
    "title": "Birds catch her",
-   "image": "a flock of white swans flying in formation at night carrying a young woman with long black hair in a pale deerskin dress lying on their backs and outstretched wings, moonlit, above a dark ocean, drifting feathers, side view",
-   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
-   "neg": ", land, shore, island, trees, mountains"
+   "image": "a young Native American woman with long black hair in a simple fringed buckskin dress lying asleep on the back and spread wings of a giant white swan in flight, more white swans flying beside, night, moonlit clouds, dark ocean far below",
+   "style": "cinematic film still, photorealistic, moonlit night, deep teal and black palette, volumetric light, film grain, highly detailed",
+   "neg": ", land, shore, island, trees, mountains, standing, lake, wedding dress, lingerie, lace",
+   "motion": "A woman lies asleep on the back of a giant white swan in flight over a dark ocean at night. The huge white wings beat slowly, feathers ruffling in the wind, her hair moving, the sea rolling below. Cinematic, photorealistic."
   },
   {
    "id": "turtle_set",
    "kind": "still",
    "at": "sky4.start+1.6",
    "title": "Set down on the turtle",
-   "image": "a colossal ancient sea turtle floating on a dark calm ocean at night, its enormous mossy domed shell like a small island, a small woman in a pale dress standing on top of the shell, white swans flying away, moonlight, mist, wide shot",
-   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
-   "neg": ""
+   "image": "wide shot at water level, the enormous domed shell of a colossal sea turtle rising out of a calm dark ocean at night like a small rock, a tiny woman in a pale dress sitting on top of the shell, turtle head above the water, moonlight, mist",
+   "style": "cinematic film still, photorealistic, moonlit night, deep teal and black palette, volumetric light, film grain, highly detailed",
+   "neg": ", trees, forest, flying turtle, floating in the sky, sky island, grass",
+   "motion": "A giant sea turtle's shell rises from a calm moonlit ocean with a small figure sitting on it, water rippling around the shell, moonlight glittering and shimmering on the waves, thin clouds drifting past the moon. Static camera, cinematic, photorealistic."
   },
   {
    "id": "needs_land",
    "kind": "still",
    "at": "dive1.start-0.25",
    "title": "She needs land",
-   "image": "back view over the shoulder of a Native American woman with long black hair in a deerskin dress kneeling on a huge wet mossy turtle shell, looking out over an endless empty black ocean at night, moonlight on the water, lonely",
-   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
-   "neg": ", land, shore, island, trees, mountains"
+   "image": "back view of a woman with long black hair in a pale deerskin dress sitting alone, gazing out over an endless empty dark ocean at night, flat empty horizon, overcast sky, faint moonlight on the waves, lonely, wide shot",
+   "style": "cinematic film still, photorealistic, moonlit night, deep teal and black palette, volumetric light, film grain, highly detailed",
+   "neg": ", land, shore, island, trees, mountains, rocks, cliffs, moon, beach",
+   "motion": "Back view of a woman with long black hair in a pale dress sitting and gazing out over a dark ocean at night. Her hair and dress move in the wind, waves roll slowly toward the horizon. Static camera, cinematic, photorealistic."
   },
   {
    "id": "animals",
@@ -75,17 +80,19 @@
    "title": "The animals gather",
    "image": "a river otter, a beaver and a small muskrat swimming side by side at the surface of dark water at night, three wet furry heads above the water looking up, moonlight, ripples, wildlife photography, water level view",
    "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
-   "neg": ", land, shore, island, trees, mountains, people"
+   "neg": ", land, shore, island, trees, mountains, people",
+   "motion": "Three wet river otters swim side by side at the surface of dark water at night, heads bobbing, looking around, whiskers twitching, ripples and moonlight glitter moving on the water. Static camera, photorealistic wildlife footage."
   },
   {
    "id": "otter_dive",
    "kind": "still",
    "at": "otter1.start-0.2",
    "title": "The otter dives",
-   "image": "underwater photograph of a river otter swimming straight down into deep dark water, trail of silver bubbles, shafts of moonlight from the surface above fading into black depths, wildlife photography",
-   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
-   "neg": ", people",
-   "fx": "under"
+   "image": "underwater photograph, side view of a sleek river otter diving head first straight down through deep dark teal water, stream of silver bubbles trailing behind its body, faint light rays from above, black depths below",
+   "style": "cinematic film still, photorealistic, moonlit night, deep teal and black palette, volumetric light, film grain, highly detailed",
+   "neg": ", people, water surface, land, fish",
+   "fx": "under",
+   "motion": "Underwater footage of a river otter swimming in deep dark teal water, paddling its paws, body undulating, bubbles rising toward the surface, light rays flickering. Photorealistic wildlife footage."
   },
   {
    "id": "otter_empty",
@@ -94,17 +101,19 @@
    "title": "Comes up empty",
    "image": "close-up of a wet river otter at the surface of dark water at night, head lowered, eyes downcast, sad exhausted expression, water dripping from whiskers, moonlight rim light, wildlife photography",
    "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
-   "neg": ", land, shore, island, trees, mountains, people"
+   "neg": ", land, shore, island, trees, mountains, people",
+   "motion": "Close-up of a wet river otter at the surface of dark water at night. It lowers its head slowly, blinks, breathes out, whiskers trembling, water dripping from its face. Ripples move across the dark water. Moonlit, static camera, photorealistic wildlife footage."
   },
   {
    "id": "beaver_dive",
    "kind": "still",
    "at": "beaver1.start-0.2",
    "title": "The beaver dives",
-   "image": "underwater view looking up at a beaver diving down from the moonlit water surface, dark silhouette against shimmering light, burst of white foam and bubbles at the surface, broad flat tail, deep dark water",
-   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
-   "neg": ", people",
-   "fx": "under"
+   "image": "underwater photograph of a large beaver swimming downward under water, broad flat paddle tail, webbed hind feet kicking, cloud of bubbles, deep dark teal water, faint light rays from above",
+   "style": "cinematic film still, photorealistic, moonlit night, deep teal and black palette, volumetric light, film grain, highly detailed",
+   "neg": ", people, land, standing, water surface",
+   "fx": "under",
+   "motion": "Underwater footage of a beaver swimming in deep dark teal water, paddling its feet, bubbles streaming upward, light rays flickering from the surface above. Photorealistic wildlife footage."
   },
   {
    "id": "beaver_empty",
@@ -113,7 +122,8 @@
    "title": "Empty",
    "image": "close-up of a large wet beaver floating at the surface of dark water at night, looking away, defeated and tired, water dripping from its fur, moonlight rim light, wildlife photography",
    "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
-   "neg": ", land, shore, island, trees, mountains, people"
+   "neg": ", land, shore, island, trees, mountains, people",
+   "motion": "Close-up of a large wet beaver floating in dark water at night. It turns its head slowly away, blinks, breathing heavily, water running off its fur, ripples spreading around it. Moonlit, static camera, photorealistic wildlife footage."
   },
   {
    "id": "all_fail",
@@ -122,7 +132,8 @@
    "title": "The strongest all fail",
    "image": "a small muskrat alone at the surface of dark water at night looking at the camera with wide worried eyes, wet fur, moonlight, in the blurred foreground the dark backs of two larger animals, shallow depth of field, wildlife photography",
    "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
-   "neg": ", land, shore, island, trees, mountains, people"
+   "neg": ", land, shore, island, trees, mountains, people",
+   "motion": "A small wet muskrat sits in dark still water at night facing the camera. It blinks, nose twitching, breathing, its reflection shimmering in the rippling water. Static camera, photorealistic wildlife footage."
   },
   {
    "id": "muskrat_goes",
@@ -131,7 +142,8 @@
    "title": "The muskrat goes",
    "image": "extreme close-up portrait of a small wet muskrat at the surface of black water at night, fierce determined eyes, wet brown fur with droplets, long whiskers, moonlight rim light, wildlife photography, 85mm",
    "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
-   "neg": ", land, shore, island, trees, mountains, people"
+   "neg": ", land, shore, island, trees, mountains, people",
+   "motion": "Extreme close-up of a small wet muskrat at the surface of dark water at night. It blinks, its nose and whiskers twitch as it sniffs, its head tilts slightly and it breathes steadily, fur glistening with droplets. Dark water ripples gently around it. Moonlit, shallow depth of field, static camera, photorealistic wildlife footage."
   },
   {
    "id": "muskrat_deep",
@@ -141,16 +153,18 @@
    "image": "underwater view from above looking straight down into a black abyss, a tiny muskrat swimming downward far below, small and alone, thin trail of bubbles rising, last faint shafts of moonlight fading into total darkness",
    "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
    "neg": ", people",
-   "fx": "under"
+   "fx": "under",
+   "motion": "Underwater footage of a small muskrat swimming in dark deep water, paddling, a thin trail of bubbles rising to the surface, light rays wavering from above. Photorealistic wildlife footage."
   },
   {
    "id": "gone_long",
    "kind": "still",
    "at": "musk3.start-0.2",
    "title": "Gone so long",
-   "image": "wide shot, a woman with long black hair in a pale dress kneeling at the edge of a giant mossy turtle shell, head bowed, staring down at perfectly still black water at night, fading ripples, grief, stillness, moonlight, mist",
-   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
-   "neg": ", land, shore, island, trees, mountains"
+   "image": "close-up portrait of a young Indigenous woman with long black hair looking down, worried grieving expression, eyes glistening with tears, lips parted, soft moonlight on her face, dark night ocean behind her, bokeh, 85mm",
+   "style": "cinematic film still, photorealistic, moonlit night, deep teal and black palette, volumetric light, film grain, highly detailed, shallow depth of field",
+   "neg": ", land, shore, island, trees, mountains, smile, makeup, jewelry",
+   "motion": "Close-up of a young woman with long black hair looking down at night, moonlight on her face. She blinks slowly, her eyes glisten, her lips part as she breathes in, strands of hair move in a light wind. Static camera, shallow depth of field, cinematic, photorealistic."
   },
   {
    "id": "silence",
@@ -165,34 +179,40 @@
    "title": "He floats back up",
    "image": "a small wet muskrat floating limp on its back at the surface of still black water at night, eyes closed, exhausted, tiny front paws on its chest, a single soft shaft of moonlight on it, close view from above, wildlife photography",
    "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
-   "neg": ", land, shore, island, trees, mountains, people"
+   "neg": ", land, shore, island, trees, mountains, people",
+   "motion": "A small wet muskrat floats at the surface of still dark water at night, bobbing gently, breathing, blinking slowly, ripples spreading outward in rings around it. Static camera, moonlight, photorealistic wildlife footage."
   },
   {
    "id": "paw_mud",
    "kind": "still",
    "at": "musk5.start-0.2",
    "title": "A pinch of mud",
-   "image": "macro photograph of a tiny wet rodent paw held open, a small pinch of dark wet mud resting in the palm, glowing with warm golden light, water droplets, extremely shallow depth of field, black background",
-   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
-   "neg": ", people"
+   "image": "extreme close-up of a wet muskrat's two small front paws cupped together holding a handful of dark wet soil and mud, dirt crumbs on the claws, soaked brown fur, water droplets, warm rim light, black background, macro photograph",
+   "style": "cinematic film still, photorealistic, moonlit night, deep teal and black palette, volumetric light, film grain, highly detailed, shallow depth of field",
+   "neg": ", people, human hand, gold, golden ball, nut, egg, fruit, empty paws",
+   "motion": "A small wet muskrat stands upright at night holding a tiny pinch of mud between its front paws against its chest. It breathes heavily, blinks slowly, whiskers trembling, and slowly opens its paws a little. Dark background, warm rim light, static camera, photorealistic wildlife footage.",
+   "clip": {
+    "speed": 0.4
+   }
   },
   {
    "id": "spread",
    "kind": "still",
    "at": "grow1.start-0.25",
    "title": "Spread on the turtle's back",
-   "image": "close-up of a woman's brown hands gently pressing a small lump of dark wet mud onto the wet mossy patterned shell of a giant turtle, warm golden glow under her fingers, night, moonlit rim light",
-   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
-   "neg": ""
+   "image": "close-up of a woman's hands smearing thick dark wet mud across the huge wet patterned shell of a giant sea turtle, mud between her fingers, warm golden glow under her palms, night, moonlit rim light",
+   "style": "cinematic film still, photorealistic, moonlit night, deep teal and black palette, volumetric light, film grain, highly detailed, shallow depth of field",
+   "neg": ", small turtle, baby turtle, grass, lawn, face",
+   "motion": "Close-up of a woman's hands smoothing thick wet mud over the shell of a giant turtle at night, fingers pressing and sliding through the mud, water rippling around. Static camera, photorealistic."
   },
   {
    "id": "grows_1",
    "kind": "still",
    "at": "grow2.start-0.15",
    "title": "It grows",
-   "image": "macro view of rich dark soil spreading across a wet patterned turtle shell, bright green moss, grass blades and tiny seedlings sprouting from the soil, warm golden dawn light raking across, dew drops",
+   "image": "macro photograph, bright green moss, tiny seedlings and grass blades sprouting from rich dark wet soil spreading over the curved patterned plates of a giant turtle shell, warm golden dawn light raking across, dew drops",
    "style": "cinematic film still, photorealistic, golden sunrise light, volumetric light, film grain, highly detailed, shallow depth of field",
-   "neg": ", people"
+   "neg": ", people, turtle head, lawn, whole turtle"
   },
   {
    "id": "grows_2",
@@ -201,7 +221,8 @@
    "title": "And grows",
    "image": "aerial view of a round green island on the back of a colossal turtle in the middle of a vast ocean at dawn, forests, hills and rivers growing on it, golden sunrise on the horizon, clouds, epic scale",
    "style": "cinematic film still, photorealistic, golden sunrise light, volumetric light, film grain, highly detailed",
-   "neg": ", people"
+   "neg": ", people",
+   "motion": "Aerial view of a round green forested island in a calm sea at sunrise, waves lapping the shore, cloud shadows drifting, sunlight shimmering on the water, treetops swaying. Slow drone footage, photorealistic."
   },
   {
    "id": "ground",
@@ -210,7 +231,8 @@
    "title": "The ground you're standing on",
    "image": "epic landscape at sunrise, a vast green continent of forests, rivers, lakes and snow-capped mountains stretching to the horizon, golden light, mist in the valleys, birds flying across the sun, dewy grass in the foreground",
    "style": "cinematic film still, photorealistic, golden sunrise light, volumetric light, film grain, highly detailed",
-   "neg": ", people"
+   "neg": ", people",
+   "motion": "A vast green landscape of rivers, lakes and mountains at golden sunrise, mist drifting through the valleys, grass swaying in the foreground, sunlight shimmering on the water, birds crossing the sky. Slow cinematic footage, photorealistic."
   },
   {
    "id": "alt_duck",
@@ -219,7 +241,8 @@
    "title": "Some tell it with a duck",
    "image": "close-up of a wild duck on a cold grey northern lake at dusk holding a clump of dark wet mud in its bill, water droplets on feathers, misty taiga forest in the background, cool blue light, wildlife photography",
    "style": "cinematic film still, photorealistic, shallow depth of field, film grain, highly detailed",
-   "neg": ", people"
+   "neg": ", people",
+   "motion": "A wild duck stands in shallow water on a misty lake at dusk. It turns its head, blinks, ruffles its feathers, ripples moving around its legs, mist drifting. Static camera, photorealistic wildlife footage."
   },
   {
    "id": "alt_leech",
@@ -237,7 +260,8 @@
    "title": "Some with the Devil himself",
    "image": "dark folk tale, a horned shadowy devil with a gaunt face and glowing ember eyes rising chest-deep from black water under a blood red sky, sly grin, wet mud clenched in his raised clawed hand, dripping, firelight, smoke",
    "style": "cinematic film still, photorealistic, dramatic red rim light, volumetric smoke, film grain, highly detailed",
-   "neg": ""
+   "neg": "",
+   "motion": "A horned devil stands waist-deep in dark water under a burning red sky, breathing slowly, head lowering, water dripping from his claws, flames and smoke rolling behind him, embers drifting, ripples spreading. Static camera, cinematic, photorealistic."
   },
   {
    "id": "end_muskrat",
@@ -246,7 +270,8 @@
    "title": "The ending never changes",
    "image": "a small muskrat with dry fluffy fur sitting upright on a grassy shoreline at golden sunrise, looking out over calm water, warm backlight glowing through its fur, peaceful, wildlife photography",
    "style": "cinematic film still, photorealistic, golden sunrise light, volumetric light, film grain, highly detailed, shallow depth of field",
-   "neg": ", people"
+   "neg": ", people",
+   "motion": "A small muskrat sits upright on a grassy shore at golden sunrise. It sniffs the air, nose and whiskers twitching, blinks, turns its head slightly, fur and grass moving in a light breeze, water shimmering behind. Static camera, warm backlight, photorealistic wildlife footage."
   },
   {
    "id": "end_descent",

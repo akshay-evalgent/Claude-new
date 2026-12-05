@@ -9,7 +9,8 @@ import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import { buildFilm, Assets } from "./film/film";
-import { loadAssets } from "./film/assets";
+import { loadAssets, loadClipFrame } from "./film/assets";
+import { SHOTS } from "./cut";
 import { Captions } from "./overlays/Captions";
 import { Title, MapLabels, EndCard, Slate } from "./overlays/Titles";
 
@@ -23,6 +24,26 @@ const Driver: React.FC<{ assets: Assets }> = ({ assets }) => {
   tRef.current = frame / fps;
   // priority 1 = we own the render loop; ThreeCanvas advances it once per frame
   useFrame(() => engine.render(tRef.current), 1);
+
+  // motion clips: fetch this frame's picture and depth, then draw again before Remotion takes the frame
+  const advance = useThree((s) => s.advance);
+  const clip = useMemo(() => SHOTS.filter((s) => assets.clips[s.id]).map((s) => ({ id: s.id, f0: Math.round(s.start * fps), f1: Math.round(s.end * fps), n: assets.clips[s.id] })), [assets, fps]);
+  const cur = clip.find((c) => frame >= c.f0 && frame < c.f1);
+  const k = cur ? Math.min(frame - cur.f0, cur.n - 1) : -1;
+  useEffect(() => {
+    if (!cur) return;
+    const handle = delayRender(`clip ${cur.id} frame ${k}`);
+    let live = true;
+    loadClipFrame(cur.id, k).then((f) => {
+      if (!live) { f.img.dispose(); f.aux.dispose(); return; }
+      const old = assets.clipFrame;
+      assets.clipFrame = f;
+      old?.img.dispose(); old?.aux.dispose();
+      advance(performance.now());
+      continueRender(handle);
+    }).catch((e) => { console.error(e); continueRender(handle); });
+    return () => { live = false; continueRender(handle); };
+  }, [cur?.id, k, assets, advance]);
   return null;
 };
 

@@ -22,11 +22,14 @@ export type Look = {
   glowPos: [number, number]; glow: number; glowR: number; glowColor: [number, number, number];
   exposure: number; tint: [number, number, number];
   skyDrift: number;                   // slow drift in the sky mask (cloud / star shimmer)
+  breathPos: [number, number]; breathR: number; breath: number;   // the subject's chest rises and falls
+  eyeA: [number, number, number]; eyeB: [number, number, number]; blink: number;   // eyes (u, v, radius); blink 0..1 closes the lids
 };
 export const defaultLook = (): Look => ({
   near: 4, far: 12, focus: 0.6, aperture: 0, water: 0, sparkle: 0, wobble: 0, bob: 0,
   rayPos: [0.5, 1.1], ray: 0, rayColor: [1, 0.85, 0.6], glowPos: [0.5, 0.5], glow: 0, glowR: 0.2, glowColor: [1, 0.7, 0.35],
   exposure: 1, tint: [1, 1, 1], skyDrift: 0,
+  breathPos: [0.5, 0.4], breathR: 0.3, breath: 0, eyeA: [0, 0, 0], eyeB: [0, 0, 0], blink: 0,
 });
 
 export type ParticleLook = {
@@ -53,6 +56,8 @@ export class StillStage {
       uRayPos: { value: new THREE.Vector2() }, uRay: { value: 0 }, uRayColor: { value: new THREE.Vector3() },
       uGlowPos: { value: new THREE.Vector2() }, uGlow: { value: 0 }, uGlowR: { value: 0.2 }, uGlowColor: { value: new THREE.Vector3() },
       uExposure: { value: 1 }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uSkyDrift: { value: 0 },
+      uBreathPos: { value: new THREE.Vector2() }, uBreathR: { value: 0.3 }, uBreath: { value: 0 },
+      uEyeA: { value: new THREE.Vector3() }, uEyeB: { value: new THREE.Vector3() }, uBlink: { value: 0 },
     };
     const geo = new THREE.PlaneGeometry(2, 2, 180, 320);
     this.mesh = new THREE.Mesh(geo, new THREE.ShaderMaterial({
@@ -72,13 +77,25 @@ export class StillStage {
       fragmentShader: /* glsl */ `
         uniform sampler2D tImg; uniform sampler2D tAux;
         uniform float uTime, uFocus, uAperture, uWater, uSparkle, uWobble, uRay, uGlow, uGlowR, uExposure, uSkyDrift, uAspect;
-        uniform vec2 uRayPos, uGlowPos; uniform vec3 uRayColor, uGlowColor, uTint;
+        uniform vec2 uRayPos, uGlowPos, uBreathPos; uniform vec3 uRayColor, uGlowColor, uTint, uEyeA, uEyeB;
+        uniform float uBreathR, uBreath, uBlink;
         varying vec2 vUv; varying float vDepth;
         ${NOISE_GLSL}
         vec3 img(vec2 uv){ return texture2D(tImg, clamp(uv, 0.001, 0.999)).rgb; }
+        // a lid closing: the fur above the eye is drawn down over it
+        vec2 lid(vec2 uv, vec3 eye){
+          vec2 d = (uv - eye.xy) * vec2(uAspect, 1.0) / max(eye.z, 1e-4);
+          float f = clamp(1.0 - dot(d, d), 0.0, 1.0);
+          return uv + vec2(0.0, eye.z * 1.25 * uBlink * f * f);
+        }
         void main(){
           vec3 aux = texture2D(tAux, vUv).rgb;
           vec2 uv = vUv;
+          if (uBreath != 0.0) {
+            vec2 bd = (uv - uBreathPos) * vec2(uAspect, 1.0);
+            uv -= (uv - uBreathPos) * uBreath * exp(-dot(bd, bd) / (uBreathR * uBreathR));
+          }
+          if (uBlink > 0.0) { uv = lid(uv, uEyeA); uv = lid(uv, uEyeB); }
           // living water: small refraction ripples, finer toward the horizon
           if (uWater > 0.0) {
             float k = mix(240.0, 70.0, aux.r);
@@ -188,6 +205,8 @@ export class StillStage {
     u.uRayPos.value.set(...look.rayPos); u.uRay.value = look.ray; u.uRayColor.value.set(...look.rayColor);
     u.uGlowPos.value.set(...look.glowPos); u.uGlow.value = look.glow; u.uGlowR.value = look.glowR; u.uGlowColor.value.set(...look.glowColor);
     u.uExposure.value = look.exposure; u.uTint.value.set(...look.tint); u.uSkyDrift.value = look.skyDrift;
+    u.uBreathPos.value.set(...look.breathPos); u.uBreathR.value = look.breathR; u.uBreath.value = look.breath;
+    u.uEyeA.value.set(...look.eyeA); u.uEyeB.value.set(...look.eyeB); u.uBlink.value = look.blink;
     const q = this.pu;
     q.uTime.value = t; q.uVel.value.set(...p.vel); q.uSize.value = p.size; q.uAlpha.value = p.alpha; q.uColor.value.set(...p.color);
     q.uTwinkle.value = p.twinkle; q.uRing.value = p.ring; q.uWander.value = p.wander; q.uZ.value.set(p.zNear, p.zFar);
