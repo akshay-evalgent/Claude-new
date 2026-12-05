@@ -113,4 +113,5 @@ Change a prompt in `src/shots.json` to reshoot a frame; change its `motion` line
 - **Pangu** is shown as a primordial giant. The image model has no real knowledge of Chinese iconography; worth a look from
   someone who knows it before this goes out widely.
 - **Clip length.** The video model is kept to one-second segments (chained for longer shots) and played in slow motion; past that it breaks dark, flat areas into blocks.
+- **Reversed takes.** The video model opened the sleeping eye the wrong way round and woke the dying man, so `eye_open` and `die` play their takes backwards (`"clip": {"reverse": true}` in `src/shots.json`). The sun-and-moon take broke its sky into blocks, so that shot plays the still on the 3D stage, and the sun is a stage light.
 - **Remotion** is free for individuals and for companies of up to three people; larger companies need a licence (see remotion.dev/license).
