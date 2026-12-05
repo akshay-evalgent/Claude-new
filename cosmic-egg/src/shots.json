@@ -36,7 +36,7 @@
    "kind": "still",
    "at": "pan2.start-0.1",
    "title": "A giant asleep inside",
-   "image": "inside a vast translucent glowing amber eggshell, a colossal giant curled up asleep on his side with knees drawn up, an East Asian man with long wild black hair and a thick black beard, seen as a warm silhouette through the glowing membrane, dark and intimate",
+   "image": "inside a vast translucent glowing amber eggshell, a colossal giant curled up asleep on his side with knees drawn up, a Chinese man with long wild black hair and a thick black beard, seen as a warm silhouette through the glowing membrane, dark and intimate",
    "style": "cinematic film still, photorealistic, low key lighting, black and amber palette, volumetric light, shallow depth of field, film grain, highly detailed",
    "neg": ", baby, child, infant, woman, clothes, fetus",
    "motion": "A giant man curled up asleep inside a glowing amber egg, his chest rising and falling slowly as he breathes, his long hair drifting gently. Static camera, cinematic, photorealistic."
@@ -46,7 +46,7 @@
    "kind": "still",
    "at": "pan3.start-0.1",
    "title": "Eighteen thousand years",
-   "image": "extreme close-up of a sleeping giant's face, an East Asian man with long wild black hair and a thick black beard, eyes closed, peaceful, fine dust settled on his skin and hair, lit by dim warm amber light from below, darkness all around",
+   "image": "extreme close-up of a sleeping giant's face, a Chinese man with long wild black hair and a thick black beard, eyes closed, peaceful, fine dust settled on his skin and hair, lit by dim warm amber light from below, darkness all around",
    "style": "cinematic film still, photorealistic, low key lighting, black and amber palette, volumetric light, shallow depth of field, film grain, highly detailed, portrait",
    "neg": ", woman, child, open eyes, smiling",
    "motion": "Close-up of a sleeping man's face with closed eyes, he breathes slowly and deeply, dust motes drift through the amber light. Static camera, cinematic, photorealistic.",
@@ -69,9 +69,9 @@
    "kind": "still",
    "at": "crack1.start-0.3",
    "title": "He breaks the egg",
-   "image": "a colossal egg in a black void cracking open, brilliant white-gold light bursting through a jagged network of cracks across the shell, shell fragments beginning to lift away, glowing dust",
+   "image": "a colossal egg floating in black space, its shell splitting along a web of glowing cracks, blinding white-gold light bursting out through the fissures, shards of shell flying outward, sparks, no ground",
    "style": "cinematic film still, photorealistic, low key lighting, black and amber palette, volumetric light, shallow depth of field, film grain, highly detailed",
-   "neg": ", nest, table, hand, chick, bird, people",
+   "neg": ", table, ground, surface, floor, rubble, nest, hand, chick, bird, people",
    "motion": "Brilliant light bursts through spreading cracks in a giant egg shell, fragments of shell break away and drift apart, glowing dust explodes outward. Static camera, cinematic, photorealistic.",
    "clip": {
     "speed": 0.6
@@ -102,7 +102,7 @@
    "kind": "still",
    "at": "push1.start-0.3",
    "title": "He holds them apart",
-   "image": "low angle wide shot of a colossal primordial giant standing on dark rocky ground with both arms raised high, palms pushing up against a ceiling of glowing golden clouds, an East Asian man with long wild black hair and a thick black beard, muscular bare torso, backlit silhouette, epic scale",
+   "image": "low angle wide shot of a colossal primordial giant standing on dark rocky ground with both arms raised high, palms pushing up against a ceiling of glowing golden clouds, a Chinese man with long wild black hair and a thick black beard, muscular bare torso, backlit silhouette, epic scale",
    "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed",
    "neg": ", woman, armor, weapon, horns, crown, wings",
    "motion": "A colossal giant stands with his arms raised, pushing up against glowing clouds, his muscles strain, the clouds churn and rise. Slow low-angle push in, cinematic, photorealistic."
@@ -122,9 +122,9 @@
    "kind": "still",
    "at": "push2.start-0.2",
    "title": "Ten feet a day",
-   "image": "extreme wide shot of an impossibly tall giant standing between earth and sky, his head and raised arms lost high in clouds and stars, the dark land far below, small clouds drifting around his legs, overwhelming scale",
+   "image": "a colossal giant towering miles high above the earth seen from very far away, whole mountain ranges tiny at his feet, a sea of clouds around his waist, his raised arms holding up the sky, stars above, overwhelming scale",
    "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed",
-   "neg": ", woman, armor, weapon, buildings, city",
+   "neg": ", small person, hiker, woman, armor, weapon, buildings, city",
    "motion": "An impossibly tall giant stands between earth and sky, clouds drift past his legs, the sky slowly rises above him. Slow upward crane, cinematic, photorealistic."
   },
   {
@@ -132,7 +132,7 @@
    "kind": "still",
    "at": "push3.start-0.2",
    "title": "Eighteen thousand more",
-   "image": "close-up portrait of an exhausted ancient giant, an ancient East Asian man with very long white hair and a long white beard, deep wrinkles, eyes closed, straining with his arms raised above his head, sweat and dust, lit by golden light from above",
+   "image": "close-up portrait of an exhausted ancient giant, an ancient Chinese man with very long white hair and a long white beard, deep wrinkles, eyes closed, straining with his arms raised above his head, sweat and dust, lit by golden light from above",
    "style": "cinematic film still, photorealistic, low key lighting, black and amber palette, volumetric light, shallow depth of field, film grain, highly detailed, portrait",
    "neg": ", woman, young, black hair, smiling, crown",
    "motion": "Close-up of an ancient white-haired giant straining, eyes closed, his jaw trembles, he breathes heavily, his long white hair stirs. Static camera, cinematic, photorealistic."
@@ -152,7 +152,7 @@
    "kind": "still",
    "at": "die2.start-0.2",
    "title": "And he died",
-   "image": "close-up of an ancient giant lying on his side on the ground at dusk, an ancient East Asian man with very long white hair and a long white beard, deep wrinkles, white hair spread over the dark earth, eyes softly closing, peaceful, last warm light on his skin",
+   "image": "close-up of an ancient giant lying on his side on the ground at dusk, an ancient Chinese man with very long white hair and a long white beard, deep wrinkles, white hair spread over the dark earth, eyes softly closing, peaceful, last warm light on his skin",
    "style": "cinematic film still, photorealistic, low key lighting, black and amber palette, volumetric light, shallow depth of field, film grain, highly detailed, portrait",
    "neg": ", woman, young, black hair, blood",
    "motion": "Close-up of an old giant lying on the ground, his eyes slowly close, he exhales a last breath, his white hair stirs in the wind. Static camera, cinematic, photorealistic."
@@ -162,7 +162,7 @@
    "kind": "still",
    "at": "die2.end+0.55",
    "title": "The land is his body",
-   "image": "wide landscape at dusk of a mountain range shaped like the profile of a reclining giant's face, forehead, nose and long beard formed by the mountains, fading violet sky, mist in the valleys, perfectly still",
+   "image": "wide landscape at dusk, a long mountain ridge that forms the silhouette of a giant lying on his back, his face in profile on the left with forehead, nose and long beard made of rock, chest and knees as peaks further right, fading violet sky, mist in the valleys",
    "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed",
    "neg": ", people, buildings, roads, moon, sun",
    "motion": "Mist drifts slowly through the valleys below a mountain range at dusk, the last light fades. Static camera, cinematic, photorealistic."
