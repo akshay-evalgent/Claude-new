@@ -62,7 +62,7 @@
    "image": "extreme macro close-up of a man's eye just beginning to open, heavy eyelid half lifted, dark iris catching a spark of amber light, thick black eyebrow, dust on the eyelashes, darkness around",
    "style": "cinematic film still, photorealistic, low key lighting, black and amber palette, volumetric light, shallow depth of field, film grain, highly detailed, macro photography",
    "neg": ", woman, makeup, eyeliner, blue eye, green eye",
-   "motion": "Extreme close-up of a man's eye slowly opening wide, the eyelid lifts and the dark iris catches the light, dust falls from the eyelashes. Static camera, cinematic, photorealistic."
+   "motion": "Extreme close-up of a man's eye that has just woken, it blinks slowly once and then stares, the pupil contracts as light hits it, dust falls from the eyelashes. Static camera, cinematic, photorealistic."
   },
   {
    "id": "crack",
@@ -102,7 +102,7 @@
    "kind": "still",
    "at": "push1.start-0.3",
    "title": "He holds them apart",
-   "image": "low angle wide shot of a colossal primordial giant standing on dark rocky ground with both arms raised high, palms pushing up against a ceiling of glowing golden clouds, a Chinese man with long wild black hair and a thick black beard, muscular bare torso, backlit silhouette, epic scale",
+   "image": "low angle wide shot of a colossal primordial giant, a Chinese man with long wild black hair and a thick black beard, standing on dark rocky ground, both palms pressed flat against the underside of a heavy ceiling of glowing golden clouds that bears down on him, arms locked straight overhead, muscular bare torso straining, epic scale",
    "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed",
    "neg": ", woman, armor, weapon, horns, crown, wings",
    "motion": "A colossal giant stands with his arms raised, pushing up against glowing clouds, his muscles strain, the clouds churn and rise. Slow low-angle push in, cinematic, photorealistic."
@@ -142,9 +142,9 @@
    "kind": "still",
    "at": "die1.start-0.25",
    "title": "He lies down",
-   "image": "aerial wide shot at dusk of a colossal giant with long white hair lying on his back across a vast empty dark plain, arms at his sides, as big as a mountain range, mist around him, glowing sky",
+   "image": "wide shot at dusk from ground level of an enormous old giant lying on his back across a dark valley, his whole body visible from head to feet, as long as a mountain range, long white hair and white beard spread on the ground, mist drifting over him, mountains behind, glowing sky",
    "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed",
-   "neg": ", woman, buildings, roads, city",
+   "neg": ", woman, buildings, roads, city, close-up, hair only",
    "motion": "Aerial view of a colossal giant lying across the land at dusk, mist drifts slowly over him. Slow descending aerial camera, cinematic, photorealistic."
   },
   {
@@ -192,9 +192,9 @@
    "kind": "still",
    "at": "body3.start-0.1",
    "title": "Eyes, the sun and moon",
-   "image": "a vast mountain valley at twilight with the glowing setting sun on the left horizon and a large full moon rising on the right, both in the sky at once, mist below",
+   "image": "a vast mountain valley at twilight, the orange sun setting on the left horizon and a pale full moon already high in the sky on the right, two separate lights in one sky, mist in the valley below",
    "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed",
-   "neg": ", people, buildings, roads, two suns, two moons",
+   "neg": ", people, buildings, roads, two suns, two moons, eclipse",
    "motion": "The sun sinks slowly on one side while the full moon rises on the other, mist drifts through the valley. Static camera, cinematic, photorealistic."
   },
   {
@@ -242,9 +242,9 @@
    "kind": "still",
    "at": "alt4.start-0.15",
    "title": "Silver and gold",
-   "image": "a giant egg split into two halves floating apart in a dark cosmos, the lower half of gleaming silver, the upper half of radiant gold rising, brilliant light pouring out between them",
+   "image": "the two halves of a giant broken eggshell floating apart in dark space, the upper half gleaming polished gold rising, the lower half gleaming polished silver sinking, brilliant light pouring out from between them, no ground",
    "style": "cinematic film still, photorealistic, low key lighting, black and amber palette, volumetric light, shallow depth of field, film grain, highly detailed",
-   "neg": ", nest, people, chick, yolk, plate",
+   "neg": ", table, ground, surface, floor, rubble, nest, people, chick, yolk, plate",
    "motion": "The two halves of a split egg drift apart, the gold half rising and the silver half sinking, light pours out between them. Static camera, cinematic, photorealistic."
   },
   {
@@ -252,9 +252,9 @@
    "kind": "still",
    "at": "end1.start-0.3",
    "title": "Look up tonight",
-   "image": "a child lying on her back in the grass on a hill at night looking up at a sky full of stars, seen from behind and above her head, the Milky Way overhead",
+   "image": "wide shot of a small child wrapped in a warm blanket lying on a grassy hill at night, seen from behind and above her head, small in the frame, looking up at the Milky Way arching across a sky full of stars",
    "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed, astrophotography",
-   "neg": ", city lights, phone, tent, adult",
+   "neg": ", city lights, phone, tent, adult, close-up, bare skin, midriff",
    "motion": "A child lies in the grass looking up at the starry sky, the grass sways gently, stars twinkle. Static camera, cinematic, photorealistic."
   },
   {
