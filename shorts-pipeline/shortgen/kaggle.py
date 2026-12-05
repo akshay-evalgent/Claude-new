@@ -4,9 +4,10 @@ Kaggle gives a verified account about 30 GPU hours a week on two 16 GB T4 cards.
 shortgen package and a stage's inputs into one script, pushes it as a private notebook with the Kaggle
 command-line tool, waits for it to finish, and downloads what it made into the build folder.
 
-GPU notebooks with internet access can wait in Kaggle's queue for hours, while ones without start at once. So
-the models are downloaded first, once, by CPU notebooks with internet (shortgen-klein, shortgen-wan-high,
-shortgen-wan-low, shortgen-wan-text), and the GPU notebooks run offline and read their saved output.
+By default each GPU notebook downloads its models from the Hugging Face hub (about a minute inside Kaggle).
+With SHORTGEN_KAGGLE_OFFLINE=1 the models are instead downloaded once by CPU notebooks (shortgen-klein,
+shortgen-wan-high, shortgen-wan-low, shortgen-wan-text) and the GPU notebooks run offline, reading their
+saved output. Note: a GPU notebook with that output attached was seen to wait in Kaggle's queue for hours.
 
 Setup, once:
   1. A Kaggle account with a verified phone number (needed for GPUs and internet in notebooks).
@@ -227,23 +228,34 @@ def _log_tail(path: Path) -> str:
 
 # ---------------------------------------------------------------- the two stages
 
+def _offline() -> bool:
+    return os.environ.get("SHORTGEN_KAGGLE_OFFLINE", "") not in ("", "0")
+
+
+def _sources(names: list[str], log, quant: str = "Q5_K_M") -> dict:
+    """run() arguments for the GPU stages: online, or offline with the download notebooks attached."""
+    if not _offline():
+        return {"internet": True, "sources": []}
+    prepare(names, log=log, quant=quant)
+    return {"internet": False, "sources": names}
+
+
 def images(sb_path: Path, build: Path, log=print, seed: int = 0) -> None:
     """Draw every missing picture with FLUX.2 [klein] on Kaggle, keeping what is already in the build."""
-    prepare(["klein"], log=log)
+    where = _sources(["klein"], log)
     files = {"storyboard.json": sb_path}
     for sub in ("characters", "places", "raw"):
         for path in sorted((build / "images" / sub).glob("*.png")):
             files[f"out/images/{sub}/{path.name}"] = path
     run("images", files, f"python -m shortgen images storyboard.json --images flux2-klein --seed {seed} --build out",
-        build, log=log, sources=["klein"])
+        build, log=log, **where)
 
 
 def clips(jobs: list[dict], ends: dict[str, Path], size: tuple[int, int], build: Path, log=print, quant: str = "Q5_K_M") -> None:
     """Make clips with distilled Wan 2.2 on Kaggle. `jobs`: [{id, a, b, prompt, seconds, seed}]; a and b name files in `ends`."""
-    # the wheels and the upscaler weights come with "klein"
-    sources = ["klein", "wan-high", "wan-low", "wan-text"]
-    prepare(sources, log=log, quant=quant)
+    # offline, the wheels and the upscaler weights come with "klein"
+    where = _sources(["klein", "wan-high", "wan-low", "wan-text"], log, quant)
     job_file = build / "clips" / "kaggle-job.json"
     job_file.write_text(json.dumps({"clips": jobs, "size": list(size), "quant": quant}, indent=1))
     files = {"job.json": job_file, **{name: path for name, path in ends.items()}}
-    run("clips", files, "python -m shortgen.gpu_wan job.json out/clips", build, log=log, sources=sources)
+    run("clips", files, "python -m shortgen.gpu_wan job.json out/clips", build, log=log, **where)
