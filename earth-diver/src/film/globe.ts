@@ -66,7 +66,9 @@ export class Globe {
           vec3 c = day * (max(ndl, 0.0) * 1.35 + 0.035) * dayAmt + day * 0.02;
           // ocean glint
           vec3 H = normalize(uSun + V);
-          c += vec3(1.0, 0.95, 0.85) * pow(max(dot(N, H), 0.0), 90.0) * water * 0.55 * dayAmt;
+          // (a tight hot spot and a faint skirt: one broad lobe reads as a white blob on the open Pacific)
+          float gl = max(dot(N, H), 0.0);
+          c += vec3(1.0, 0.93, 0.82) * (pow(gl, 700.0) * 0.3 + pow(gl, 60.0) * 0.04) * water * dayAmt;
           // cloud deck
           vec3 q = N * 3.2 + vec3(uTime * 0.012, 0.0, uTime * 0.006);
           float cl = smoothstep(0.66, 0.92, fbm3(q) * 0.9 + fbm3(q * 3.1) * 0.35);
@@ -161,8 +163,9 @@ export class Globe {
     this.beacons.forEach((b, i) => {
       const age = t - siteOn(i);
       const on = sat(age / 0.35);
-      this.u.uOn.value[i] = on * (0.75 + 0.25 * Math.sin(t * 3 + i));
-      const facing = ss(b.pos.clone().normalize().dot(cam.position.clone().normalize()), 0.05, 0.3);
+      // a site only glows while the camera is over it
+      const facing = ss(b.pos.clone().normalize().dot(cam.position.clone().normalize()), 0.55, 0.85);
+      this.u.uOn.value[i] = facing * on * (0.75 + 0.25 * Math.sin(t * 3 + i));
       setGlow(b.glow, facing * on * (0.55 + 1.3 * Math.exp(-Math.max(0, age) * 3)), 0.1 + 0.14 * Math.exp(-Math.max(0, age) * 2.5));
       b.rings.forEach((r, k) => {
         const a = age - k * 0.45; const cyc = a > 0 ? (a % 2.2) / 2.2 : -1;
