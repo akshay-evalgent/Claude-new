@@ -84,6 +84,10 @@ Once:
 - The first run of each stage downloads the models inside the notebook (about 8 GB for pictures, 35 GB
   for animation); expect a few minutes before work starts.
 - Kaggle runs one GPU notebook at a time per account; a second one waits in the queue.
+- Measured on Kaggle's 2x T4: loading the animation models takes about 5 minutes, then a 2-second clip
+  (33 frames) about 5 minutes and a 2.6-second clip (41 frames) about 7, peaking at 13.6 GB per card.
+  A 60-second short with every shot animated is about 2.5 hours of the weekly 30;
+  `--animate then` (only the shots whose acting changes) is about 40 minutes.
 
 ## Full quality on free hosted GPUs (Hugging Face Spaces)
 
