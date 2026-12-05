@@ -334,9 +334,25 @@ def clips(jobs: list[dict], ends: dict[str, Path], size: tuple[int, int], build:
     job_file.write_text("{}")
     groups = batches(jobs, files, {"job.json": job_file})
     log(f"  kaggle: {len(jobs)} clips in {len(groups)} notebooks, {GPU_SLOTS} at a time")
-    pending = list(enumerate(groups, 1))
+    # a notebook is named after the clips it makes, so a rerun finds the one it left behind
+    pending = [(hashlib.sha1(",".join(sorted(job["id"] for job in group)).encode()).hexdigest()[:8], group)
+               for group in groups]
     active, problems, started, retry_at = {}, [], time.time(), 0.0
     batch_of, queued_since = {}, {}
+    # notebooks left by an earlier run whose clips are batched differently now: let running ones finish (their
+    # clips are collected), and drop queued ones, which would hold a GPU slot for clips this run sends again
+    wanted = {f"{username()}/shortgen-clips-{key}" for key, _ in pending}
+    listing = _kaggle("kernels", "list", "--mine", "-s", "shortgen-clips", "--csv", "--page-size", "100", check=False)
+    for ref in (line.split(",")[0] for line in listing.splitlines()[1:]):
+        if not ref.startswith(f"{username()}/shortgen-clips-") or ref in wanted:
+            continue
+        state = _state(ref)
+        if state == "RUNNING":
+            log(f"  kaggle: {ref} from an earlier run is still running; collecting it too")
+            active[ref] = state
+        elif state == "QUEUED":
+            log(f"  kaggle: {ref} from an earlier run is queued; removing it")
+            _kaggle("kernels", "delete", ref, "-y", check=False)
     while pending or active:
         while pending and len(active) < GPU_SLOTS and time.time() >= retry_at:  # (a push refused for want of a slot ends this loop)
             index, group = pending.pop(0)
