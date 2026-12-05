@@ -415,8 +415,8 @@ duck_env = np.sqrt(sosfiltfilt(butter(1, 3.0 / (SR / 2), output="sos"), vo ** 2)
 duck = 1 - 0.42 * np.clip(duck_env / 0.12, 0, 1)
 m *= duck[:, None]; s *= (1 - 0.2 * np.clip(duck_env / 0.12, 0, 1))[:, None]
 # overall dynamics: hold back, open at the crack, tire with him, vanish for the silence, open up as the world is made
-dyn = curve([(0, 0.0), (0.3, 0.9), (T["egg_void"], 0.85), (c0, 0.95), (c0 + 1.0, 1.15), (T["push"], 1.0), (T["aged"], 1.05),
-             (T["lay_down"], 0.85), (T["silence"] + 0.1, 0.0), (T["wind"] - 1.2, 0.0), (T["wind"] + 0.4, 0.9), (T["stars"], 1.05), (T["duck"], 0.9),
+dyn = curve([(0, 0.0), (0.3, 0.9), (T["egg_void"], 0.85), (c0, 0.95), (c0 + 1.0, 1.15), (T["sky_rise"] + 0.2, 0.95), (T["push"], 1.0), (T["aged"], 1.05),
+             (T["lay_down"], 0.85), (T["silence"] + 0.1, 0.0), (T["wind"] - 1.2, 0.0), (T["wind"] + 0.4, 0.9), (T["stars"], 0.92), (T["duck"], 0.9),
              (T["split"], 1.0), (T["end_shell"], 1.1), (T["end_card"] + 1.2, 1.0), (DUR - 0.25, 0.0), (DUR, 0.0)])
 m *= dyn[:, None]
 sdyn = curve([(0, 0), (0.4, 1), (T["silence"] + 0.2, 1), (T["silence"] + 1.0, 0.4), (T["wind"] - 0.3, 0.6), (T["wind"], 1), (DUR - 0.3, 1), (DUR, 0)])

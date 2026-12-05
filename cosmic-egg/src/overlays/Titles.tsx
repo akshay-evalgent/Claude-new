@@ -21,7 +21,7 @@ export const Title: React.FC = () => {
   const words = ["The", "world", "hatched", "from", "an", "egg."];
   return (
     <AbsoluteFill style={{ alignItems: "center", pointerEvents: "none" }}>
-      <div style={{ marginTop: 560 * k, width: 880 * k, textAlign: "center", fontFamily: SERIF, fontWeight: 600, fontSize: 118 * k, lineHeight: 1.02, color: "#f4efe6",
+      <div style={{ marginTop: 300 * k, width: 880 * k, textAlign: "center", fontFamily: SERIF, fontWeight: 600, fontSize: 118 * k, lineHeight: 1.02, color: "#f4efe6",
         letterSpacing: -1 * k, textShadow: SHADOW, opacity: 1 - out, transform: `scale(${1 + (t - t0) * 0.012})` }}>
         {words.map((w, i) => {
           const a = ease((t - t0 - i * 0.16) / 0.5);

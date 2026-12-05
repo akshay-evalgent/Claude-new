@@ -106,7 +106,7 @@ export const DIRECTION: Record<string, Dir> = {
     live: (u, lt) => ({ exposure: 1 + 0.35 * Math.max(0, Math.sin(lt * 9) * Math.sin(lt * 3.1) - 0.4) }) },
   // His eyes, the sun and the moon: the keyframe has the moon; the setting sun is laid in at the left horizon.
   sun_moon: { a: { x: -0.1, z: 0.1, zoom: 1.1 }, b: { x: 0.1, z: 0.4, zoom: 1.1 }, ease: "lin",
-    look: { skyDrift: 1, glowPos: [0.06, 0.805], glowR: 0.08, glow: 0.32, glowColor: [1.0, 0.55, 0.22], ray: 0.3, rayPos: [0.06, 0.805], rayColor: [1.0, 0.6, 0.3] }, air: AIR.mist },
+    look: { skyDrift: 1, glowPos: [0.16, 0.79], glowR: 0.035, glow: 1.7, glowColor: [1.0, 0.55, 0.22], ray: 0.4, rayPos: [0.16, 0.79], rayColor: [1.0, 0.6, 0.3] }, air: AIR.mist },
   // His hair, the stars. Tilt up into them.
   stars: { a: { y: -0.12, tilt: -0.03, zoom: 1.12 }, b: { y: 0.12, tilt: 0.05, zoom: 1.12 }, ease: "io",
     look: { skyDrift: 1 }, air: AIR.stardust },

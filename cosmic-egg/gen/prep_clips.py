@@ -9,7 +9,7 @@ For every shot it writes, at the film's 30 fps and exactly the shot's length:
   public/clips/<shot>/dNNN.jpg   per-frame depth (Depth Anything V2) for parallax and focus
   public/clips/<shot>.mp4, <shot>_depth.mp4   the same, packed for git
   src/clips.json                 {shot: frame count}
-Options per shot in src/shots.json: "clip": {"speed": 0.8, "start": 0}  (speed 1 = as generated, 24 fps real time)
+Options per shot in src/shots.json: "clip": {"speed": 0.8, "start": 0, "reverse": false}  (speed 1 = as generated, 24 fps real time)
 """
 import glob, json, os, subprocess, sys
 import numpy as np
@@ -113,6 +113,7 @@ for sid, seed in picks.items():
         F.append(st + warp(F[i - 1], st))
     for j in range(n_out):
         p = min(start + j * 24 / FPS * speed, N - 1)
+        if opt.get("reverse"): p = N - 1 - p      # play the take backwards (start counts from its end)
         a = int(np.floor(p))
         lo = frame_at(p)
         up = cv2.resize(lo, (OW, OH), interpolation=cv2.INTER_CUBIC)

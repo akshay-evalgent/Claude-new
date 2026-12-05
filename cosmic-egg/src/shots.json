@@ -51,7 +51,7 @@
    "neg": ", woman, child, open eyes, smiling",
    "motion": "Close-up of a sleeping man's face with closed eyes, he breathes slowly and deeply, dust motes drift through the amber light. Static camera, cinematic, photorealistic.",
    "clip": {
-    "speed": 0.5
+    "speed": 0.2
    }
   },
   {
@@ -62,7 +62,10 @@
    "image": "extreme macro close-up of a man's eye just beginning to open, heavy eyelid half lifted, dark iris catching a spark of amber light, thick black eyebrow, dust on the eyelashes, darkness around",
    "style": "cinematic film still, photorealistic, low key lighting, black and amber palette, volumetric light, shallow depth of field, film grain, highly detailed, macro photography",
    "neg": ", woman, makeup, eyeliner, blue eye, green eye",
-   "motion": "Extreme close-up of a man's eye that has just woken, it blinks slowly once and then stares, the pupil contracts as light hits it, dust falls from the eyelashes. Static camera, cinematic, photorealistic."
+   "motion": "Extreme close-up of a man's eye that has just woken, it blinks slowly once and then stares, the pupil contracts as light hits it, dust falls from the eyelashes. Static camera, cinematic, photorealistic.",
+   "clip": {
+    "reverse": true
+   }
   },
   {
    "id": "crack",
@@ -155,7 +158,10 @@
    "image": "close-up of an ancient giant lying on his side on the ground at dusk, an ancient Chinese man with very long white hair and a long white beard, deep wrinkles, white hair spread over the dark earth, eyes softly closing, peaceful, last warm light on his skin",
    "style": "cinematic film still, photorealistic, low key lighting, black and amber palette, volumetric light, shallow depth of field, film grain, highly detailed, portrait",
    "neg": ", woman, young, black hair, blood",
-   "motion": "Close-up of an old giant lying on the ground, his eyes slowly close, he exhales a last breath, his white hair stirs in the wind. Static camera, cinematic, photorealistic."
+   "motion": "Close-up of an old giant lying on the ground, his eyes slowly close, he exhales a last breath, his white hair stirs in the wind. Static camera, cinematic, photorealistic.",
+   "clip": {
+    "reverse": true
+   }
   },
   {
    "id": "silence",
