@@ -34,6 +34,7 @@ from pathlib import Path
 PACKAGES = "diffusers transformers accelerate gguf ftfy imageio-ffmpeg"
 POLL_SECONDS = 60
 SLOT_RETRY_SECONDS = 600
+STUCK_SECONDS = 900  # a GPU notebook normally starts within a minute; one queued this long is often never picked up
 # Kaggle refuses a notebook script much over 1 MB, and the job files travel inside it
 MAX_PAYLOAD = 950_000
 GPU_SLOTS = 2  # batch GPU notebooks an account may have queued or running at once
@@ -335,6 +336,7 @@ def clips(jobs: list[dict], ends: dict[str, Path], size: tuple[int, int], build:
     log(f"  kaggle: {len(jobs)} clips in {len(groups)} notebooks, {GPU_SLOTS} at a time")
     pending = list(enumerate(groups, 1))
     active, problems, started, retry_at = {}, [], time.time(), 0.0
+    batch_of, queued_since = {}, {}
     while pending or active:
         while pending and len(active) < GPU_SLOTS and time.time() >= retry_at:  # (a push refused for want of a slot ends this loop)
             index, group = pending.pop(0)
@@ -356,12 +358,22 @@ def clips(jobs: list[dict], ends: dict[str, Path], size: tuple[int, int], build:
                     retry_at = time.time() + SLOT_RETRY_SECONDS  # every refused push counts against the rate limit
                     break
             active[kernel] = ""
+            batch_of[kernel] = (index, group)
         time.sleep(POLL_SECONDS)
         for kernel, old in list(active.items()):
             new = _state(kernel)
             if new != old:
                 log(f"  kaggle: {kernel.split('/')[-1]} {new.lower()} ({(time.time() - started) / 60:.0f} min)")
                 active[kernel] = new
+            if new == "QUEUED" and time.time() - queued_since.setdefault(kernel, time.time()) > STUCK_SECONDS:
+                # Kaggle sometimes leaves a notebook queued for hours while a fresh copy starts at once
+                log(f"  kaggle: {kernel.split('/')[-1]} still queued after {STUCK_SECONDS // 60} min; sending it again")
+                _kaggle("kernels", "delete", kernel, "-y", check=False)
+                del active[kernel], queued_since[kernel]
+                pending.insert(0, batch_of.pop(kernel))
+                continue
+            if new != "QUEUED":
+                queued_since.pop(kernel, None)
             if new in DONE:
                 del active[kernel]
                 problem = _collect(kernel, new, build)
