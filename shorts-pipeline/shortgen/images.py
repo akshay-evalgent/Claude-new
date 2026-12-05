@@ -100,20 +100,48 @@ def _sd_cpu(sb, jobs, out_dir, size, log, seed=0, steps=6, model="SimianLuo/LCM_
 
 # ---------------------------------------------------------------- FLUX.2 [klein]: hosted or local
 
-def _local_klein(model: str, steps: int):
+def _local_klein(model: str, steps: int, log=print):
+    """FLUX.2 [klein] in this process. On cards without native bf16 (T4, P100, older) it runs in fp16, and
+    falls back to bf16 if fp16 comes out blank (an overflow in the text encoder)."""
+    import numpy as np
     import torch
     from diffusers import Flux2KleinPipeline
     from PIL import Image
 
-    pipe = Flux2KleinPipeline.from_pretrained(model, torch_dtype=torch.bfloat16)
-    pipe.enable_model_cpu_offload()
+    native_bf16 = torch.cuda.is_available() and torch.cuda.get_device_capability(0)[0] >= 8
+    dtypes = [torch.bfloat16] if native_bf16 or not torch.cuda.is_available() else [torch.float16, torch.bfloat16]
+    state = {"pipe": None, "dtype": None, "checked": False}
 
-    def generate(prompt, out, width, height, seed, refs=()):
+    def load(dtype):
+        state["pipe"] = None
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+        pipe = Flux2KleinPipeline.from_pretrained(model, torch_dtype=dtype)
+        if torch.cuda.is_available():
+            pipe.enable_model_cpu_offload()
+        state["pipe"], state["dtype"] = pipe, dtype
+        log(f"  image model loaded in {str(dtype).replace('torch.', '')}")
+
+    def draw(prompt, width, height, seed, refs):
         kwargs = dict(prompt=prompt, width=width, height=height, guidance_scale=1.0, num_inference_steps=steps,
                       generator=torch.Generator(device="cpu").manual_seed(seed))
         if refs:
             kwargs["image"] = [Image.open(p).convert("RGB") for p in refs]
-        pipe(**kwargs).images[0].save(out)
+        return state["pipe"](**kwargs).images[0]
+
+    def generate(prompt, out, width, height, seed, refs=()):
+        if state["pipe"] is None:
+            load(dtypes[0])
+        img = draw(prompt, width, height, seed, refs)
+        while not state["checked"] and np.asarray(img).std() < 4:
+            later = dtypes[dtypes.index(state["dtype"]) + 1:]
+            if not later:
+                raise RuntimeError("the image model produced blank pictures in every precision this card supports")
+            log(f"  {state['dtype']} gave a blank picture on this card; trying {later[0]}")
+            load(later[0])
+            img = draw(prompt, width, height, seed, refs)
+        state["checked"] = True
+        img.save(out)
         return out
 
     return generate
@@ -193,7 +221,7 @@ def _hf_klein(sb, jobs, out_dir, size, log, seed=0, **_):
 
 
 def _flux2_klein(sb, jobs, out_dir, size, log, seed=0, steps=4, model="black-forest-labs/FLUX.2-klein-4B", **_):
-    _klein(sb, jobs, out_dir, size, log, _local_klein(model, steps), seed=seed)
+    _klein(sb, jobs, out_dir, size, log, _local_klein(model, steps, log), seed=seed)
 
 
 def _kaggle_klein(sb, jobs, out_dir, size, log, seed=0, **_):

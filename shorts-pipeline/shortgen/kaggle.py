@@ -34,6 +34,8 @@ JOB = "/kaggle/working/job"
 os.makedirs(JOB, exist_ok=True)
 tarfile.open(fileobj=io.BytesIO(base64.b64decode(PAYLOAD)), mode="r:gz").extractall(JOB)
 subprocess.run(f"pip install -q -U {PACKAGES} 2>&1 | tail -3", shell=True)
+if subprocess.run([sys.executable, "-c", "import diffusers; diffusers.Flux2KleinPipeline; diffusers.WanImageToVideoPipeline"]).returncode:
+    subprocess.run("pip install -q git+https://github.com/huggingface/diffusers.git 2>&1 | tail -3", shell=True)
 code = subprocess.run(COMMAND, shell=True, cwd=JOB).returncode
 # keep only the results, so the download is small
 subprocess.run("cp -r out /kaggle/working/ 2>/dev/null", shell=True, cwd=JOB)
