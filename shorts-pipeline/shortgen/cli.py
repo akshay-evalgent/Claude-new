@@ -9,6 +9,10 @@ from pathlib import Path
 
 from . import storyboard as sbmod
 
+# kept in step with images.BACKENDS and motion.BACKENDS (tests check), so --help needs no heavy imports
+IMAGE_BACKENDS = ["placeholder", "sd-cpu", "hf-klein", "kaggle-klein", "flux2-klein"]
+MOTION_BACKENDS = ["camera", "hf-wan", "kaggle-wan", "wan"]
+
 
 def _log(msg: str) -> None:
     print(msg, flush=True)
@@ -28,6 +32,17 @@ def cmd_write(args) -> int:
     sb = draft(args.topic, args.model, args.host, args.seconds, log=_log)
     Path(args.out).write_text(json.dumps(sb, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     _log(f"wrote {args.out}. Read it and check every fact before you render it.")
+    return 0
+
+
+def cmd_images(args) -> int:
+    """Only the pictures: used on the GPU machine by the Kaggle backend, and handy for trying looks."""
+    from . import images
+
+    sb = sbmod.load(args.storyboard)
+    build = Path(args.build)
+    stills = images.ensure_images(sb, build, args.images, log=_log, seed=args.seed, model=args.image_model)
+    _log(f"images: {len(stills)} pictures, overview in {images.contact_sheet(sb, stills, build / 'contact_sheet.jpg')}")
     return 0
 
 
@@ -74,8 +89,9 @@ def cmd_make(args) -> int:
             options["model"] = args.video_model
         clips = motion.wan_clips(sb, timeline, stills, build, log=_log, **options)
         sources = [motion.ClipSource(clips[s["id"]], out_size, chained=s["out"] == "chain") for s in timeline["shots"]]
-    elif args.motion == "hf-wan":
-        clips = motion.hosted_clips(sb, timeline, stills, build, log=_log, seed=args.seed, animate=args.animate)
+    elif args.motion in ("hf-wan", "kaggle-wan"):
+        make_clips = motion.hosted_clips if args.motion == "hf-wan" else motion.kaggle_clips
+        clips = make_clips(sb, timeline, stills, build, log=_log, seed=args.seed, animate=args.animate)
         sources = [motion.ClipSource(clips[s["id"]], out_size, chained=s["out"] == "chain") if clips.get(s["id"]) else camera(s)
                    for s in timeline["shots"]]
         fallback = sum(1 for s in timeline["shots"] if not clips.get(s["id"]))
@@ -113,14 +129,22 @@ def main(argv: list[str] | None = None) -> int:
     write.add_argument("--seconds", type=int, default=75)
     write.set_defaults(func=cmd_write)
 
+    pics = sub.add_parser("images", help="make only the pictures")
+    pics.add_argument("storyboard")
+    pics.add_argument("--build", required=True)
+    pics.add_argument("--images", choices=IMAGE_BACKENDS, default="placeholder")
+    pics.add_argument("--image-model")
+    pics.add_argument("--seed", type=int, default=0)
+    pics.set_defaults(func=cmd_images)
+
     make = sub.add_parser("make", help="render the video")
     make.add_argument("storyboard")
     make.add_argument("--build", help="working folder (default: build/<name>)")
     make.add_argument("--out", help="output MP4 (default: <build>/<name>.mp4)")
-    make.add_argument("--images", choices=["placeholder", "sd-cpu", "hf-klein", "flux2-klein"], default="placeholder")
-    make.add_argument("--motion", choices=["camera", "hf-wan", "wan"], default="camera")
+    make.add_argument("--images", choices=IMAGE_BACKENDS, default="placeholder")
+    make.add_argument("--motion", choices=MOTION_BACKENDS, default="camera")
     make.add_argument("--animate", choices=["all", "characters", "then"], default="all",
-                      help="with --motion hf-wan, which shots the video model animates (the rest use camera moves): "
+                      help="with --motion hf-wan or kaggle-wan, which shots the video model animates (the rest use camera moves): "
                            "all, shots with characters, or only shots whose acting changes")
     make.add_argument("--image-model", help="override the image model id")
     make.add_argument("--video-model", help="override the video model id")

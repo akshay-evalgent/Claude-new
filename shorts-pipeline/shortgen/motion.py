@@ -6,6 +6,8 @@ Backends
   hf-wan   Wan 2.2 first-and-last-frame model (Apache-2.0) on a free Hugging Face Space: the model
            animates the characters from the shot's opening framing to its closing one (or to the `then`
            end state); clips are upscaled with Real-ESRGAN on the CPU
+  kaggle-wan  the same Wan 2.2 model, distilled to 4 steps and quantised to fit Kaggle's free 2x T4, in a private
+           Kaggle notebook (see kaggle.py and gpu_wan.py)
   wan      the Wan 2.1 first-and-last-frame model on your own GPU (24 GB class)
 
 With either Wan backend, `out: chain` ends a clip on the next shot's opening frame, so two scenes join in
@@ -19,7 +21,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-BACKENDS = ("camera", "hf-wan", "wan")
+BACKENDS = ("camera", "hf-wan", "kaggle-wan", "wan")
 CAMERA_PHRASE = {
     "static": "the camera holds still", "push_in": "the camera pushes in smoothly", "pull_out": "the camera pulls back smoothly",
     "pan_left": "the camera pans left", "pan_right": "the camera pans right",
@@ -237,6 +239,40 @@ def hosted_clips(sb: dict, timeline: dict, images: dict[str, Path], build: Path,
         upscale_clip(raw, hd, out_size)
         result[sid] = hd
         log(f"  clip {index + 1}/{len(timeline['shots'])} {sid}")
+    return result
+
+
+def kaggle_clips(sb: dict, timeline: dict, images: dict[str, Path], build: Path, log=print, seed: int = 0,
+                 animate: str = "all") -> dict[str, Path | None]:
+    """Clips from the 4-step distilled Wan 2.2 on Kaggle's free T4s (see gpu_wan.py), upscaled there.
+    Returns {shot id: clip, or None to use the camera}."""
+    from . import kaggle
+
+    out_dir = build / "clips"
+    (out_dir / "ends").mkdir(parents=True, exist_ok=True)
+    shots = _shot_index(sb)
+    jobs, ends = [], {}
+    for index, entry in enumerate(timeline["shots"]):
+        sid = entry["id"]
+        if not wants_clip(shots[sid], animate) or (out_dir / f"{sid}_hd.mp4").exists():
+            continue
+        first, last, _ = _endpoints(sb, timeline, images, index)
+        for name, img in (("a", first), ("b", last)):
+            path = out_dir / "ends" / f"{sid}_{name}.jpg"
+            cv2.imwrite(str(path), cv2.resize(img, (480, 852), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 95])
+            ends[f"ends/{path.name}"] = path
+        jobs.append({"id": sid, "a": f"ends/{sid}_a.jpg", "b": f"ends/{sid}_b.jpg", "prompt": clip_prompt(sb, shots[sid]),
+                     "seconds": entry["frames"] / timeline["fps"], "seed": seed + index})
+    if jobs:
+        log(f"motion: {len(jobs)} clips to make on Kaggle")
+        try:
+            kaggle.clips(jobs, ends, (timeline["width"], timeline["height"]), build, log=log)
+        except RuntimeError as exc:
+            log(f"  {exc}\n  shots without a clip use camera moves; run the same command again to retry them")
+    result = {}
+    for entry in timeline["shots"]:
+        hd = out_dir / f"{entry['id']}_hd.mp4"
+        result[entry["id"]] = hd if hd.exists() and wants_clip(shots[entry["id"]], animate) else None
     return result
 
 

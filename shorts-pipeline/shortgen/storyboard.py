@@ -43,7 +43,9 @@ def load(path: str | Path) -> dict:
         sb = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         raise StoryboardError(f"{path}: not valid JSON ({exc})") from exc
-    return prepare(sb, base=path.parent)
+    sb = prepare(sb, base=path.parent)
+    sb["_source"] = str(path.resolve())
+    return sb
 
 
 def prepare(sb: dict, base: Path | None = None) -> dict:

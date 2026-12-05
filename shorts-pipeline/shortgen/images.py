@@ -21,7 +21,7 @@ from pathlib import Path
 
 from .storyboard import all_shots, guided_prompt, image_prompt, references, then_prompt
 
-BACKENDS = ("placeholder", "sd-cpu", "hf-klein", "flux2-klein")
+BACKENDS = ("placeholder", "sd-cpu", "hf-klein", "kaggle-klein", "flux2-klein")
 CANVAS_SCALE = 1.25        # stills are stored larger than the frame so the camera has room to move
 MODEL_SIZE = (576, 1024)   # 9:16 at the hosted Space's 1024-pixel limit
 
@@ -196,7 +196,19 @@ def _flux2_klein(sb, jobs, out_dir, size, log, seed=0, steps=4, model="black-for
     _klein(sb, jobs, out_dir, size, log, _local_klein(model, steps), seed=seed)
 
 
-_RUN = {"placeholder": _placeholder, "sd-cpu": _sd_cpu, "hf-klein": _hf_klein, "flux2-klein": _flux2_klein}
+def _kaggle_klein(sb, jobs, out_dir, size, log, seed=0, **_):
+    from . import kaggle
+
+    if not sb.get("_source"):
+        raise RuntimeError("the Kaggle backend needs a storyboard loaded from a file")
+    kaggle.images(Path(sb["_source"]), out_dir.parent, log=log, seed=seed)
+    missing = [stem for stem, _, _ in jobs if not (out_dir / f"{stem}.png").exists()]
+    if missing:
+        raise RuntimeError(f"the Kaggle run finished without {len(missing)} pictures ({', '.join(missing[:5])}); run it again")
+
+
+_RUN = {"placeholder": _placeholder, "sd-cpu": _sd_cpu, "hf-klein": _hf_klein, "flux2-klein": _flux2_klein,
+        "kaggle-klein": _kaggle_klein}
 
 
 def ensure_images(sb: dict, build: Path, backend: str, log=print, **options) -> dict[str, Path]:

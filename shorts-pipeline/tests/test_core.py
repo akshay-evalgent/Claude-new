@@ -1,5 +1,6 @@
 """Tests for the parts that need no models: storyboard rules, timing, captions, effects, mixing."""
 import copy
+import sys
 import json
 import wave
 from pathlib import Path
@@ -184,3 +185,43 @@ def test_clip_choice_and_prompt():
     sailor = next(s for s in shots if s.get("then") and s["cast"] == ["sailor"])
     prompt = motion.clip_prompt(sb, sailor)
     assert "cheeks puffed" in prompt and "Then, in one snappy cartoon beat: screaming" in prompt
+
+
+def test_cli_backend_lists_match_modules():
+    from shortgen import cli, images, motion
+
+    assert cli.IMAGE_BACKENDS == list(images.BACKENDS)
+    assert cli.MOTION_BACKENDS == list(motion.BACKENDS)
+
+
+def test_kaggle_bootstrap_unpacks_and_runs(tmp_path, monkeypatch):
+    """The script sent to Kaggle unpacks the package and the job files, then runs the command."""
+    from shortgen import kaggle
+
+    captured = {}
+
+    def fake(*args, check=True):
+        if args[:2] == ("kernels", "push"):
+            folder = Path(args[3])
+            captured["script"] = (folder / "run.py").read_text()
+            captured["meta"] = json.loads((folder / "kernel-metadata.json").read_text())
+        return 'x has status "KernelWorkerStatus.ERROR"'
+
+    monkeypatch.setattr(kaggle, "_kaggle", fake)
+    monkeypatch.setattr(kaggle, "username", lambda: "someone")
+    monkeypatch.setattr(kaggle, "POLL_SECONDS", 0)
+    with pytest.raises(RuntimeError):
+        kaggle.run("t", {"storyboard.json": EXAMPLE}, "python -m shortgen check storyboard.json", tmp_path, log=lambda m: None)
+    assert captured["meta"]["id"] == "someone/shortgen-t" and captured["meta"]["is_private"] and captured["meta"]["enable_gpu"]
+    script = captured["script"].replace("/kaggle/working", str(tmp_path / "kw")).replace("pip install", "true pip install")
+    (tmp_path / "run.py").write_text(script)
+    import subprocess
+    proc = subprocess.run([sys.executable, str(tmp_path / "run.py")], capture_output=True, text=True)
+    assert "SHORTGEN EXIT 0" in proc.stdout and "OK:" in proc.stdout, proc.stdout + proc.stderr
+
+
+def test_gpu_wan_frame_counts():
+    from shortgen.gpu_wan import num_frames
+
+    assert num_frames(0.5) == 17 and num_frames(2.0) == 33 and num_frames(2.3) == 37 and num_frames(9) == 81
+    assert all((num_frames(s / 10) - 1) % 4 == 0 for s in range(1, 80))

@@ -1,7 +1,7 @@
 """Upscaling with Real-ESRGAN's anime video model (realesr-animevideov3, BSD-3-Clause).
 
-A small network that runs on a CPU: about 7 s for a 576x1024 still and 3 s for a 480x848 video frame
-on four cores. It keeps ink lines crisp where plain resizing turns them soft.
+A small network: on four CPU cores about 7 s for a 576x1024 still and 3 s for a 480x848 video frame;
+on a GPU a small fraction of a second. It keeps ink lines crisp where plain resizing turns them soft.
 """
 from __future__ import annotations
 
@@ -54,7 +54,7 @@ def _load():
         model = SRVGGNetCompact()
         state = torch.load(_weights(), map_location="cpu", weights_only=True)
         model.load_state_dict(state.get("params", state))
-        _model = model.eval()
+        _model = model.eval().to("cuda" if torch.cuda.is_available() else "cpu")
     return _model
 
 
@@ -62,10 +62,12 @@ def upscale_rgb(rgb: np.ndarray) -> np.ndarray:
     """uint8 RGB HxWx3 -> uint8 RGB 4Hx4Wx3."""
     import torch
 
-    x = torch.from_numpy(rgb.astype(np.float32) / 255.0).permute(2, 0, 1)[None]
+    model = _load()
+    device = next(model.parameters()).device
+    x = torch.from_numpy(rgb.astype(np.float32) / 255.0).permute(2, 0, 1)[None].to(device)
     with torch.inference_mode():
-        y = _load()(x).clamp_(0, 1)
-    return (y[0].permute(1, 2, 0).numpy() * 255 + 0.5).astype(np.uint8)
+        y = model(x).clamp_(0, 1)
+    return (y[0].permute(1, 2, 0).cpu().numpy() * 255 + 0.5).astype(np.uint8)
 
 
 def upscale_to(img, size: tuple[int, int]):

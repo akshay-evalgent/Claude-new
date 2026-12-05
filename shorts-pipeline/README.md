@@ -60,7 +60,32 @@ Render it with generated pictures on the CPU (about 20 minutes for the 25 pictur
 
 The video lands in `build/ice-king/ice-king.mp4`. Models and fonts download on first use.
 
-## Full quality on free hosted GPUs
+## Full quality on Kaggle's free GPUs (recommended)
+
+Kaggle gives a verified account about 30 GPU hours a week on two 16 GB T4 cards. shortgen sends the
+picture and animation stages to a private Kaggle notebook, waits, and downloads the results; the voice,
+captions, sound and final render run on your machine.
+
+Once:
+1. Make a Kaggle account and verify your phone number (Kaggle needs it for GPUs and internet access).
+2. Create an API token under kaggle.com > Settings > API, and put it in `KAGGLE_API_TOKEN`
+   (or save `kaggle.json` in `~/.kaggle`).
+3. `pip install kaggle`
+
+```bash
+.venv/bin/python -m shortgen make examples/ice-king/storyboard.json --images kaggle-klein --motion kaggle-wan
+```
+
+- `kaggle-klein` runs FLUX.2 [klein] 4B in the notebook, with the same character sheets, place plates,
+  reference-guided shots, `then` edits and Real-ESRGAN upscaling as `hf-klein`.
+- `kaggle-wan` animates each shot from its opening picture to its closing one with Wan 2.2's image-to-video
+  model, distilled to 4 steps by LightX2V (Apache-2.0). On T4s it runs as a 5-bit GGUF (about 11 GB per
+  half, one half per card), in fp16. Clips are made at 480x832 and upscaled to 1080x1920 in the notebook.
+- The first run of each stage downloads the models inside the notebook (about 8 GB for pictures, 35 GB
+  for animation); expect a few minutes before work starts.
+- Kaggle runs one GPU notebook at a time per account; a second one waits in the queue.
+
+## Full quality on free hosted GPUs (Hugging Face Spaces)
 
 ```bash
 export HF_TOKEN=hf_...   # a free Hugging Face access token (read access is enough)
