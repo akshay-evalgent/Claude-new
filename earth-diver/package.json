@@ -1,0 +1,28 @@
+{
+  "name": "earth-diver",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Earth-Diver — a 60s animated short built with Remotion + Three.js",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts EarthDiver out/earth-diver.mp4",
+    "still": "remotion still src/index.ts EarthDiver"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/media-utils": "^4.0.548",
+    "@remotion/three": "^4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,53 @@
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig, delayRender, continueRender } from "remotion";
+import { ThreeCanvas } from "@remotion/three";
+import { useFrame, useThree } from "@react-three/fiber";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/cormorant-garamond/600.css";
+import "@fontsource/cormorant-garamond/500-italic.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import { buildFilm, Assets } from "./film/film";
+import { loadAssets } from "./film/assets";
+import { Captions } from "./overlays/Captions";
+import { Title, MapLabels, EndCard, Slate } from "./overlays/Titles";
+
+/** Hands the canvas to the film engine: one deterministic render per Remotion frame. */
+const Driver: React.FC<{ assets: Assets }> = ({ assets }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const gl = useThree((s) => s.gl);
+  const engine = useMemo(() => buildFilm(gl, width, height, assets), [gl, width, height, assets]);
+  const tRef = useRef(0);
+  tRef.current = frame / fps;
+  // priority 1 = we own the render loop; ThreeCanvas advances it once per frame
+  useFrame(() => engine.render(tRef.current), 1);
+  return null;
+};
+
+export const EarthDiver: React.FC<{ captions?: boolean }> = ({ captions = true }) => {
+  const { width, height } = useVideoConfig();
+  const [assets, setAssets] = useState<Assets | null>(null);
+  const [handle] = useState(() => delayRender("Loading keyframes, depth maps, textures and fonts"));
+  useEffect(() => {
+    Promise.all([loadAssets(), document.fonts.ready.then(() => Promise.all([
+      document.fonts.load('600 40px "Cormorant Garamond"'), document.fonts.load('italic 500 40px "Cormorant Garamond"'), document.fonts.load('700 40px "Inter"'),
+    ]))]).then(([a]) => { setAssets(a); continueRender(handle); }).catch((e) => { console.error(e); throw e; });
+  }, [handle]);
+  return (
+    <AbsoluteFill style={{ backgroundColor: "black" }}>
+      {assets && (
+        <ThreeCanvas width={width} height={height} dpr={1} gl={{ antialias: false, preserveDrawingBuffer: true, powerPreference: "high-performance" }}>
+          <Driver assets={assets} />
+        </ThreeCanvas>
+      )}
+      <Slate />
+      <MapLabels />
+      <Title />
+      <EndCard />
+      {captions && <Captions />}
+      <Audio src={staticFile("audio/mix.mp3")} />
+    </AbsoluteFill>
+  );
+};

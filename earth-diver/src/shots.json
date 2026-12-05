@@ -1,0 +1,264 @@
+{
+ "model": "SG161222/RealVisXL_V5.0_Lightning",
+ "negative": "cartoon, illustration, painting, 3d render, cgi, anime, text, watermark, logo, deformed, extra limbs, blurry, low quality, headdress, feathers in hair, war paint, boat, building",
+ "shots": [
+  {
+   "id": "hook",
+   "kind": "three",
+   "at": "0",
+   "title": "Endless water"
+  },
+  {
+   "id": "globe",
+   "kind": "three",
+   "at": "map1.start-0.55",
+   "title": "The story's reach"
+  },
+  {
+   "id": "sky_hole",
+   "kind": "still",
+   "at": "sky1.start-0.45",
+   "title": "A hole opens in the sky",
+   "image": "view from the surface of a vast dark ocean at night looking up at the sky, a perfectly round glowing hole torn in dark storm clouds, brilliant golden light beams pouring down through the hole onto the black sea, god rays, mist, stars",
+   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ", land, shore, island, trees, mountains, people"
+  },
+  {
+   "id": "sky_fall",
+   "kind": "still",
+   "at": "sky2.start-0.05",
+   "title": "She falls",
+   "image": "low angle view from below, a woman with long black hair in a pale deerskin dress falling through the night sky out of a blazing round hole of golden light in the clouds, arms spread, hair and dress streaming upward, backlit silhouette rimmed with light, light rays",
+   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ", land, shore, island, trees, mountains"
+  },
+  {
+   "id": "sky_ocean",
+   "kind": "still",
+   "at": "sky3.start-0.2",
+   "title": "Nothing but ocean",
+   "image": "aerial top-down view from high above, a tiny woman in a pale dress with long black hair falling through the air toward a vast endless black ocean far below, moonlight glittering on the waves, immense scale",
+   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ", land, shore, island, trees, mountains"
+  },
+  {
+   "id": "birds_catch",
+   "kind": "still",
+   "at": "sky4.start-0.15",
+   "title": "Birds catch her",
+   "image": "a flock of white swans flying in formation at night carrying a young woman with long black hair in a pale deerskin dress lying on their backs and outstretched wings, moonlit, above a dark ocean, drifting feathers, side view",
+   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ", land, shore, island, trees, mountains"
+  },
+  {
+   "id": "turtle_set",
+   "kind": "still",
+   "at": "sky4.start+1.6",
+   "title": "Set down on the turtle",
+   "image": "a colossal ancient sea turtle floating on a dark calm ocean at night, its enormous mossy domed shell like a small island, a small woman in a pale dress standing on top of the shell, white swans flying away, moonlight, mist, wide shot",
+   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ""
+  },
+  {
+   "id": "needs_land",
+   "kind": "still",
+   "at": "dive1.start-0.25",
+   "title": "She needs land",
+   "image": "back view over the shoulder of a Native American woman with long black hair in a deerskin dress kneeling on a huge wet mossy turtle shell, looking out over an endless empty black ocean at night, moonlight on the water, lonely",
+   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ", land, shore, island, trees, mountains"
+  },
+  {
+   "id": "animals",
+   "kind": "still",
+   "at": "dive2.start-0.1",
+   "title": "The animals gather",
+   "image": "a river otter, a beaver and a small muskrat swimming side by side at the surface of dark water at night, three wet furry heads above the water looking up, moonlight, ripples, wildlife photography, water level view",
+   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ", land, shore, island, trees, mountains, people"
+  },
+  {
+   "id": "otter_dive",
+   "kind": "still",
+   "at": "otter1.start-0.2",
+   "title": "The otter dives",
+   "image": "underwater photograph of a river otter swimming straight down into deep dark water, trail of silver bubbles, shafts of moonlight from the surface above fading into black depths, wildlife photography",
+   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ", people",
+   "fx": "under"
+  },
+  {
+   "id": "otter_empty",
+   "kind": "still",
+   "at": "otter2.start-0.2",
+   "title": "Comes up empty",
+   "image": "close-up of a wet river otter at the surface of dark water at night, head lowered, eyes downcast, sad exhausted expression, water dripping from whiskers, moonlight rim light, wildlife photography",
+   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ", land, shore, island, trees, mountains, people"
+  },
+  {
+   "id": "beaver_dive",
+   "kind": "still",
+   "at": "beaver1.start-0.2",
+   "title": "The beaver dives",
+   "image": "underwater view looking up at a beaver diving down from the moonlit water surface, dark silhouette against shimmering light, burst of white foam and bubbles at the surface, broad flat tail, deep dark water",
+   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ", people",
+   "fx": "under"
+  },
+  {
+   "id": "beaver_empty",
+   "kind": "still",
+   "at": "beaver2.start-0.25",
+   "title": "Empty",
+   "image": "close-up of a large wet beaver floating at the surface of dark water at night, looking away, defeated and tired, water dripping from its fur, moonlight rim light, wildlife photography",
+   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ", land, shore, island, trees, mountains, people"
+  },
+  {
+   "id": "all_fail",
+   "kind": "still",
+   "at": "fail.start-0.15",
+   "title": "The strongest all fail",
+   "image": "a small muskrat alone at the surface of dark water at night looking at the camera with wide worried eyes, wet fur, moonlight, in the blurred foreground the dark backs of two larger animals, shallow depth of field, wildlife photography",
+   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ", land, shore, island, trees, mountains, people"
+  },
+  {
+   "id": "muskrat_goes",
+   "kind": "still",
+   "at": "musk1.start-0.3",
+   "title": "The muskrat goes",
+   "image": "extreme close-up portrait of a small wet muskrat at the surface of black water at night, fierce determined eyes, wet brown fur with droplets, long whiskers, moonlight rim light, wildlife photography, 85mm",
+   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ", land, shore, island, trees, mountains, people"
+  },
+  {
+   "id": "muskrat_deep",
+   "kind": "still",
+   "at": "musk2.start-0.15",
+   "title": "Into the dark",
+   "image": "underwater view from above looking straight down into a black abyss, a tiny muskrat swimming downward far below, small and alone, thin trail of bubbles rising, last faint shafts of moonlight fading into total darkness",
+   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ", people",
+   "fx": "under"
+  },
+  {
+   "id": "gone_long",
+   "kind": "still",
+   "at": "musk3.start-0.2",
+   "title": "Gone so long",
+   "image": "wide shot, a woman with long black hair in a pale dress kneeling at the edge of a giant mossy turtle shell, head bowed, staring down at perfectly still black water at night, fading ripples, grief, stillness, moonlight, mist",
+   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ", land, shore, island, trees, mountains"
+  },
+  {
+   "id": "silence",
+   "kind": "three",
+   "at": "musk3.end+0.35",
+   "title": "The held silence"
+  },
+  {
+   "id": "floats_up",
+   "kind": "still",
+   "at": "musk4.start-0.25",
+   "title": "He floats back up",
+   "image": "a small wet muskrat floating limp on its back at the surface of still black water at night, eyes closed, exhausted, tiny front paws on its chest, a single soft shaft of moonlight on it, close view from above, wildlife photography",
+   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ", land, shore, island, trees, mountains, people"
+  },
+  {
+   "id": "paw_mud",
+   "kind": "still",
+   "at": "musk5.start-0.2",
+   "title": "A pinch of mud",
+   "image": "macro photograph of a tiny wet rodent paw held open, a small pinch of dark wet mud resting in the palm, glowing with warm golden light, water droplets, extremely shallow depth of field, black background",
+   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ", people"
+  },
+  {
+   "id": "spread",
+   "kind": "still",
+   "at": "grow1.start-0.25",
+   "title": "Spread on the turtle's back",
+   "image": "close-up of a woman's brown hands gently pressing a small lump of dark wet mud onto the wet mossy patterned shell of a giant turtle, warm golden glow under her fingers, night, moonlit rim light",
+   "style": "cinematic film still, photorealistic, dramatic moonlight, deep teal and black palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ""
+  },
+  {
+   "id": "grows_1",
+   "kind": "still",
+   "at": "grow2.start-0.15",
+   "title": "It grows",
+   "image": "macro view of rich dark soil spreading across a wet patterned turtle shell, bright green moss, grass blades and tiny seedlings sprouting from the soil, warm golden dawn light raking across, dew drops",
+   "style": "cinematic film still, photorealistic, golden sunrise light, volumetric light, film grain, highly detailed, shallow depth of field",
+   "neg": ", people"
+  },
+  {
+   "id": "grows_2",
+   "kind": "still",
+   "at": "grow3.start-0.12",
+   "title": "And grows",
+   "image": "aerial view of a round green island on the back of a colossal turtle in the middle of a vast ocean at dawn, forests, hills and rivers growing on it, golden sunrise on the horizon, clouds, epic scale",
+   "style": "cinematic film still, photorealistic, golden sunrise light, volumetric light, film grain, highly detailed",
+   "neg": ", people"
+  },
+  {
+   "id": "ground",
+   "kind": "still",
+   "at": "grow4.start-0.12",
+   "title": "The ground you're standing on",
+   "image": "epic landscape at sunrise, a vast green continent of forests, rivers, lakes and snow-capped mountains stretching to the horizon, golden light, mist in the valleys, birds flying across the sun, dewy grass in the foreground",
+   "style": "cinematic film still, photorealistic, golden sunrise light, volumetric light, film grain, highly detailed",
+   "neg": ", people"
+  },
+  {
+   "id": "alt_duck",
+   "kind": "still",
+   "at": "alt1.start-0.2",
+   "title": "Some tell it with a duck",
+   "image": "close-up of a wild duck on a cold grey northern lake at dusk holding a clump of dark wet mud in its bill, water droplets on feathers, misty taiga forest in the background, cool blue light, wildlife photography",
+   "style": "cinematic film still, photorealistic, shallow depth of field, film grain, highly detailed",
+   "neg": ", people"
+  },
+  {
+   "id": "alt_leech",
+   "kind": "still",
+   "at": "alt2.start-0.1",
+   "title": "Some with a leech",
+   "image": "macro photograph of a small glossy black leech rising up out of dark water in a dim green jungle pool, a single beam of green golden light, rain drops, wet leaves",
+   "style": "cinematic film still, photorealistic, extremely shallow depth of field, film grain, highly detailed",
+   "neg": ", people, snake"
+  },
+  {
+   "id": "alt_devil",
+   "kind": "still",
+   "at": "alt3.start-0.08",
+   "title": "Some with the Devil himself",
+   "image": "dark folk tale, a horned shadowy devil with a gaunt face and glowing ember eyes rising chest-deep from black water under a blood red sky, sly grin, wet mud clenched in his raised clawed hand, dripping, firelight, smoke",
+   "style": "cinematic film still, photorealistic, dramatic red rim light, volumetric smoke, film grain, highly detailed",
+   "neg": ""
+  },
+  {
+   "id": "end_muskrat",
+   "kind": "still",
+   "at": "end1.start-0.15",
+   "title": "The ending never changes",
+   "image": "a small muskrat with dry fluffy fur sitting upright on a grassy shoreline at golden sunrise, looking out over calm water, warm backlight glowing through its fur, peaceful, wildlife photography",
+   "style": "cinematic film still, photorealistic, golden sunrise light, volumetric light, film grain, highly detailed, shallow depth of field",
+   "neg": ", people"
+  },
+  {
+   "id": "end_descent",
+   "kind": "three",
+   "at": "end2.start-0.1",
+   "title": "All the way down"
+  },
+  {
+   "id": "end_card",
+   "kind": "three",
+   "at": "end2.end+0.5",
+   "title": "End card"
+  }
+ ]
+}
