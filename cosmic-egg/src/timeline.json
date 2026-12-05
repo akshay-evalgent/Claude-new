@@ -1,0 +1,181 @@
+{
+ "fps": 30,
+ "durationInFrames": 2290,
+ "duration": 76.333,
+ "cues": [
+  {
+   "id": "hook1",
+   "text": "Before there was a sky, or ground, or light,",
+   "start": 1.4,
+   "end": 3.817
+  },
+  {
+   "id": "hook2",
+   "text": "there was an egg.",
+   "start": 4.117,
+   "end": 5.13
+  },
+  {
+   "id": "map1",
+   "text": "They tell it in China.",
+   "start": 6.13,
+   "end": 7.3
+  },
+  {
+   "id": "map2",
+   "text": "In Finland.",
+   "start": 7.52,
+   "end": 8.358
+  },
+  {
+   "id": "map3",
+   "text": "In India.",
+   "start": 8.578,
+   "end": 9.308
+  },
+  {
+   "id": "map4",
+   "text": "In Greece, and Egypt.",
+   "start": 9.528,
+   "end": 10.864
+  },
+  {
+   "id": "map5",
+   "text": "Thousands of miles apart, the same beginning.",
+   "start": 11.214,
+   "end": 13.631
+  },
+  {
+   "id": "pan1",
+   "text": "Here's how China tells it.",
+   "start": 14.631,
+   "end": 16.037
+  },
+  {
+   "id": "pan2",
+   "text": "In the dark inside the egg, a giant slept.",
+   "start": 16.487,
+   "end": 19.014
+  },
+  {
+   "id": "pan3",
+   "text": "For eighteen thousand years.",
+   "start": 19.364,
+   "end": 20.909
+  },
+  {
+   "id": "pan4",
+   "text": "His name was Pangu.",
+   "start": 21.459,
+   "end": 22.693
+  },
+  {
+   "id": "crack1",
+   "text": "When he woke, he cracked it open.",
+   "start": 23.643,
+   "end": 25.424
+  },
+  {
+   "id": "crack2",
+   "text": "Everything light rose, and became the sky.",
+   "start": 26.174,
+   "end": 28.617
+  },
+  {
+   "id": "crack3",
+   "text": "Everything heavy sank, and became the earth.",
+   "start": 28.967,
+   "end": 31.383
+  },
+  {
+   "id": "push1",
+   "text": "So they would never close again, Pangu stood between them, and pushed.",
+   "start": 32.333,
+   "end": 35.995
+  },
+  {
+   "id": "push2",
+   "text": "Every day the sky rose ten feet, and he grew ten feet taller.",
+   "start": 36.545,
+   "end": 40.124
+  },
+  {
+   "id": "push3",
+   "text": "For eighteen thousand more years.",
+   "start": 40.474,
+   "end": 42.241
+  },
+  {
+   "id": "die1",
+   "text": "Then he lay down.",
+   "start": 43.341,
+   "end": 44.425
+  },
+  {
+   "id": "die2",
+   "text": "And he died.",
+   "start": 45.125,
+   "end": 46.081
+  },
+  {
+   "id": "body1",
+   "text": "His breath became the wind.",
+   "start": 48.681,
+   "end": 50.152
+  },
+  {
+   "id": "body2",
+   "text": "His voice, the thunder.",
+   "start": 50.602,
+   "end": 51.953
+  },
+  {
+   "id": "body3",
+   "text": "His eyes, the sun and the moon.",
+   "start": 52.403,
+   "end": 54.197
+  },
+  {
+   "id": "body4",
+   "text": "His hair, the stars.",
+   "start": 54.747,
+   "end": 56.065
+  },
+  {
+   "id": "alt1",
+   "text": "In Finland, a duck laid the egg, on a goddess's knee.",
+   "start": 57.265,
+   "end": 60.198
+  },
+  {
+   "id": "alt2",
+   "text": "Its yolk became the sun.",
+   "start": 60.498,
+   "end": 61.918
+  },
+  {
+   "id": "alt3",
+   "text": "In India, a golden egg split in two.",
+   "start": 62.568,
+   "end": 64.797
+  },
+  {
+   "id": "alt4",
+   "text": "Silver for the earth. Gold for the sky.",
+   "start": 65.097,
+   "end": 67.506
+  },
+  {
+   "id": "end1",
+   "text": "So tonight, when you look up,",
+   "start": 68.506,
+   "end": 70.146
+  },
+  {
+   "id": "end2",
+   "text": "you're looking at the inside of the shell.",
+   "start": 70.446,
+   "end": 72.306
+  }
+ ]
+}
