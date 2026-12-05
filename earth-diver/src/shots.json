@@ -6,7 +6,14 @@
    "id": "hook",
    "kind": "three",
    "at": "0",
-   "title": "Endless water"
+   "title": "Endless water",
+   "image": "a vast empty black ocean at night seen from just above the water, slow dark swells to a flat horizon, heavy dark clouds, faint cold moonlight glinting on the waves, endless water, primordial, desolate",
+   "style": "cinematic film still, photorealistic, moonlit night, deep teal and black palette, volumetric light, film grain, highly detailed",
+   "neg": ", land, shore, island, trees, mountains, people, moon, sun, birds, ship",
+   "motion": "A vast dark ocean at night, slow heavy swells rolling toward the camera, faint moonlight glinting and shimmering on the black water, dark clouds drifting slowly. Static camera, cinematic, photorealistic.",
+   "clip": {
+    "speed": 0.3
+   }
   },
   {
    "id": "globe",
@@ -51,7 +58,10 @@
    "image": "a young Native American woman with long black hair in a simple fringed buckskin dress lying asleep on the back and spread wings of a giant white swan in flight, more white swans flying beside, night, moonlit clouds, dark ocean far below",
    "style": "cinematic film still, photorealistic, moonlit night, deep teal and black palette, volumetric light, film grain, highly detailed",
    "neg": ", land, shore, island, trees, mountains, standing, lake, wedding dress, lingerie, lace",
-   "motion": "A woman lies asleep on the back of a giant white swan in flight over a dark ocean at night. The huge white wings beat slowly, feathers ruffling in the wind, her hair moving, the sea rolling below. Cinematic, photorealistic."
+   "motion": "A woman lies asleep on the back of a giant white swan in flight over a dark ocean at night. The huge white wings beat slowly, feathers ruffling in the wind, her hair moving, the sea rolling below. Cinematic, photorealistic.",
+   "clip": {
+    "speed": 0.32
+   }
   },
   {
    "id": "turtle_set",
@@ -170,7 +180,11 @@
    "id": "silence",
    "kind": "three",
    "at": "musk3.end+0.35",
-   "title": "The held silence"
+   "title": "The held silence",
+   "image": "perfectly still black water at night seen from above at an angle, a single faint circular ripple fading in the center, a few tiny bubbles, faint moonlight sheen, empty, minimalist, dark",
+   "style": "cinematic film still, photorealistic, moonlit night, deep teal and black palette, volumetric light, film grain, highly detailed",
+   "neg": ", land, shore, island, trees, mountains, people, animal, moon, boat",
+   "motion": "Still black water at night, a single faint ring ripple slowly spreading and fading, a few tiny bubbles rising and popping at the center, faint moonlight sheen. Static camera, minimalist, photorealistic."
   },
   {
    "id": "floats_up",

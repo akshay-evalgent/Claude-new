@@ -162,13 +162,14 @@ export class Globe {
       const age = t - siteOn(i);
       const on = sat(age / 0.35);
       this.u.uOn.value[i] = on * (0.75 + 0.25 * Math.sin(t * 3 + i));
-      setGlow(b.glow, on * (0.55 + 1.3 * Math.exp(-Math.max(0, age) * 3)), 0.1 + 0.14 * Math.exp(-Math.max(0, age) * 2.5));
+      const facing = ss(b.pos.clone().normalize().dot(cam.position.clone().normalize()), 0.05, 0.3);
+      setGlow(b.glow, facing * on * (0.55 + 1.3 * Math.exp(-Math.max(0, age) * 3)), 0.1 + 0.14 * Math.exp(-Math.max(0, age) * 2.5));
       b.rings.forEach((r, k) => {
         const a = age - k * 0.45; const cyc = a > 0 ? (a % 2.2) / 2.2 : -1;
         r.visible = cyc >= 0;
         if (cyc >= 0) { r.scale.setScalar(0.01 + easeOut(cyc) * 0.1); (r.material as THREE.MeshBasicMaterial).opacity = (1 - cyc) * 0.9; }
       });
-      b.beam.visible = on > 0; b.beam.scale.set(1, 0.22 * easeOut(sat(age / 0.5)), 1);
+      b.beam.visible = on > 0 && facing > 0; b.beam.scale.set(1, 0.22 * easeOut(sat(age / 0.5)), 1);
       (b.beam.material as THREE.MeshBasicMaterial).opacity = 0.9 * on;
     });
     // the threads draw after Siberia lights: India, Romania, then across Beringia into the Americas

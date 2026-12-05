@@ -40,6 +40,15 @@ const MOON: [number, number, number] = [0.7, 0.85, 1.0];
  * (0,0) bottom-left, (1,1) top-right, and are placed against the selected keyframes.
  */
 export const DIRECTION: Record<string, Dir> = {
+  // Before there was land. Fade up on black water; creep forward low over the swell; tilt up as the story leaves.
+  hook: { a: { z: -0.2, y: 0.1, zoom: 1.1 }, b: { z: 1.3, y: -0.12, tilt: 0.05, zoom: 1.1 }, ease: "lin", hand: 0.2,
+    look: { water: 1, sparkle: 0.5, skyDrift: 1 }, air: AIR.mist,
+    post: (p, u, lt, dur) => { p.fade = Math.max(1 - Math.min(1, Math.max(0, (lt - 0.2) / 2)), Math.min(1, Math.max(0, (lt - dur + 0.3) / 0.3)) * 0.9); p.vignette = 0.7; } },
+  // The held silence. Nothing moves but the last ring going flat.
+  silence: { a: { z: 0.1, zoom: 1.08 }, b: { z: 0.3, zoom: 1.08 }, ease: "lin", hand: 0.05,
+    look: { water: 0.5 },
+    live: (u) => ({ exposure: 0.85 - 0.15 * u }),
+    post: (p, u, lt, dur) => { p.saturation = 0.7; p.vignette = 0.9; p.fade = Math.max(0, 1 - lt / 0.5) * 0.85 + Math.min(1, Math.max(0, (lt - dur + 0.25) / 0.25)) * 0.6; } },
   // The sky tears open. Slow push toward the light; the shafts breathe.
   sky_hole: { a: { z: 0, y: -0.05, zoom: 1.06 }, b: { z: 0.9, y: 0.08, tilt: 0.02, zoom: 1.06 }, ease: "out",
     look: { water: 1, sparkle: 0.7, ray: 0.9, rayPos: [0.51, 0.61], rayColor: GOLD, skyDrift: 1 }, air: AIR.mist,
@@ -97,11 +106,11 @@ export const DIRECTION: Record<string, Dir> = {
     post: (p, u, lt) => { p.fade = Math.max(0, 1 - lt / 0.9); p.saturation = 0.7 + 0.3 * u; } },
   // A pinch of mud. Macro push-in; the gold comes up from nothing.
   paw_mud: { a: { z: 0, x: -0.05, zoom: 1.08 }, b: { z: 0.95, x: 0.03, zoom: 1.08 }, ease: "out",
-    look: { focus: 0.8, aperture: 0.006, glowPos: [0.5, 0.5], glowR: 0.13, glowColor: GOLD }, air: AIR.motes,
-    live: (u, lt) => ({ glow: 0.55 * Math.min(1, Math.max(0, (u - 0.3) / 0.4)) * (1 + 0.12 * Math.sin(lt * 5)), exposure: 0.8 + 0.3 * u, ray: 0.5 * u, rayPos: [0.5, 0.5], rayColor: GOLD }) },
+    look: { focus: 0.8, aperture: 0.004, glowPos: [0.5, 0.53], glowR: 0.05, glowColor: GOLD }, air: AIR.motes,
+    live: (u, lt) => ({ glow: 0.2 * Math.min(1, Math.max(0, (u - 0.3) / 0.4)) * (1 + 0.12 * Math.sin(lt * 5)), exposure: 0.8 + 0.3 * u, ray: 0, rayPos: [0.5, 0.53], rayColor: GOLD }) },
   spread: { a: { z: 0.2, x: 0.08, zoom: 1.1 }, b: { z: 0.7, x: -0.06, zoom: 1.1 }, ease: "out", hand: 0.3,
-    look: { focus: 0.75, aperture: 0.004, water: 0.6, glowPos: [0.55, 0.45], glowR: 0.16, glowColor: GOLD }, air: AIR.motes,
-    live: (u, lt) => ({ glow: 0.3 + 0.3 * u + 0.05 * Math.sin(lt * 6) }) },
+    look: { focus: 0.75, aperture: 0.004, water: 0.6, glowPos: [0.55, 0.47], glowR: 0.11, glowColor: GOLD }, air: AIR.motes,
+    live: (u, lt) => ({ glow: 0.06 + 0.12 * u + 0.02 * Math.sin(lt * 6) }) },
   // It grows. Low glide over new ground; night gives way.
   grows_1: { a: { z: 0, y: -0.06, x: -0.15, zoom: 1.14 }, b: { z: 0.9, y: 0.05, x: 0.15, zoom: 1.14 }, ease: "lin",
     look: { focus: 0.6, aperture: 0.005, ray: 0.6, rayPos: [0.9, 1.0], rayColor: GOLD }, air: AIR.pollen,

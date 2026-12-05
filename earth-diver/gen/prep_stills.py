@@ -17,7 +17,7 @@ args = [a for a in sys.argv[1:] if not a.startswith("--")]
 aux_only = "--aux-only" in sys.argv
 picks = dict(a.split("=") for a in args)
 data = json.load(open("src/shots.json"))
-shots = {s["id"]: s for s in data["shots"] if s["kind"] == "still"}
+shots = {s["id"]: s for s in data["shots"] if s.get("image")}
 os.makedirs("public/stills", exist_ok=True)
 torch.set_num_threads(os.cpu_count())
 

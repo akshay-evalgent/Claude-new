@@ -45,7 +45,7 @@ export function buildFilm(gl: THREE.WebGLRenderer, w: number, h: number, assets:
   const S = (id: string) => shot(id);
 
   // 1 ── HOOK: black, endless water. Fade up, creep forward, sink toward the surface.
-  eng.shots.push({ ...S("hook"), scene: () => sea, update: ({ t, lt, dur, u, cam, post }: ShotCtx) => {
+  if (!assets.stills.has("hook")) eng.shots.push({ ...S("hook"), scene: () => sea, update: ({ t, lt, dur, u, cam, post }: ShotCtx) => {
     night(t);
     const y = mix(3.2, 0.75, smoother(u * 0.9));
     const pos = v3(drift(t * 0.15, 1) * 0.4, y, 30 - lt * 1.3), tgt = v3(0, y * 0.25 + mix(0.2, 1.2, ss(lt, dur - 1.6, dur)) + ss(lt, dur - 0.9, dur) * 14, pos.z - 16);
@@ -63,7 +63,7 @@ export function buildFilm(gl: THREE.WebGLRenderer, w: number, h: number, assets:
   } });
 
   // 3 ── the photoreal keyframes, each staged in depth
-  for (const s of SHOTS.filter((x) => x.kind === "still")) {
+  for (const s of SHOTS.filter((x) => x.kind === "still" || assets.stills.has(x.id))) {
     const d = DIRECTION[s.id];
     const tex = assets.stills.get(s.id);
     if (!tex || !d) { eng.shots.push({ ...s, scene: () => blank, update: ({ post }) => { post.fade = 1; } }); continue; }
@@ -93,7 +93,7 @@ export function buildFilm(gl: THREE.WebGLRenderer, w: number, h: number, assets:
   }
 
   // 4 ── THE HELD SILENCE: flat black water. Nothing. Then, from far below, the faintest warmth.
-  eng.shots.push({ ...S("silence"), scene: () => sea, update: ({ t, lt, dur, u, cam, post }: ShotCtx) => {
+  if (!assets.stills.has("silence")) eng.shots.push({ ...S("silence"), scene: () => sea, update: ({ t, lt, dur, u, cam, post }: ShotCtx) => {
     night(t);
     water.u.uSwell.value = 0.35; water.u.uChop.value = 0.45; water.u.uGlitter.value = 0.5;
     aim(cam, v3(0, mix(1.5, 1.1, u), 12 - u * 1.2), v3(0, 0.2, -8), 32, 0);

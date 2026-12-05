@@ -19,7 +19,7 @@ ap.add_argument("--prompt", default="", help="override the image prompt for --on
 a = ap.parse_args()
 
 data = json.load(open("src/shots.json"))
-shots = [s for s in data["shots"] if s["kind"] == "still" and (not a.only or s["id"] in a.only.split(","))]
+shots = [s for s in data["shots"] if s.get("image") and (not a.only or s["id"] in a.only.split(","))]
 os.makedirs("build/gen", exist_ok=True)
 torch.set_num_threads(os.cpu_count())
 pipe = StableDiffusionXLPipeline.from_pretrained(data["model"], variant="fp16", torch_dtype=torch.bfloat16, use_safetensors=True)
