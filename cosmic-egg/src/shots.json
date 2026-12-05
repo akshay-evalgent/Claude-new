@@ -9,7 +9,7 @@
    "title": "An egg in the void",
    "image": "a single translucent egg suspended weightless in mid-air in an infinite black void, glowing softly from within with warm amber light like a lantern, pale speckled shell, tiny dust motes drifting around it, no ground, absolute darkness all around",
    "style": "cinematic film still, photorealistic, low key lighting, black and amber palette, volumetric light, shallow depth of field, film grain, highly detailed, macro photography",
-   "neg": ", table, floor, surface, ground, shadow, nest, hand, cracks, planet, multiple eggs, people, kitchen",
+   "neg": ", table, floor, surface, ground, shadow, string, thread, wire, hanging, nest, hand, cracks, planet, multiple eggs, people, kitchen",
    "motion": "A pale egg floats in black emptiness, a warm amber light pulses softly inside its shell, fine dust motes drift slowly past. Very slow push in, cinematic, photorealistic.",
    "clip": {
     "speed": 0.4
@@ -122,10 +122,10 @@
    "kind": "still",
    "at": "push2.start-0.2",
    "title": "Ten feet a day",
-   "image": "a colossal giant towering miles high above the earth seen from very far away, whole mountain ranges tiny at his feet, a sea of clouds around his waist, his raised arms holding up the sky, stars above, overwhelming scale",
+   "image": "worm's-eye view looking up two colossal bare legs of a giant rising like stone pillars out of the land, clouds drifting around his knees, tiny mountains and forests at his feet, his body vanishing up into a sky of clouds and stars, overwhelming scale",
    "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed",
-   "neg": ", small person, hiker, woman, armor, weapon, buildings, city",
-   "motion": "An impossibly tall giant stands between earth and sky, clouds drift past his legs, the sky slowly rises above him. Slow upward crane, cinematic, photorealistic."
+   "neg": ", small person, hiker, woman, armor, boots, shoes, buildings, city",
+   "motion": "Clouds drift slowly past the colossal legs of a giant rising out of the land, the sky above them moves upward. Slow upward tilt, cinematic, photorealistic."
   },
   {
    "id": "aged",
@@ -142,10 +142,10 @@
    "kind": "still",
    "at": "die1.start-0.25",
    "title": "He lies down",
-   "image": "wide shot at dusk from ground level of an enormous old giant lying on his back across a dark valley, his whole body visible from head to feet, as long as a mountain range, long white hair and white beard spread on the ground, mist drifting over him, mountains behind, glowing sky",
+   "image": "close-up of an enormous ancient weathered hand coming to rest flat on dark earth at dusk, long white hair falling across the back of the hand, dust rising from the ground, last warm light",
    "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed",
-   "neg": ", woman, buildings, roads, city, close-up, hair only",
-   "motion": "Aerial view of a colossal giant lying across the land at dusk, mist drifts slowly over him. Slow descending aerial camera, cinematic, photorealistic."
+   "neg": ", woman, young, rings, jewelry, buildings",
+   "motion": "An enormous old hand slowly comes to rest flat on the dark earth, dust rises around the fingers, long white hair slides across it. Static camera, cinematic, photorealistic."
   },
   {
    "id": "die",
