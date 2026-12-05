@@ -37,6 +37,8 @@ export const AIR = {
 };
 
 const GOLD: [number, number, number] = [1.0, 0.72, 0.36];
+/** seconds into the crack shot at which the shell bursts: on "open" (crack1.end - 0.3), the shot starts at crack1.start - 0.3 */
+const BURST = 1.78;
 const MOON: [number, number, number] = [0.7, 0.85, 1.0];
 
 /**
@@ -62,11 +64,12 @@ export const DIRECTION: Record<string, Dir> = {
   // His name was Pangu. The eye opens; push in hard.
   eye_open: { a: { z: 0, zoom: 1.06 }, b: { z: 0.8, zoom: 1.06 }, ease: "in", hand: 0.1,
     look: { focus: 0.8, aperture: 0.003 }, air: AIR.dust },
-  // He cracks it open. The light comes through; the frame shakes.
-  crack: { a: { z: 0.2, zoom: 1.12 }, b: { z: 0.75, zoom: 1.12 }, ease: "out", hand: 0.9,
-    look: { focus: 0.7, aperture: 0.003, glowPos: [0.5, 0.5], glowR: 0.22, glowColor: GOLD, ray: 0.6, rayPos: [0.5, 0.5], rayColor: GOLD }, air: AIR.shards,
-    live: (u, lt) => ({ glow: 0.1 + 0.25 * u, exposure: 0.95 + 0.25 * u + 0.05 * Math.sin(lt * 19) }),
-    post: (p, u, lt) => { p.flash = Math.max(0, 0.35 - lt * 1.2); } },
+  // He cracks it open. Hairlines while he speaks, then on "open" the light bursts and the frame shakes.
+  crack: { a: { z: 0.15, zoom: 1.12 }, b: { z: 0.7, zoom: 1.12 }, ease: "in", hand: 0.3,
+    look: { focus: 0.7, aperture: 0.003, glowPos: [0.5, 0.5], glowR: 0.2, glowColor: GOLD, rayPos: [0.5, 0.5], rayColor: GOLD }, air: AIR.shards,
+    live: (u, lt) => { const b = Math.max(0, lt - BURST); const k = Math.min(1, b / 0.25);
+      return { glow: 0.05 + 0.04 * Math.min(1, lt / BURST) + 0.3 * k * Math.exp(-b * 1.2), ray: 0.9 * k, exposure: 0.92 + 0.3 * k * Math.exp(-b * 1.5) + (b > 0 ? 0.05 * Math.sin(lt * 23) * Math.exp(-b * 2) : 0) }; },
+    post: (p, u, lt) => { const b = lt - BURST; p.flash = b > 0 ? 0.55 * Math.exp(-b * 4) : 0; } },
   // The light rises: tilt up with it.
   sky_rise: { a: { y: -0.1, tilt: -0.05, zoom: 1.12 }, b: { y: 0.15, tilt: 0.06, zoom: 1.12 }, ease: "io",
     look: { ray: 0.6, rayPos: [0.5, 1.05], rayColor: GOLD, skyDrift: 1 }, air: AIR.motes },
@@ -101,8 +104,9 @@ export const DIRECTION: Record<string, Dir> = {
   thunder: { a: { z: 0, zoom: 1.1 }, b: { z: 0.5, zoom: 1.1 }, ease: "out", hand: 0.4,
     look: { skyDrift: 1 }, air: AIR.rain,
     live: (u, lt) => ({ exposure: 1 + 0.35 * Math.max(0, Math.sin(lt * 9) * Math.sin(lt * 3.1) - 0.4) }) },
+  // His eyes, the sun and the moon: the keyframe has the moon; the setting sun is laid in at the left horizon.
   sun_moon: { a: { x: -0.1, z: 0.1, zoom: 1.1 }, b: { x: 0.1, z: 0.4, zoom: 1.1 }, ease: "lin",
-    look: { skyDrift: 1 }, air: AIR.mist },
+    look: { skyDrift: 1, glowPos: [0.12, 0.66], glowR: 0.09, glow: 0.3, glowColor: [1.0, 0.55, 0.22], ray: 0.25, rayPos: [0.12, 0.66], rayColor: [1.0, 0.6, 0.3] }, air: AIR.mist },
   // His hair, the stars. Tilt up into them.
   stars: { a: { y: -0.12, tilt: -0.03, zoom: 1.12 }, b: { y: 0.12, tilt: 0.05, zoom: 1.12 }, ease: "io",
     look: { skyDrift: 1 }, air: AIR.stardust },

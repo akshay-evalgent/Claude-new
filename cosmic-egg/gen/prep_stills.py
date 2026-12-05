@@ -32,7 +32,7 @@ if picks and not aux_only:
         s = shots[sid]
         src = Image.open(f"build/gen/{sid}_{seed}.jpg").convert("RGB").resize((W, H), Image.LANCZOS)
         img = pipe(s["image"] + ", " + s["style"], image=src, negative_prompt=data["negative"] + s.get("neg", ""), strength=0.32,
-                   num_inference_steps=8, guidance_scale=1.4, generator=torch.Generator().manual_seed(int(seed))).images[0]
+                   num_inference_steps=8, guidance_scale=1.4, generator=torch.Generator().manual_seed(int("".join(ch for ch in seed if ch.isdigit()) or 0))).images[0]
         img.save(f"public/stills/{sid}.jpg", quality=92)
         print("detail pass", sid, flush=True)
     del pipe
