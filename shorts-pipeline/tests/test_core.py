@@ -252,3 +252,22 @@ def test_gpu_wan_frame_counts():
 
     assert num_frames(0.5) == 17 and num_frames(2.0) == 33 and num_frames(2.3) == 37 and num_frames(9) == 81
     assert all((num_frames(s / 10) - 1) % 4 == 0 for s in range(1, 80))
+
+
+def test_kaggle_clip_batches_stay_under_the_size_limit(tmp_path):
+    """Clip frames travel inside the notebook script, so the clips are split to keep each script small."""
+    from shortgen import kaggle
+
+    files = {}
+    for i in range(6):
+        path = tmp_path / f"f{i}.bin"
+        path.write_bytes(os.urandom(40_000))
+        files[f"ends/f{i}.bin"] = path
+    jobs = [{"id": f"s{i}", "a": f"ends/f{i}.bin", "b": f"ends/f{i + 1}.bin"} for i in range(5)]
+    base = len(kaggle._payload({}))
+    groups = kaggle.batches(jobs, files, {}, limit=base + 170_000)
+    assert [job["id"] for group in groups for job in group] == [job["id"] for job in jobs]
+    assert len(groups) > 1
+    for group in groups:
+        names = {n for job in group for n in (job["a"], job["b"])}
+        assert len(kaggle._payload({n: files[n] for n in names})) <= base + 170_000

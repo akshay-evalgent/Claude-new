@@ -32,6 +32,9 @@ from pathlib import Path
 
 PACKAGES = "diffusers transformers accelerate gguf ftfy imageio-ffmpeg"
 POLL_SECONDS = 60
+# Kaggle refuses a notebook script much over 1 MB, and the job files travel inside it
+MAX_PAYLOAD = 950_000
+GPU_SLOTS = 2  # batch GPU notebooks an account may have queued or running at once
 
 BOOT = r'''
 import base64, glob, io, os, subprocess, sys, tarfile
@@ -94,14 +97,20 @@ def _package_root() -> Path:
     return Path(__file__).resolve().parent
 
 
-def _push(job: str, files: dict[str, Path], command: str, gpu: bool, internet: bool, sources: list[str], log) -> str:
-    kernel = f"{username()}/shortgen-{job}"
+def _payload(files: dict[str, Path]) -> str:
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w:gz") as tar:
         tar.add(_package_root(), arcname="shortgen", filter=lambda t: None if "__pycache__" in t.name else t)
         for name, path in files.items():
             tar.add(path, arcname=name)
-    payload = base64.b64encode(buf.getvalue()).decode()
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+def _push(job: str, files: dict[str, Path], command: str, gpu: bool, internet: bool, sources: list[str], log) -> str:
+    kernel = f"{username()}/shortgen-{job}"
+    payload = _payload(files)
+    if len(payload) > MAX_PAYLOAD:
+        raise RuntimeError(f"the files for {kernel} come to {len(payload) / 1e6:.1f} MB; Kaggle takes about 1 MB per notebook")
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         script = BOOT.replace("{PACKAGES}", PACKAGES).replace("COMMAND", repr(command)).replace("PAYLOAD", repr(payload))
@@ -176,6 +185,15 @@ def run(job: str, files: dict[str, Path], command: str, out_dir: Path, log=print
     else:
         kernel = _push(job, files, command, gpu, internet, list(sources), log)
     state = _wait([kernel], log)[kernel]
+    problem = _collect(kernel, state, out_dir)
+    if problem:
+        raise RuntimeError(problem)
+    log(f"  kaggle: done in {(time.time() - started) / 60:.0f} min")
+    return out_dir
+
+
+def _collect(kernel: str, state: str, out_dir: Path) -> str:
+    """Copy a finished notebook's out/ into out_dir; return a description of what went wrong, or ""."""
     with tempfile.TemporaryDirectory() as tmp:
         _kaggle("kernels", "output", kernel, "-p", tmp, check=False)
         logs = list(Path(tmp).glob("*.log"))
@@ -184,11 +202,10 @@ def run(job: str, files: dict[str, Path], command: str, out_dir: Path, log=print
         if results.exists():
             out_dir.mkdir(parents=True, exist_ok=True)
             shutil.copytree(results, out_dir, dirs_exist_ok=True)
-        if state != "COMPLETE" or "SHORTGEN EXIT 0" not in tail:
-            raise RuntimeError(f"the Kaggle notebook {kernel} did not finish cleanly ({state.lower()}); anything it made "
-                               f"was kept. The end of its log:\n{tail[-1500:]}")
-    log(f"  kaggle: done in {(time.time() - started) / 60:.0f} min")
-    return out_dir
+    if state != "COMPLETE" or "SHORTGEN EXIT 0" not in tail:
+        return (f"the Kaggle notebook {kernel} did not finish cleanly ({state.lower()}); anything it made "
+                f"was kept. The end of its log:\n{tail[-1500:]}")
+    return ""
 
 
 def prepare(names: list[str], log=print, quant: str = "Q5_K_M") -> None:
@@ -251,11 +268,78 @@ def images(sb_path: Path, build: Path, log=print, seed: int = 0) -> None:
         build, log=log, **where)
 
 
+def _webp(path: Path, folder: Path, quality: int = 90) -> Path:
+    from PIL import Image
+
+    out = folder / (path.stem + ".webp")
+    Image.open(path).convert("RGB").save(out, "WEBP", quality=quality, method=6)
+    return out
+
+
+def batches(jobs: list[dict], files: dict[str, Path], fixed: dict[str, Path], limit: int = MAX_PAYLOAD) -> list[list[dict]]:
+    """Split clip jobs into groups whose notebook payload (fixed files + their frames) stays under `limit`."""
+    def size(group):
+        names = {n for job in group for n in (job["a"], job["b"])}
+        return len(_payload({**fixed, **{n: files[n] for n in names}}))
+
+    groups, current = [], []
+    for job in jobs:
+        if current and size(current + [job]) > limit:
+            groups.append(current)
+            current = []
+        current.append(job)
+        if size(current) > limit:
+            raise RuntimeError(f"the frames of clip {job['id']} alone are over Kaggle's size limit")
+    return groups + ([current] if current else [])
+
+
 def clips(jobs: list[dict], ends: dict[str, Path], size: tuple[int, int], build: Path, log=print, quant: str = "Q5_K_M") -> None:
-    """Make clips with distilled Wan 2.2 on Kaggle. `jobs`: [{id, a, b, prompt, seconds, seed}]; a and b name files in `ends`."""
+    """Make clips with distilled Wan 2.2 on Kaggle. `jobs`: [{id, a, b, prompt, seconds, seed}]; a and b name files in `ends`.
+
+    The frames travel inside the notebook script, which Kaggle caps at about 1 MB, so the clips are split over
+    several notebooks, run two at a time. Frames go as WebP, and a frame shared by two clips is sent once."""
+    import hashlib
+
     # offline, the wheels and the upscaler weights come with "klein"
     where = _sources(["klein", "wan-high", "wan-low", "wan-text"], log, quant)
-    job_file = build / "clips" / "kaggle-job.json"
-    job_file.write_text(json.dumps({"clips": jobs, "size": list(size), "quant": quant}, indent=1))
-    files = {"job.json": job_file, **{name: path for name, path in ends.items()}}
-    run("clips", files, "python -m shortgen.gpu_wan job.json out/clips", build, log=log, **where)
+    folder = build / "clips" / "kaggle-frames"
+    folder.mkdir(parents=True, exist_ok=True)
+    files, renamed, seen = {}, {}, {}
+    for name, path in ends.items():
+        digest = hashlib.sha1(path.read_bytes()).hexdigest()
+        if digest not in seen:
+            webp = _webp(path, folder)
+            seen[digest] = f"ends/{webp.name}"
+            files[seen[digest]] = webp
+        renamed[name] = seen[digest]
+    jobs = [{**job, "a": renamed[job["a"]], "b": renamed[job["b"]]} for job in jobs]
+    job_file = folder / "job.json"
+    job_file.write_text("{}")
+    groups = batches(jobs, files, {"job.json": job_file})
+    log(f"  kaggle: {len(jobs)} clips in {len(groups)} notebooks, {GPU_SLOTS} at a time")
+    pending = list(enumerate(groups, 1))
+    active, problems, started = {}, [], time.time()
+    while pending or active:
+        while pending and len(active) < GPU_SLOTS:
+            index, group = pending.pop(0)
+            job_file = folder / f"job-{index}.json"
+            job_file.write_text(json.dumps({"clips": group, "size": list(size), "quant": quant}, indent=1))
+            names = {n for job in group for n in (job["a"], job["b"])}
+            kernel = _push(f"clips-{index}", {"job.json": job_file, **{n: files[n] for n in names}},
+                           "python -m shortgen.gpu_wan job.json out/clips", True, where["internet"], where["sources"], log)
+            active[kernel] = ""
+        time.sleep(POLL_SECONDS)
+        for kernel, old in list(active.items()):
+            new = _state(kernel)
+            if new != old:
+                log(f"  kaggle: {kernel.split('/')[-1]} {new.lower()} ({(time.time() - started) / 60:.0f} min)")
+                active[kernel] = new
+            if new in DONE:
+                del active[kernel]
+                problem = _collect(kernel, new, build)
+                if problem:
+                    log("  " + problem.splitlines()[0])
+                    problems.append(problem)
+    if problems:
+        raise RuntimeError(f"{len(problems)} of {len(groups)} Kaggle clip notebooks failed; the first:\n{problems[0]}")
+    log(f"  kaggle: clips done in {(time.time() - started) / 60:.0f} min")
