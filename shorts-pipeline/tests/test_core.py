@@ -201,7 +201,7 @@ def test_kaggle_bootstrap_unpacks_and_runs(tmp_path, monkeypatch):
 
     captured = {}
 
-    def fake(*args, check=True):
+    def fake(*args, check=True, stderr=False):
         if args[:2] == ("kernels", "push"):
             folder = Path(args[3])
             captured["script"] = (folder / "run.py").read_text()

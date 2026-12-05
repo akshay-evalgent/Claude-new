@@ -73,11 +73,11 @@ def _cli() -> list[str]:
     raise RuntimeError("the Kaggle backends need the Kaggle command-line tool: pip install kaggle")
 
 
-def _kaggle(*args: str, check: bool = True) -> str:
+def _kaggle(*args: str, check: bool = True, stderr: bool = False) -> str:
     proc = subprocess.run(_cli() + list(args), capture_output=True, text=True)
     if check and proc.returncode != 0:
         raise RuntimeError(f"kaggle {' '.join(args[:2])} failed: {(proc.stderr or proc.stdout).strip()[:400]}")
-    return proc.stdout
+    return proc.stdout + (proc.stderr if stderr else "")
 
 
 def username() -> str:
@@ -118,10 +118,17 @@ def _push(job: str, files: dict[str, Path], command: str, gpu: bool, internet: b
     return kernel
 
 
-def _state(kernel: str) -> str:
-    status = _kaggle("kernels", "status", kernel, check=False)
-    found = re.search(r'status "([^"]+)"', status)
-    return found.group(1).split(".")[-1].upper() if found else "UNKNOWN"
+def _state(kernel: str, tries: int = 5) -> str:
+    """The latest run's state, e.g. QUEUED, RUNNING, COMPLETE; NONE if the notebook does not exist."""
+    for attempt in range(tries):
+        text = _kaggle("kernels", "status", kernel, check=False, stderr=True)
+        found = re.search(r'status "([^"]+)"', text)
+        if found:
+            return found.group(1).split(".")[-1].upper()
+        if "denied" in text or "404" in text:
+            return "NONE"
+        time.sleep(min(POLL_SECONDS, 20) * (attempt + 1))  # rate limited or a network hiccup
+    return "UNKNOWN"
 
 
 DONE = ("COMPLETE", "ERROR", "CANCELACKNOWLEDGED", "CANCELLED")
@@ -142,12 +149,17 @@ def _wait(kernels: list[str], log) -> dict[str, str]:
     return states
 
 
-def _logs(kernel: str) -> str:
-    raw = _kaggle("kernels", "logs", kernel, check=False)
-    try:
-        return "".join(item.get("data", "") for item in json.loads(raw))
-    except (json.JSONDecodeError, TypeError, AttributeError):
-        return raw
+def _logs(kernel: str, tries: int = 5) -> str:
+    raw = ""
+    for attempt in range(tries):
+        raw = _kaggle("kernels", "logs", kernel, check=False, stderr=True)
+        try:
+            return "".join(item.get("data", "") for item in json.loads(raw))
+        except (json.JSONDecodeError, TypeError, AttributeError):
+            if "Too Many Requests" not in raw and "rate limit" not in raw:
+                return raw
+            time.sleep(min(POLL_SECONDS, 20) * (attempt + 1))
+    return raw
 
 
 def run(job: str, files: dict[str, Path], command: str, out_dir: Path, log=print, gpu: bool = True,
@@ -156,7 +168,12 @@ def run(job: str, files: dict[str, Path], command: str, out_dir: Path, log=print
     ({path in the job folder: local file}); whatever it writes under `out/` is copied into out_dir.
     `sources` names download notebooks (see prepare) whose saved models the notebook reads."""
     started = time.time()
-    kernel = _push(job, files, command, gpu, internet, list(sources), log)
+    kernel = f"{username()}/shortgen-{job}"
+    if _state(kernel) in ("QUEUED", "RUNNING"):
+        # pushed by an earlier run that was interrupted: keep its place in Kaggle's queue
+        log(f"  kaggle: {kernel} was already started; waiting for it")
+    else:
+        kernel = _push(job, files, command, gpu, internet, list(sources), log)
     state = _wait([kernel], log)[kernel]
     with tempfile.TemporaryDirectory() as tmp:
         _kaggle("kernels", "output", kernel, "-p", tmp, check=False)
