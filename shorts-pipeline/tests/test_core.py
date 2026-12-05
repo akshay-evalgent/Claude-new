@@ -206,6 +206,7 @@ def test_kaggle_bootstrap_unpacks_and_runs(tmp_path, monkeypatch):
             folder = Path(args[3])
             captured["script"] = (folder / "run.py").read_text()
             captured["meta"] = json.loads((folder / "kernel-metadata.json").read_text())
+            return "Kernel version 1 successfully pushed."
         return 'x has status "KernelWorkerStatus.ERROR"'
 
     monkeypatch.setattr(kaggle, "_kaggle", fake)

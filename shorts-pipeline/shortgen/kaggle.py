@@ -124,8 +124,16 @@ def _push(job: str, files: dict[str, Path], command: str, gpu: bool, internet: b
         (folder / "kernel-metadata.json").write_text(json.dumps(meta))
         log(f"  kaggle: sending {len(payload) / 1e6:.1f} MB to the private {'GPU' if gpu else 'CPU'} notebook {kernel}"
             f"{'' if internet else ' (offline)'}")
-        _kaggle("kernels", "push", "-p", str(folder))
+        said = _kaggle("kernels", "push", "-p", str(folder), stderr=True)
+    if "session count" in said:
+        raise SlotsFull(said.strip()[-200:])
+    if "error" in said.lower() and "successfully pushed" not in said:
+        raise RuntimeError(f"kaggle kernels push failed: {said.strip()[-400:]}")
     return kernel
+
+
+class SlotsFull(RuntimeError):
+    """The account already has as many GPU notebooks queued or running as Kaggle allows."""
 
 
 def _state(kernel: str, tries: int = 5) -> str:
@@ -320,13 +328,24 @@ def clips(jobs: list[dict], ends: dict[str, Path], size: tuple[int, int], build:
     pending = list(enumerate(groups, 1))
     active, problems, started = {}, [], time.time()
     while pending or active:
-        while pending and len(active) < GPU_SLOTS:
+        while pending and len(active) < GPU_SLOTS:  # (a push refused for want of a slot ends this loop)
             index, group = pending.pop(0)
             job_file = folder / f"job-{index}.json"
             job_file.write_text(json.dumps({"clips": group, "size": list(size), "quant": quant}, indent=1))
             names = {n for job in group for n in (job["a"], job["b"])}
-            kernel = _push(f"clips-{index}", {"job.json": job_file, **{n: files[n] for n in names}},
-                           "python -m shortgen.gpu_wan job.json out/clips", True, where["internet"], where["sources"], log)
+            kernel = f"{username()}/shortgen-clips-{index}"
+            if _state(kernel) in ("QUEUED", "RUNNING"):  # left by an interrupted run: keep its place in the queue
+                log(f"  kaggle: {kernel} was already started; waiting for it")
+            else:
+                try:
+                    _push(f"clips-{index}", {"job.json": job_file, **{n: files[n] for n in names}},
+                          "python -m shortgen.gpu_wan job.json out/clips", True, where["internet"], where["sources"], log)
+                except SlotsFull:
+                    # another notebook on the account holds a GPU slot: try again when one frees up
+                    if not active:
+                        log("  kaggle: both GPU slots are taken by other notebooks on the account; waiting")
+                    pending.insert(0, (index, group))
+                    break
             active[kernel] = ""
         time.sleep(POLL_SECONDS)
         for kernel, old in list(active.items()):
