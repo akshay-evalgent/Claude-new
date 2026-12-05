@@ -48,8 +48,8 @@ const MOON: [number, number, number] = [0.7, 0.85, 1.0];
 export const DIRECTION: Record<string, Dir> = {
   // Before anything: an egg in the dark. Fade up from black; the slowest push in the film.
   hook: { a: { z: -0.1, zoom: 1.08 }, b: { z: 0.9, y: 0.02, zoom: 1.08 }, ease: "lin", hand: 0.1,
-    look: { focus: 0.7, aperture: 0.004, glowPos: [0.5, 0.5], glowR: 0.16, glowColor: GOLD }, air: AIR.dust,
-    live: (u, lt) => ({ glow: 0.08 + 0.04 * Math.sin(lt * 2.2) }),
+    look: { focus: 0.7, aperture: 0.004, glowPos: [0.48, 0.39], glowR: 0.08, glowColor: GOLD }, air: AIR.dust,
+    live: (u, lt) => ({ glow: 0.1 + 0.05 * Math.sin(lt * 2.2) }),
     post: (p, u, lt, dur) => { p.fade = Math.max(1 - Math.min(1, Math.max(0, (lt - 0.2) / 2)), Math.min(1, Math.max(0, (lt - dur + 0.3) / 0.3)) * 0.9); p.vignette = 0.75; } },
   // Here's how China tells it. Drift past the egg through the mist.
   egg_void: { a: { x: -0.12, z: 0.1, roll: -0.03, zoom: 1.12 }, b: { x: 0.12, z: 0.6, roll: 0.02, zoom: 1.12 }, ease: "lin", hand: 0.15,
@@ -66,7 +66,7 @@ export const DIRECTION: Record<string, Dir> = {
     look: { focus: 0.8, aperture: 0.003 }, air: AIR.dust },
   // He cracks it open. Hairlines while he speaks, then on "open" the light bursts and the frame shakes.
   crack: { a: { z: 0.15, zoom: 1.12 }, b: { z: 0.7, zoom: 1.12 }, ease: "in", hand: 0.3,
-    look: { focus: 0.7, aperture: 0.003, glowPos: [0.5, 0.5], glowR: 0.2, glowColor: GOLD, rayPos: [0.5, 0.5], rayColor: GOLD }, air: AIR.shards,
+    look: { focus: 0.7, aperture: 0.003, glowPos: [0.53, 0.41], glowR: 0.16, glowColor: GOLD, rayPos: [0.53, 0.42], rayColor: GOLD }, air: AIR.shards,
     live: (u, lt) => { const b = Math.max(0, lt - BURST); const k = Math.min(1, b / 0.25);
       return { glow: 0.05 + 0.04 * Math.min(1, lt / BURST) + 0.3 * k * Math.exp(-b * 1.2), ray: 0.9 * k, exposure: 0.92 + 0.3 * k * Math.exp(-b * 1.5) + (b > 0 ? 0.05 * Math.sin(lt * 23) * Math.exp(-b * 2) : 0) }; },
     post: (p, u, lt) => { const b = lt - BURST; p.flash = b > 0 ? 0.55 * Math.exp(-b * 4) : 0; } },
@@ -106,7 +106,7 @@ export const DIRECTION: Record<string, Dir> = {
     live: (u, lt) => ({ exposure: 1 + 0.35 * Math.max(0, Math.sin(lt * 9) * Math.sin(lt * 3.1) - 0.4) }) },
   // His eyes, the sun and the moon: the keyframe has the moon; the setting sun is laid in at the left horizon.
   sun_moon: { a: { x: -0.1, z: 0.1, zoom: 1.1 }, b: { x: 0.1, z: 0.4, zoom: 1.1 }, ease: "lin",
-    look: { skyDrift: 1, glowPos: [0.12, 0.66], glowR: 0.09, glow: 0.3, glowColor: [1.0, 0.55, 0.22], ray: 0.25, rayPos: [0.12, 0.66], rayColor: [1.0, 0.6, 0.3] }, air: AIR.mist },
+    look: { skyDrift: 1, glowPos: [0.06, 0.805], glowR: 0.08, glow: 0.32, glowColor: [1.0, 0.55, 0.22], ray: 0.3, rayPos: [0.06, 0.805], rayColor: [1.0, 0.6, 0.3] }, air: AIR.mist },
   // His hair, the stars. Tilt up into them.
   stars: { a: { y: -0.12, tilt: -0.03, zoom: 1.12 }, b: { y: 0.12, tilt: 0.05, zoom: 1.12 }, ease: "io",
     look: { skyDrift: 1 }, air: AIR.stardust },
@@ -117,7 +117,8 @@ export const DIRECTION: Record<string, Dir> = {
   gold_egg: { a: { z: 0, y: 0.04, zoom: 1.08 }, b: { z: 0.6, y: -0.02, zoom: 1.08 }, ease: "out",
     look: { water: 1, sparkle: 0.6, focus: 0.75, aperture: 0.004 }, air: AIR.stardust },
   split: { a: { z: 0.1, zoom: 1.1 }, b: { z: 0.7, zoom: 1.1 }, ease: "out",
-    look: { focus: 0.7, aperture: 0.003 }, air: AIR.shards },
+    look: { focus: 0.7, aperture: 0.003, glowPos: [0.5, 0.43], glowR: 0.12, glowColor: GOLD, rayPos: [0.5, 0.43], rayColor: GOLD }, air: AIR.shards,
+    live: (u, lt) => ({ glow: 0.08 + 0.1 * u, ray: 0.3 + 0.3 * u }) },
   // So tonight, when you look up. Settle in beside her; the sky takes over.
   look_up: { a: { z: 0, y: 0.06, zoom: 1.1 }, b: { z: 0.5, y: 0.12, tilt: 0.04, zoom: 1.1 }, ease: "io",
     look: { skyDrift: 1, focus: 0.5, aperture: 0.003 }, air: AIR.stardust },
