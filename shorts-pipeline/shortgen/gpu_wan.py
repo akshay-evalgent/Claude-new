@@ -15,11 +15,16 @@ from __future__ import annotations
 
 import gc
 import json
+import os
 import sys
 import time
 from pathlib import Path
 
 from . import models
+
+# the experts leave little room on each T4; without this, a long clip after a few others can fail for want of
+# one contiguous block even when enough memory is free
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
 BASE, GGUF_REPO, GGUF_FILES = models.WAN, models.WAN_GGUF, models.WAN_EXPERTS
 WIDTH, HEIGHT, FPS = 480, 832, 16
@@ -102,16 +107,42 @@ def run(job_file: Path, out_dir: Path) -> None:
     print(f"text encoded in {time.time() - started:.0f}s", flush=True)
     pipe = _pipeline(tok, job.get("quant", "Q5_K_M"))
     print(f"models loaded after {time.time() - started:.0f}s", flush=True)
+    failed = []
     for count, (clip, emb) in enumerate(zip(clips, embeds), 1):
-        t = time.time()
-        frames = pipe(image=_fit(root / clip["a"]), last_image=_fit(root / clip["b"]), prompt_embeds=emb.to("cuda:0", torch.float16),
-                      height=HEIGHT, width=WIDTH, num_frames=num_frames(clip["seconds"]), num_inference_steps=4,
-                      guidance_scale=1.0, guidance_scale_2=1.0,
-                      generator=torch.Generator("cpu").manual_seed(int(clip["seed"]))).frames[0]
+        t, n, frames = time.time(), num_frames(clip["seconds"]), None
+        while frames is None:
+            try:
+                frames = pipe(image=_fit(root / clip["a"]), last_image=_fit(root / clip["b"]),
+                              prompt_embeds=emb.to("cuda:0", torch.float16), height=HEIGHT, width=WIDTH, num_frames=n,
+                              num_inference_steps=4, guidance_scale=1.0, guidance_scale_2=1.0,
+                              generator=torch.Generator("cpu").manual_seed(int(clip["seed"]))).frames[0]
+            except torch.OutOfMemoryError:
+                _free()
+                if n <= 17:
+                    break
+                # a shorter clip is stretched to the shot's length when the video is put together
+                print(f"clip {clip['id']}: out of GPU memory at {n} frames; trying {n - 16}", flush=True)
+                n -= 16
+        if frames is None:
+            print(f"clip {count}/{len(clips)} {clip['id']}: out of GPU memory even at 17 frames; skipped", flush=True)
+            failed.append(clip["id"])
+            continue
         raw = out_dir / f"{clip['id']}.mp4"
         export_to_video(frames, str(raw), fps=FPS)
+        del frames
+        _free()
         upscale_clip(raw, out_dir / f"{clip['id']}_hd.mp4", tuple(job["size"]))
-        print(f"clip {count}/{len(clips)} {clip['id']}: {len(frames)} frames in {time.time() - t:.0f}s", flush=True)
+        _free()  # the upscaler's activations at full size are large; give them back before the next clip
+        print(f"clip {count}/{len(clips)} {clip['id']}: {n} frames in {time.time() - t:.0f}s", flush=True)
+    if failed:
+        sys.exit(f"{len(failed)} clips failed: {', '.join(failed)}")
+
+
+def _free() -> None:
+    import torch
+
+    gc.collect()
+    torch.cuda.empty_cache()
 
 
 if __name__ == "__main__":
