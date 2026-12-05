@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import base64
 import io
+import functools
 import json
 import os
 import re
@@ -32,6 +33,7 @@ from pathlib import Path
 
 PACKAGES = "diffusers transformers accelerate gguf ftfy imageio-ffmpeg"
 POLL_SECONDS = 60
+SLOT_RETRY_SECONDS = 600
 # Kaggle refuses a notebook script much over 1 MB, and the job files travel inside it
 MAX_PAYLOAD = 950_000
 GPU_SLOTS = 2  # batch GPU notebooks an account may have queued or running at once
@@ -84,13 +86,19 @@ def _kaggle(*args: str, check: bool = True, stderr: bool = False) -> str:
     return proc.stdout + (proc.stderr if stderr else "")
 
 
-def username() -> str:
+@functools.lru_cache(maxsize=None)
+def username(tries: int = 5) -> str:
     if os.environ.get("KAGGLE_USERNAME"):
         return os.environ["KAGGLE_USERNAME"]
-    match = re.search(r"username:\s*(\S+)", _kaggle("config", "view", check=False))
-    if not match or match.group(1) == "None":
-        raise RuntimeError("no Kaggle account found: set KAGGLE_API_TOKEN (kaggle.com > Settings > API) and KAGGLE_USERNAME")
-    return match.group(1)
+    for attempt in range(tries):
+        said = _kaggle("config", "view", check=False, stderr=True)
+        match = re.search(r"username:\s*(\S+)", said)
+        if match and match.group(1) != "None":
+            return match.group(1)
+        if "Too Many Requests" not in said and "rate limited" not in said:
+            break
+        time.sleep(20 * (attempt + 1))  # rate limited: the account is there, the API is busy
+    raise RuntimeError("no Kaggle account found: set KAGGLE_API_TOKEN (kaggle.com > Settings > API) and KAGGLE_USERNAME")
 
 
 def _package_root() -> Path:
@@ -326,9 +334,9 @@ def clips(jobs: list[dict], ends: dict[str, Path], size: tuple[int, int], build:
     groups = batches(jobs, files, {"job.json": job_file})
     log(f"  kaggle: {len(jobs)} clips in {len(groups)} notebooks, {GPU_SLOTS} at a time")
     pending = list(enumerate(groups, 1))
-    active, problems, started = {}, [], time.time()
+    active, problems, started, retry_at = {}, [], time.time(), 0.0
     while pending or active:
-        while pending and len(active) < GPU_SLOTS:  # (a push refused for want of a slot ends this loop)
+        while pending and len(active) < GPU_SLOTS and time.time() >= retry_at:  # (a push refused for want of a slot ends this loop)
             index, group = pending.pop(0)
             job_file = folder / f"job-{index}.json"
             job_file.write_text(json.dumps({"clips": group, "size": list(size), "quant": quant}, indent=1))
@@ -345,6 +353,7 @@ def clips(jobs: list[dict], ends: dict[str, Path], size: tuple[int, int], build:
                     if not active:
                         log("  kaggle: both GPU slots are taken by other notebooks on the account; waiting")
                     pending.insert(0, (index, group))
+                    retry_at = time.time() + SLOT_RETRY_SECONDS  # every refused push counts against the rate limit
                     break
             active[kernel] = ""
         time.sleep(POLL_SECONDS)
