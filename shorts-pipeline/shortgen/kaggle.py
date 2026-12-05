@@ -330,6 +330,21 @@ def clips(jobs: list[dict], ends: dict[str, Path], size: tuple[int, int], build:
             files[seen[digest]] = webp
         renamed[name] = seen[digest]
     jobs = [{**job, "a": renamed[job["a"]], "b": renamed[job["b"]]} for job in jobs]
+    # an earlier run may have stopped (say the machine restarted) after its notebooks finished: collect those first
+    listing = _kaggle("kernels", "list", "--mine", "-s", "shortgen-clips", "--csv", "--page-size", "100", check=False)
+    earlier = [ref for ref in (line.split(",")[0] for line in listing.splitlines()[1:])
+               if ref.startswith(f"{username()}/shortgen-clips-")]
+    missing = {job["id"] for job in jobs}
+    for ref in earlier:
+        sent = folder / f"job-{ref.rsplit('-', 1)[-1]}.json"
+        if sent.exists() and missing & {c["id"] for c in json.loads(sent.read_text()).get("clips", [])}:
+            state = _state(ref)
+            if state in DONE:
+                log(f"  kaggle: collecting {ref.split('/')[-1]} from an earlier run ({state.lower()})")
+                _collect(ref, state, build)
+    jobs = [job for job in jobs if not (build / "clips" / f"{job['id']}_hd.mp4").exists()]
+    if not jobs:
+        return
     job_file = folder / "job.json"
     job_file.write_text("{}")
     groups = batches(jobs, files, {"job.json": job_file})
@@ -342,9 +357,8 @@ def clips(jobs: list[dict], ends: dict[str, Path], size: tuple[int, int], build:
     # notebooks left by an earlier run whose clips are batched differently now: let running ones finish (their
     # clips are collected), and drop queued ones, which would hold a GPU slot for clips this run sends again
     wanted = {f"{username()}/shortgen-clips-{key}" for key, _ in pending}
-    listing = _kaggle("kernels", "list", "--mine", "-s", "shortgen-clips", "--csv", "--page-size", "100", check=False)
-    for ref in (line.split(",")[0] for line in listing.splitlines()[1:]):
-        if not ref.startswith(f"{username()}/shortgen-clips-") or ref in wanted:
+    for ref in earlier:
+        if ref in wanted:
             continue
         state = _state(ref)
         if state == "RUNNING":
