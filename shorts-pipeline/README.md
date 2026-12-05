@@ -83,11 +83,25 @@ Once:
   half, one half per card), in fp16. Clips are made at 480x832 and upscaled to 1080x1920 in the notebook.
 - The first run of each stage downloads the models inside the notebook (about 8 GB for pictures, 35 GB
   for animation); expect a few minutes before work starts.
-- Kaggle runs one GPU notebook at a time per account; a second one waits in the queue.
 - Measured on Kaggle's 2x T4: loading the animation models takes about 5 minutes, then a 2-second clip
   (33 frames) about 5 minutes and a 2.6-second clip (41 frames) about 7, peaking at 13.6 GB per card.
   A 60-second short with every shot animated is about 2.5 hours of the weekly 30;
   `--animate then` (only the shots whose acting changes) is about 40 minutes.
+- The pictures for `examples/ice-king` (29 shots, 11 sheets and plates) took 27 minutes in one notebook.
+
+How shortgen works around Kaggle's limits (all automatic; worth knowing when a run seems slow):
+- An account may have two GPU notebooks queued or running at once, counting notebooks from other
+  projects. When both are taken, shortgen tries again every 10 minutes.
+- A notebook's script is capped at about 1 MB, and the clips' pictures travel inside it. So the clips are
+  split over several notebooks (three clips each for the example), pictures go as WebP, and two run at once.
+- Kaggle sometimes leaves a GPU notebook queued for hours while a fresh copy of it starts within a
+  minute. A clip notebook still queued after 15 minutes is deleted and sent again.
+- Attaching another notebook's output or a dataset to a GPU notebook kept it queued indefinitely in our
+  runs, so the GPU notebooks download their models from the internet each time instead.
+- Clip notebooks are named after the clips they make. If shortgen is stopped, run the same command again:
+  it collects notebooks that finished meanwhile, picks up those still running, and makes only what is
+  missing.
+- A clip that runs out of GPU memory is retried 16 frames shorter (and stretched to its shot afterwards).
 
 ## Full quality on free hosted GPUs (Hugging Face Spaces)
 
@@ -211,6 +225,10 @@ models invent dates, numbers and quotes.
 Run end to end on a 4-core CPU with no GPU: voices, word timing, timeline, placeholder and `sd-cpu`
 pictures, camera motion, transitions, captions, effects, mix and encode. `tests/` covers the storyboard
 rules, timing, captions, effects, mixing, prompts and end-state swaps (`pytest`).
+
+Run end to end on Kaggle: `examples/ice-king` with `--images kaggle-klein --motion kaggle-wan --animate all`,
+58 seconds at 1080x1920 with all 25 shots animated. The clips took 92 minutes of wall time in the final pass
+(about 3.5 hours in all, counting the queue problems the notes above now handle).
 
 Tried one call at a time against the hosted Spaces: a character sheet, a close-up drawn from it, a `then`
 edit of that close-up (smug grin to scream, same framing and face), a wide shot with the same character,
