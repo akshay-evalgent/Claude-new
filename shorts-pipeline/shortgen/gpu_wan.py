@@ -19,10 +19,9 @@ import sys
 import time
 from pathlib import Path
 
-BASE = "Wan-AI/Wan2.2-I2V-A14B-Diffusers"
-GGUF_REPO = "jayn7/WAN2.2-I2V_A14B-DISTILL-LIGHTX2V-4STEP-GGUF"
-GGUF_FILES = ("high_noise_260412/wan2.2_i2v_A14b_high_noise_lightx2v_4step_720p_260412-{q}.gguf",
-              "low_noise_260412/wan2.2_i2v_A14b_low_noise_lightx2v_4step_720p_260412-{q}.gguf")
+from . import models
+
+BASE, GGUF_REPO, GGUF_FILES = models.WAN, models.WAN_GGUF, models.WAN_EXPERTS
 WIDTH, HEIGHT, FPS = 480, 832, 16
 MAX_FRAMES = 81
 
@@ -39,8 +38,8 @@ def _encode(prompts: list[str]):
     import torch
     from transformers import AutoTokenizer, UMT5EncoderModel
 
-    tok = AutoTokenizer.from_pretrained(BASE, subfolder="tokenizer")
-    encoder = UMT5EncoderModel.from_pretrained(BASE, subfolder="text_encoder", torch_dtype=torch.float32, device_map="balanced")
+    tok = AutoTokenizer.from_pretrained(models.source(BASE, "tokenizer"), subfolder="tokenizer")
+    encoder = UMT5EncoderModel.from_pretrained(models.source(BASE, "text_encoder"), subfolder="text_encoder", torch_dtype=torch.float32, device_map="balanced")
     out = []
     with torch.no_grad():
         for prompt in prompts:
@@ -58,19 +57,18 @@ def _pipeline(tok, quant: str):
     import torch
     from accelerate.hooks import AlignDevicesHook, add_hook_to_module
     from diffusers import AutoencoderKLWan, GGUFQuantizationConfig, WanImageToVideoPipeline, WanTransformer3DModel
-    from huggingface_hub import hf_hub_download
 
     experts = []
     for index, name in enumerate(GGUF_FILES):
-        path = hf_hub_download(GGUF_REPO, name.format(q=quant))
+        path = models.file(GGUF_REPO, name.format(q=quant))
         model = WanTransformer3DModel.from_single_file(
             path, quantization_config=GGUFQuantizationConfig(compute_dtype=torch.float16),
-            config=BASE, subfolder="transformer", torch_dtype=torch.float16)
+            config=models.source(BASE, "transformer/config.json"), subfolder="transformer", torch_dtype=torch.float16)
         experts.append(model.to(f"cuda:{index}"))
     # the low-noise expert lives on the second GPU; move its inputs there and its output back
     add_hook_to_module(experts[1], AlignDevicesHook(execution_device="cuda:1", io_same_device=True))
-    vae = AutoencoderKLWan.from_pretrained(BASE, subfolder="vae", torch_dtype=torch.float32)
-    pipe = WanImageToVideoPipeline.from_pretrained(BASE, transformer=experts[0], transformer_2=experts[1], vae=vae,
+    vae = AutoencoderKLWan.from_pretrained(models.source(BASE, "vae"), subfolder="vae", torch_dtype=torch.float32)
+    pipe = WanImageToVideoPipeline.from_pretrained(models.source(BASE, "model_index.json"), transformer=experts[0], transformer_2=experts[1], vae=vae,
                                                    text_encoder=None, tokenizer=tok, torch_dtype=torch.float16)
     pipe.vae.to("cuda:0")
     pipe.vae.enable_tiling()

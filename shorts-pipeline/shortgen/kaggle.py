@@ -4,6 +4,10 @@ Kaggle gives a verified account about 30 GPU hours a week on two 16 GB T4 cards.
 shortgen package and a stage's inputs into one script, pushes it as a private notebook with the Kaggle
 command-line tool, waits for it to finish, and downloads what it made into the build folder.
 
+GPU notebooks with internet access can wait in Kaggle's queue for hours, while ones without start at once. So
+the models are downloaded first, once, by CPU notebooks with internet (shortgen-klein, shortgen-wan-high,
+shortgen-wan-low, shortgen-wan-text), and the GPU notebooks run offline and read their saved output.
+
 Setup, once:
   1. A Kaggle account with a verified phone number (needed for GPUs and internet in notebooks).
   2. An API token from kaggle.com > Settings > API, in KAGGLE_API_TOKEN, or kaggle.json in ~/.kaggle
@@ -29,13 +33,28 @@ PACKAGES = "diffusers transformers accelerate gguf ftfy imageio-ffmpeg"
 POLL_SECONDS = 60
 
 BOOT = r'''
-import base64, io, os, subprocess, sys, tarfile
+import base64, glob, io, os, subprocess, sys, tarfile
 JOB = "/kaggle/working/job"
 os.makedirs(JOB, exist_ok=True)
 tarfile.open(fileobj=io.BytesIO(base64.b64decode(PAYLOAD)), mode="r:gz").extractall(JOB)
-subprocess.run(f"pip install -q -U {PACKAGES} 2>&1 | tail -3", shell=True)
-if subprocess.run([sys.executable, "-c", "import diffusers; diffusers.Flux2KleinPipeline; diffusers.WanImageToVideoPipeline"]).returncode:
-    subprocess.run("pip install -q git+https://github.com/huggingface/diffusers.git 2>&1 | tail -3", shell=True)
+# model weights and wheels saved by the download notebooks, mounted read-only somewhere under /kaggle/input
+found = {"shortgen-models": [], "shortgen-wheels": []}
+for root, dirs, _ in os.walk("/kaggle/input"):
+    for name in [d for d in dirs if d in found]:
+        found[name].append(os.path.join(root, name))
+        dirs.remove(name)
+    if root.count(os.sep) > 6:
+        dirs[:] = []
+os.environ["SHORTGEN_MODELS"] = os.pathsep.join(found["shortgen-models"])
+if found["shortgen-wheels"]:
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    wheels = " ".join(sorted(glob.glob(os.path.join(found["shortgen-wheels"][0], "*.whl"))))
+    subprocess.run(f"pip install -q --no-index --no-deps {wheels} 2>&1 | tail -3", shell=True)
+else:
+    subprocess.run(f"pip install -q -U --report /tmp/shortgen-pip-1.json {PACKAGES} 2>&1 | tail -3", shell=True)
+    if subprocess.run([sys.executable, "-c", "import diffusers; diffusers.Flux2KleinPipeline; diffusers.WanImageToVideoPipeline"]).returncode:
+        subprocess.run("pip install -q --report /tmp/shortgen-pip-2.json git+https://github.com/huggingface/diffusers.git 2>&1 | tail -3", shell=True)
+print("models:", os.environ["SHORTGEN_MODELS"] or "none saved", "| wheels:", found["shortgen-wheels"] or "online", flush=True)
 code = subprocess.run(COMMAND, shell=True, cwd=JOB).returncode
 # keep only the results, so the download is small
 subprocess.run("cp -r out /kaggle/working/ 2>/dev/null", shell=True, cwd=JOB)
@@ -74,9 +93,7 @@ def _package_root() -> Path:
     return Path(__file__).resolve().parent
 
 
-def run(job: str, files: dict[str, Path], command: str, out_dir: Path, log=print) -> Path:
-    """Run `command` on a Kaggle GPU in a folder holding the shortgen package and `files`
-    ({path in the job folder: local file}); whatever it writes under `out/` is copied into out_dir."""
+def _push(job: str, files: dict[str, Path], command: str, gpu: bool, internet: bool, sources: list[str], log) -> str:
     kernel = f"{username()}/shortgen-{job}"
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w:gz") as tar:
@@ -88,29 +105,63 @@ def run(job: str, files: dict[str, Path], command: str, out_dir: Path, log=print
         folder = Path(tmp)
         script = BOOT.replace("{PACKAGES}", PACKAGES).replace("COMMAND", repr(command)).replace("PAYLOAD", repr(payload))
         (folder / "run.py").write_text(script)
-        (folder / "kernel-metadata.json").write_text(json.dumps({
-            "id": kernel, "title": f"shortgen-{job}", "code_file": "run.py", "language": "python",
-            "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_tpu": False,
-            "enable_internet": True, "dataset_sources": [], "kernel_sources": [], "competition_sources": [],
-            "model_sources": [], "machine_shape": "Gpu"}))
-        log(f"  kaggle: sending {len(payload) / 1e6:.1f} MB to the private notebook {kernel}")
+        meta = {"id": kernel, "title": f"shortgen-{job}", "code_file": "run.py", "language": "python",
+                "kernel_type": "script", "is_private": True, "enable_gpu": gpu, "enable_tpu": False,
+                "enable_internet": internet, "dataset_sources": [], "competition_sources": [], "model_sources": [],
+                "kernel_sources": [f"{username()}/shortgen-{name}" for name in sources]}
+        if gpu:
+            meta["machine_shape"] = "Gpu"
+        (folder / "kernel-metadata.json").write_text(json.dumps(meta))
+        log(f"  kaggle: sending {len(payload) / 1e6:.1f} MB to the private {'GPU' if gpu else 'CPU'} notebook {kernel}"
+            f"{'' if internet else ' (offline)'}")
         _kaggle("kernels", "push", "-p", str(folder))
+    return kernel
+
+
+def _state(kernel: str) -> str:
+    status = _kaggle("kernels", "status", kernel, check=False)
+    found = re.search(r'status "([^"]+)"', status)
+    return found.group(1).split(".")[-1].upper() if found else "UNKNOWN"
+
+
+DONE = ("COMPLETE", "ERROR", "CANCELACKNOWLEDGED", "CANCELLED")
+
+
+def _wait(kernels: list[str], log) -> dict[str, str]:
     started = time.time()
-    state = ""
-    while True:
+    states = {k: "" for k in kernels}
+    while any(s not in DONE for s in states.values()):
         time.sleep(POLL_SECONDS)
-        status = _kaggle("kernels", "status", kernel, check=False)
-        new = (re.search(r'status "([^"]+)"', status) or re.search(r"(\w+)\s*$", status.strip()) or [None, status])[1]
-        new = str(new).split(".")[-1].upper()
-        if new != state:
-            log(f"  kaggle: {new.lower()} ({(time.time() - started) / 60:.0f} min)")
-            state = new
-        if new in ("COMPLETE", "ERROR", "CANCELACKNOWLEDGED", "CANCELLED"):
-            break
+        for kernel, old in states.items():
+            if old in DONE:
+                continue
+            new = _state(kernel)
+            if new != old:
+                log(f"  kaggle: {kernel.split('/')[-1]} {new.lower()} ({(time.time() - started) / 60:.0f} min)")
+                states[kernel] = new
+    return states
+
+
+def _logs(kernel: str) -> str:
+    raw = _kaggle("kernels", "logs", kernel, check=False)
+    try:
+        return "".join(item.get("data", "") for item in json.loads(raw))
+    except (json.JSONDecodeError, TypeError, AttributeError):
+        return raw
+
+
+def run(job: str, files: dict[str, Path], command: str, out_dir: Path, log=print, gpu: bool = True,
+        internet: bool = False, sources: list[str] = ()) -> Path:
+    """Run `command` in a private notebook, in a folder holding the shortgen package and `files`
+    ({path in the job folder: local file}); whatever it writes under `out/` is copied into out_dir.
+    `sources` names download notebooks (see prepare) whose saved models the notebook reads."""
+    started = time.time()
+    kernel = _push(job, files, command, gpu, internet, list(sources), log)
+    state = _wait([kernel], log)[kernel]
     with tempfile.TemporaryDirectory() as tmp:
         _kaggle("kernels", "output", kernel, "-p", tmp, check=False)
         logs = list(Path(tmp).glob("*.log"))
-        tail = _log_tail(logs[0]) if logs else ""
+        tail = _log_tail(logs[0]) if logs else _logs(kernel)
         results = Path(tmp) / "out"
         if results.exists():
             out_dir.mkdir(parents=True, exist_ok=True)
@@ -120,6 +171,32 @@ def run(job: str, files: dict[str, Path], command: str, out_dir: Path, log=print
                                f"was kept. The end of its log:\n{tail[-1500:]}")
     log(f"  kaggle: done in {(time.time() - started) / 60:.0f} min")
     return out_dir
+
+
+def prepare(names: list[str], log=print, quant: str = "Q5_K_M") -> None:
+    """Make sure the download notebooks `names` (keys of models.bundles) have run: CPU notebooks with internet
+    that save model weights, and with the first one the wheels, as their output. They start at once and
+    are reused by every later run."""
+    todo = []
+    for name in names:
+        kernel = f"{username()}/shortgen-{name}"
+        state = _state(kernel)
+        if state == "COMPLETE" and "SHORTGEN EXIT 0" in _logs(kernel):
+            continue
+        if state in ("QUEUED", "RUNNING"):  # started earlier: wait for it
+            todo.append(kernel)
+            continue
+        command = f"python -m shortgen.models fetch {name} /kaggle/working/shortgen-models {quant}"
+        if name == names[0]:
+            command += " && python -m shortgen.models wheels /kaggle/working/shortgen-wheels"
+        todo.append(_push(name, {}, command, gpu=False, internet=True, sources=[], log=log))
+    if not todo:
+        return
+    log(f"  kaggle: downloading the models once, in {len(todo)} CPU notebook(s)")
+    failed = [k for k, s in _wait(todo, log).items() if s != "COMPLETE" or "SHORTGEN EXIT 0" not in _logs(k)]
+    if failed:
+        raise RuntimeError(f"the Kaggle download notebook(s) {', '.join(failed)} failed. The end of the log:\n"
+                           f"{_logs(failed[0])[-1500:]}")
 
 
 def _log_tail(path: Path) -> str:
@@ -135,17 +212,21 @@ def _log_tail(path: Path) -> str:
 
 def images(sb_path: Path, build: Path, log=print, seed: int = 0) -> None:
     """Draw every missing picture with FLUX.2 [klein] on Kaggle, keeping what is already in the build."""
+    prepare(["klein"], log=log)
     files = {"storyboard.json": sb_path}
     for sub in ("characters", "places", "raw"):
         for path in sorted((build / "images" / sub).glob("*.png")):
             files[f"out/images/{sub}/{path.name}"] = path
     run("images", files, f"python -m shortgen images storyboard.json --images flux2-klein --seed {seed} --build out",
-        build, log=log)
+        build, log=log, sources=["klein"])
 
 
 def clips(jobs: list[dict], ends: dict[str, Path], size: tuple[int, int], build: Path, log=print, quant: str = "Q5_K_M") -> None:
     """Make clips with distilled Wan 2.2 on Kaggle. `jobs`: [{id, a, b, prompt, seconds, seed}]; a and b name files in `ends`."""
+    # the wheels and the upscaler weights come with "klein"
+    sources = ["klein", "wan-high", "wan-low", "wan-text"]
+    prepare(sources, log=log, quant=quant)
     job_file = build / "clips" / "kaggle-job.json"
     job_file.write_text(json.dumps({"clips": jobs, "size": list(size), "quant": quant}, indent=1))
     files = {"job.json": job_file, **{name: path for name, path in ends.items()}}
-    run("clips", files, "python -m shortgen.gpu_wan job.json out/clips", build, log=log)
+    run("clips", files, "python -m shortgen.gpu_wan job.json out/clips", build, log=log, sources=sources)

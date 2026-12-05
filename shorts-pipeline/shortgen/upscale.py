@@ -15,8 +15,12 @@ _model = None
 
 
 def _weights() -> Path:
+    from . import models
     from .fonts import cache_dir
 
+    saved = models.upscaler_weights()
+    if saved:
+        return saved
     path = cache_dir().parent / "realesr-animevideov3.pth"
     if not path.exists():
         with urllib.request.urlopen(WEIGHTS_URL, timeout=120) as resp:

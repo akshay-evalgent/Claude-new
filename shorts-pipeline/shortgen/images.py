@@ -108,6 +108,8 @@ def _local_klein(model: str, steps: int, log=print):
     from diffusers import Flux2KleinPipeline
     from PIL import Image
 
+    from . import models
+
     native_bf16 = torch.cuda.is_available() and torch.cuda.get_device_capability(0)[0] >= 8
     dtypes = [torch.bfloat16] if native_bf16 or not torch.cuda.is_available() else [torch.float16, torch.bfloat16]
     state = {"pipe": None, "dtype": None, "checked": False}
@@ -116,7 +118,7 @@ def _local_klein(model: str, steps: int, log=print):
         state["pipe"] = None
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
-        pipe = Flux2KleinPipeline.from_pretrained(model, torch_dtype=dtype)
+        pipe = Flux2KleinPipeline.from_pretrained(models.source(model, "model_index.json"), torch_dtype=dtype)
         if torch.cuda.is_available():
             pipe.enable_model_cpu_offload()
         state["pipe"], state["dtype"] = pipe, dtype

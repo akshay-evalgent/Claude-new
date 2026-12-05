@@ -2,6 +2,7 @@
 import copy
 import sys
 import json
+import os
 import wave
 from pathlib import Path
 
@@ -211,13 +212,39 @@ def test_kaggle_bootstrap_unpacks_and_runs(tmp_path, monkeypatch):
     monkeypatch.setattr(kaggle, "username", lambda: "someone")
     monkeypatch.setattr(kaggle, "POLL_SECONDS", 0)
     with pytest.raises(RuntimeError):
-        kaggle.run("t", {"storyboard.json": EXAMPLE}, "python -m shortgen check storyboard.json", tmp_path, log=lambda m: None)
-    assert captured["meta"]["id"] == "someone/shortgen-t" and captured["meta"]["is_private"] and captured["meta"]["enable_gpu"]
-    script = captured["script"].replace("/kaggle/working", str(tmp_path / "kw")).replace("pip install", "true pip install")
+        command = ("python -m shortgen check storyboard.json && python -c \"from shortgen import models; "
+                   "print('source', models.source(models.KLEIN, 'model_index.json'))\"")
+        kaggle.run("t", {"storyboard.json": EXAMPLE}, command, tmp_path, log=lambda m: None, sources=["klein"])
+    meta = captured["meta"]
+    assert meta["id"] == "someone/shortgen-t" and meta["is_private"] and meta["enable_gpu"]
+    # GPU notebooks run offline and read the download notebooks' output
+    assert not meta["enable_internet"] and meta["kernel_sources"] == ["someone/shortgen-klein"]
+    saved = tmp_path / "input" / "shortgen-klein" / "shortgen-models"
+    (saved / "black-forest-labs--FLUX.2-klein-4B").mkdir(parents=True)
+    (saved / "black-forest-labs--FLUX.2-klein-4B" / "model_index.json").write_text("{}")
+    (tmp_path / "input" / "shortgen-klein" / "shortgen-wheels").mkdir()
+    script = (captured["script"].replace("/kaggle/working", str(tmp_path / "kw")).replace("/kaggle/input", str(tmp_path / "input"))
+              .replace("pip install", "true pip install"))
     (tmp_path / "run.py").write_text(script)
     import subprocess
     proc = subprocess.run([sys.executable, str(tmp_path / "run.py")], capture_output=True, text=True)
     assert "SHORTGEN EXIT 0" in proc.stdout and "OK:" in proc.stdout, proc.stdout + proc.stderr
+    assert f"source {saved / 'black-forest-labs--FLUX.2-klein-4B'}" in proc.stdout, proc.stdout
+
+
+def test_saved_models_are_found_per_file(tmp_path, monkeypatch):
+    """A repository split over several download notebooks is found by the file each lookup needs."""
+    from shortgen import models
+
+    a, b = tmp_path / "a" / "shortgen-models", tmp_path / "b" / "shortgen-models"
+    (a / "Wan-AI--Wan2.2-I2V-A14B-Diffusers" / "vae").mkdir(parents=True)
+    (b / "Wan-AI--Wan2.2-I2V-A14B-Diffusers" / "text_encoder").mkdir(parents=True)
+    monkeypatch.setenv("SHORTGEN_MODELS", f"{a}{os.pathsep}{b}")
+    assert models.source(models.WAN, "vae") == str(a / "Wan-AI--Wan2.2-I2V-A14B-Diffusers")
+    assert models.source(models.WAN, "text_encoder") == str(b / "Wan-AI--Wan2.2-I2V-A14B-Diffusers")
+    assert models.source(models.KLEIN, "model_index.json") == models.KLEIN
+    monkeypatch.delenv("SHORTGEN_MODELS")
+    assert models.upscaler_weights() is None
 
 
 def test_gpu_wan_frame_counts():
