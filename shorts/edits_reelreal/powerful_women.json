@@ -1,0 +1,49 @@
+{
+ "title": "Most powerful woman of each century",
+ "shot": 2.043,
+ "lab_size": 42,
+ "groups": [
+  {
+   "caption": "The most powerful woman of each century",
+   "items": [
+    {
+     "img": "real/cleopatra.jpg",
+     "label": "1st century BC · Cleopatra VII, Egypt"
+    },
+    {
+     "img": "real/theodora.jpg",
+     "label": "6th century · Empress Theodora, Byzantium"
+    },
+    {
+     "img": "real/wu.jpg",
+     "label": "7th century · Wu Zetian, China (later portrait)"
+    },
+    {
+     "img": "real/eleanor.jpg",
+     "label": "12th century · Eleanor of Aquitaine (her tomb)",
+     "aspect": 1.1
+    },
+    {
+     "img": "real/isabella.jpg",
+     "label": "15th century · Isabella I of Castile"
+    },
+    {
+     "img": "real/armada.jpg",
+     "label": "16th century · Elizabeth I, England"
+    },
+    {
+     "img": "real/nurjahan.jpg",
+     "label": "17th century · Nur Jahan, Mughal Empire"
+    },
+    {
+     "img": "real/catherine.jpg",
+     "label": "18th century · Catherine the Great, Russia"
+    },
+    {
+     "img": "real/cixi.jpg",
+     "label": "19th century · Empress Dowager Cixi, China"
+    }
+   ]
+  }
+ ]
+}

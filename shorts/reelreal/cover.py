@@ -2,7 +2,9 @@
 """Split cover for a Movie vs Real Short: a film still on top, the real portrait below.
 
     python3 reelreal/cover.py edits_reelreal/<name>.json out.jpg --base <dir> --top 0 --bottom 0 [--title "AKBAR"]
---top / --bottom pick items (index) from group 1 / group 2; the crop options of each item are reused,
+--top / --bottom pick items as "group:index" or a plain index (group 1 / group 2);
+--tags "IN MOVIES|IN REAL LIFE" sets the two panel tags; --single uses only the top item, full height, with --title
+and an optional --sub line near the bottom. the crop options of each item are reused,
 with an optional per-item "cover": {...} that overrides them for the cover (for example {"crop": null, "face_h": 0.3}).
 """
 import argparse, json, os, sys
@@ -46,22 +48,39 @@ def tag(text, size, fill):
     return Image.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)), im)
 
 
+def pick(s, v, default_group):
+    g, i = (v.split(":") if ":" in str(v) else (default_group, v))
+    return s["groups"][int(g)]["items"][int(i)]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("spec"); ap.add_argument("out"); ap.add_argument("--base", required=True)
-    ap.add_argument("--top", type=int, default=0); ap.add_argument("--bottom", type=int, default=0); ap.add_argument("--title")
+    ap.add_argument("--top", default="0"); ap.add_argument("--bottom", default="0"); ap.add_argument("--title")
+    ap.add_argument("--tags", default="IN MOVIES|IN REAL LIFE"); ap.add_argument("--single", action="store_true")
+    ap.add_argument("--sub")
     a = ap.parse_args()
     s = json.load(open(a.spec))
     cv = Image.new("RGB", (W, H))
-    cv.paste(panel(a.base, s["groups"][0]["items"][a.top], HALF - 4), (0, 0))
-    cv.paste(panel(a.base, s["groups"][1]["items"][a.bottom], HALF - 4), (0, HALF + 4))
-    ImageDraw.Draw(cv).rectangle((0, HALF - 4, W, HALF + 4), fill=(255, 255, 255))
-    for txt, y, col in (("IN MOVIES", HALF - 40, (255, 255, 255)), ("IN REAL LIFE", HALF + 40, (255, 214, 0))):
-        t = tag(txt, 96, col)
-        cv.paste(t, ((W - t.width) // 2, y - t.height if y < HALF else y), t)
+    if a.single:
+        cv.paste(panel(a.base, pick(s, a.top, 0), H), (0, 0))
+    else:
+        cv.paste(panel(a.base, pick(s, a.top, 0), HALF - 4), (0, 0))
+        cv.paste(panel(a.base, pick(s, a.bottom, 1), HALF - 4), (0, HALF + 4))
+        ImageDraw.Draw(cv).rectangle((0, HALF - 4, W, HALF + 4), fill=(255, 255, 255))
+        t1, t2 = a.tags.split("|")
+        for txt, y, col in ((t1, HALF - 40, (255, 255, 255)), (t2, HALF + 40, (255, 214, 0))):
+            t = tag(txt, 96 if len(txt) < 14 else 76, col)
+            cv.paste(t, ((W - t.width) // 2, y - t.height if y < HALF else y), t)
     if a.title:
-        t = tag(a.title, 110, (255, 255, 255))
+        size = 110
+        while ImageFont.truetype(FONT, size).getlength(a.title) > W - 120:
+            size -= 6
+        t = tag(a.title, size, (255, 255, 255))
         cv.paste(t, ((W - t.width) // 2, 150), t)
+    if a.sub:
+        t = tag(a.sub, 84, (255, 214, 0))
+        cv.paste(t, ((W - t.width) // 2, H - 420), t)
     cv.save(a.out, quality=92)
     print(a.out)
 

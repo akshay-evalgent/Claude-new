@@ -1,0 +1,107 @@
+{
+ "title": "The Starry Night",
+ "shot": 3.064,
+ "cap_size": 58,
+ "groups": [
+  {
+   "caption": "Van Gogh called this painting a failure.",
+   "items": [
+    {
+     "img": "real/full.jpg",
+     "shot": 3.064,
+     "trim": false,
+     "label": "The Starry Night · Vincent van Gogh, 1889",
+     "aspect": "natural"
+    }
+   ]
+  },
+  {
+   "caption": "He painted it in June 1889, inside an asylum in Saint-Rémy, France.",
+   "items": [
+    {
+     "img": "real/d_left.jpg",
+     "shot": 3.064,
+     "trim": false,
+     "aspect": 0.8,
+     "noface": true,
+     "cx": 0.5
+    }
+   ]
+  },
+  {
+   "caption": "It's the view from his window, just before sunrise.",
+   "items": [
+    {
+     "img": "real/d_sky.jpg",
+     "shot": 3.064,
+     "trim": false,
+     "aspect": 0.8,
+     "noface": true,
+     "cx": 0.5
+    }
+   ]
+  },
+  {
+   "caption": "But the village wasn't in that view. He added it.",
+   "items": [
+    {
+     "img": "real/d_hills.jpg",
+     "shot": 3.064,
+     "trim": false,
+     "aspect": 0.8,
+     "noface": true,
+     "cx": 0.5
+    }
+   ]
+  },
+  {
+   "caption": "He painted it in his studio, during the day.",
+   "items": [
+    {
+     "img": "real/d_nuit.jpg",
+     "shot": 3.064,
+     "trim": false,
+     "aspect": 0.8,
+     "noface": true,
+     "cx": 0.5
+    }
+   ]
+  },
+  {
+   "caption": "Months later he wrote that he'd reached \"for stars that are too big — another failure.\"",
+   "items": [
+    {
+     "img": "real/d2.jpg",
+     "shot": 3.064,
+     "trim": false,
+     "aspect": 0.8,
+     "noface": true,
+     "cx": 0.5
+    }
+   ]
+  },
+  {
+   "caption": "A year later he was dead, at 37.",
+   "items": [
+    {
+     "img": "real/full.jpg",
+     "shot": 3.064,
+     "trim": false,
+     "aspect": "natural"
+    }
+   ]
+  },
+  {
+   "caption": "Today it's one of the most famous paintings in the world.",
+   "items": [
+    {
+     "img": "real/full.jpg",
+     "shot": 3.064,
+     "trim": false,
+     "label": "Museum of Modern Art, New York",
+     "aspect": "natural"
+    }
+   ]
+  }
+ ]
+}
