@@ -1,0 +1,93 @@
+{
+ "title": "Rabbits: Japan vs medieval Europe",
+ "shot": 1.532,
+ "groups": [
+  {
+   "caption": "How Japan drew rabbits vs",
+   "items": [
+    {
+     "img": "japan/koson2.jpg",
+     "label": "Ohara Koson · Japan, 1920s",
+     "noface": true,
+     "aspect": 0.86,
+     "cy": 0.62
+    },
+    {
+     "img": "japan/hiroshige.jpg",
+     "label": "Utagawa Hiroshige · Japan, c. 1850",
+     "noface": true,
+     "aspect": "natural"
+    },
+    {
+     "img": "japan/kitao.jpg",
+     "label": "Kitao Shigemasa · Japan, Edo period",
+     "noface": true,
+     "aspect": 0.86,
+     "cy": 0.55
+    },
+    {
+     "img": "japan/lacma_pair.jpg",
+     "label": "Netsuke by Kaigyokusai · Japan, 19th century",
+     "noface": true,
+     "aspect": "natural"
+    },
+    {
+     "img": "japan/koson1.jpg",
+     "label": "Ohara Koson · Japan, early 1900s",
+     "noface": true,
+     "aspect": 0.86,
+     "cy": 0.5
+    }
+   ]
+  },
+  {
+   "caption": "How medieval Europe drew them",
+   "items": [
+    {
+     "img": "medieval/wellcome_hare.jpg",
+     "label": "Manuscript margin · 14th century",
+     "noface": true,
+     "crop": [
+      40,
+      960,
+      640,
+      1760
+     ],
+     "trim": false
+    },
+    {
+     "img": "medieval/mh243v.png",
+     "label": "Maastricht Book of Hours · c. 1300",
+     "noface": true,
+     "aspect": "natural",
+     "cx": 0.62
+    },
+    {
+     "img": "medieval/m_rabbits4.jpg",
+     "label": "Medieval manuscript margin · British Library",
+     "noface": true,
+     "crop": [
+      0,
+      42,
+      282,
+      440
+     ],
+     "trim": false
+    },
+    {
+     "img": "medieval/mh240v.png",
+     "label": "Maastricht Book of Hours · c. 1300",
+     "noface": true,
+     "aspect": "natural",
+     "cx": 0.42
+    },
+    {
+     "img": "medieval/m_behead.jpg",
+     "label": "Smithfield Decretals · c. 1340",
+     "noface": true,
+     "aspect": "natural"
+    }
+   ]
+  }
+ ]
+}
