@@ -116,7 +116,7 @@ def cam_plan(rig):
         "drone": (30, lambda u: (lerp((-3.0, -16.9, 9.3), (-3.1, -17.0, 9.55), u), seg(u, [(a_, p_ + V(0, 0, 0.05)) for a_, p_ in rig["drone_up"]]) * 0.75 + V(-6.3, -20.0, 10.0) * 0.25), None, 0.05),
         "see": (18, lambda u: (lerp(V(1.05, -6.1, 3.45), see_end, ease(min(1.0, u * 1.15))), lady + V(0, 0, -0.35 + 0.27 * ease(u))), None, 0.12),
         "street": (16, street, None, 0.12),
-        "house": (18, lambda u: (lerp((1.1, 9.4, 1.55), (1.25, 11.0, 1.95), ease(u)), V(0.9, -13.0, 4.0)), None, 0.05),
+        "house": (lambda u: 17.0 + 6.0 * ease(u), lambda u: (lerp((0.3, 9.6, 1.6), (0.3, 9.2, 1.7), ease(u)), V(-0.5, -13.0, 3.7)), None, 0.05),
     }
 
 
