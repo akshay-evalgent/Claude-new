@@ -1,38 +1,39 @@
-# The Cosmic Egg
+# The Great Flood
 
-A 76-second vertical short (1080×1920, 30 fps): the world hatched from an egg. The Chinese telling (Pangu) is the spine,
-with the Finnish (Kalevala) and Indian (Rigveda, Chandogya Upanishad) tellings, and Greece and Egypt on the map.
-Part 2 of 10. Part 1, The Earth-Diver, is in `../earth-diver`, and this project is built from its code.
+An 85-second vertical short (1080×1920, 30 fps): the flood story older than Noah. The Mesopotamian telling
+(Utnapishtim, from the Epic of Gilgamesh) is the spine, with the Bible and India at the end and five places on the map.
+Part 3 of 10, built from the code of Part 2 (`../cosmic-egg`).
 
-Everything here is made with free, open-source tools and runs on a CPU. No paid services, no API keys.
+This part changes the picture pipeline. The 25 images are made in **Google Flow** from the prompts in `PROMPTS.md`.
+Everything after that is free and open source and runs on a CPU: no AI video, and no paid services or API keys.
 
 | Layer | How it is made |
 |---|---|
-| Photoreal keyframes | Generated locally with [RealVisXL V5 Lightning](https://huggingface.co/SG161222/RealVisXL_V5.0_Lightning) (an SDXL fine-tune, OpenRAIL++ licence) through `diffusers`. About one minute per frame on 4 cores. |
-| Performance | Each keyframe is brought to life with [LTX-Video 2B distilled](https://huggingface.co/Lightricks/LTX-Video) (open weights, image-to-video) on the CPU, about two minutes a clip: the animals breathe, blink, look away, swim. The clip is retimed to the shot with optical flow, and the fine texture of the high-resolution keyframe is carried along the motion and laid back over it, so it stays sharp. Shots with no clip fall back to the still, with shader-driven breathing and blinks. |
-| Camera | Each frame gets an AI depth map ([Depth Anything V2 Small](https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf), Apache-2.0) and is staged in **Three.js** as a displaced mesh, so the camera can dolly, truck, crane and roll with true parallax. The shader adds rack focus, light shafts, glow, and (on stills) living water and moon glitter, plus 3D particles (mist, bubbles, embers, pollen) that pass behind foreground subjects. |
-| Keeping a face | The close-ups of Pangu are generated with [IP-Adapter Plus Face](https://huggingface.co/h94/IP-Adapter) (Apache-2.0) conditioned on one chosen face, so he stays the same man from shot to shot, young and old. |
-| Full-3D shots | The globe and the closing sky are rendered live in Three.js. The globe uses NASA Blue Marble imagery (public domain). The closing sky (`shell.ts`) is a procedural star field whose cracks of light reveal it as the inside of a shell. |
-| Edit | **Remotion**. The picture is cut to the narration: every shot boundary is derived from the voice-over cue sheet. |
-| Voice | [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) (Apache-2.0), a local neural TTS, one line at a time so the edit owns the pauses. |
-| Score and sound | Synthesised in Python (`numpy`/`scipy`): pads, felt piano, frame drum, bells, ocean, wind, splashes, bubbles, dawn birds. No samples. |
+| Images | Google Flow, from `PROMPTS.md` (768×1376 portrait). The originals are kept in `source/`. |
+| Cleaning | `gen/unmark.py` takes off the visible Gemini marks. The corner sparkle is a white star blended in at about 30% opacity. Its opacity map is read off four flat-sky frames and the blend is reversed exactly; then the broad tone is matched to the surroundings and the star's thin outline filled. The grey "AI" pill on three frames is filled from neighbouring texture, or framed out. The invisible SynthID watermark is not touched. |
+| Resolution | `gen/prep_flow.py` doubles each image with [Swin2SR lightweight x2](https://huggingface.co/caidas/swin2SR-lightweight-x2-64) (Apache-2.0), tiled, then fits it to 1152×2048. This is super-resolution, not repainting, so faces stay as Flow made them. |
+| Camera | Each frame gets an AI depth map ([Depth Anything V2 Small](https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf), Apache-2.0) and water/sky masks (CLIPSeg). It is then staged in **Three.js** as a displaced mesh, so the camera can dolly, crane and roll with real parallax. The shader adds rack focus, moving water, light shafts, flickering lamp and fire glow, and underwater refraction. 3D particles (spray, embers, mist, rain, feathers, dust) pass behind foreground subjects. |
+| Weather | Rain is a three-layer streak overlay (`src/overlays/Rain.tsx`). Lightning flashes the whole grade cold and bright. Both are set per shot in `src/shots.json`, and the mix reads the same lists, so every flash gets its thunder. |
+| Full-3D shot | The globe (NASA Blue Marble, public domain) lights Iraq, Israel, India, Greece and Mexico. |
+| Edit | **Remotion**. Every cut is derived from the narration cue sheet. |
+| Voice | [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) (Apache-2.0), local neural TTS, one line at a time. "Utnapishtim" is spelled for the voice and shown correctly in the captions. |
+| Score and sound | Synthesised in Python (`numpy`/`scipy`), no samples. The score is in D Hijaz on a duduk-like reed, oud, frame drum and low choir, turning to D major when land is found. The sound design covers rain, thunder, waves, wind, a market crowd, a whisper through reeds, hammering, hooves on the ramp, timber creaking, a hatch, dove wings, a raven, a candle and lapis beads. |
 
 ## Layout
 
 ```
+PROMPTS.md              the Google Flow prompts and the script
+source/                 the Flow images as delivered, named NN_<shot>.png
+gen/unmark.py           source/ → build/clean/ (visible marks removed)
+gen/prep_flow.py        build/clean/ → public/stills/<shot>.jpg (Swin2SR x2, 1152×2048)
+gen/prep_stills.py      --aux-only: depth + water/sky masks → public/stills/<shot>_aux.png
 audio/make_vo.py        narration → build/vo_dry.wav + src/timeline.json (the cue sheet)
 audio/make_mix.py       score + sound design + mix → public/audio/mix.mp3
-gen/make_stills.py      photoreal takes for every shot → build/gen/<shot>_<seed>.jpg
-gen/prep_stills.py      chosen takes → public/stills/<shot>.jpg (+ depth and masks)
-gen/make_clips.py       keyframe → image-to-video take → build/clips/<shot>/s<seed>/
-gen/prep_clips.py       chosen takes → public/clips/<shot>.mp4 (+ depth), retimed to the shot and re-sharpened
-src/shots.json          the shot list: timing (as cue expressions), image prompts, motion prompts
+src/shots.json          the shot list: timing as cue expressions, rain, lightning, second set-ups on one image (src)
 src/film/direction.ts   the director's markup: camera move, focus, light and air for each shot
-src/film/stillstage.ts  the Three.js stage that turns a keyframe into a 3D scene
+src/film/stillstage.ts  the Three.js stage that turns an image into a 3D scene
 src/film/globe.ts       the globe sequence
-src/film/shell.ts       the closing sky: stars, then cracks of light
-src/film/engine.ts      shot switching, bloom, grade (grain, vignette, lens fringing)
-src/overlays/           captions, title, map labels, end card
+src/overlays/           captions, title, map labels, rain, end card
 ```
 
 ## Rebuild
@@ -42,30 +43,30 @@ npm install
 ```
 
 ```bash
-python gen/prep_clips.py --unpack
-```
-
-```bash
 npm run render
 ```
 
-The first command unpacks the motion clips in `public/clips` into frames (it needs `ffmpeg`; nothing else).
 The render uses software GL by default so it works on any machine. On a computer with a GPU it is much faster with:
 
 ```bash
 FILM_GL=angle npm run render
 ```
 
-To preview and scrub the edit:
+### Rebuilding the pictures or sound (optional)
+
+Python 3.10+ with `pip install kokoro-onnx soundfile numpy scipy torch transformers pillow opencv-python-headless`.
 
 ```bash
-npm run studio
+python gen/unmark.py
 ```
 
-### Regenerating picture or sound (optional)
+```bash
+python gen/prep_flow.py
+```
 
-Python 3.10+ with `pip install kokoro-onnx soundfile numpy scipy torch diffusers transformers accelerate pillow sentencepiece protobuf opencv-python-headless`,
-plus the two Kokoro model files from the kokoro-onnx releases page.
+```bash
+python gen/prep_stills.py --aux-only
+```
 
 ```bash
 python audio/make_vo.py kokoro-v1.0.onnx voices-v1.0.bin
@@ -75,43 +76,21 @@ python audio/make_vo.py kokoro-v1.0.onnx voices-v1.0.bin
 python audio/make_mix.py
 ```
 
-```bash
-python gen/make_stills.py --only crack --takes 4 --seed0 10
-```
-
-```bash
-python gen/make_stills.py --only aged,die --ref public/stills/sleep_face.jpg --ref-scale 0.55
-```
-
-```bash
-python gen/prep_stills.py crack=12
-```
-
-```bash
-python gen/make_clips.py --only crack --seed 8
-```
-
-```bash
-python gen/prep_clips.py crack=8
-```
-
-Change a line of narration or a pause in `audio/make_vo.py` and every shot boundary moves with it.
-Change a prompt in `src/shots.json` to reshoot a frame; change its `motion` line to re-perform it; change `src/film/direction.ts` to re-direct it.
+To replace a picture, drop the new Flow image into `source/` under the same name and run the three `gen/` steps again.
+Change a line in `audio/make_vo.py` and every cut moves with it.
 
 ## Notes
 
-- **Sources.** Pangu: Xu Zheng's *Sanwu Liji* and *Wuyun Linianji* (3rd century CE): heaven and earth in chaos like a hen's egg, Pangu
-  born inside it; after 18,000 years the clear (yang) rose as sky and the murky (yin) sank as earth; sky and earth grew apart
-  by one *zhang* (about ten feet) a day and Pangu grew with them for another 18,000 years; at his death his breath became wind
-  and cloud, his voice thunder, his left eye the sun and right eye the moon, his blood rivers, his hair and beard the stars.
-  "He cracked it open" and "so they would never close again" follow popular retellings (the axe is a later, Ming-era detail).
-  Finland: *Kalevala*, runo 1, a duck nests on the knee of Ilmatar, daughter of the air, floating in the sea; the eggs break,
-  the yolk becomes the sun. India: Rigveda 10.121 (Hiranyagarbha, the golden embryo); Chandogya Upanishad 3.19, the egg splits,
-  one half silver (the earth), one half gold (the sky). Greece: the Orphic egg. Egypt: the egg of Hermopolis.
-- **No threads on the globe.** Part 1 drew migration paths because the Earth-Diver story is thought to have travelled with
-  people out of North Asia. The cosmic egg is not one story spreading, so the globe only lights the places.
-- **Pangu** is shown as a primordial giant. The image model has no real knowledge of Chinese iconography; worth a look from
-  someone who knows it before this goes out widely.
-- **Clip length.** The video model is kept to one-second segments (chained for longer shots) and played in slow motion; past that it breaks dark, flat areas into blocks.
-- **Reversed takes.** The video model opened the sleeping eye the wrong way round and woke the dying man, so `eye_open` and `die` play their takes backwards (`"clip": {"reverse": true}` in `src/shots.json`). The sun-and-moon take broke its sky into blocks, so that shot plays the still on the 3D stage, and the sun is a stage light.
+- **Sources.** Epic of Gilgamesh, tablet XI: Utnapishtim of Shuruppak; Ea speaks to the reed wall ("tear down the house,
+  build a boat, abandon wealth, seek life"); the boat is a cube, its sides equal, with seven decks; the gods are terrified
+  and cower like dogs; six days and seven nights of storm; on the seventh day the sea goes still and "all mankind had
+  returned to clay"; he opens a vent, light falls on his face, he sits and weeps; the dove and the swallow come back, the
+  raven does not; Ishtar lifts her necklace of lapis "flies" and swears never to forget those days. The gods' complaint
+  that humans were too many and too loud is from the older Atrahasis epic. The Bible: Genesis 6 to 8 (the dove and the olive
+  leaf). India: Shatapatha Brahmana 1.8.1 (Manu and the fish, the boat tied to its horn). Greece: Deucalion and Pyrrha.
+  Mexico: the Aztec Legend of the Suns (the fourth sun ends in a flood).
+- **"Nearly four thousand years."** The Atrahasis tablets date to about 1700 BCE. The Gilgamesh flood tablet is later.
+- **The swallow** is cut from the narration for time. Gilgamesh has all three birds.
+- **AI disclosure.** The images are AI-generated and photoreal. The invisible SynthID mark is still in them; where a
+  platform asks (YouTube's "altered or synthetic content" setting, for one), say so.
 - **Remotion** is free for individuals and for companies of up to three people; larger companies need a licence (see remotion.dev/license).

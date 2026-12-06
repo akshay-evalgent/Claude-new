@@ -5,11 +5,11 @@ import { kf, smooth, smoother, ss, sat, easeOut } from "./math";
 
 /** Where the story is told. lat/lon in degrees. */
 export const SITES = [
-  { id: "china", label: "CHINA", sub: "Pangu", lat: 32, lon: 109, cue: "map1", dt: 0 },
-  { id: "finland", label: "FINLAND", sub: "Kalevala", lat: 62, lon: 26, cue: "map2", dt: 0 },
-  { id: "india", label: "INDIA", sub: "Rigveda · Upanishads", lat: 26, lon: 81, cue: "map3", dt: 0 },
-  { id: "greece", label: "GREECE", sub: "Orphic hymns", lat: 38, lon: 23.7, cue: "map4", dt: -0.45 },
-  { id: "egypt", label: "EGYPT", sub: "Hermopolis", lat: 27.8, lon: 30.8, cue: "map4", dt: 0.1 },
+  { id: "iraq", label: "IRAQ", sub: "Gilgamesh · Atrahasis", lat: 31.78, lon: 45.51, cue: "map1", dt: 0 },
+  { id: "israel", label: "ISRAEL", sub: "Genesis", lat: 31.78, lon: 35.22, cue: "map2", dt: 0 },
+  { id: "india", label: "INDIA", sub: "Shatapatha Brahmana", lat: 25.3, lon: 83.0, cue: "map3", dt: 0 },
+  { id: "greece", label: "GREECE", sub: "Deucalion and Pyrrha", lat: 39.4, lon: 22.4, cue: "map4", dt: 0 },
+  { id: "mexico", label: "MEXICO", sub: "Legend of the Suns", lat: 19.43, lon: -99.13, cue: "map5", dt: 0 },
 ];
 /** matches THREE.SphereGeometry's UV layout, so textures line up */
 export function llToVec(lat: number, lon: number, r = 1, out = new THREE.Vector3()) {
@@ -22,10 +22,11 @@ export const siteOn = (i: number) => ce(SITES[i].cue) - 0.5 + SITES[i].dt;
 /** The globe camera as a pure function of time, shared by the 3D shot and the HTML labels. */
 export function globeView(t: number) {
   const g = shot("globe");
-  const a = g.start, s1 = siteOn(0), s2 = siteOn(1), s3 = siteOn(2), s4 = siteOn(3), p = cs("map5"), e = g.end;
-  const lat = kf(t, [[a, 48], [s1 - 0.1, 33], [s2 - 0.05, 56], [s3 - 0.05, 27], [s4 - 0.05, 33], [p + 0.3, 30], [e, 22]], smoother);
-  const lon = kf(t, [[a, 150], [s1 - 0.1, 106], [s2 - 0.05, 30], [s3 - 0.05, 80], [s4 - 0.05, 28], [p + 0.3, 64], [e, 80]], smoother);
-  const dist = kf(t, [[a, 5.2], [s1 - 0.1, 2.9], [s2 - 0.05, 2.75], [s3 - 0.05, 2.75], [s4 - 0.05, 2.8], [p + 0.2, 3.75], [e, 7.4]], smoother);
+  const a = g.start, s1 = siteOn(0), s2 = siteOn(1), s3 = siteOn(2), s4 = siteOn(3), s5 = siteOn(4), p = cs("map6"), e = g.end;
+  // Iraq, Israel next door, out east to India, back west to Greece, across the Atlantic to Mexico, then pull away
+  const lat = kf(t, [[a, 42], [s1 - 0.1, 30], [s2 - 0.05, 30], [s3 - 0.05, 26], [s4 - 0.05, 34], [s5 - 0.05, 24], [p + 0.3, 26], [e, 22]], smoother);
+  const lon = kf(t, [[a, 75], [s1 - 0.1, 44], [s2 - 0.05, 38], [s3 - 0.05, 66], [s4 - 0.05, 30], [s5 - 0.05, -62], [p + 0.3, -32], [e, -22]], smoother);
+  const dist = kf(t, [[a, 5.2], [s1 - 0.1, 2.85], [s2 - 0.05, 2.75], [s3 - 0.05, 3.0], [s4 - 0.05, 3.0], [s5 - 0.05, 3.9], [p + 0.2, 5.0], [e, 7.2]], smoother);
   const pos = llToVec(lat, lon, dist);
   // look slightly above centre so the globe sits low in the vertical frame, leaving sky for the title-safe area
   const target = new THREE.Vector3(0, kf(t, [[a, 0.3], [s1, 0.12], [p, 0.1], [e, 0.25]], smooth), 0);

@@ -5,7 +5,7 @@ import timeline from "./timeline.json";
 
 export const Root: React.FC = () => (
   <Composition
-    id="CosmicEgg"
+    id="GreatFlood"
     component={Film}
     width={1080}
     height={1920}

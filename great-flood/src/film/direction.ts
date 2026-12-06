@@ -36,90 +36,115 @@ export const AIR = {
   stardust: P({ count: 220, vel: [0.01, 0.01, 0], size: 1.2, alpha: 0.5, color: [0.85, 0.9, 1], twinkle: 1, wander: 0.15, zNear: 2, zFar: 10 }),
 };
 
-const GOLD: [number, number, number] = [1.0, 0.72, 0.36];
-/** seconds into the crack shot at which the shell bursts: on "open" (crack1.end - 0.3), the shot starts at crack1.start - 0.3 */
-const BURST = 1.78;
-const MOON: [number, number, number] = [0.7, 0.85, 1.0];
+const FIRE: [number, number, number] = [1.0, 0.55, 0.22];
+const SUN: [number, number, number] = [1.0, 0.78, 0.5];
+const COLD: [number, number, number] = [0.75, 0.85, 1.0];
+/** a flame's unsteady light: two incommensurate wobbles and a little noise */
+const flicker = (lt: number, k = 1) => 1 + k * (0.05 * Math.sin(lt * 9.1) + 0.035 * Math.sin(lt * 23.7 + 1.3) + 0.02 * Math.sin(lt * 41.9 + 0.4));
+const fadeIn = (lt: number, d: number) => Math.max(0, 1 - lt / d);
 
 /**
  * The shot list, as a director would mark it up. UV positions (rayPos, glowPos) are in frame space:
- * (0,0) bottom-left, (1,1) top-right, and are placed against the selected keyframes.
+ * (0,0) bottom-left, (1,1) top-right, placed against the Google Flow frames.
+ * Rain and lightning are set per shot in src/shots.json, so the mix can hear them too.
  */
 export const DIRECTION: Record<string, Dir> = {
-  // Before anything: an egg in the dark. Fade up from black; the slowest push in the film.
-  hook: { a: { z: -0.1, zoom: 1.08 }, b: { z: 0.9, y: 0.02, zoom: 1.08 }, ease: "lin", hand: 0.1,
-    look: { focus: 0.7, aperture: 0.004, glowPos: [0.48, 0.39], glowR: 0.08, glowColor: GOLD }, air: AIR.dust,
-    live: (u, lt) => ({ glow: 0.1 + 0.05 * Math.sin(lt * 2.2) }),
-    post: (p, u, lt, dur) => { p.fade = Math.max(1 - Math.min(1, Math.max(0, (lt - 0.2) / 2)), Math.min(1, Math.max(0, (lt - dur + 0.3) / 0.3)) * 0.9); p.vignette = 0.75; } },
-  // Here's how China tells it. Drift past the egg through the mist.
-  egg_void: { a: { x: -0.12, z: 0.1, roll: -0.03, zoom: 1.12 }, b: { x: 0.12, z: 0.6, roll: 0.02, zoom: 1.12 }, ease: "lin", hand: 0.15,
-    look: { focus: 0.7, aperture: 0.004, skyDrift: 1 }, air: AIR.dust },
-  // A giant asleep inside. Very slow push; the light inside breathes.
-  egg_inside: { a: { z: 0, zoom: 1.08 }, b: { z: 0.6, zoom: 1.08 }, ease: "out", hand: 0.1,
-    look: { focus: 0.7, aperture: 0.003 }, air: AIR.dust,
-    live: (u, lt) => ({ exposure: 0.95 + 0.06 * Math.sin(lt * 1.6) }) },
-  // Eighteen thousand years. Locked off, dust settling on him.
-  sleep_face: { a: { z: 0.2, zoom: 1.06 }, b: { z: 0.5, zoom: 1.06 }, ease: "lin", hand: 0.05,
-    look: { focus: 0.8, aperture: 0.004 }, air: AIR.dust },
-  // His name was Pangu. The eye opens; push in hard.
-  eye_open: { a: { z: 0, zoom: 1.06 }, b: { z: 0.8, zoom: 1.06 }, ease: "in", hand: 0.1,
-    look: { focus: 0.8, aperture: 0.003 }, air: AIR.dust },
-  // He cracks it open. Hairlines while he speaks, then on "open" the light bursts and the frame shakes.
-  crack: { a: { z: 0.15, zoom: 1.12 }, b: { z: 0.7, zoom: 1.12 }, ease: "in", hand: 0.3,
-    look: { focus: 0.7, aperture: 0.003, glowPos: [0.53, 0.41], glowR: 0.16, glowColor: GOLD, rayPos: [0.53, 0.42], rayColor: GOLD }, air: AIR.shards,
-    live: (u, lt) => { const b = Math.max(0, lt - BURST); const k = Math.min(1, b / 0.25);
-      return { glow: 0.05 + 0.04 * Math.min(1, lt / BURST) + 0.3 * k * Math.exp(-b * 1.2), ray: 0.9 * k, exposure: 0.92 + 0.3 * k * Math.exp(-b * 1.5) + (b > 0 ? 0.05 * Math.sin(lt * 23) * Math.exp(-b * 2) : 0) }; },
-    post: (p, u, lt) => { const b = lt - BURST; p.flash = b > 0 ? 0.55 * Math.exp(-b * 4) : 0; } },
-  // The light rises: tilt up with it.
-  sky_rise: { a: { y: -0.1, tilt: -0.05, zoom: 1.12 }, b: { y: 0.15, tilt: 0.06, zoom: 1.12 }, ease: "io",
-    look: { ray: 0.6, rayPos: [0.5, 1.05], rayColor: GOLD, skyDrift: 1 }, air: AIR.motes },
-  // The heavy sinks: crane down with it.
-  earth_sink: { a: { y: 0.15, z: 0, zoom: 1.12 }, b: { y: -0.15, z: 0.5, zoom: 1.12 }, ease: "io", hand: 0.3,
-    look: { focus: 0.6, aperture: 0.003 }, air: AIR.ash },
-  // He holds them apart. Low angle, pushing up toward him.
-  push: { a: { y: -0.1, z: 0, tilt: -0.02, zoom: 1.12 }, b: { y: 0.05, z: 0.6, tilt: 0.03, zoom: 1.12 }, ease: "out", hand: 0.25,
-    look: { ray: 0.7, rayPos: [0.5, 1.0], rayColor: GOLD, skyDrift: 1 }, air: AIR.ash },
-  // And pushed. The hands, straining; the camera strains with them.
-  push_hands: { a: { z: 0.3, zoom: 1.1 }, b: { z: 0.6, y: 0.04, zoom: 1.1 }, ease: "lin", hand: 0.6,
-    look: { focus: 0.75, aperture: 0.003, ray: 0.5, rayPos: [0.5, 1.0], rayColor: GOLD }, air: AIR.ash },
-  // Ten feet a day. Crane up the length of him.
-  grow: { a: { y: -0.2, z: 0.2, tilt: -0.03, zoom: 1.16 }, b: { y: 0.2, z: 0.0, tilt: 0.04, zoom: 1.16 }, ease: "io",
-    look: { skyDrift: 1 }, air: AIR.mist },
-  // Eighteen thousand more. Close and still; he is old now.
-  aged: { a: { z: 0.1, zoom: 1.06 }, b: { z: 0.45, zoom: 1.06 }, ease: "lin", hand: 0.3,
-    look: { focus: 0.8, aperture: 0.004 }, air: AIR.ash },
-  // He lies down. Aerial, sinking slowly toward him.
-  lay_down: { a: { z: -0.1, y: 0.06, zoom: 1.12 }, b: { z: 0.4, y: -0.04, zoom: 1.12 }, ease: "out",
-    look: { skyDrift: 1 }, air: AIR.mist },
-  // And he died. Locked off.
-  die: { a: { z: 0.2, zoom: 1.06 }, b: { z: 0.35, zoom: 1.06 }, ease: "lin", hand: 0.05,
-    look: { focus: 0.8, aperture: 0.004 }, air: AIR.mist,
-    post: (p, u) => { p.saturation = 1 - 0.3 * u; p.fade = Math.max(0, (u - 0.75) / 0.25) * 0.7; } },
-  // The held silence. The land is his body; nothing moves but mist.
-  silence: { a: { z: 0.1, zoom: 1.08 }, b: { z: 0.3, zoom: 1.08 }, ease: "lin", hand: 0.05,
-    look: { skyDrift: 0.5 }, air: AIR.mist,
-    post: (p, u, lt) => { p.saturation = 0.8; p.vignette = 0.8; p.fade = Math.max(0, 1 - lt / 0.6) * 0.9; } },
-  wind: { a: { x: -0.12, z: 0.2, zoom: 1.12 }, b: { x: 0.14, z: 0.4, zoom: 1.12 }, ease: "lin", hand: 0.3,
-    look: { skyDrift: 1 }, air: AIR.pollen },
-  thunder: { a: { z: 0, zoom: 1.1 }, b: { z: 0.5, zoom: 1.1 }, ease: "out", hand: 0.4,
-    look: { skyDrift: 1 }, air: AIR.rain,
-    live: (u, lt) => ({ exposure: 1 + 0.35 * Math.max(0, Math.sin(lt * 9) * Math.sin(lt * 3.1) - 0.4) }) },
-  // His eyes, the sun and the moon: the keyframe has the moon; the setting sun is laid in at the left horizon.
-  sun_moon: { a: { x: -0.1, z: 0.1, zoom: 1.1 }, b: { x: 0.1, z: 0.4, zoom: 1.1 }, ease: "lin",
-    look: { skyDrift: 1, glowPos: [0.16, 0.79], glowR: 0.035, glow: 1.7, glowColor: [1.0, 0.55, 0.22], ray: 0.4, rayPos: [0.16, 0.79], rayColor: [1.0, 0.6, 0.3] }, air: AIR.mist },
-  // His hair, the stars. Tilt up into them.
-  stars: { a: { y: -0.12, tilt: -0.03, zoom: 1.12 }, b: { y: 0.12, tilt: 0.05, zoom: 1.12 }, ease: "io",
-    look: { skyDrift: 1 }, air: AIR.stardust },
-  duck: { a: { z: 0.1, x: -0.06, zoom: 1.1 }, b: { z: 0.6, x: 0.05, zoom: 1.1 }, ease: "out", hand: 0.2,
-    look: { water: 1, sparkle: 0.3, focus: 0.75, aperture: 0.005 }, air: AIR.mist },
-  yolk: { a: { z: 0.1, zoom: 1.08 }, b: { z: 0.7, zoom: 1.08 }, ease: "out",
-    look: { water: 1, sparkle: 0.5, focus: 0.75, aperture: 0.004 }, air: AIR.motes },
-  gold_egg: { a: { z: 0, y: 0.04, zoom: 1.08 }, b: { z: 0.6, y: -0.02, zoom: 1.08 }, ease: "out",
-    look: { water: 1, sparkle: 0.6, focus: 0.75, aperture: 0.004 }, air: AIR.stardust },
-  split: { a: { z: 0.1, zoom: 1.1 }, b: { z: 0.7, zoom: 1.1 }, ease: "out",
-    look: { focus: 0.7, aperture: 0.003, glowPos: [0.5, 0.43], glowR: 0.12, glowColor: GOLD, rayPos: [0.5, 0.43], rayColor: GOLD }, air: AIR.shards,
-    live: (u, lt) => ({ glow: 0.08 + 0.1 * u, ray: 0.3 + 0.3 * u }) },
-  // So tonight, when you look up. Settle in beside her; the sky takes over.
-  look_up: { a: { z: 0, y: 0.06, zoom: 1.1 }, b: { z: 0.5, y: 0.12, tilt: 0.04, zoom: 1.1 }, ease: "io",
-    look: { skyDrift: 1, focus: 0.5, aperture: 0.003 }, air: AIR.stardust },
+  // Nearly four thousand years ago… Up out of black; a low light rakes across the wedges.
+  tablet: { a: { z: 0.0, x: -0.04, zoom: 1.08 }, b: { z: 0.55, x: 0.03, zoom: 1.08 }, ease: "lin", hand: 0.06,
+    look: { focus: 0.75, aperture: 0.004, glowR: 0.22, glowColor: [1.0, 0.7, 0.42] }, air: AIR.dust,
+    live: (u) => ({ glow: 0.08, glowPos: [-0.1 + 0.5 * u, 0.62] }),
+    post: (p, u, lt) => { p.fade = fadeIn(lt - 0.15, 1.4); p.vignette = 0.7; } },
+  // The whole world drowned. One man built a boat. The sea heaves under a slow push toward the boat.
+  hook_sea: { a: { z: 0.0, roll: -0.025, zoom: 1.1 }, b: { z: 0.75, y: -0.03, roll: 0.02, zoom: 1.1 }, ease: "io", hand: 0.4,
+    look: { water: 1, focus: 0.5, skyDrift: 1, bob: 0.6 }, air: AIR.spray },
+  // the globe is in film.ts
+  // Here's the oldest version, from Mesopotamia. Dusk over Shuruppak: a slow descent toward the river.
+  city: { a: { y: 0.1, tilt: -0.04, z: 0.0, zoom: 1.1 }, b: { y: -0.06, tilt: 0.0, z: 0.45, zoom: 1.1 }, ease: "out", hand: 0.08,
+    look: { water: 0.5, skyDrift: 1, focus: 0.45 }, air: AIR.motes },
+  // The gods were tired of us. Tilt up from the burning city into the storm, where they sit.
+  gods: { a: { y: -0.16, tilt: -0.06, zoom: 1.12 }, b: { y: 0.12, tilt: 0.05, zoom: 1.12 }, ease: "io", hand: 0.12,
+    look: { skyDrift: 1, glowPos: [0.5, 0.12], glowR: 0.18, glowColor: FIRE, focus: 0.5 }, air: AIR.embers,
+    live: (u, lt) => ({ glow: 0.14 * flicker(lt, 2) }) },
+  // Too many. Too loud. Into the crowd, hand-held.
+  crowd: { a: { z: 0.0, x: 0.04, zoom: 1.1 }, b: { z: 0.5, x: -0.04, zoom: 1.1 }, ease: "lin", hand: 0.45,
+    look: { focus: 0.7, aperture: 0.004 }, air: AIR.dust },
+  // So they agreed to drown everyone. Back to the gods, pushing in on their faces.
+  gods2: { a: { y: 0.1, z: 0.1, tilt: 0.03, zoom: 1.25 }, b: { y: 0.18, z: 0.7, tilt: 0.05, zoom: 1.25 }, ease: "in", hand: 0.12,
+    look: { skyDrift: 1, glowPos: [0.5, 0.12], glowR: 0.18, glowColor: FIRE, focus: 0.3 }, air: AIR.embers,
+    live: (u, lt) => ({ glow: 0.12 * flicker(lt, 2), exposure: 1 - 0.1 * u }) },
+  // One god whispered a warning through the reed wall. The lamp gutters; we drift toward the sleeper.
+  reed_house: { a: { z: 0.05, x: 0.05, zoom: 1.1 }, b: { z: 0.5, x: -0.03, zoom: 1.1 }, ease: "lin", hand: 0.08,
+    look: { focus: 0.6, aperture: 0.004, glowPos: [0.47, 0.36], glowR: 0.07, glowColor: FIRE }, air: AIR.dust,
+    live: (u, lt) => ({ glow: 0.22 * flicker(lt, 2.5), exposure: flicker(lt, 0.6) }) },
+  // Utnapishtim. Push in on his open eyes.
+  utna_face: { a: { z: 0.1, zoom: 1.06 }, b: { z: 0.6, y: 0.02, zoom: 1.06 }, ease: "in", hand: 0.06,
+    look: { focus: 0.8, aperture: 0.003 }, air: AIR.dust,
+    live: (u, lt) => ({ exposure: flicker(lt, 0.5) }) },
+  // Tear down your house. Build a boat. Hand-held, in the dawn mist.
+  tear_down: { a: { z: 0.1, x: -0.04, zoom: 1.1 }, b: { z: 0.5, x: 0.04, zoom: 1.1 }, ease: "out", hand: 0.4,
+    look: { focus: 0.65, aperture: 0.004, water: 0.4 }, air: AIR.mist },
+  // Leave everything. Save life. The frame of the ark at dusk, rising past the scaffolding.
+  build: { a: { y: -0.1, tilt: -0.03, z: 0.1, zoom: 1.1 }, b: { y: 0.08, tilt: 0.03, z: 0.4, zoom: 1.1 }, ease: "io", hand: 0.12,
+    look: { focus: 0.5, skyDrift: 1, glowPos: [0.5, 0.25], glowR: 0.3, glowColor: FIRE }, air: AIR.embers,
+    live: (u, lt) => ({ glow: 0.08 * flicker(lt, 2), exposure: flicker(lt, 0.4) }) },
+  // It wasn't shaped like a ship. It was a cube. A slow, low push; lightning on "seven decks high".
+  cube: { a: { z: 0.0, tilt: -0.02, zoom: 1.08 }, b: { z: 0.6, tilt: 0.02, zoom: 1.08 }, ease: "lin", hand: 0.08,
+    look: { focus: 0.5, skyDrift: 1 }, air: AIR.dust },
+  // His family, and the animals of the field. Track along the ramp as the rain begins.
+  animals: { a: { x: -0.1, z: 0.15, zoom: 1.12 }, b: { x: 0.1, z: 0.35, zoom: 1.12 }, ease: "lin", hand: 0.2,
+    look: { focus: 0.6, aperture: 0.003, skyDrift: 1 }, air: AIR.rain },
+  // The door. He looks up at the sky; the torch beside him gutters.
+  door: { a: { z: 0.1, zoom: 1.08 }, b: { z: 0.55, y: 0.03, zoom: 1.08 }, ease: "in", hand: 0.15,
+    look: { focus: 0.75, aperture: 0.004, glowPos: [0.72, 0.62], glowR: 0.1, glowColor: FIRE }, air: AIR.rain,
+    live: (u, lt) => ({ glow: 0.12 * flicker(lt, 3) }) },
+  // Then the storm came. From the rooftop as it rolls in.
+  storm_wall: { a: { z: 0.0, zoom: 1.1 }, b: { z: 0.55, y: 0.02, zoom: 1.1 }, ease: "in", hand: 0.4,
+    look: { focus: 0.4, skyDrift: 1 }, air: AIR.ash },
+  // Even the gods were afraid. They cowered like dogs. The lightning shakes the frame.
+  gods_afraid: { a: { z: 0.1, zoom: 1.12 }, b: { z: 0.5, y: -0.03, zoom: 1.12 }, ease: "out", hand: 0.5,
+    look: { focus: 0.5, skyDrift: 1, tint: COLD }, air: AIR.ash },
+  // Six days. The ark climbs a wave and rolls.
+  waves: { a: { z: 0.0, y: -0.05, roll: 0.05, zoom: 1.14 }, b: { z: 0.5, y: 0.06, roll: -0.04, zoom: 1.14 }, ease: "io", hand: 0.7,
+    look: { water: 1.2, focus: 0.5, skyDrift: 1, bob: 1 }, air: AIR.spray },
+  // and seven nights. Inside, by the swinging lamp.
+  inside: { a: { z: 0.1, roll: -0.03, zoom: 1.1 }, b: { z: 0.4, roll: 0.03, zoom: 1.1 }, ease: "io", hand: 0.45,
+    look: { focus: 0.65, aperture: 0.004, glowR: 0.09, glowColor: FIRE }, air: AIR.dust,
+    live: (u, lt) => ({ glow: 0.2 * flicker(lt, 2), glowPos: [0.62 + 0.04 * Math.sin(lt * 2.4), 0.8], exposure: 0.95 + 0.08 * Math.sin(lt * 2.4) }) },
+  // On the seventh day, the sea went still. Nothing moves but a little mist. The held silence lives here.
+  calm: { a: { z: 0.0, zoom: 1.06 }, b: { z: 0.3, zoom: 1.06 }, ease: "lin", hand: 0.03,
+    look: { water: 0.25, focus: 0.5, skyDrift: 0.4 }, air: AIR.mist,
+    post: (p, u, lt) => { p.exposure = 1 + 0.25 * fadeIn(lt, 0.5); } },
+  // And all of humanity had turned to clay. Underwater; light comes down through the surface.
+  clay: { a: { y: 0.04, z: 0.0, zoom: 1.1 }, b: { y: -0.04, z: 0.4, zoom: 1.1 }, ease: "lin", hand: 0.1,
+    look: { wobble: 0.35, focus: 0.55, ray: 0.45, rayPos: [0.62, 1.05], rayColor: [0.85, 0.9, 0.8] }, air: AIR.motes },
+  // He opened a window, and wept. The sun falls on his face.
+  window: { a: { z: 0.05, zoom: 1.06 }, b: { z: 0.5, x: 0.02, zoom: 1.06 }, ease: "out", hand: 0.06,
+    look: { focus: 0.75, aperture: 0.004, ray: 0.35, rayPos: [0.02, 0.72], rayColor: SUN, glowPos: [0.05, 0.7], glowR: 0.15, glowColor: SUN }, air: AIR.dust,
+    live: (u) => ({ glow: 0.12 + 0.1 * Math.min(1, u * 2) }) },
+  // He sent out a dove. It came back. Follow it out over the water.
+  dove: { a: { x: -0.06, z: 0.1, zoom: 1.08 }, b: { x: 0.08, z: 0.45, zoom: 1.08 }, ease: "out", hand: 0.12,
+    look: { focus: 0.6, aperture: 0.003, water: 0.5 }, air: AIR.feathers },
+  // Then a raven. It never returned. Push past it toward the peak.
+  raven: { a: { z: 0.0, zoom: 1.08 }, b: { z: 0.7, y: 0.03, zoom: 1.08 }, ease: "lin", hand: 0.1,
+    look: { focus: 0.7, aperture: 0.004, water: 0.6 }, air: AIR.mist },
+  // It had found land. The ark at rest; morning light from the right.
+  mountain: { a: { y: 0.08, z: 0.0, zoom: 1.1 }, b: { y: -0.02, z: 0.4, zoom: 1.1 }, ease: "out", hand: 0.06,
+    look: { focus: 0.6, skyDrift: 1, ray: 0.35, rayPos: [0.9, 0.8], rayColor: SUN }, air: AIR.mist },
+  // In the Bible, it's Noah, and the dove brings back an olive leaf.
+  olive: { a: { x: 0.05, z: 0.1, zoom: 1.08 }, b: { x: -0.04, z: 0.45, zoom: 1.08 }, ease: "io", hand: 0.1,
+    look: { focus: 0.8, aperture: 0.004, skyDrift: 1 }, air: AIR.feathers },
+  // In India, a fish warns a man named Manu, and tows his boat to safety.
+  manu_fish: { a: { z: 0.0, y: -0.03, zoom: 1.1 }, b: { z: 0.55, y: 0.03, zoom: 1.1 }, ease: "lin", hand: 0.3,
+    look: { water: 1, focus: 0.6, skyDrift: 1, bob: 0.5 }, air: AIR.spray },
+  // And the goddess Ishtar swore, by the jewels at her throat… The candle breathes on the lapis.
+  ishtar: { a: { z: 0.05, zoom: 1.06 }, b: { z: 0.55, y: -0.02, zoom: 1.06 }, ease: "lin", hand: 0.05,
+    look: { focus: 0.7, aperture: 0.004, glowPos: [0.12, 0.88], glowR: 0.08, glowColor: FIRE }, air: AIR.dust,
+    live: (u, lt) => ({ glow: 0.2 * flicker(lt, 2), exposure: flicker(lt, 0.4) }) },
+  // Neither did we. Back to the clay, pulling away.
+  tablet_end: { a: { z: 0.5, x: 0.02, zoom: 1.08 }, b: { z: 0.05, x: -0.02, zoom: 1.08 }, ease: "out", hand: 0.05,
+    look: { focus: 0.75, aperture: 0.004, glow: 0.07, glowPos: [0.4, 0.62], glowR: 0.25, glowColor: [1.0, 0.7, 0.42] }, air: AIR.dust },
+  // The end card, over the tablet sunk in shadow.
+  end_card: { a: { z: 0.05, zoom: 1.08 }, b: { z: -0.1, zoom: 1.08 }, ease: "lin", hand: 0.04,
+    look: { exposure: 0.32, focus: 0.9, aperture: 0.008 }, air: AIR.dust,
+    post: (p, u, lt, dur) => { p.vignette = 0.8; p.fade = Math.min(1, Math.max(0, (lt - dur + 0.5) / 0.4)); } },
 };

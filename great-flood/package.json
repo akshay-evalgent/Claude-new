@@ -1,12 +1,12 @@
 {
-  "name": "cosmic-egg",
+  "name": "great-flood",
   "version": "1.0.0",
   "private": true,
   "description": "The Cosmic Egg — Part 2 of the oldest-stories series, built with Remotion + Three.js",
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts CosmicEgg out/cosmic-egg.mp4",
-    "still": "remotion still src/index.ts CosmicEgg"
+    "render": "remotion render src/index.ts GreatFlood out/great-flood.mp4",
+    "still": "remotion still src/index.ts GreatFlood"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",

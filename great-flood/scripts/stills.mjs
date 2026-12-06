@@ -17,7 +17,7 @@ const t0 = Date.now();
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), outDir: path.resolve("build/bundle") });
 console.log("bundled in", ((Date.now() - t0) / 1000).toFixed(1), "s");
 const browser = await openBrowser("chrome", { browserExecutable, chromiumOptions });
-const composition = await selectComposition({ serveUrl, id: "CosmicEgg", puppeteerInstance: browser, browserExecutable, chromiumOptions });
+const composition = await selectComposition({ serveUrl, id: "GreatFlood", puppeteerInstance: browser, browserExecutable, chromiumOptions });
 const files = [];
 for (const t of times) {
   const frame = Math.min(composition.durationInFrames - 1, Math.round(t * composition.fps));

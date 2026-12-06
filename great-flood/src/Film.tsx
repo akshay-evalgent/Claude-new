@@ -13,6 +13,7 @@ import { loadAssets, loadClipFrame } from "./film/assets";
 import { SHOTS } from "./cut";
 import { Captions } from "./overlays/Captions";
 import { Title, MapLabels, EndCard, Slate } from "./overlays/Titles";
+import { Rain } from "./overlays/Rain";
 
 /** Hands the canvas to the film engine: one deterministic render per Remotion frame. */
 const Driver: React.FC<{ assets: Assets }> = ({ assets }) => {
@@ -63,6 +64,7 @@ export const Film: React.FC<{ captions?: boolean }> = ({ captions = true }) => {
           <Driver assets={assets} />
         </ThreeCanvas>
       )}
+      <Rain />
       <Slate />
       <MapLabels />
       <Title />
