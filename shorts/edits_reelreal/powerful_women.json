@@ -12,7 +12,13 @@
     },
     {
      "img": "real/theodora.jpg",
-     "label": "6th century · Empress Theodora, Byzantium"
+     "label": "6th century · Empress Theodora, Byzantium",
+     "crop": [
+      435,
+      130,
+      1535,
+      1409
+     ]
     },
     {
      "img": "real/wu.jpg",
@@ -21,7 +27,12 @@
     {
      "img": "real/eleanor.jpg",
      "label": "12th century · Eleanor of Aquitaine (her tomb)",
-     "aspect": 1.1
+     "crop": [
+      580,
+      0,
+      1280,
+      636
+     ]
     },
     {
      "img": "real/isabella.jpg",
@@ -45,5 +56,6 @@
     }
    ]
   }
- ]
+ ],
+ "aspect": 0.86
 }

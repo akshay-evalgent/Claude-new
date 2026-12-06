@@ -1,0 +1,72 @@
+{
+ "title": "Young vs old",
+ "shot": 1.532,
+ "groups": [
+  {
+   "caption": "Famous people, young vs old",
+   "items": [
+    {
+     "img": "real/lincoln_y.jpg",
+     "label": "Abraham Lincoln · 1846"
+    },
+    {
+     "img": "real/lincoln_o.png",
+     "label": "Abraham Lincoln · 1865, age 55"
+    },
+    {
+     "img": "real/victoria_y.jpg",
+     "label": "Queen Victoria · c. 1838, age 19",
+     "crop": [
+      390,
+      270,
+      810,
+      795
+     ]
+    },
+    {
+     "img": "real/victoria_o.jpg",
+     "label": "Queen Victoria · 1882"
+    },
+    {
+     "img": "real/einstein_y.jpg",
+     "label": "Albert Einstein · c. 1904"
+    },
+    {
+     "img": "real/einstein_o.jpg",
+     "label": "Albert Einstein · 1947"
+    },
+    {
+     "img": "real/darwin_y.png",
+     "label": "Charles Darwin · late 1830s"
+    },
+    {
+     "img": "real/darwin_o.jpg",
+     "label": "Charles Darwin · 1874"
+    },
+    {
+     "img": "real/curie_y.jpg",
+     "label": "Marie Curie · 1903"
+    },
+    {
+     "img": "real/curie_o.jpg",
+     "label": "Marie Curie · c. 1920"
+    },
+    {
+     "img": "real/edison_y.jpg",
+     "label": "Thomas Edison · 1861"
+    },
+    {
+     "img": "real/edison_o.jpg",
+     "label": "Thomas Edison · 1928, his 81st birthday",
+     "crop": [
+      766,
+      0,
+      1666,
+      1125
+     ]
+    }
+   ]
+  }
+ ],
+ "aspect": 0.86
+}

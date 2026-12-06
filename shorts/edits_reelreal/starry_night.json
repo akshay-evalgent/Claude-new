@@ -9,7 +9,7 @@
     {
      "img": "real/full.jpg",
      "shot": 3.064,
-     "trim": false,
+     "trim": true,
      "label": "The Starry Night · Vincent van Gogh, 1889",
      "aspect": "natural"
     }
@@ -24,7 +24,7 @@
      "trim": false,
      "aspect": 0.8,
      "noface": true,
-     "cx": 0.5
+     "cx": 0.62
     }
    ]
   },
@@ -37,7 +37,11 @@
      "trim": false,
      "aspect": 0.8,
      "noface": true,
-     "cx": 0.5
+     "cx": 0.35,
+     "yr": [
+      0.09,
+      1
+     ]
     }
    ]
   },
@@ -63,7 +67,7 @@
      "trim": false,
      "aspect": 0.8,
      "noface": true,
-     "cx": 0.5
+     "cx": 0.45
     }
    ]
   },
@@ -86,7 +90,7 @@
     {
      "img": "real/full.jpg",
      "shot": 3.064,
-     "trim": false,
+     "trim": true,
      "aspect": "natural"
     }
    ]
@@ -97,7 +101,7 @@
     {
      "img": "real/full.jpg",
      "shot": 3.064,
-     "trim": false,
+     "trim": true,
      "label": "Museum of Modern Art, New York",
      "aspect": "natural"
     }

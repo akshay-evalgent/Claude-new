@@ -23,7 +23,7 @@ Spec:
         {"img": "real/akbar_1605.jpg", "label": "Court portrait, c. 1605", "aspect": "natural"}, ...]}
   ]
 }
-Per item: "aspect" (default 0.8; "natural" keeps the image's own shape, clamped to 0.62-1.25), "crop" [x0,y0,x1,y1]
+Spec-level "aspect" sets the default for every item. Per item: "aspect" (default 0.8; "natural" keeps the image's own shape, clamped to 0.62-1.25), "crop" [x0,y0,x1,y1]
 in source pixels (after black-bar trimming), "yr" [y0,y1] usable vertical band as fractions (skip subtitles/banners),
 "cx" (frame the face nearest this x, or centre here when no face), "cy", "face" (0 = largest), "face_h" (face
 height share of the crop, default 0.30), "min_h" (smallest crop height share, default 0.55, limits upscaling),
@@ -63,7 +63,7 @@ def box_for(img, it):
     iw, ih = img.size
     ya, yb = [v * ih for v in it.get("yr", [0, 1])]          # usable vertical band (skip subtitles, banners)
     bh = yb - ya
-    a = it.get("aspect", 0.8)
+    a = it.get("aspect", it.get("_aspect", 0.8))
     natural = a == "natural"
     if natural:
         a = min(max(iw / bh, 0.62), 1.25)
@@ -127,7 +127,7 @@ def prepare(spec, base):
             img = ImageOps.exif_transpose(Image.open(os.path.join(base, it["img"]))).convert("RGB")
             if it.get("trim", True):
                 img = trim_black(img)
-            bx = box_for(img, it)
+            bx = box_for(img, dict(it, _aspect=spec.get("aspect", 0.8)))
             a = (bx[2] - bx[0]) / (bx[3] - bx[1])
             ph = int(round(W / a))
             pic = img.resize((W, ph), Image.LANCZOS, box=bx)
