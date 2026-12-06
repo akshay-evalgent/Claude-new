@@ -31,5 +31,43 @@
   - The ending is a punchline or reveal, and that drives replays and comments.
 - **Text stories (C):** the same layout over one painting, with the story told in captions line by line.
 
-## Still to confirm from the downloaded files
-Length, seconds per image, transitions or zoom, whether there's a voiceover, and the music (likely a trending sound).
+## Measured from the 14 downloaded Shorts
+- **Length:** 13.5 to 24.5 s (the Cleopatra video is 17.0 s), except the 48.8 s royal-family video.
+- **Cuts:** hard cuts at a fixed beat interval, the same all the way through. There are no transitions and no zoom.
+
+  | Video | Seconds per image |
+  |---|---|
+  | Cleopatra | 1.48 |
+  | Mughal queens | 1.0 |
+  | Lion | 1.5 |
+  | Japanese fashion | 0.73 |
+  | Famous people in their 20s | 2.5 |
+  | Painting stories | 3.0 to 3.5 |
+
+- **Frame:**
+  - 1080x1920 on black.
+  - Each image runs the full 1080 width at its own shape (heights 1000 to 1630), centred.
+  - A small handle sits below the image.
+- **Captions:**
+  - One small caption (about 54 px, white, a semi-bold sans-serif with a soft shadow), the same over a whole group of images.
+  - It sits in the black above the image, or over the top of the image when the image is tall.
+  - Example: "How Cleopatra is presented in the movies vs", then "Cleopatra, according to forensic artists."
+- **Movie vs real structure:**
+  - Group 1 is about 6 glamorous "movie" images (about 55% of the run time).
+  - Group 2 is about 5 to 8 "real" images and ends the video; the replay loops back to the glamour.
+  - The flop (Medusa, 4k views) had the same structure. What it lacked was a famous human subject, and its movie stills were dark and low-resolution.
+- **Audio:** music only, with no voiceover:
+  - Cleopatra: "Bloody Mary" (a trending sped-up version).
+  - Arabian princess: "Arabian Nights" (a song that fits the theme).
+  - Mughal queens: an instrumental.
+  - Loudness ranges from -8.5 to -14 LUFS.
+- **Honesty note:** several of Cleopatra's "movie" images are AI-generated glamour shots, not film stills. Ours will be real film stills, each labelled with the actor and film.
+
+## Our version
+Renderer: `shorts/reelreal/reelreal.py`.
+- **Same as the reference:** the layout, the group caption, and hard cuts on the beat.
+- **Additions:**
+  - A small label on every image (the actor and film, or the source and date).
+  - Real portraits from public-domain museum images (credits in each description).
+  - A royalty-free 117.5 BPM bed (`tvn/music_tvn.py`), with a cut every 3 beats (1.532 s).
+- **A silent version too:** a trending sound can be added in the YouTube app.
