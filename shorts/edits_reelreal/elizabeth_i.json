@@ -1,0 +1,69 @@
+{
+ "title": "Queen Elizabeth I in movies vs real portraits",
+ "shot": 1.532,
+ "groups": [
+  {
+   "caption": "Queen Elizabeth I in movies vs",
+   "items": [
+    {
+     "img": "stills/cate98.png",
+     "label": "Cate Blanchett \u00b7 Elizabeth (1998)"
+    },
+    {
+     "img": "stills/cate07a.png",
+     "label": "Cate Blanchett \u00b7 Elizabeth: The Golden Age (2007)"
+    },
+    {
+     "img": "stills/cate07b.png",
+     "label": "Cate Blanchett \u00b7 Elizabeth: The Golden Age (2007)"
+    },
+    {
+     "img": "stills/margot1.png",
+     "label": "Margot Robbie \u00b7 Mary Queen of Scots (2018)"
+    },
+    {
+     "img": "stills/margot3.png",
+     "label": "Margot Robbie \u00b7 Mary Queen of Scots (2018)"
+    }
+   ]
+  },
+  {
+   "caption": "Elizabeth I in real Tudor portraits",
+   "items": [
+    {
+     "img": "real/darnley.jpg",
+     "label": "The Darnley Portrait, c. 1575",
+     "aspect": "natural",
+     "cover": {
+      "crop": [
+       128,
+       0,
+       1028,
+       796
+      ]
+     }
+    },
+    {
+     "img": "real/armada.jpg",
+     "label": "The Armada Portrait, c. 1588",
+     "aspect": "natural"
+    },
+    {
+     "img": "real/ditchley.jpg",
+     "label": "The Ditchley Portrait, c. 1592",
+     "aspect": "natural"
+    },
+    {
+     "img": "real/gower.jpg",
+     "label": "Portrait attributed to George Gower",
+     "aspect": "natural"
+    },
+    {
+     "img": "real/coronation.jpg",
+     "label": "The Coronation Portrait (copy of a lost original)",
+     "aspect": "natural"
+    }
+   ]
+  }
+ ]
+}

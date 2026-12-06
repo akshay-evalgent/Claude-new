@@ -1,0 +1,82 @@
+{
+ "title": "Shivaji & Sambhaji in movies vs real portraits",
+ "shot": 1.532,
+ "groups": [
+  {
+   "caption": "Shivaji & Sambhaji in movies vs",
+   "items": [
+    {
+     "img": "stills/kelkar1.png",
+     "label": "Sharad Kelkar as Shivaji \u00b7 Tanhaji (2020)"
+    },
+    {
+     "img": "stills/kelkar2.png",
+     "label": "Sharad Kelkar as Shivaji \u00b7 Tanhaji (2020)"
+    },
+    {
+     "img": "stills/bhave.png",
+     "label": "Subodh Bhave as Shivaji \u00b7 Har Har Mahadev (2022)"
+    },
+    {
+     "img": "stills/mandlekar.png",
+     "label": "Chinmay Mandlekar as Shivaji \u00b7 Farzand (2018)",
+     "yr": [
+      0,
+      0.78
+     ]
+    },
+    {
+     "img": "stills/vicky1.png",
+     "label": "Vicky Kaushal as Sambhaji \u00b7 Chhaava (2025)"
+    },
+    {
+     "img": "stills/vicky2.png",
+     "label": "Vicky Kaushal as Sambhaji \u00b7 Chhaava (2025)"
+    }
+   ]
+  },
+  {
+   "caption": "Shivaji & Sambhaji in 17th-century portraits",
+   "items": [
+    {
+     "img": "real/shivaji_bm.jpg",
+     "label": "Shivaji \u00b7 17th-century portrait, British Museum",
+     "aspect": "natural",
+     "crop": [
+      0,
+      90,
+      1280,
+      1352
+     ]
+    },
+    {
+     "img": "real/shivaji_rijks.jpg",
+     "label": "Shivaji \u00b7 17th-century Deccani portrait, Rijksmuseum",
+     "aspect": "natural"
+    },
+    {
+     "img": "real/shivaji_witsen.jpg",
+     "label": "Shivaji \u00b7 17th-century portrait from the Witsen album",
+     "aspect": "natural",
+     "crop": [
+      192,
+      797,
+      1632,
+      2390
+     ]
+    },
+    {
+     "img": "real/sambhaji.png",
+     "label": "Sambhaji \u00b7 late-17th-century painting",
+     "aspect": "natural",
+     "crop": [
+      48,
+      118,
+      912,
+      887
+     ]
+    }
+   ]
+  }
+ ]
+}

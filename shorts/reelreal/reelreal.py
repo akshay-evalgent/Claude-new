@@ -24,7 +24,10 @@ Spec:
   ]
 }
 Per item: "aspect" (default 0.8; "natural" keeps the image's own shape, clamped to 0.62-1.25), "crop" [x0,y0,x1,y1]
-in source pixels, "face" (which detected face to frame, 0 = largest), "face_h"/"face_y" framing, "shot" override.
+in source pixels (after black-bar trimming), "yr" [y0,y1] usable vertical band as fractions (skip subtitles/banners),
+"cx" (frame the face nearest this x, or centre here when no face), "cy", "face" (0 = largest), "face_h" (face
+height share of the crop, default 0.30), "min_h" (smallest crop height share, default 0.55, limits upscaling),
+"trim" (false keeps black bars), "shot" override.
 """
 import argparse
 import json
@@ -44,34 +47,51 @@ FONT_LAB = "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
 MAX_H = 1560
 
 
+def trim_black(img, thr=14):
+    """Crop letterbox / pillarbox bars (near-black rows and columns at the edges)."""
+    a = np.asarray(img.convert("L"), dtype=np.float32)
+    rows = np.where(a.mean(1) > thr)[0]; cols = np.where(a.mean(0) > thr)[0]
+    if len(rows) < 10 or len(cols) < 10:
+        return img
+    return img.crop((int(cols[0]), int(rows[0]), int(cols[-1]) + 1, int(rows[-1]) + 1))
+
+
 def box_for(img, it):
+    """Source box. Stills: tight 4:5 window on the chosen face. Art: its own shape (clamped)."""
     if "crop" in it:
         return tuple(float(v) for v in it["crop"])
     iw, ih = img.size
+    ya, yb = [v * ih for v in it.get("yr", [0, 1])]          # usable vertical band (skip subtitles, banners)
+    bh = yb - ya
     a = it.get("aspect", 0.8)
-    if a == "natural":
-        a = min(max(iw / ih, 0.62), 1.25)
-        a = max(a, W / MAX_H)
+    natural = a == "natural"
+    if natural:
+        a = min(max(iw / bh, 0.62), 1.25)
     a = max(a, W / MAX_H)
-    if abs(iw / ih - a) < 0.01:
-        return (0, 0, iw, ih)
-    fs = faces(img) if it.get("face", 0) is not None else []
-    if iw / ih > a:                                        # too wide: choose an x window
-        cw = ih * a
-        if fs:
-            x, y, w, h = fs[min(it.get("face", 0), len(fs) - 1)]
-            cx = x + w / 2
-        else:
-            cx = iw * it.get("cx", 0.5)
-        x0 = min(max(cx - cw / 2, 0), iw - cw)
-        return (x0, 0, x0 + cw, ih)
-    ch = iw / a                                            # too tall: choose a y window (faces sit high)
+    fs = [] if natural or it.get("face") is None and it.get("noface") else faces(img.crop((0, int(ya), iw, int(yb))))
+    fs = [(x, y + ya, w, h) for x, y, w, h in fs]
     if fs:
-        x, y, w, h = fs[min(it.get("face", 0), len(fs) - 1)]
-        cy = y + h / 2 + ch * 0.12
-    else:
-        cy = ih * it.get("cy", 0.42)
-    y0 = min(max(cy - ch / 2, 0), ih - ch)
+        if "cx" in it:                                        # the face nearest the hint
+            f = min(fs, key=lambda f: abs(f[0] + f[2] / 2 - it["cx"] * iw))
+        else:
+            f = fs[min(it.get("face", 0), len(fs) - 1)]
+        x, y, w, h = f
+        ch = min(bh, max(h / it.get("face_h", 0.30), bh * it.get("min_h", 0.55)))
+        cw = ch * a
+        if cw > iw:
+            cw = iw; ch = cw / a
+        cx, cy = x + w / 2, y + h / 2 + ch * 0.10
+        x0 = min(max(cx - cw / 2, 0), iw - cw)
+        y0 = min(max(cy - ch / 2, ya), yb - ch)
+        return (x0, y0, x0 + cw, y0 + ch)
+    if iw / bh > a:                                         # too wide: choose an x window
+        cw = bh * a
+        cx = iw * it.get("cx", 0.5)
+        x0 = min(max(cx - cw / 2, 0), iw - cw)
+        return (x0, ya, x0 + cw, yb)
+    ch = iw / a                                             # too tall: choose a y window
+    cy = ya + bh * it.get("cy", 0.42)
+    y0 = min(max(cy - ch / 2, ya), yb - ch)
     return (0, y0, iw, y0 + ch)
 
 
@@ -105,6 +125,8 @@ def prepare(spec, base):
         cap = text_layer(g["caption"], FONT_CAP, spec.get("cap_size", 54), 900)
         for it in g["items"]:
             img = ImageOps.exif_transpose(Image.open(os.path.join(base, it["img"]))).convert("RGB")
+            if it.get("trim", True):
+                img = trim_black(img)
             bx = box_for(img, it)
             a = (bx[2] - bx[0]) / (bx[3] - bx[1])
             ph = int(round(W / a))

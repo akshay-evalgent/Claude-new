@@ -1,0 +1,107 @@
+{
+ "title": "Mughal emperors in movies vs their real portraits",
+ "shot": 1.532,
+ "groups": [
+  {
+   "caption": "Mughal emperors in movies vs",
+   "items": [
+    {
+     "img": "stills/akbar_prithviraj.png",
+     "label": "Prithviraj Kapoor as Akbar \u00b7 Mughal-e-Azam (1960)",
+     "yr": [
+      0,
+      0.84
+     ],
+     "cx": 0.3
+    },
+    {
+     "img": "stills/akbar_hrithik.png",
+     "label": "Hrithik Roshan as Akbar \u00b7 Jodhaa Akbar (2008)"
+    },
+    {
+     "img": "stills/akbar_naseer.png",
+     "label": "Naseeruddin Shah as Akbar \u00b7 Taj: Divided by Blood (2023)"
+    },
+    {
+     "img": "stills/salim_dilip.png",
+     "label": "Dilip Kumar as Salim (Jahangir) \u00b7 Mughal-e-Azam (1960)"
+    },
+    {
+     "img": "stills/aurangzeb_akshaye.png",
+     "label": "Akshaye Khanna as Aurangzeb \u00b7 Chhaava (2025)"
+    },
+    {
+     "img": "stills/aurangzeb_akshaye2.png",
+     "label": "Akshaye Khanna as Aurangzeb \u00b7 Chhaava (2025)"
+    }
+   ]
+  },
+  {
+   "caption": "Mughal emperors in their own court paintings",
+   "items": [
+    {
+     "img": "real/akbar_lion.jpg",
+     "label": "Akbar \u00b7 Mughal painting by Govardhan, c. 1630",
+     "aspect": "natural",
+     "crop": [
+      256,
+      424,
+      1024,
+      1195
+     ]
+    },
+    {
+     "img": "real/akbar_post.jpg",
+     "label": "Akbar \u00b7 Mughal portrait",
+     "aspect": "natural"
+    },
+    {
+     "img": "real/jahangir_akbar.jpg",
+     "label": "Jahangir holding a portrait of Akbar \u00b7 Abu'l Hasan, c. 1614",
+     "aspect": "natural"
+    },
+    {
+     "img": "real/jahangir_abul.jpg",
+     "label": "Jahangir \u00b7 Mughal painting by Abu'l Hasan",
+     "aspect": "natural",
+     "crop": [
+      96,
+      226,
+      1824,
+      1752
+     ]
+    },
+    {
+     "img": "real/aurangzeb_met.jpg",
+     "label": "Aurangzeb \u00b7 Mughal portrait (Metropolitan Museum)",
+     "aspect": "natural",
+     "crop": [
+      288,
+      347,
+      1632,
+      1591
+     ],
+     "cover": {
+      "crop": [
+       557,
+       393,
+       1517,
+       1243
+      ]
+     }
+    },
+    {
+     "img": "real/aurangzeb_yale.jpg",
+     "label": "Aurangzeb \u00b7 Mughal portrait (Yale Art Gallery)",
+     "aspect": "natural",
+     "crop": [
+      144,
+      266,
+      816,
+      975
+     ]
+    }
+   ]
+  }
+ ]
+}

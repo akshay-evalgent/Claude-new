@@ -1,0 +1,73 @@
+{
+ "title": "Alexander the Great in movies vs ancient art",
+ "shot": 1.532,
+ "groups": [
+  {
+   "caption": "Alexander the Great in movies vs",
+   "items": [
+    {
+     "img": "stills/farrell1.png",
+     "label": "Colin Farrell \u00b7 Alexander (2004)"
+    },
+    {
+     "img": "stills/farrell2.png",
+     "label": "Colin Farrell \u00b7 Alexander (2004)"
+    },
+    {
+     "img": "stills/farrell3.png",
+     "label": "Colin Farrell \u00b7 Alexander (2004)"
+    },
+    {
+     "img": "stills/buck1.png",
+     "label": "Buck Braithwaite \u00b7 Alexander: The Making of a God (2024)"
+    },
+    {
+     "img": "stills/buck3.png",
+     "label": "Buck Braithwaite \u00b7 Alexander: The Making of a God (2024)"
+    }
+   ]
+  },
+  {
+   "caption": "Alexander the Great in ancient art",
+   "items": [
+    {
+     "img": "real/mosaic.jpg",
+     "label": "The Alexander Mosaic, Pompeii (c. 100 BC)",
+     "aspect": "natural",
+     "crop": [
+      768,
+      204,
+      1440,
+      884
+     ]
+    },
+    {
+     "img": "real/mosaic_detail.jpg",
+     "label": "The Alexander Mosaic, Pompeii (c. 100 BC)",
+     "aspect": "natural"
+    },
+    {
+     "img": "real/pella.jpg",
+     "label": "Marble head of Alexander, 325-300 BC \u00b7 Pella Museum",
+     "aspect": "natural",
+     "crop": [
+      384,
+      384,
+      1536,
+      1587
+     ]
+    },
+    {
+     "img": "real/azara.jpg",
+     "label": "The Azara herm \u00b7 Roman copy of a bust by Lysippos",
+     "aspect": "natural"
+    },
+    {
+     "img": "real/coin_bm.jpg",
+     "label": "Alexander with the horns of Ammon \u00b7 silver coin, c. 300 BC",
+     "aspect": "natural"
+    }
+   ]
+  }
+ ]
+}

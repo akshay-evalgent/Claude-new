@@ -1,0 +1,75 @@
+{
+ "title": "Roman emperors in movies vs their real busts",
+ "shot": 1.532,
+ "groups": [
+  {
+   "caption": "Roman emperors in movies vs",
+   "items": [
+    {
+     "img": "stills/commodus1.png",
+     "label": "Joaquin Phoenix as Commodus \u00b7 Gladiator (2000)"
+    },
+    {
+     "img": "stills/commodus2.png",
+     "label": "Joaquin Phoenix as Commodus \u00b7 Gladiator (2000)"
+    },
+    {
+     "img": "stills/caracalla1.png",
+     "label": "Fred Hechinger as Caracalla \u00b7 Gladiator II (2024)"
+    },
+    {
+     "img": "stills/caracalla2.png",
+     "label": "Fred Hechinger as Caracalla \u00b7 Gladiator II (2024)"
+    },
+    {
+     "img": "stills/geta.png",
+     "label": "Joseph Quinn as Geta \u00b7 Gladiator II (2024)",
+     "crop": [
+      256,
+      8,
+      704,
+      568
+     ]
+    },
+    {
+     "img": "stills/caesar.png",
+     "label": "Rex Harrison as Julius Caesar \u00b7 Cleopatra (1963)",
+     "cx": 0.3
+    }
+   ]
+  },
+  {
+   "caption": "Roman emperors in their real ancient busts",
+   "items": [
+    {
+     "img": "real/commodus.jpg",
+     "label": "Commodus as Hercules \u00b7 Capitoline Museums, Rome",
+     "aspect": "natural",
+     "cover": {
+      "crop": [
+       216,
+       168,
+       1656,
+       1442
+      ]
+     }
+    },
+    {
+     "img": "real/caracalla.jpg",
+     "label": "Caracalla \u00b7 Roman marble portrait, Venice",
+     "aspect": "natural"
+    },
+    {
+     "img": "real/geta.jpg",
+     "label": "Geta \u00b7 Glyptothek, Munich",
+     "aspect": "natural"
+    },
+    {
+     "img": "real/caesar.jpg",
+     "label": "Julius Caesar \u00b7 the Tusculum head, possibly made in his lifetime",
+     "aspect": "natural"
+    }
+   ]
+  }
+ ]
+}
