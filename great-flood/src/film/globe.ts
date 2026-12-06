@@ -24,8 +24,8 @@ export function globeView(t: number) {
   const g = shot("globe");
   const a = g.start, s1 = siteOn(0), s2 = siteOn(1), s3 = siteOn(2), s4 = siteOn(3), s5 = siteOn(4), p = cs("map6"), e = g.end;
   // Iraq, Israel next door, out east to India, back west to Greece, across the Atlantic to Mexico, then pull away
-  const lat = kf(t, [[a, 42], [s1 - 0.1, 30], [s2 - 0.05, 30], [s3 - 0.05, 26], [s4 - 0.05, 34], [s5 - 0.05, 24], [p + 0.3, 26], [e, 22]], smoother);
-  const lon = kf(t, [[a, 75], [s1 - 0.1, 44], [s2 - 0.05, 38], [s3 - 0.05, 66], [s4 - 0.05, 30], [s5 - 0.05, -62], [p + 0.3, -32], [e, -22]], smoother);
+  const lat = kf(t, [[a, 42], [s1 - 0.1, 30], [s2 - 0.05, 30], [s3 - 0.05, 26], [s4 - 0.05, 34], [s5 - 0.05, 22], [p + 0.3, 26], [e, 22]], smoother);
+  const lon = kf(t, [[a, 75], [s1 - 0.1, 44], [s2 - 0.05, 38], [s3 - 0.05, 66], [s4 - 0.05, 30], [s5 - 0.05, -86], [p + 0.3, -52], [e, -36]], smoother);
   const dist = kf(t, [[a, 5.2], [s1 - 0.1, 2.85], [s2 - 0.05, 2.75], [s3 - 0.05, 3.0], [s4 - 0.05, 3.0], [s5 - 0.05, 3.9], [p + 0.2, 5.0], [e, 7.2]], smoother);
   const pos = llToVec(lat, lon, dist);
   // look slightly above centre so the globe sits low in the vertical frame, leaving sky for the title-safe area
@@ -70,7 +70,7 @@ export class Globe {
           vec3 H = normalize(uSun + V);
           // (a tight hot spot and a faint skirt: one broad lobe reads as a white blob on the open Pacific)
           float gl = max(dot(N, H), 0.0);
-          c += vec3(1.0, 0.93, 0.82) * (pow(gl, 700.0) * 0.3 + pow(gl, 60.0) * 0.04) * water * dayAmt;
+          c += vec3(1.0, 0.93, 0.82) * (pow(gl, 700.0) * 0.08 + pow(gl, 60.0) * 0.012) * water * dayAmt;
           // cloud deck
           vec3 q = N * 3.2 + vec3(uTime * 0.012, 0.0, uTime * 0.006);
           float cl = smoothstep(0.66, 0.92, fbm3(q) * 0.9 + fbm3(q * 3.1) * 0.35);

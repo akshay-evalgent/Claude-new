@@ -49,7 +49,8 @@ export const MapLabels: React.FC = () => {
         const p = llToVec(s.lat, s.lon, 1.02);
         const facing = p.clone().normalize().dot(v.pos.clone().normalize());
         const q = p.clone().project(cam);
-        const a = ease((t - siteOn(i)) / 0.35) * ease((facing - 0.18) / 0.25) * out;
+        // names fade as the globe pulls away (the beacons stay), so the far ones never pile up on the limb
+        const a = ease((t - siteOn(i)) / 0.35) * ease((facing - 0.3) / 0.25) * ease((4.7 - v.pos.length()) / 0.6) * out;
         if (a <= 0.001) return null;
         const x = (q.x * 0.5 + 0.5) * width, y = (1 - (q.y * 0.5 + 0.5)) * height;
         const leftSide = x > width * 0.52;

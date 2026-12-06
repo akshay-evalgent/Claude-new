@@ -123,7 +123,7 @@ export const DIRECTION: Record<string, Dir> = {
     live: (u) => ({ glow: 0.12 + 0.1 * Math.min(1, u * 2) }) },
   // He sent out a dove. It came back. Follow it out over the water.
   dove: { a: { x: -0.06, z: 0.1, zoom: 1.08 }, b: { x: 0.08, z: 0.45, zoom: 1.08 }, ease: "out", hand: 0.12,
-    look: { focus: 0.6, aperture: 0.003, water: 0.5 }, air: AIR.feathers },
+    look: { focus: 0.6, aperture: 0.003, water: 0.5, exposure: 0.9 }, air: AIR.feathers },
   // Then a raven. It never returned. Push past it toward the peak.
   raven: { a: { z: 0.0, zoom: 1.08 }, b: { z: 0.7, y: 0.03, zoom: 1.08 }, ease: "lin", hand: 0.1,
     look: { focus: 0.7, aperture: 0.004, water: 0.6 }, air: AIR.mist },
@@ -132,7 +132,7 @@ export const DIRECTION: Record<string, Dir> = {
     look: { focus: 0.6, skyDrift: 1, ray: 0.35, rayPos: [0.9, 0.8], rayColor: SUN }, air: AIR.mist },
   // In the Bible, it's Noah, and the dove brings back an olive leaf.
   olive: { a: { x: 0.05, z: 0.1, zoom: 1.08 }, b: { x: -0.04, z: 0.45, zoom: 1.08 }, ease: "io", hand: 0.1,
-    look: { focus: 0.8, aperture: 0.004, skyDrift: 1 }, air: AIR.feathers },
+    look: { focus: 0.8, aperture: 0.004, skyDrift: 1, exposure: 0.82 }, air: AIR.feathers },
   // In India, a fish warns a man named Manu, and tows his boat to safety.
   manu_fish: { a: { z: 0.0, y: -0.03, zoom: 1.1 }, b: { z: 0.55, y: 0.03, zoom: 1.1 }, ease: "lin", hand: 0.3,
     look: { water: 1, focus: 0.6, skyDrift: 1, bob: 0.5 }, air: AIR.spray },
@@ -145,6 +145,6 @@ export const DIRECTION: Record<string, Dir> = {
     look: { focus: 0.75, aperture: 0.004, glow: 0.07, glowPos: [0.4, 0.62], glowR: 0.25, glowColor: [1.0, 0.7, 0.42] }, air: AIR.dust },
   // The end card, over the tablet sunk in shadow.
   end_card: { a: { z: 0.05, zoom: 1.08 }, b: { z: -0.1, zoom: 1.08 }, ease: "lin", hand: 0.04,
-    look: { exposure: 0.32, focus: 0.9, aperture: 0.008 }, air: AIR.dust,
-    post: (p, u, lt, dur) => { p.vignette = 0.8; p.fade = Math.min(1, Math.max(0, (lt - dur + 0.5) / 0.4)); } },
+    look: { exposure: 0.2, focus: 0.9, aperture: 0.008 }, air: AIR.dust,
+    post: (p, u, lt, dur) => { p.vignette = 0.85; p.blur = 1; p.fade = Math.min(1, Math.max(0, (lt - dur + 0.5) / 0.4)); } },
 };
