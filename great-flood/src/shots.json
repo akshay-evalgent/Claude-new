@@ -1,0 +1,279 @@
+{
+ "model": "SG161222/RealVisXL_V5.0_Lightning",
+ "negative": "cartoon, illustration, painting, drawing, 3d render, cgi, anime, text, watermark, logo, deformed, extra limbs, extra fingers, blurry, low quality",
+ "shots": [
+  {
+   "id": "hook",
+   "kind": "still",
+   "at": "0",
+   "title": "An egg in the void",
+   "image": "a single translucent egg suspended weightless in mid-air in an infinite black void, glowing softly from within with warm amber light like a lantern, pale speckled shell, tiny dust motes drifting around it, no ground, absolute darkness all around",
+   "style": "cinematic film still, photorealistic, low key lighting, black and amber palette, volumetric light, shallow depth of field, film grain, highly detailed, macro photography",
+   "neg": ", table, floor, surface, ground, shadow, string, thread, wire, hanging, nest, hand, cracks, planet, multiple eggs, people, kitchen",
+   "motion": "A pale egg floats in black emptiness, a warm amber light pulses softly inside its shell, fine dust motes drift slowly past. Very slow push in, cinematic, photorealistic.",
+   "clip": {
+    "speed": 0.4
+   }
+  },
+  {
+   "id": "globe",
+   "kind": "three",
+   "at": "map1.start-0.55",
+   "title": "Where it is told"
+  },
+  {
+   "id": "egg_void",
+   "kind": "still",
+   "at": "pan1.start-0.45",
+   "title": "The egg in the dark",
+   "image": "a colossal egg drifting in a dark primordial cosmos of swirling black and amber mist and nebula clouds, the shell lit from inside by a soft golden glow, faint stars, sense of immense scale",
+   "style": "cinematic film still, photorealistic, low key lighting, black and amber palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ", nest, cracks, planet, people",
+   "motion": "A giant glowing egg drifts slowly through swirling dark mist, the mist curls and flows around it, the light inside pulses gently. Slow camera drift, cinematic, photorealistic."
+  },
+  {
+   "id": "egg_inside",
+   "kind": "still",
+   "at": "pan2.start-0.1",
+   "title": "A giant asleep inside",
+   "image": "inside a vast translucent glowing amber eggshell, a colossal giant curled up asleep on his side with knees drawn up, a Chinese man with long wild black hair and a thick black beard, seen as a warm silhouette through the glowing membrane, dark and intimate",
+   "style": "cinematic film still, photorealistic, low key lighting, black and amber palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ", baby, child, infant, woman, clothes, fetus",
+   "motion": "A giant man curled up asleep inside a glowing amber egg, his chest rising and falling slowly as he breathes, his long hair drifting gently. Static camera, cinematic, photorealistic."
+  },
+  {
+   "id": "sleep_face",
+   "kind": "still",
+   "at": "pan3.start-0.1",
+   "title": "Eighteen thousand years",
+   "image": "extreme close-up of a sleeping giant's face, a Chinese man with long wild black hair and a thick black beard, eyes closed, peaceful, fine dust settled on his skin and hair, lit by dim warm amber light from below, darkness all around",
+   "style": "cinematic film still, photorealistic, low key lighting, black and amber palette, volumetric light, shallow depth of field, film grain, highly detailed, portrait",
+   "neg": ", woman, child, open eyes, smiling",
+   "motion": "Close-up of a sleeping man's face with closed eyes, he breathes slowly and deeply, dust motes drift through the amber light. Static camera, cinematic, photorealistic.",
+   "clip": {
+    "speed": 0.2
+   }
+  },
+  {
+   "id": "eye_open",
+   "kind": "still",
+   "at": "pan4.start-0.1",
+   "title": "He wakes",
+   "image": "extreme macro close-up of a man's eye just beginning to open, heavy eyelid half lifted, dark iris catching a spark of amber light, thick black eyebrow, dust on the eyelashes, darkness around",
+   "style": "cinematic film still, photorealistic, low key lighting, black and amber palette, volumetric light, shallow depth of field, film grain, highly detailed, macro photography",
+   "neg": ", woman, makeup, eyeliner, blue eye, green eye",
+   "motion": "Extreme close-up of a man's eye that has just woken, it blinks slowly once and then stares, the pupil contracts as light hits it, dust falls from the eyelashes. Static camera, cinematic, photorealistic.",
+   "clip": {
+    "reverse": true
+   }
+  },
+  {
+   "id": "crack",
+   "kind": "still",
+   "at": "crack1.start-0.3",
+   "title": "He breaks the egg",
+   "image": "a colossal egg floating in black space, its shell splitting along a web of glowing cracks, blinding white-gold light bursting out through the fissures, shards of shell flying outward, sparks, no ground",
+   "style": "cinematic film still, photorealistic, low key lighting, black and amber palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ", table, ground, surface, floor, rubble, nest, hand, chick, bird, people",
+   "motion": "Brilliant light bursts through spreading cracks in a giant egg shell, fragments of shell break away and drift apart, glowing dust explodes outward. Static camera, cinematic, photorealistic.",
+   "clip": {
+    "speed": 0.6
+   }
+  },
+  {
+   "id": "sky_rise",
+   "kind": "still",
+   "at": "crack2.start-0.15",
+   "title": "The light rises",
+   "image": "looking up at luminous clouds of pale golden light rising upward like smoke out of a dark void, forming a bright sky overhead, god rays, ethereal, sense of immense height",
+   "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed",
+   "neg": ", people, buildings, trees, birds, sun",
+   "motion": "Glowing clouds of light rise and billow slowly upward, forming a luminous sky, rays of light shift. Slow tilt up, cinematic, photorealistic."
+  },
+  {
+   "id": "earth_sink",
+   "kind": "still",
+   "at": "crack3.start-0.15",
+   "title": "The heavy sinks",
+   "image": "heavy dark molten rock and earth settling below in a primordial void, glowing orange lava seams in black stone, ash and smoke, the first ground forming, seen from above at an angle",
+   "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed",
+   "neg": ", people, buildings, trees, water, volcano cone",
+   "motion": "Dark heavy rock and molten earth sink and settle, glowing lava seams pulse, ash and smoke drift slowly. Slow descending camera, cinematic, photorealistic."
+  },
+  {
+   "id": "push",
+   "kind": "still",
+   "at": "push1.start-0.3",
+   "title": "He holds them apart",
+   "image": "low angle wide shot of a colossal primordial giant, a Chinese man with long wild black hair and a thick black beard, standing on dark rocky ground, both palms pressed flat against the underside of a heavy ceiling of glowing golden clouds that bears down on him, arms locked straight overhead, muscular bare torso straining, epic scale",
+   "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed",
+   "neg": ", woman, armor, weapon, horns, crown, wings",
+   "motion": "A colossal giant stands with his arms raised, pushing up against glowing clouds, his muscles strain, the clouds churn and rise. Slow low-angle push in, cinematic, photorealistic."
+  },
+  {
+   "id": "push_hands",
+   "kind": "still",
+   "at": "push1.start+2.6",
+   "title": "And pushed",
+   "image": "close-up of two enormous weathered hands pressing up against a ceiling of luminous clouds, fingers spread, muscles straining, golden light leaking between the fingers, dust falling",
+   "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed",
+   "neg": ", woman, rings, jewelry, nails polish",
+   "motion": "Two huge hands press upward into glowing clouds, the fingers strain and push, the clouds bulge and rise, dust falls. Static camera, cinematic, photorealistic."
+  },
+  {
+   "id": "grow",
+   "kind": "still",
+   "at": "push2.start-0.2",
+   "title": "Ten feet a day",
+   "image": "worm's-eye view looking up two colossal bare legs of a giant rising like stone pillars out of the land, clouds drifting around his knees, tiny mountains and forests at his feet, his body vanishing up into a sky of clouds and stars, overwhelming scale",
+   "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed",
+   "neg": ", small person, hiker, woman, armor, boots, shoes, buildings, city",
+   "motion": "Clouds drift slowly past the colossal legs of a giant rising out of the land, the sky above them moves upward. Slow upward tilt, cinematic, photorealistic."
+  },
+  {
+   "id": "aged",
+   "kind": "still",
+   "at": "push3.start-0.2",
+   "title": "Eighteen thousand more",
+   "image": "close-up portrait of an exhausted ancient giant, an ancient Chinese man with very long white hair and a long white beard, deep wrinkles, eyes closed, straining with his arms raised above his head, sweat and dust, lit by golden light from above",
+   "style": "cinematic film still, photorealistic, low key lighting, black and amber palette, volumetric light, shallow depth of field, film grain, highly detailed, portrait",
+   "neg": ", woman, young, black hair, smiling, crown",
+   "motion": "Close-up of an ancient white-haired giant straining, eyes closed, his jaw trembles, he breathes heavily, his long white hair stirs. Static camera, cinematic, photorealistic."
+  },
+  {
+   "id": "lay_down",
+   "kind": "still",
+   "at": "die1.start-0.25",
+   "title": "He lies down",
+   "image": "close-up of an enormous ancient weathered hand coming to rest flat on dark earth at dusk, long white hair falling across the back of the hand, dust rising from the ground, last warm light",
+   "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed",
+   "neg": ", woman, young, rings, jewelry, buildings",
+   "motion": "An enormous old hand slowly comes to rest flat on the dark earth, dust rises around the fingers, long white hair slides across it. Static camera, cinematic, photorealistic."
+  },
+  {
+   "id": "die",
+   "kind": "still",
+   "at": "die2.start-0.2",
+   "title": "And he died",
+   "image": "close-up of an ancient giant lying on his side on the ground at dusk, an ancient Chinese man with very long white hair and a long white beard, deep wrinkles, white hair spread over the dark earth, eyes softly closing, peaceful, last warm light on his skin",
+   "style": "cinematic film still, photorealistic, low key lighting, black and amber palette, volumetric light, shallow depth of field, film grain, highly detailed, portrait",
+   "neg": ", woman, young, black hair, blood",
+   "motion": "Close-up of an old giant lying on the ground, his eyes slowly close, he exhales a last breath, his white hair stirs in the wind. Static camera, cinematic, photorealistic.",
+   "clip": {
+    "reverse": true
+   }
+  },
+  {
+   "id": "silence",
+   "kind": "still",
+   "at": "die2.end+0.55",
+   "title": "The land is his body",
+   "image": "wide landscape at dusk, a long mountain ridge that forms the silhouette of a giant lying on his back, his face in profile on the left with forehead, nose and long beard made of rock, chest and knees as peaks further right, fading violet sky, mist in the valleys",
+   "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed",
+   "neg": ", people, buildings, roads, moon, sun",
+   "motion": "Mist drifts slowly through the valleys below a mountain range at dusk, the last light fades. Static camera, cinematic, photorealistic."
+  },
+  {
+   "id": "wind",
+   "kind": "still",
+   "at": "body1.start-0.1",
+   "title": "Breath, the wind",
+   "image": "wind sweeping across a vast valley of tall grass and drifting mist at dawn, mountains behind, the grass bending in long waves, soft golden light",
+   "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed",
+   "neg": ", people, buildings, roads, animals",
+   "motion": "Strong wind sweeps across tall grass in waves, mist streams across the valley. Static camera, cinematic, photorealistic."
+  },
+  {
+   "id": "thunder",
+   "kind": "still",
+   "at": "body2.start-0.1",
+   "title": "Voice, the thunder",
+   "image": "a huge bolt of lightning striking between dark mountain peaks at night, storm clouds lit from within, rain curtains",
+   "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed",
+   "neg": ", people, buildings, city, roads",
+   "motion": "Lightning flashes and forks between the mountain peaks, the storm clouds flicker with light, rain falls. Static camera, cinematic, photorealistic."
+  },
+  {
+   "id": "sun_moon",
+   "kind": "still",
+   "at": "body3.start-0.1",
+   "title": "Eyes, the sun and moon",
+   "image": "a vast mountain valley at twilight, the orange sun setting on the left horizon and a pale full moon already high in the sky on the right, two separate lights in one sky, mist in the valley below",
+   "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed",
+   "neg": ", people, buildings, roads, two suns, two moons, eclipse",
+   "motion": "The sun sinks slowly on one side while the full moon rises on the other, mist drifts through the valley. Static camera, cinematic, photorealistic."
+  },
+  {
+   "id": "stars",
+   "kind": "still",
+   "at": "body4.start-0.1",
+   "title": "Hair, the stars",
+   "image": "the Milky Way arching over a dark mountain range whose silhouette forms the profile of a reclining giant's face, countless stars, faint glow on the horizon",
+   "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed, astrophotography",
+   "neg": ", people, buildings, city lights, moon",
+   "motion": "Stars twinkle as the Milky Way turns slowly above the dark mountains. Slow tilt up, cinematic, photorealistic."
+  },
+  {
+   "id": "duck",
+   "kind": "still",
+   "at": "alt1.start-0.2",
+   "title": "Finland: the duck",
+   "image": "a small goldeneye duck sitting on a nest of eggs on a woman's bare knee rising out of a calm misty lake at dawn, only the knee visible above the dark water, soft pink light, mist",
+   "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed",
+   "neg": ", face, head, full body, swimsuit, boat",
+   "motion": "A small duck settles onto its eggs on a knee rising out of a misty lake, ripples spread across the water, mist drifts. Static camera, cinematic, photorealistic."
+  },
+  {
+   "id": "yolk",
+   "kind": "still",
+   "at": "alt2.start-0.1",
+   "title": "The yolk becomes the sun",
+   "image": "macro shot of a broken eggshell floating on dark still water, the golden yolk glowing brightly like a rising sun, warm light spilling across the water, mist",
+   "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed, macro photography",
+   "neg": ", people, plate, pan, kitchen, table",
+   "motion": "The glowing yolk brightens like a rising sun, light ripples across the dark water, mist drifts. Static camera, cinematic, photorealistic."
+  },
+  {
+   "id": "gold_egg",
+   "kind": "still",
+   "at": "alt3.start-0.15",
+   "title": "India: the golden egg",
+   "image": "a radiant golden egg floating on a perfectly still black primordial ocean, its reflection on the water, faint stars above, soft glow",
+   "style": "cinematic film still, photorealistic, low key lighting, black and amber palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ", nest, people, boat, lotus, statue",
+   "motion": "A golden egg floats on still dark water, a soft light pulses within it, gentle ripples spread across the water. Static camera, cinematic, photorealistic."
+  },
+  {
+   "id": "split",
+   "kind": "still",
+   "at": "alt4.start-0.15",
+   "title": "Silver and gold",
+   "image": "the two halves of a giant broken eggshell floating apart in dark space, the upper half gleaming polished gold rising, the lower half gleaming polished silver sinking, brilliant light pouring out from between them, no ground",
+   "style": "cinematic film still, photorealistic, low key lighting, black and amber palette, volumetric light, shallow depth of field, film grain, highly detailed",
+   "neg": ", table, ground, surface, floor, rubble, nest, people, chick, yolk, plate",
+   "motion": "The two halves of a split egg drift apart, the gold half rising and the silver half sinking, light pours out between them. Static camera, cinematic, photorealistic."
+  },
+  {
+   "id": "look_up",
+   "kind": "still",
+   "at": "end1.start-0.3",
+   "title": "Look up tonight",
+   "image": "wide shot of a small child wrapped in a warm blanket lying on a grassy hill at night, seen from behind and above her head, small in the frame, looking up at the Milky Way arching across a sky full of stars",
+   "style": "cinematic film still, photorealistic, epic landscape photography, volumetric light, atmospheric haze, film grain, highly detailed, astrophotography",
+   "neg": ", city lights, phone, tent, adult, close-up, bare skin, midriff",
+   "motion": "A child lies in the grass looking up at the starry sky, the grass sways gently, stars twinkle. Static camera, cinematic, photorealistic."
+  },
+  {
+   "id": "end_shell",
+   "kind": "three",
+   "at": "end2.start-0.15",
+   "title": "Inside the shell"
+  },
+  {
+   "id": "end_card",
+   "kind": "three",
+   "at": "end2.end+0.7",
+   "title": "Part 2 of 10"
+  }
+ ]
+}

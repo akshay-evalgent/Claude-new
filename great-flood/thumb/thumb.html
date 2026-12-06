@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Anton; src: url(anton.woff2); }
+  html, body { margin: 0; background: #000; }
+  .card { position: relative; overflow: hidden; background: #020305; font-family: Anton, Impact, sans-serif; color: #fff; }
+  .img { position: absolute; background: url(../public/stills/egg_inside.jpg) no-repeat; filter: contrast(1.14) saturate(1.22) brightness(1.1); }
+  .warm { position: absolute; inset: 0; mix-blend-mode: screen; }
+  .shade { position: absolute; inset: 0; }
+  .kick { font-family: Inter, sans-serif; font-weight: 800; color: #ffc45c; text-transform: uppercase; }
+  .big { line-height: 0.93; text-transform: uppercase; text-shadow: 0 6px 30px rgba(0,0,0,.9), 0 0 3px rgba(0,0,0,.9); }
+  .gold { color: #ffc233; }
+  .rule { background: #ffc233; }
+
+  /* vertical cover: text and face both sit inside the centre 3:4 that profile grids crop to */
+  #v { width: 1080px; height: 1920px; }
+  #v .img { left: -20px; top: 596px; width: 1120px; height: 1991px; background-size: cover;
+            -webkit-mask-image: linear-gradient(#0000 0, #000 9%); mask-image: linear-gradient(#0000 0, #000 9%); }
+  #v .warm { background: radial-gradient(600px 520px at 50% 1200px, rgba(255,150,50,.22), transparent 70%); }
+  #v .shade { background: linear-gradient(#000 0, #000 28%, transparent 40%, transparent 84%, rgba(0,0,0,.8) 100%); }
+  #v .txt { position: absolute; left: 0; right: 0; top: 262px; text-align: center; }
+  #v .kick { font-size: 35px; letter-spacing: 7px; }
+  #v .big { font-size: 236px; margin-top: 22px; }
+
+  /* 16:9 */
+  #h { width: 1280px; height: 720px; }
+  #h .img { right: -6px; top: -50px; width: 610px; height: 1084px; background-size: cover;
+            -webkit-mask-image: linear-gradient(90deg, #0000 0, #000 16%); mask-image: linear-gradient(90deg, #0000 0, #000 16%); }
+  #h .warm { background: radial-gradient(380px 340px at 975px 300px, rgba(255,150,50,.2), transparent 70%); }
+  #h .shade { background: linear-gradient(90deg, #000 0, #000 50%, transparent 62%); }
+  #h .txt { position: absolute; left: 64px; top: 168px; }
+  #h .kick { font-size: 22.5px; letter-spacing: 3.6px; }
+  #h .big { font-size: 158px; margin-top: 14px; }
+  #h .rule { width: 130px; height: 8px; margin-top: 26px; }
+</style>
+<div class="card" id="v">
+  <div class="img"></div><div class="warm"></div><div class="shade"></div>
+  <div class="txt"><div class="kick">One of the oldest stories on Earth</div><div class="big">The world<br><span class="gold">hatched</span></div></div>
+</div>
+<div class="card" id="h">
+  <div class="img"></div><div class="warm"></div><div class="shade"></div>
+  <div class="txt"><div class="kick">One of the oldest stories on Earth</div><div class="big">The world<br><span class="gold">hatched</span></div><div class="rule"></div></div>
+</div>

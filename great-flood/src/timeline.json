@@ -1,0 +1,187 @@
+{
+ "fps": 30,
+ "durationInFrames": 2558,
+ "duration": 85.267,
+ "cues": [
+  {
+   "id": "hook1",
+   "text": "Nearly four thousand years ago, someone pressed this story into clay.",
+   "start": 1.0,
+   "end": 4.687
+  },
+  {
+   "id": "hook2",
+   "text": "The whole world drowned. One man built a boat.",
+   "start": 5.137,
+   "end": 7.917
+  },
+  {
+   "id": "map1",
+   "text": "It's told in Iraq.",
+   "start": 8.717,
+   "end": 9.826
+  },
+  {
+   "id": "map2",
+   "text": "Israel.",
+   "start": 10.006,
+   "end": 10.635
+  },
+  {
+   "id": "map3",
+   "text": "India.",
+   "start": 10.815,
+   "end": 11.404
+  },
+  {
+   "id": "map4",
+   "text": "Greece.",
+   "start": 11.584,
+   "end": 12.201
+  },
+  {
+   "id": "map5",
+   "text": "Mexico.",
+   "start": 12.381,
+   "end": 13.206
+  },
+  {
+   "id": "map6",
+   "text": "Thousands of miles apart, the same flood.",
+   "start": 13.506,
+   "end": 15.759
+  },
+  {
+   "id": "mes1",
+   "text": "Here's the oldest version, from Mesopotamia.",
+   "start": 16.559,
+   "end": 19.031
+  },
+  {
+   "id": "mes2",
+   "text": "The gods were tired of us. Too many. Too loud.",
+   "start": 19.381,
+   "end": 22.1
+  },
+  {
+   "id": "mes3",
+   "text": "So they agreed to drown everyone.",
+   "start": 22.35,
+   "end": 24.035
+  },
+  {
+   "id": "warn1",
+   "text": "But one god whispered a warning, through the reed wall of a man's house.",
+   "start": 24.735,
+   "end": 28.472
+  },
+  {
+   "id": "warn2",
+   "text": "Utnapishtim.",
+   "start": 28.872,
+   "end": 29.986
+  },
+  {
+   "id": "warn3",
+   "text": "Tear down your house. Build a boat.",
+   "start": 30.286,
+   "end": 32.273
+  },
+  {
+   "id": "warn4",
+   "text": "Leave everything. Save life.",
+   "start": 32.523,
+   "end": 34.423
+  },
+  {
+   "id": "ark1",
+   "text": "It wasn't shaped like a ship. It was a cube, seven decks high.",
+   "start": 35.123,
+   "end": 38.759
+  },
+  {
+   "id": "ark2",
+   "text": "He loaded his family, and the animals of the field.",
+   "start": 39.159,
+   "end": 41.986
+  },
+  {
+   "id": "storm1",
+   "text": "Then the storm came.",
+   "start": 42.736,
+   "end": 43.913
+  },
+  {
+   "id": "storm2",
+   "text": "Even the gods were afraid. They cowered like dogs.",
+   "start": 44.363,
+   "end": 47.248
+  },
+  {
+   "id": "storm3",
+   "text": "Six days, and seven nights.",
+   "start": 47.748,
+   "end": 49.509
+  },
+  {
+   "id": "calm1",
+   "text": "On the seventh day, the sea went still.",
+   "start": 50.609,
+   "end": 52.71
+  },
+  {
+   "id": "calm2",
+   "text": "And all of humanity had turned to clay.",
+   "start": 53.66,
+   "end": 55.792
+  },
+  {
+   "id": "win1",
+   "text": "He opened a window, and wept.",
+   "start": 56.742,
+   "end": 58.52
+  },
+  {
+   "id": "bird1",
+   "text": "He sent out a dove. It came back.",
+   "start": 59.37,
+   "end": 61.296
+  },
+  {
+   "id": "bird3",
+   "text": "Then a raven. It never returned.",
+   "start": 61.696,
+   "end": 63.648
+  },
+  {
+   "id": "bird4",
+   "text": "It had found land.",
+   "start": 63.998,
+   "end": 65.074
+  },
+  {
+   "id": "alt1",
+   "text": "In the Bible, it's Noah, and the dove brings back an olive leaf.",
+   "start": 65.924,
+   "end": 69.344
+  },
+  {
+   "id": "alt2",
+   "text": "In India, a fish warns a man named Manu, and tows his boat to safety.",
+   "start": 69.844,
+   "end": 74.309
+  },
+  {
+   "id": "end1",
+   "text": "And the goddess Ishtar swore, by the jewels at her throat, she would never forget.",
+   "start": 75.159,
+   "end": 79.433
+  },
+  {
+   "id": "end2",
+   "text": "Neither did we.",
+   "start": 80.133,
+   "end": 81.236
+  }
+ ]
+}
