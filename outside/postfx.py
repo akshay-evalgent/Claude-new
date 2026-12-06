@@ -17,8 +17,8 @@ import timeline as T
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
 FEED = ("see", "street")
 # rough drone altitude (m) and distance from home (m) through each feed shot, for the read-outs
-ALT = {"see": [(0.0, 3.4), (1.0, 1.8)], "street": [(0.0, 1.8), (0.3, 4.4), (0.65, 7.0), (1.0, 9.4)]}
-DIST = {"see": [(0.0, 7.4), (1.0, 4.2)], "street": [(0.0, 4.2), (1.0, 6.1)]}
+ALT = {"see": [(0.0, 3.4), (1.0, 1.8)], "street": [(0.0, 1.8), (0.35, 4.0), (1.0, 5.4)]}
+DIST = {"see": [(0.0, 7.4), (1.0, 4.2)], "street": [(0.0, 4.2), (1.0, 5.6)]}
 
 
 def shot_of(frame):

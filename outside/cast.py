@@ -52,7 +52,7 @@ MOW = dict(skin="middleage_caucasian_male", hair="short01", hair_tint=(0.25, 0.1
            outfit=[("shoes01/clothes/toigo_ankle_boots_male", "toigo_ankle_boots_male", (0.3, 0.2, 0.12), 0.0),
                    ("pants01/clothes/cortu_jeans_shorts", "cortu_jeans_shorts", (0.3, 0.42, 0.62), 0.004),
                    ("shirts01/clothes/namuhekam_male_polo_shirt", "namuhekam_male_polo_shirt", (0.2, 0.5, 0.3), 0.008)])
-BLINDFOLD_COL = {"You": (0.02, 0.02, 0.025), "Lady": (0.24, 0.03, 0.12), "Mail": (0.03, 0.05, 0.12),
+BLINDFOLD_COL = {"You": (0.02, 0.02, 0.025), "Lady": (0.24, 0.03, 0.12), "Mail": (0.75, 0.2, 0.03),
                  "Jogger": (0.02, 0.02, 0.02), "Mower": (0.55, 0.04, 0.03)}
 
 

@@ -32,8 +32,9 @@ segment from the front door to the car; foil sweeping up the walls to the roof; 
 at dusk; floodlights thunking on one by one; rotating sirens on the roof; the front hall at night,
 floodlight blazing round the barred door, you frozen on the stairs at three slow knocks; the morning
 after, a drone climbing out of the chimney in a puff of soot; then the drone's feed: the neighbour
-standing at your door with a letter, turning her blindfolded face up to the camera; the feed pulls away
-across the road, where the mail carrier, a jogger and a man mowing his lawn are all blindfolded too;
+standing at your door with a letter, turning her blindfolded face up to the camera; the feed swings
+round over the street: the mail carrier feeling for your mailbox, a jogger running down the middle of the
+road with her arms out and a man mowing his lawn opposite, all blindfolded too;
 and from across the street, the whole fortress, a "DON'T LOOK" sign on the lawn.
 
 ## How it's built

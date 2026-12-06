@@ -36,10 +36,11 @@ format of the build-story channels).
 don't look outside, something outside, blindfold, boarded up house, foil house, floodlights, sirens, drone camera, neighbours, plot twist, horror comedy, funny, how it's built, 3d animation
 ```
 
-**Thumbnail:** `thumbnail.jpg` (1080x1920): the foil-wrapped house at dusk with its floodlights and
-sirens on, a blindfolded neighbour in front, and "DON'T LOOK" on screen
+**Thumbnail:** `thumbnail.jpg` (1080x1920): the last shot. The foil-wrapped fortress with its boarded
+windows and sirens on the roof, a blindfolded jogger running past in front with her arms out, the
+neighbour at your door, and the "DON'T LOOK" sign on the lawn.
 - Custom upload (YouTube Partner Program and verified channels; YouTube Studio on a computer).
-- Without custom upload: pick a frame from the last shot in the frame picker: 0:28.
+- Without custom upload: pick this frame in the frame picker, at 0:29.
 
 **Pinned comment**
 

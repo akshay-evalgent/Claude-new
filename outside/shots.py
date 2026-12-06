@@ -97,8 +97,10 @@ def cam_plan(rig):
 
     def street(u):
         k = ease(u)
-        loc = seg(u, [(0.0, see_end), (0.3, V(1.1, -6.6, 4.4)), (0.65, V(1.3, -6.9, 7.0)), (1.0, V(1.5, -7.4, 9.4))])
-        look = seg(u, [(0.0, lady + V(0, 0, -0.08)), (0.12, lady + V(0, 0, -0.12)), (0.6, V(1.5, 2.5, 0.0)), (1.0, V(1.2, 4.0, 0.0))])
+        # the feed swings round and climbs: the mail carrier big at the mailbox, the jogger down the middle of the
+        # road, the mower beyond, all in frame
+        loc = seg(u, [(0.0, see_end), (0.35, V(2.4, -7.6, 4.0)), (1.0, V(3.2, -8.6, 5.4))])
+        look = seg(u, [(0.0, lady + V(0, 0, -0.08)), (0.12, lady + V(0, 0, -0.12)), (0.45, V(1.9, 3.0, 0.3)), (1.0, V(1.6, 4.4, 0.2))])
         return loc, look
     return {
         "tv": (24, lambda u: (lerp((-1.15, -16.02, 1.86), (-1.32, -16.04, 1.82), u), V(-5.77, -16.12, 1.42), V(-5.77, -16.1, 1.62)), 2.8, 0.06),
@@ -115,7 +117,7 @@ def cam_plan(rig):
         "knock": (20, knock, None, 0.05),
         "drone": (30, lambda u: (lerp((-3.0, -16.9, 9.3), (-3.1, -17.0, 9.55), u), seg(u, [(a_, p_ + V(0, 0, 0.05)) for a_, p_ in rig["drone_up"]]) * 0.75 + V(-6.3, -20.0, 10.0) * 0.25), None, 0.05),
         "see": (18, lambda u: (lerp(V(1.05, -6.1, 3.45), see_end, ease(min(1.0, u * 1.15))), lady + V(0, 0, -0.35 + 0.27 * ease(u))), None, 0.12),
-        "street": (16, street, None, 0.12),
+        "street": (18, street, None, 0.12),
         "house": (lambda u: 17.0 + 6.0 * ease(u), lambda u: (lerp((0.3, 9.6, 1.6), (0.3, 9.2, 1.7), ease(u)), V(-0.5, -13.0, 3.7)), None, 0.05),
     }
 
@@ -514,7 +516,7 @@ def perform(rig):
         if u == 0.0:
             rig["lady_see"] = L.head_world()
     # she stays put, face up to the drone, while the feed pulls away at the start of "street"
-    for fr in (F("street", 0.0), F("street", 0.35)):
+    for fr in (F("street", 0.0), F("street", 0.35), F("street", 1.0)):
         st = {}
 
         def body(a_, st=st):
@@ -536,7 +538,7 @@ def perform(rig):
         fr = F("street", u)
 
         def body(a_, kind=kind):
-            stand(a_, (8, 0, 4), "hang", lean=4)
+            stand(a_, (24, 0, 4), "hang", lean=4)          # face tipped up, blindfold to the drone
             a_.plant(0.12, 0.05)
             if kind == "touch":
                 a_.hand("Right", mb + V(0.04, 0.18, 1.05), pole=(-1.0, 0.0, -1.0), dir_world=V(0, -1, -0.3))
@@ -548,8 +550,8 @@ def perform(rig):
             fingers(a_.arm, 0.25)
         Mc.pose(fr, pm, 0.0, body)
         Mc.face(fr, calm=0.6)
-    # jogger on the far sidewalk, arms out
-    jp = [V(-9.0, ST.WALK_Y - 0.7, 0.0), V(7.0, ST.WALK_Y - 0.7, 0.0)]
+    # jogger down the middle of the road, arms out
+    jp = [V(-6.5, 2.0, ST.ROAD_Z), V(4.5, 2.0, ST.ROAD_Z)]
     walk(J, "street", jp, 0.0, 1.0, 10, lambda a_, k: (spine(a_.arm, 8, 0, 0), arms(a_, "feel"), head(a_.arm, 6, 0, 0)),
          {"calm": 0.4}, drop=0.06, stride=0.9, lift=0.12)
     # mower man, mowing a crooked stripe on the lawn across the street
@@ -587,6 +589,9 @@ def perform(rig):
     walk(L, "house", lw, 0.0, 1.0, 9, lambda a_, k: (spine(a_.arm, 4, 0, 0), arms(a_, "feel"), head(a_.arm, 4, 2 * (k % 2) - 1, 0)),
          {"calm": 0.6}, stride=0.38)
     jp2 = [V(-6.5, ST.WALK_Y - 0.7, 0.0), V(4.5, ST.WALK_Y - 0.7, 0.0)]
+    # off to the right of the frame until she runs in (keeps her from sliding back across the shot after the cut)
+    walk(J, "house", [V(-7.5, ST.WALK_Y - 0.7, 0.0), V(-6.6, ST.WALK_Y - 0.7, 0.0)], 0.0, 0.2, 1,
+         lambda a_, k: (spine(a_.arm, 8, 0, 0), arms(a_, "feel"), head(a_.arm, 6, 0, 0)), {"calm": 0.4}, drop=0.06, stride=0.95, lift=0.12)
     walk(J, "house", jp2, 0.22, 1.0, 9, lambda a_, k: (spine(a_.arm, 8, 0, 0), arms(a_, "feel"), head(a_.arm, 6, 0, 0)),
          {"calm": 0.4}, drop=0.06, stride=0.95, lift=0.12)
     mw2 = [mb + V(0.4, 0.75, ST.ROAD_Z), mb + V(4.0, 0.8, ST.ROAD_Z)]
