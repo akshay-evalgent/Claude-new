@@ -35,7 +35,7 @@ YOU = dict(skin="young_asian_male", hair="short04", hair_tint=(0.05, 0.04, 0.035
 LADY = dict(skin="old_caucasian_female", hair="bob01", hair_tint=(0.62, 0.6, 0.58), hair_recolor=True, brows="eyebrow009", eyes="blue",
             macro={"universal-female-old-averagemuscle-averageweight": 1.0, "caucasian-female-old": 1.0},
             outfit=[("shoes01/clothes/toigo_flats", "toigo_flats", (0.3, 0.14, 0.17), 0.0),
-                    (SYSC + "female_elegantsuit01", "female_elegantsuit01", (0.6, 0.48, 0.68), 0.004)])
+                    (SYSC + "female_elegantsuit01", "female_elegantsuit01", (0.6, 0.48, 0.68), 0.013)])
 MAIL = dict(skin="middleage_african_male", hair="short02", hair_tint=(0.04, 0.035, 0.03), brows="eyebrow001", eyes="brown",
             macro={"universal-male-young-averagemuscle-averageweight": 0.4, "universal-male-old-averagemuscle-averageweight": 0.6,
                    "african-male-young": 0.4, "african-male-old": 0.6},
@@ -52,7 +52,7 @@ MOW = dict(skin="middleage_caucasian_male", hair="short01", hair_tint=(0.25, 0.1
            outfit=[("shoes01/clothes/toigo_ankle_boots_male", "toigo_ankle_boots_male", (0.3, 0.2, 0.12), 0.0),
                    ("pants01/clothes/cortu_jeans_shorts", "cortu_jeans_shorts", (0.3, 0.42, 0.62), 0.004),
                    ("shirts01/clothes/namuhekam_male_polo_shirt", "namuhekam_male_polo_shirt", (0.2, 0.5, 0.3), 0.008)])
-BLINDFOLD_COL = {"You": (0.02, 0.02, 0.025), "Lady": (0.5, 0.24, 0.42), "Mail": (0.03, 0.05, 0.12),
+BLINDFOLD_COL = {"You": (0.02, 0.02, 0.025), "Lady": (0.24, 0.03, 0.12), "Mail": (0.03, 0.05, 0.12),
                  "Jogger": (0.02, 0.02, 0.02), "Mower": (0.55, 0.04, 0.03)}
 
 
