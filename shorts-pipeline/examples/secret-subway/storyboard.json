@@ -13,11 +13,11 @@
       "voice": "am_fenrir"
     },
     "rider": {
-      "look": "an elegant young lady in a crimson bustle dress with white lace cuffs, black hair in a neat bun and a tiny feathered hat",
+      "look": "an elegant young Victorian lady of 1870 in a floor-length crimson silk bustle gown with a high lace collar and white lace cuffs, black hair in a neat bun and a tiny feathered hat",
       "voice": "af_nicole"
     },
     "digger": {
-      "look": "a young subway worker from 1912 with a soot-streaked round face, a grey flat cap, brown canvas overalls and a bright electric hand lamp",
+      "look": "a burly grown-up subway worker of about thirty-five from 1912, broad shoulders, a thick dark walrus moustache, a soot-streaked weathered face, a grey flat cap, a collarless work shirt with rolled sleeves, brown canvas overalls and a bright electric hand lamp",
       "voice": "am_puck"
     }
   },
