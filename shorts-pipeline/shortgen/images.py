@@ -90,12 +90,33 @@ def _sd_cpu(sb, jobs, out_dir, size, log, seed=0, steps=6, model="SimianLuo/LCM_
     pipe = DiffusionPipeline.from_pretrained(model, torch_dtype=torch.float32, safety_checker=None)
     pipe.set_progress_bar_config(disable=True)
     for i, (stem, shot, is_then) in enumerate(jobs, 1):
-        prompt = image_prompt(sb, {**shot, "expression": shot["then"].get("expression") or shot["then"].get("action")} if is_then else shot,
-                              style_first=True)
-        image = pipe(prompt=prompt, width=432, height=768, num_inference_steps=steps, guidance_scale=8.0,
-                     generator=torch.Generator().manual_seed(_seed(seed, shot["id"]))).images[0]
+        content = image_prompt({**sb, "style": ""},
+                               {**shot, "expression": shot["then"].get("expression") or shot["then"].get("action")} if is_then else shot)
+        image = pipe(prompt_embeds=_long_embeds(pipe, content, sb.get("style", "")), width=432, height=768, num_inference_steps=steps,
+                     guidance_scale=8.0, generator=torch.Generator().manual_seed(_seed(seed, shot["id"]))).images[0]
         _sharp(image, size, log).save(out_dir / f"{stem}.png")
         log(f"  image {i}/{len(jobs)} {stem}")
+
+
+def _long_embeds(pipe, content: str, prefix: str = "", most: int = 4):
+    """Text embeddings for a prompt longer than CLIP's 77 tokens. The prompt is encoded in 77-token pieces that
+    are joined, as common Stable Diffusion front ends do; otherwise everything after the first 75 tokens (the
+    characters' looks, the places) is cut off. The style (`prefix`, at most 35 tokens) opens every piece, so the
+    scene details in later pieces do not pull the picture away from the style toward realism."""
+    import torch
+
+    tok, enc = pipe.tokenizer, pipe.text_encoder
+    pre = tok(prefix, add_special_tokens=False).input_ids[:35] if prefix else []
+    room = 75 - len(pre)
+    ids = tok(content, add_special_tokens=False).input_ids[:room * most] or [tok.eos_token_id]
+    pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
+    pieces = []
+    for i in range(0, len(ids), room):
+        piece = [tok.bos_token_id] + pre + ids[i:i + room] + [tok.eos_token_id]
+        piece += [pad] * (77 - len(piece))
+        with torch.no_grad():
+            pieces.append(enc(torch.tensor([piece], device=enc.device))[0])
+    return torch.cat(pieces, dim=1)
 
 
 def _sharp(image, size, log=print):
