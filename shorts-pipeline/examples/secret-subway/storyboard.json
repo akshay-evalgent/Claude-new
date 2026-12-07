@@ -280,7 +280,7 @@
       "text": "The train? One car, blown by a giant fan called the Western Tornado.",
       "shots": [
         {
-          "image": "A small round Victorian passenger carriage shaped like a brass-trimmed wooden barrel on rails, an ordinary lifeless vehicle without any face or eyes, its glass windows glowing warm, waiting at the mouth of a brick tunnel",
+          "image": "Three-quarter side view of a long round Victorian passenger carriage shaped like a polished wooden barrel with brass bands, a row of small square windows along its side glowing warm and empty, standing on rails at the mouth of a brick tunnel, lanterns on the walls",
           "place": "tunnel",
           "camera": "push_in",
           "out": "cut",
@@ -473,7 +473,7 @@
       "text": "It's been waiting forty-two years. Because back in 1870...",
       "shots": [
         {
-          "image": "An old round wooden passenger carriage, an ordinary lifeless vehicle without any face or eyes, covered in dust and cobwebs on rusty rails in a dark abandoned tunnel, a single beam of lamplight falling on it, floating dust",
+          "image": "Three-quarter side view of an old long round wooden passenger carriage on rusty rails in a dark abandoned tunnel, a row of small dark empty windows along its side, thick dust and cobwebs on the roof, a single beam of lamplight falling on it, floating dust",
           "place": "sealed",
           "camera": "push_in",
           "out": "zoom",
