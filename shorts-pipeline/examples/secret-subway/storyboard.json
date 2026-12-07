@@ -211,7 +211,7 @@
       "text": "His crew digs from a store basement.",
       "shots": [
         {
-          "image": "Workers with shovels and pickaxes digging a dark hole in the brick floor of a cellar at night, between shelves of cloth, lit by hanging oil lanterns, dust in the beams",
+          "image": "Burly grown-up workmen with moustaches, rolled sleeves and flat caps digging a dark hole in the brick floor of a cellar at night with shovels and pickaxes, between shelves of cloth, lit by hanging oil lanterns, dust in the beams",
           "place": "basement",
           "camera": "rush_left",
           "out": "cut",
@@ -264,15 +264,13 @@
           "until": "paintings,"
         },
         {
-          "image": "A black grand piano beside a marble statue in a glowing underground hall, warm lamplight, polished reflections",
-          "place": "waiting_room",
+          "image": "Close-up of a shiny black grand piano with its lid open beside a white marble statue, in an ornate underground hall with painted ceiling, warm lamplight, polished reflections, shallow depth of field",
           "camera": "snap_in",
           "out": "whip",
           "until": "a piano,"
         },
         {
-          "image": "Close-up of bright orange goldfish swimming in a round marble pond, lamplight shimmering on the water surface",
-          "place": "waiting_room",
+          "image": "Macro close-up from just above the water of bright orange goldfish swimming in a small round marble fountain pond, lamplight shimmering and rippling on the water, bokeh lights behind",
           "camera": "punch_in",
           "out": "cut"
         }
@@ -282,7 +280,7 @@
       "text": "The train? One car, blown by a giant fan called the Western Tornado.",
       "shots": [
         {
-          "image": "A small round wooden passenger car shaped like a tube, with brass trim and lit windows, waiting on rails at the mouth of a brick tunnel, warm light from inside",
+          "image": "A small round Victorian passenger carriage shaped like a brass-trimmed wooden barrel on rails, an ordinary lifeless vehicle without any face or eyes, its glass windows glowing warm, waiting at the mouth of a brick tunnel",
           "place": "tunnel",
           "camera": "push_in",
           "out": "cut",
@@ -300,7 +298,7 @@
           "until": "a giant fan"
         },
         {
-          "image": "The round passenger car rushing through a brick tunnel toward the camera, lanterns streaking past, motion blur, warm window glow",
+          "image": "The round wooden Victorian passenger carriage, an ordinary lifeless vehicle without any face or eyes, rushing along rails through a brick tunnel toward the camera, its windows glowing, lanterns streaking past, motion blur",
           "place": "tunnel",
           "camera": "rush_left",
           "out": "cut"
@@ -411,7 +409,7 @@
       "text": "Beach seals the tunnel. New York forgets.",
       "shots": [
         {
-          "image": "Workers bricking up a round tunnel entrance, only a last small gap of darkness left, one lantern on the floor",
+          "image": "Grown-up workmen in shirtsleeves laying the last bricks to wall up a round tunnel entrance, only a small dark gap left, one lantern on the floor throwing long shadows",
           "place": "tunnel",
           "camera": "pull_out",
           "out": "cut",
@@ -440,7 +438,7 @@
           }
         },
         {
-          "image": "Silhouettes of workers with electric lamps climbing through a jagged hole in a brick wall into a dark dusty tunnel, lamp beams cutting through the dust",
+          "image": "Grown-up 1912 subway workers in flat caps holding bright electric lamps, stepping through a jagged hole in a broken brick wall into a dark dusty tunnel, lamp beams cutting through the dust",
           "place": "sealed",
           "camera": "push_in",
           "out": "cut"
@@ -475,7 +473,7 @@
       "text": "It's been waiting forty-two years. Because back in 1870...",
       "shots": [
         {
-          "image": "An old dusty round passenger car covered in cobwebs in a dark abandoned tunnel, a single beam of lamplight falling on it, floating dust",
+          "image": "An old round wooden passenger carriage, an ordinary lifeless vehicle without any face or eyes, covered in dust and cobwebs on rusty rails in a dark abandoned tunnel, a single beam of lamplight falling on it, floating dust",
           "place": "sealed",
           "camera": "push_in",
           "out": "zoom",
