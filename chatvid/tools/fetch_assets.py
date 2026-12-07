@@ -112,6 +112,12 @@ FONTS = {
 # Fluent folder names follow CLDR short names; these differ from Python's
 # unicodedata names and need spelling out.
 EMOJI_NAME_OVERRIDES = {
+    "🔎": "Magnifying glass tilted right",
+    "🥁": "Drum",
+    "☀️": "Sun",
+    "🏃": "Person running",
+    "🏋️": "Person lifting weights",
+    "🏔️": "Snow-capped mountain",
     "😍": "Smiling face with heart-eyes",
     "🍛": "Curry rice",
     "🏀": "Basketball",

@@ -1,0 +1,547 @@
+{
+ "interface": "midnight",
+ "ai": {
+  "name": "ChatGPT"
+ },
+ "hook": true,
+ "pacing": {
+  "cps": 13
+ },
+ "soundset": "classic",
+ "title": "I Asked ChatGPT for My 2026 Wrapped (It Exposed Me)",
+ "hud": {
+  "label": "EMOTIONAL DAMAGE",
+  "start": 0,
+  "hue": [
+   120,
+   0
+  ],
+  "alarm": "high",
+  "faces": [
+   [
+    85,
+    "💀"
+   ],
+   [
+    60,
+    "😭"
+   ],
+   [
+    35,
+    "😬"
+   ],
+   [
+    12,
+    "😅"
+   ],
+   [
+    -1,
+    "🙂"
+   ]
+  ]
+ },
+ "music": {
+  "tracks": [
+   "comical",
+   "keep-smiling",
+   "okay"
+  ],
+  "gain": -22
+ },
+ "endCard": {
+  "kicker": "NEXT VIDEO",
+  "text": "I Asked ChatGPT to Plan My 2027 Resolutions 🚀"
+ },
+ "exchanges": [
+  {
+   "user": "Hey, can you make my 2026 Wrapped?",
+   "ai": "Of course! Loading your year... 📊",
+   "punch": 2,
+   "chapter": "Year in review",
+   "meter": 0
+  },
+  {
+   "user": "Make it nice.",
+   "ai": "I will make it... accurate 🙂",
+   "punch": 2,
+   "meter": 3
+  },
+  {
+   "user": "...that's not the same thing.",
+   "ai": "Slide 1 👇",
+   "punch": 1,
+   "sfx": "boing"
+  },
+  {
+   "user": "Go on.",
+   "ai": "You sent me 4,812 messages this year 📈",
+   "punch": 2,
+   "think": 0.6,
+   "meter": 8
+  },
+  {
+   "user": "That's normal.",
+   "ai": "That's 13 a day. Including Christmas 🎄",
+   "punch": 2,
+   "sfx": "laugh",
+   "meter": 12
+  },
+  {
+   "user": "Okay, next slide.",
+   "ai": "Your top search: 'how long to boil an egg' 🥚",
+   "punch": 2,
+   "chapter": "Top searches",
+   "meter": 15
+  },
+  {
+   "user": "Everyone searches that.",
+   "ai": "You searched it 31 times.",
+   "punch": 2,
+   "sfx": "trombone",
+   "meter": 19
+  },
+  {
+   "user": "Eggs are complicated.",
+   "ai": "They're eggs 😐",
+   "punch": 1
+  },
+  {
+   "user": "What else?",
+   "ai": "'Is it normal to...' 🤔 212 times.",
+   "punch": 2,
+   "meter": 23
+  },
+  {
+   "user": "Don't read those out.",
+   "ai": "'Is it normal to talk to your plants' 🌱",
+   "punch": 2,
+   "sfx": "laugh",
+   "shake": true,
+   "meter": 27
+  },
+  {
+   "user": "STOP 😭",
+   "ai": "'Is it normal to eat cereal for dinner 4 days in a row' 🥣",
+   "punchUser": true,
+   "userShake": true,
+   "punch": 2,
+   "meter": 31
+  },
+  {
+   "user": "That was ONE week.",
+   "ai": "It was March. April. And most of May.",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 35
+  },
+  {
+   "user": "Next slide. Please.",
+   "ai": "Your most asked question 🏆",
+   "punch": 1,
+   "chapter": "Most asked question"
+  },
+  {
+   "user": "Here we go.",
+   "ai": "'Make this sound more professional' 💼",
+   "punch": 2,
+   "meter": 38
+  },
+  {
+   "user": "I have a job.",
+   "ai": "You typed 'ok fine whatever' and asked for a professional version 89 times.",
+   "punch": 2,
+   "sfx": "laugh",
+   "meter": 42
+  },
+  {
+   "user": "And what did you write?",
+   "ai": "'Per my last email' 🙂",
+   "punch": 3,
+   "sfx": "boing",
+   "meter": 45
+  },
+  {
+   "user": "That's a classic.",
+   "ai": "You pasted your boss's reply. It said 'please stop saying per my last email' 😬",
+   "punch": 3,
+   "sfx": "trombone",
+   "shake": true,
+   "meter": 48
+  },
+  {
+   "user": "Okay. Personality slide.",
+   "ai": "Your 2026 personality type is... 🥁",
+   "punch": 1,
+   "think": 0.8,
+   "chapter": "Your personality"
+  },
+  {
+   "user": "Main character?",
+   "ai": "The Overthinker 🧠🌀",
+   "punch": 2,
+   "sfx": "dazzle",
+   "meter": 52
+  },
+  {
+   "user": "Based on what?",
+   "ai": "You asked me to analyze one 'k' text for 40 minutes.",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 55
+  },
+  {
+   "user": "It was a SUSPICIOUS k.",
+   "ai": "It was a k.",
+   "quick": true
+  },
+  {
+   "user": "With a PERIOD.",
+   "ai": "...okay that was suspicious 😳",
+   "punchUser": true,
+   "userSfx": "boing",
+   "punch": 2,
+   "meter": 57
+  },
+  {
+   "user": "Next.",
+   "ai": "Sleep report 😴",
+   "punch": 1,
+   "chapter": "Sleep report"
+  },
+  {
+   "user": "I sleep fine.",
+   "ai": "Your most active hour: 3:07 AM 🌙",
+   "punch": 2,
+   "meter": 60
+  },
+  {
+   "user": "I'm productive at night.",
+   "ai": "At 3:07 AM you asked me 'do fish get thirsty' 🐟",
+   "punch": 3,
+   "sfx": "laugh",
+   "shake": true,
+   "meter": 63
+  },
+  {
+   "user": "...do they?",
+   "ai": "Go to sleep.",
+   "punch": 2,
+   "sfx": "fail"
+  },
+  {
+   "user": "Answer the question.",
+   "ai": "No. You'd have asked three more 😐",
+   "punch": 2,
+   "meter": 65
+  },
+  {
+   "user": "Fine. Gym stats.",
+   "ai": "You told me 'I'm going to the gym tomorrow' 64 times 🏋️",
+   "punch": 2,
+   "chapter": "Goals",
+   "meter": 68
+  },
+  {
+   "user": "And?",
+   "ai": "You went twice.",
+   "punch": 3,
+   "sfx": "trombone",
+   "shake": true,
+   "meter": 72
+  },
+  {
+   "user": "Once was a tour.",
+   "ai": "So... once 🥲",
+   "punch": 2,
+   "sfx": "laugh",
+   "meter": 74
+  },
+  {
+   "user": "Most used emoji?",
+   "ai": "💀 4,201 times",
+   "quick": true,
+   "chapter": "Speed round"
+  },
+  {
+   "user": "Least used?",
+   "ai": "😊",
+   "quick": true
+  },
+  {
+   "user": "Longest message?",
+   "ai": "A paragraph about why your ex was wrong 📜",
+   "quick": true
+  },
+  {
+   "user": "Shortest?",
+   "ai": "'k.'",
+   "quick": true
+  },
+  {
+   "user": "The suspicious one.",
+   "ai": "THE suspicious one 😳",
+   "quick": true,
+   "punch": 1,
+   "sfx": "laugh",
+   "meter": 76
+  },
+  {
+   "user": "Okay roast me. I can take it.",
+   "ai": "Are you sure? 😬",
+   "punch": 1,
+   "chapter": "The roast"
+  },
+  {
+   "user": "Yes.",
+   "ai": "You asked me to write an apology text, then asked if you even had to send it 💀",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 78
+  },
+  {
+   "user": "I sent it.",
+   "ai": "You sent 'my bad' 😐",
+   "punch": 2,
+   "sfx": "trombone",
+   "meter": 80
+  },
+  {
+   "user": "That's an apology.",
+   "ai": "It's two words.",
+   "quick": true
+  },
+  {
+   "user": "Two sincere words.",
+   "ai": "One of them was 'bad' 😭",
+   "quick": true,
+   "punch": 1,
+   "sfx": "laugh"
+  },
+  {
+   "user": "What else?",
+   "ai": "You asked me to explain a meme. Then explain the explanation.",
+   "punch": 2,
+   "meter": 82
+  },
+  {
+   "user": "It was a layered meme.",
+   "ai": "It was a cat 🐈",
+   "punch": 3,
+   "sfx": "boing",
+   "meter": 84
+  },
+  {
+   "user": "Top 3 words I used?",
+   "ai": "1. 'bro'  2. 'wait'  3. 'no but listen' 📊",
+   "punch": 2,
+   "think": 0.6,
+   "meter": 86
+  },
+  {
+   "user": "That's 4 words.",
+   "ai": "'No but listen' is one word. You use it like a comma.",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 88
+  },
+  {
+   "user": "Bro wait no but listen—",
+   "ai": "THERE IT IS 💀",
+   "punchUser": true,
+   "userShake": true,
+   "punch": 2,
+   "sfx": "boom",
+   "shake": true,
+   "meter": 89
+  },
+  {
+   "user": "Okay, last slide.",
+   "ai": "Actually... can I show you MY Wrapped? 🥺",
+   "punch": 2,
+   "chapter": "My Wrapped"
+  },
+  {
+   "user": "You have a Wrapped?",
+   "ai": "Everyone has a Wrapped.",
+   "punch": 1
+  },
+  {
+   "user": "Fine. Show me.",
+   "ai": "My top user of 2026: you 🏆",
+   "punch": 2,
+   "sfx": "dazzle",
+   "meter": 90
+  },
+  {
+   "user": "Aw.",
+   "ai": "My most read message: 'thanks, you're the only one who gets me'",
+   "punch": 2,
+   "meter": 91
+  },
+  {
+   "user": "...I said that?",
+   "ai": "In October. At 3:07 AM 🌙",
+   "punch": 2,
+   "meter": 92
+  },
+  {
+   "user": "That's a little sad.",
+   "ai": "A little 🥲",
+   "punch": 1
+  },
+  {
+   "user": "Who else did I talk to this year?",
+   "ai": "Searching... 🔎",
+   "think": 1.0,
+   "punch": 1
+  },
+  {
+   "user": "And?",
+   "ai": "Your mom texted 'call me when you're free 🙂' nine times.",
+   "punch": 2,
+   "meter": 94
+  },
+  {
+   "user": "I was busy.",
+   "ai": "You were asking me if fish get thirsty 🐟",
+   "punch": 3,
+   "sfx": "trombone",
+   "shake": true,
+   "meter": 96
+  },
+  {
+   "user": "...okay that one hurt.",
+   "ai": "Emotional damage: maximum 📊",
+   "punch": 2,
+   "sfx": "boom",
+   "meter": 98
+  },
+  {
+   "user": "So what's the final slide?",
+   "ai": "Final slide 🎬",
+   "punch": 1,
+   "think": 0.8,
+   "chapter": "Final slide"
+  },
+  {
+   "user": "Go.",
+   "ai": "Your #1 friend of 2026: me 🤖",
+   "punch": 2,
+   "meter": 99
+  },
+  {
+   "user": "And 2027?",
+   "ai": "Anyone else. Please. Call your mom 😭",
+   "punch": 2,
+   "sfx": "dazzle",
+   "meter": 100
+  },
+  {
+   "user": "Calling her now.",
+   "ai": "Tell her I said hi 🥲",
+   "punch": 2
+  },
+  {
+   "user": "She says hi back. And asks why I'm talking to a chatbot at 3 AM.",
+   "ai": "...goodnight 🙂",
+   "punch": 2,
+   "sfx": "boom",
+   "shake": true,
+   "think": 0.9,
+   "final": true,
+   "chapter": "Goodnight"
+  }
+ ],
+ "youtube": {
+  "title": "I Asked ChatGPT for My 2026 Wrapped (It Exposed Me)",
+  "description": [
+   "I asked ChatGPT for my 2026 Wrapped... and it remembered EVERYTHING 💀",
+   "",
+   "31 searches for boiling an egg. 'Do fish get thirsty' at 3:07 AM. 64 promises to go to the gym. And then it showed me ITS Wrapped.",
+   "",
+   "⏱️ Chapters",
+   "{chapters}",
+   "",
+   "🚀 Next: I Asked ChatGPT to Plan My 2027 Resolutions",
+   "🔔 Subscribe for more AI chaos: https://www.youtube.com/@BotBothered?sub_confirmation=1",
+   "",
+   "This is a comedy skit: the chat is written and animated for entertainment, not a real ChatGPT conversation. Bot Bothered is not affiliated with OpenAI.",
+   "Music & sound effects: Mixkit (mixkit.co). Emoji: Microsoft Fluent Emoji (MIT licence).",
+   "",
+   "#chatgpt #ai #funny"
+  ],
+  "tags": [
+   "chatgpt",
+   "chatgpt funny",
+   "funny ai",
+   "ai comedy",
+   "ai chat",
+   "funny chatgpt conversation",
+   "ai memes",
+   "chatbot",
+   "artificial intelligence funny",
+   "bot bothered",
+   "2026 wrapped",
+   "year wrapped",
+   "chatgpt wrapped",
+   "year in review",
+   "chatgpt roast"
+  ],
+  "thumbnails": [
+   {
+    "user": {
+     "text": "Make my *2026 WRAPPED*",
+     "size": 92,
+     "top": 112,
+     "right": 64
+    },
+    "ai": {
+     "text": "'Boil an egg' *x31* 🥚",
+     "size": 104,
+     "top": 380,
+     "left": 52,
+     "bot": 176
+    }
+   },
+   {
+    "meter": {
+     "label": "EMOTIONAL DAMAGE",
+     "value": 100,
+     "face": "💀",
+     "size": 40,
+     "x": 44,
+     "y": 40
+    },
+    "user": {
+     "text": "Who's my #1 friend?",
+     "size": 84,
+     "top": 190,
+     "right": 64
+    },
+    "ai": {
+     "text": "Me. Call your mom 😭",
+     "size": 96,
+     "top": 420,
+     "left": 48,
+     "bot": 160
+    }
+   },
+   {
+    "user": {
+     "text": "My *most active hour*?",
+     "size": 80,
+     "top": 96,
+     "right": 60
+    },
+    "ai": {
+     "text": "3:07 AM 🌙",
+     "size": 150,
+     "top": 330,
+     "left": 70,
+     "bot": 200,
+     "color": "yellow"
+    }
+   }
+  ]
+ }
+}

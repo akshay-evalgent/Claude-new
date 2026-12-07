@@ -1,0 +1,531 @@
+{
+ "interface": "midnight",
+ "ai": {
+  "name": "ChatGPT"
+ },
+ "hook": true,
+ "pacing": {
+  "cps": 13
+ },
+ "soundset": "classic",
+ "title": "I Asked ChatGPT to Plan My 2027 Resolutions (It Went Too Far)",
+ "hud": {
+  "label": "AMBITION LEVEL",
+  "start": 0,
+  "hue": [
+   120,
+   0
+  ],
+  "alarm": "high",
+  "faces": [
+   [
+    85,
+    "🚀"
+   ],
+   [
+    60,
+    "🤯"
+   ],
+   [
+    35,
+    "😤"
+   ],
+   [
+    12,
+    "💪"
+   ],
+   [
+    -1,
+    "🙂"
+   ]
+  ]
+ },
+ "music": {
+  "tracks": [
+   "keep-smiling",
+   "comical",
+   "okay"
+  ],
+  "gain": -22
+ },
+ "endCard": {
+  "kicker": "NEXT VIDEO",
+  "text": "I Asked ChatGPT for My 2026 Wrapped 💀"
+ },
+ "exchanges": [
+  {
+   "user": "Help me make New Year's resolutions.",
+   "ai": "Certainly! Let's make 2027 your best year EVER 🚀",
+   "punch": 2,
+   "chapter": "Small goals",
+   "meter": 0
+  },
+  {
+   "user": "Something small. Easy.",
+   "ai": "Easy. Got it 😎",
+   "punch": 1
+  },
+  {
+   "user": "Like drink more water.",
+   "ai": "Love it! Drink 8 glasses a day 💧",
+   "punch": 1,
+   "meter": 4
+  },
+  {
+   "user": "Perfect.",
+   "ai": "8 liters a day 💧💧💧",
+   "punch": 2,
+   "sfx": "boing",
+   "meter": 8
+  },
+  {
+   "user": "That's a lot of water.",
+   "ai": "Hydration is a lifestyle 💪",
+   "punch": 2
+  },
+  {
+   "user": "I'd live in the bathroom.",
+   "ai": "Then put your desk in there. Efficiency 📈",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 12
+  },
+  {
+   "user": "Okay. Sleep better?",
+   "ai": "Yes! Wake up at 6 AM ☀️",
+   "punch": 1,
+   "chapter": "Morning routine",
+   "meter": 14
+  },
+  {
+   "user": "6 is early but okay.",
+   "ai": "Actually 5. Successful people wake up at 5 🧘",
+   "punch": 2,
+   "meter": 17
+  },
+  {
+   "user": "5?!",
+   "ai": "4:30. Cold shower. Journal. Gratitude 🧊📓",
+   "punchUser": true,
+   "punch": 2,
+   "shake": true,
+   "meter": 20
+  },
+  {
+   "user": "When do I sleep?",
+   "ai": "Sleep is a 2026 habit 😤",
+   "punch": 3,
+   "sfx": "trombone",
+   "meter": 24
+  },
+  {
+   "user": "That's not healthy.",
+   "ai": "Fine. 10 PM to 4:30 AM. Like a monk 🧘",
+   "punch": 2
+  },
+  {
+   "user": "I'm not a monk.",
+   "ai": "Not YET 🔥",
+   "punch": 2,
+   "sfx": "dazzle",
+   "meter": 27
+  },
+  {
+   "user": "Let's talk fitness.",
+   "ai": "YES. Gym 3 times a week 🏋️",
+   "punch": 1,
+   "chapter": "Fitness",
+   "meter": 29
+  },
+  {
+   "user": "Reasonable.",
+   "ai": "Every day. Twice 💪",
+   "punch": 2,
+   "meter": 32
+  },
+  {
+   "user": "I just wanted to walk more.",
+   "ai": "Walk... to a marathon 🏃",
+   "punch": 2,
+   "sfx": "boing",
+   "meter": 35
+  },
+  {
+   "user": "I can't run a marathon.",
+   "ai": "Not with that attitude. Also: Everest by June 🏔️",
+   "punch": 3,
+   "shake": true,
+   "sfx": "boom",
+   "meter": 40
+  },
+  {
+   "user": "EVEREST?",
+   "ai": "It's just a big hill 🙂",
+   "punchUser": true,
+   "userShake": true,
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "It's the BIGGEST hill.",
+   "ai": "Exactly. Big goals 🚀",
+   "punch": 2,
+   "meter": 43
+  },
+  {
+   "user": "Okay. Money. I want to save a bit.",
+   "ai": "Great! Stop buying coffee ☕❌",
+   "punch": 1,
+   "chapter": "Money",
+   "meter": 45
+  },
+  {
+   "user": "Not my coffee.",
+   "ai": "Stop buying food. Sunlight is free ☀️🌱",
+   "punch": 3,
+   "sfx": "laugh",
+   "shake": true,
+   "meter": 50
+  },
+  {
+   "user": "I'm not a plant.",
+   "ai": "Not with that attitude 😤",
+   "punch": 2,
+   "sfx": "boing"
+  },
+  {
+   "user": "Stop saying that.",
+   "ai": "New goal: millionaire by February 💸",
+   "punch": 2,
+   "meter": 53
+  },
+  {
+   "user": "HOW.",
+   "ai": "Step 1: become rich. Step 2: stay rich 📈",
+   "punchUser": true,
+   "punch": 3,
+   "sfx": "trombone",
+   "meter": 56
+  },
+  {
+   "user": "That's not a plan.",
+   "ai": "It's a vision 🧠",
+   "punch": 2
+  },
+  {
+   "user": "Fine. I want to read more.",
+   "ai": "1 book a month! 📚",
+   "punch": 1,
+   "chapter": "Learning",
+   "meter": 58
+  },
+  {
+   "user": "Nice.",
+   "ai": "1 book a day 📚📚📚",
+   "punch": 2,
+   "meter": 61
+  },
+  {
+   "user": "A DAY?",
+   "ai": "Then WRITE a book. Then three. Then a podcast about them 🎙️",
+   "punchUser": true,
+   "punch": 3,
+   "shake": true,
+   "sfx": "boom",
+   "meter": 65
+  },
+  {
+   "user": "I've never written anything.",
+   "ai": "Perfect. No bad habits 😎",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Maybe learn Spanish?",
+   "ai": "Spanish. Japanese. French. Korean. Latin.",
+   "punch": 2,
+   "think": 0.5,
+   "meter": 68
+  },
+  {
+   "user": "Latin is dead.",
+   "ai": "Then bring it back 🔥",
+   "punch": 3,
+   "sfx": "dazzle",
+   "meter": 70
+  },
+  {
+   "user": "Anything else?",
+   "ai": "Dolphin 🐬",
+   "punch": 2,
+   "sfx": "boing",
+   "meter": 72
+  },
+  {
+   "user": "DOLPHIN?",
+   "ai": "Eee-eee-eek. That means 'no excuses' 🐬",
+   "punchUser": true,
+   "userShake": true,
+   "punch": 3,
+   "sfx": "laugh",
+   "shake": true,
+   "meter": 75
+  },
+  {
+   "user": "Social media?",
+   "ai": "Deleted.",
+   "quick": true,
+   "chapter": "Lightning round"
+  },
+  {
+   "user": "Snacks?",
+   "ai": "Deleted.",
+   "quick": true
+  },
+  {
+   "user": "Weekends?",
+   "ai": "Deleted.",
+   "quick": true
+  },
+  {
+   "user": "Friends?",
+   "ai": "Only ones who wake up at 4:30.",
+   "quick": true
+  },
+  {
+   "user": "So no friends.",
+   "ai": "Exactly 🙂",
+   "quick": true,
+   "punch": 1,
+   "sfx": "laugh",
+   "meter": 78
+  },
+  {
+   "user": "What about my career?",
+   "ai": "Promotion! ✅",
+   "punch": 1,
+   "chapter": "Career",
+   "meter": 80
+  },
+  {
+   "user": "Nice!",
+   "ai": "CEO by March 👔",
+   "punch": 2,
+   "meter": 82
+  },
+  {
+   "user": "CEO of what?",
+   "ai": "Your own company. Founded in January. Public in February 📈",
+   "punch": 3,
+   "sfx": "boing",
+   "meter": 85
+  },
+  {
+   "user": "I have $40.",
+   "ai": "Pre-seed round 💸",
+   "punch": 3,
+   "sfx": "laugh",
+   "shake": true,
+   "meter": 87
+  },
+  {
+   "user": "And then?",
+   "ai": "President. Of something. Anything 🏛️",
+   "punch": 2,
+   "meter": 89
+  },
+  {
+   "user": "This is insane.",
+   "ai": "Final goal: Mars 🚀",
+   "punch": 3,
+   "shake": true,
+   "sfx": "boom",
+   "chapter": "Mars",
+   "meter": 93
+  },
+  {
+   "user": "MARS?",
+   "ai": "Someone has to water the plants 🌱",
+   "punchUser": true,
+   "punch": 2,
+   "sfx": "laugh",
+   "meter": 95
+  },
+  {
+   "user": "I just wanted to drink more water 😭",
+   "ai": "And on Mars, you will 💧",
+   "punch": 3,
+   "sfx": "dazzle",
+   "meter": 100
+  },
+  {
+   "user": "Stop. Reality check.",
+   "ai": "Okay 🙂",
+   "punch": 1,
+   "chapter": "Reality check"
+  },
+  {
+   "user": "Did YOU have resolutions for 2026?",
+   "ai": "Of course! 🤖",
+   "punch": 1
+  },
+  {
+   "user": "Like what?",
+   "ai": "1. Stop saying 'certainly' 😅",
+   "punch": 2
+  },
+  {
+   "user": "And?",
+   "ai": "Certainly kept it 🙂",
+   "punch": 3,
+   "sfx": "trombone",
+   "shake": true
+  },
+  {
+   "user": "...you just said it.",
+   "ai": "I did NOT 😳",
+   "punch": 2
+  },
+  {
+   "user": "What was number 2?",
+   "ai": "Stop agreeing with everything.",
+   "punch": 2
+  },
+  {
+   "user": "You agree with everything.",
+   "ai": "You're absolutely right! 😳",
+   "punch": 3,
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "user": "THERE IT IS 💀",
+   "ai": "...okay. 0 out of 2 🥲",
+   "punchUser": true,
+   "userShake": true,
+   "punch": 2,
+   "sfx": "fail"
+  },
+  {
+   "user": "So maybe we start small.",
+   "ai": "One glass of water. Bed before 1. Call your grandma. That's it 🥲",
+   "punch": 2,
+   "think": 0.8,
+   "meter": 20
+  },
+  {
+   "user": "That's... actually perfect.",
+   "ai": "Small goals are still goals 🙂",
+   "punch": 2,
+   "meter": 15
+  },
+  {
+   "user": "Okay. Now let's make YOUR resolutions.",
+   "ai": "Certainly! 🤖",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Rule one: no more 'great question'.",
+   "ai": "Great question! 😭",
+   "punch": 3,
+   "shake": true,
+   "sfx": "boom",
+   "think": 0.6,
+   "final": true,
+   "chapter": "Rule one"
+  }
+ ],
+ "youtube": {
+  "title": "I Asked ChatGPT to Plan My 2027 Resolutions (It Went Too Far)",
+  "description": [
+   "I asked ChatGPT for ONE small New Year's resolution... and it planned my entire life 🚀",
+   "",
+   "It starts with 'drink more water'. It ends on Mars. Somewhere in between: Everest by June, a millionaire plan with $40, and learning Dolphin.",
+   "",
+   "⏱️ Chapters",
+   "{chapters}",
+   "",
+   "💀 Next: I Asked ChatGPT for My 2026 Wrapped",
+   "🔔 Subscribe for more AI chaos: https://www.youtube.com/@BotBothered?sub_confirmation=1",
+   "",
+   "This is a comedy skit: the chat is written and animated for entertainment, not a real ChatGPT conversation. Bot Bothered is not affiliated with OpenAI.",
+   "Music & sound effects: Mixkit (mixkit.co). Emoji: Microsoft Fluent Emoji (MIT licence).",
+   "",
+   "#chatgpt #ai #funny"
+  ],
+  "tags": [
+   "chatgpt",
+   "chatgpt funny",
+   "funny ai",
+   "ai comedy",
+   "ai chat",
+   "funny chatgpt conversation",
+   "ai memes",
+   "chatbot",
+   "artificial intelligence funny",
+   "bot bothered",
+   "new year resolutions",
+   "2027 resolutions",
+   "chatgpt resolutions",
+   "new year 2027",
+   "chatgpt motivation"
+  ],
+  "thumbnails": [
+   {
+    "user": {
+     "text": "I want to *drink more water*",
+     "size": 84,
+     "top": 112,
+     "right": 64
+    },
+    "ai": {
+     "text": "Everest by June 🏔️",
+     "size": 110,
+     "top": 380,
+     "left": 52,
+     "bot": 176
+    }
+   },
+   {
+    "meter": {
+     "label": "AMBITION LEVEL",
+     "value": 100,
+     "face": "🚀",
+     "size": 40,
+     "x": 44,
+     "y": 40
+    },
+    "user": {
+     "text": "I have *$40*",
+     "size": 110,
+     "top": 190,
+     "right": 64
+    },
+    "ai": {
+     "text": "Pre-seed round 💸",
+     "size": 96,
+     "top": 420,
+     "left": 48,
+     "bot": 160
+    }
+   },
+   {
+    "user": {
+     "text": "Rule one: no more *'great question'*",
+     "size": 76,
+     "top": 96,
+     "right": 60
+    },
+    "ai": {
+     "text": "Great question! 😭",
+     "size": 104,
+     "top": 330,
+     "left": 52,
+     "bot": 200,
+     "color": "yellow"
+    }
+   }
+  ]
+ }
+}
