@@ -3,6 +3,8 @@
 Backends
   camera   moves a virtual camera over the still (push, pull, pan, tilt); runs on a CPU. A shot with a
            `then` end state snaps to its second frame part way through, on the same camera path
+  depth    the same moves through a depth map of the still (2.5D): the foreground slides against the
+           background, with depth of field and atmospheric haze; runs on a CPU (see depth.py)
   hf-wan   Wan 2.2 first-and-last-frame model (Apache-2.0) on a free Hugging Face Space: the model
            animates the characters from the shot's opening framing to its closing one (or to the `then`
            end state); clips are upscaled with Real-ESRGAN on the CPU
@@ -21,7 +23,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-BACKENDS = ("camera", "hf-wan", "kaggle-wan", "wan")
+BACKENDS = ("camera", "depth", "hf-wan", "kaggle-wan", "wan")
 CAMERA_PHRASE = {
     "static": "the camera holds still", "push_in": "the camera pushes in smoothly", "pull_out": "the camera pulls back smoothly",
     "pan_left": "the camera pans left", "pan_right": "the camera pans right",
@@ -186,21 +188,26 @@ class CameraSource:
         return camera_rect(self.shot["camera"], p, self.out_size, (self.img.shape[1], self.img.shape[0]),
                            self.seconds, self.shot.get("focus"))
 
+    max_taps = 12
+
+    def _render(self, img: np.ndarray, p: float) -> np.ndarray:
+        return crop(img, self.rect(p), self.out_size)
+
     def frame(self, i: int, n: int) -> np.ndarray:
         p = i / max(1, n - 1)
         img = self.then_img if self.then_img is not None and p >= self.then_at else self.img
         rect = self.rect(p)
         if i == 0 or self.shot["camera"] == "punch_in":  # a jump has no blur
-            return crop(img, rect, self.out_size)
+            return self._render(img, p)
         # motion blur: average the frame over the second half of the step since the last one (a 180-degree shutter)
         step = 1 / max(1, n - 1)
         speed = _speed(rect, self.rect(p - step), self.out_size)
-        taps = min(12, int(speed / 0.01))
+        taps = min(self.max_taps, int(speed / 0.01))
         if taps < 2:
-            return crop(img, rect, self.out_size)
+            return self._render(img, p)
         acc = np.zeros((self.out_size[1], self.out_size[0], 3), np.float32)
         for k in range(taps):
-            acc += crop(img, self.rect(p - step * 0.5 * k / (taps - 1)), self.out_size)
+            acc += self._render(img, p - step * 0.5 * k / (taps - 1))
         return (acc / taps).astype(np.uint8)
 
     def framing(self, p: float, end_state: bool = False) -> np.ndarray:

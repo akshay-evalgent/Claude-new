@@ -80,7 +80,7 @@ def frames(timeline: dict, sources: list):
 
 
 def encode(timeline: dict, sources: list, build: Path, ass_name: str, mix_wav: Path, out: Path,
-           fonts_dir: Path, crf: int = 18, log=print) -> Path:
+           fonts_dir: Path, crf: int = 18, log=print, post=None) -> Path:
     """Pipe the frames into ffmpeg, which burns the captions, levels the sound and writes the MP4."""
     if shutil.which("ffmpeg") is None:
         raise RuntimeError("ffmpeg is not installed or not on PATH")
@@ -99,6 +99,8 @@ def encode(timeline: dict, sources: list, build: Path, ass_name: str, mix_wav: P
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE, cwd=build)
     try:
         for index, frame in enumerate(frames(timeline, sources)):
+            if post is not None:  # a film finish (look.Look), before the captions go on
+                frame = post(frame, index)
             proc.stdin.write(np.ascontiguousarray(frame).tobytes())
             if index and index % (fps * 10) == 0:
                 log(f"  rendered {index / fps:.0f}s of {timeline['duration']:.0f}s")

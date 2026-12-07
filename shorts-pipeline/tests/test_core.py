@@ -313,3 +313,61 @@ def test_fast_cameras_bring_their_own_sounds():
              {"start": 2.0, "end": 3.0, "camera": "snap_in", "out": "cut"}]
     names = [e["name"] for e in audio.place_sfx({"shots": shots, "graphics": []}, [])]
     assert names.count("hit") == 2 and "swish" not in names  # the flash's hit stands in for the snap's swish
+
+
+def _depth_scene(tmp_path):
+    """A still with a near square on a far background, and its cached depth map (so no model is loaded)."""
+    import cv2
+
+    rng = np.random.default_rng(1)
+    img = (rng.random((320, 180, 3)) * 120).astype(np.uint8)
+    img[120:200, 50:130] = (40, 200, 240)
+    depth = np.full((320, 180), 0.1, np.float32)
+    depth[120:200, 50:130] = 0.9
+    still = tmp_path / "scene.png"
+    cv2.imwrite(str(still), img)
+    cv2.imwrite(str(still.with_suffix(".depth.png")), (depth * 65535).astype(np.uint16))
+    return still
+
+
+def test_depth_camera_moves_near_things_further_than_far_ones(tmp_path):
+    from shortgen import depth
+
+    still = _depth_scene(tmp_path)
+    shot = {"camera": "rush_right", "frames": 24, "focus": (0.5, 0.15)}  # focus on the far background
+    cam = depth.DepthCameraSource(still, shot, (90, 160), 24, dof=0, haze=0)
+    flat = cam.rect(0.0)
+    x, y, d = cam._maps(0.0)
+    # with no depth the source would be a plain affine of the output grid; the near square is displaced more
+    bx = flat[1] + flat[0] * cam.u
+    near, far = d > 0.6, d < 0.2
+    assert near.any() and far.any()
+    assert np.abs(x - bx)[near].mean() > 2 * np.abs(x - bx)[far].mean()
+    frame = cam.frame(0, 24)
+    assert frame.shape == (160, 90, 3) and frame.dtype == np.uint8
+
+
+def test_depth_finish_blurs_out_of_focus_and_hazes_far():
+    from shortgen import depth
+
+    rng = np.random.default_rng(2)
+    frame = (rng.random((100, 100, 3)) * 255).astype(np.uint8)
+    d = np.zeros((100, 100), np.float32)
+    d[:, 50:] = 1.0
+    out = depth.finish(frame, d, focus_depth=1.0, dof=1.0, haze=0.3, haze_colour=(200, 200, 200))
+    contrast = lambda a: np.abs(np.diff(a.astype(int), axis=1)).mean()
+    assert contrast(out[:, 5:45]) < 0.5 * contrast(out[:, 55:95])  # far half soft, focused half sharp
+    assert abs(out[:, 55:95].astype(int) - frame[:, 55:95]).mean() < 2  # the focused near half is left alone
+    assert out[:, 5:45].mean() > frame[:, 5:45].mean()  # haze lifts the far half toward its light colour
+
+
+def test_film_look_keeps_size_and_moves_grain():
+    from shortgen.look import Look
+
+    look = Look(108, 192)
+    frame = np.full((192, 108, 3), 128, np.uint8)
+    frame[20:40, 40:60] = 255  # a light
+    a, b = look(frame, 0), look(frame, 1)
+    assert a.shape == frame.shape and a.dtype == np.uint8
+    assert not np.array_equal(a, b)  # grain changes from frame to frame
+    assert a[96, 54].mean() > a[188, 4].mean()  # vignette: middle brighter than a corner

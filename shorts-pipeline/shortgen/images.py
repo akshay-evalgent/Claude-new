@@ -3,10 +3,12 @@
 Backends
   placeholder  flat colour cards with the prompt written on them; instant, for checking timing
   sd-cpu       Stable Diffusion 1.5 (LCM, Dreamshaper) on a CPU, upscaled with Real-ESRGAN; faces change between shots
+  cpu-klein    FLUX.2 [klein] 4B on a CPU in bfloat16; film-quality pictures with consistent characters, about
+               2 minutes a picture on a CPU with AMX or AVX512-BF16 (much slower without), 16 GB of memory
   hf-klein     FLUX.2 [klein] 4B (Apache-2.0) on a free Hugging Face Space; needs HF_TOKEN, no GPU of your own
   flux2-klein  the same model on your own GPU (about 13 GB)
 
-The two klein backends keep characters and places consistent: each character gets a model sheet and each
+The klein backends keep characters and places consistent: each character gets a model sheet and each
 place an establishing plate, and every shot is drawn with those as reference images. A `then` end state is
 made by editing the shot's own frame, so framing and faces stay put while the expression changes.
 Frames come out at 576x1024 and are upscaled with Real-ESRGAN to the camera canvas.
@@ -21,7 +23,7 @@ from pathlib import Path
 
 from .storyboard import all_shots, guided_prompt, image_prompt, references, then_prompt
 
-BACKENDS = ("placeholder", "sd-cpu", "hf-klein", "kaggle-klein", "flux2-klein")
+BACKENDS = ("placeholder", "sd-cpu", "cpu-klein", "hf-klein", "kaggle-klein", "flux2-klein")
 CANVAS_SCALE = 1.25        # stills are stored larger than the frame so the camera has room to move
 MODEL_SIZE = (576, 1024)   # 9:16 at the hosted Space's 1024-pixel limit
 
@@ -197,11 +199,9 @@ def _hosted_klein():
     return generate
 
 
-def _klein(sb, jobs, out_dir, size, log, generate, seed=0):
-    from PIL import Image
-
-    from .upscale import upscale_to
-
+def _klein_plan(sb, jobs, out_dir, seed=0, place_refs=True):
+    """Every picture the reference-guided model draws, in order: model sheets, place plates, shots, end states.
+    Each is (prompt, path, width, height, seed, refs, label). Pictures that exist already are left out."""
     raw = out_dir / "raw"
     sheets, plates = out_dir / "characters", out_dir / "places"
     for folder in (raw, sheets, plates):
@@ -210,42 +210,110 @@ def _klein(sb, jobs, out_dir, size, log, generate, seed=0):
     needed_chars = {name for _, shot, _ in jobs for name in shot.get("cast", [])}
     needed_chars |= {sb["characters"][n]["base"] for n in needed_chars if sb["characters"][n].get("base")}
     needed_places = {shot["place"] for _, shot, _ in jobs if shot.get("place")}
-
+    plan = []
     # model sheets: characters without a base first, so a base sheet exists before the people built on it
     for name in sorted(needed_chars, key=lambda n: bool(sb["characters"][n].get("base"))):
         path, char = sheets / f"{name}.png", sb["characters"][name]
-        if path.exists():
-            continue
         views = "full body front view, three-quarter view, and a head close-up"
         if char.get("base"):
             prompt = (f"Character model sheet on a plain pale background: the same person as in the reference image, now {char['look'].rstrip('.')}. "
                       f"Show them three times side by side: {views}. Keep the face recognisably the same person. {style}. No text, no labels.")
-            generate(prompt, path, 1024, 768, _seed(seed, "char:" + name), [sheets / f"{char['base']}.png"])
+            plan.append((prompt, path, 1024, 768, _seed(seed, "char:" + name), [sheets / f"{char['base']}.png"], f"character sheet {name}"))
         else:
             prompt = (f"Character model sheet on a plain pale background, the same character three times side by side: {views}. "
                       f"{char['look'].rstrip('.')}. {style}. No text, no labels.")
-            generate(prompt, path, 1024, 768, _seed(seed, "char:" + name))
-        log(f"  character sheet {name}")
-    for name in sorted(needed_places):
-        path = plates / f"{name}.png"
-        if not path.exists():
+            plan.append((prompt, path, 1024, 768, _seed(seed, "char:" + name), [], f"character sheet {name}"))
+    if place_refs:
+        for name in sorted(needed_places):
             prompt = f"Establishing view with no people in it: {sb['places'][name]['look'].rstrip('.')}. {style}. No text."
-            generate(prompt, path, *MODEL_SIZE, _seed(seed, "place:" + name))
-            log(f"  place plate {name}")
-
+            plan.append((prompt, plates / f"{name}.png", *MODEL_SIZE, _seed(seed, "place:" + name), [], f"place plate {name}"))
     # shots first, then end states (an end state edits its shot's frame)
-    for i, (stem, shot, is_then) in enumerate(sorted(jobs, key=lambda j: j[2]), 1):
+    for stem, shot, is_then in sorted(jobs, key=lambda j: j[2]):
         target = raw / f"{stem}.png"
-        if not target.exists():
-            if is_then:
-                base_frame = raw / f"{shot['id']}.png"
-                refs = [base_frame] + [sheets / f"{n}.png" for n in shot.get("cast", [])][:3]
-                generate(then_prompt(sb, shot), target, *MODEL_SIZE, _seed(seed, stem), refs)
-            else:
-                refs = [(sheets if kind == "character" else plates) / f"{name}.png" for kind, name in references(sb, shot)]
-                generate(guided_prompt(sb, shot), target, *MODEL_SIZE, _seed(seed, stem), refs)
-        upscale_to(Image.open(target), size).save(out_dir / f"{stem}.png")
+        if is_then:
+            refs = [raw / f"{shot['id']}.png"] + [sheets / f"{n}.png" for n in shot.get("cast", [])][:3]
+            plan.append((then_prompt(sb, shot), target, *MODEL_SIZE, _seed(seed, stem), refs, stem))
+        else:
+            refs = [(sheets if kind == "character" else plates) / f"{name}.png" for kind, name in references(sb, shot)
+                    if kind == "character" or (place_refs and not shot.get("cast"))]
+            plan.append((guided_prompt(sb, shot), target, *MODEL_SIZE, _seed(seed, stem), refs, stem))
+    return [step for step in plan if not step[1].exists()]
+
+
+def _klein(sb, jobs, out_dir, size, log, generate, seed=0, place_refs=True):
+    from PIL import Image
+
+    from .upscale import upscale_to
+
+    for prompt, path, width, height, step_seed, refs, label in _klein_plan(sb, jobs, out_dir, seed, place_refs):
+        generate(prompt, path, width, height, step_seed, refs)
+        if label.startswith(("character", "place")):
+            log(f"  {label}")
+    for i, (stem, _, _) in enumerate(jobs, 1):
+        upscale_to(Image.open(out_dir / "raw" / f"{stem}.png"), size).save(out_dir / f"{stem}.png")
         log(f"  image {i}/{len(jobs)} {stem}")
+
+
+# ---------------------------------------------------------------- FLUX.2 [klein] on a CPU
+
+def _cpu_klein(sb, jobs, out_dir, size, log, seed=0, steps=4, model="black-forest-labs/FLUX.2-klein-4B", **_):
+    """FLUX.2 [klein] 4B on a CPU, in bfloat16. Fast on CPUs with AMX or AVX512-BF16 (Intel Xeon since Sapphire
+    Rapids, AMD Zen 4 and later): about 100 s a picture, 150 to 200 s with a character sheet as reference.
+    The text encoder and the image model do not fit in 16 GB together, so every prompt is encoded first,
+    the encoder is freed, and then the pictures are drawn. Reference sheets are sent at reduced size, and place
+    plates only for shots without characters, to keep the attention short."""
+    import gc
+    import time
+
+    import torch
+    from diffusers import Flux2KleinPipeline
+    from PIL import Image
+
+    from . import models
+    from .upscale import upscale_to
+
+    torch.set_num_threads(max(1, torch.get_num_threads()))
+    plan = _klein_plan(sb, jobs, out_dir, seed, place_refs=True)
+    source = models.source(model, "model_index.json")
+    if plan:
+        started = time.time()
+        encoder = Flux2KleinPipeline.from_pretrained(source, transformer=None, vae=None, torch_dtype=torch.bfloat16)
+        embeds = {}
+        with torch.no_grad():
+            for prompt, *_ in plan:
+                if prompt not in embeds:
+                    embeds[prompt] = encoder.encode_prompt(prompt, device="cpu")[0]
+        del encoder
+        gc.collect()
+        log(f"  {len(embeds)} prompts encoded in {time.time() - started:.0f}s")
+        pipe = Flux2KleinPipeline.from_pretrained(source, text_encoder=None, tokenizer=None, torch_dtype=torch.bfloat16)
+        pipe.set_progress_bar_config(disable=True)
+        for n, (prompt, path, width, height, step_seed, refs, label) in enumerate(plan, 1):
+            t = time.time()
+            kwargs = dict(prompt_embeds=embeds[prompt], width=width, height=height, num_inference_steps=steps,
+                          guidance_scale=1.0, generator=torch.Generator().manual_seed(step_seed))
+            if refs:
+                kwargs["image"] = [_ref_image(Image.open(r)) for r in refs]
+            with torch.no_grad():
+                pipe(**kwargs).images[0].save(path)
+            log(f"  {n}/{len(plan)} {label} ({time.time() - t:.0f}s)")
+        del pipe
+        gc.collect()
+    for i, (stem, _, _) in enumerate(jobs, 1):
+        upscale_to(Image.open(out_dir / "raw" / f"{stem}.png"), size).save(out_dir / f"{stem}.png")
+    log(f"  {len(jobs)} pictures upscaled")
+
+
+def _ref_image(img, longest: int = 768):
+    """A reference picture at reduced size: identity and colours survive, and the attention is much shorter."""
+    from PIL import Image
+
+    img = img.convert("RGB")
+    scale = longest / max(img.size)
+    if scale < 1:
+        w, h = (round(img.width * scale / 16) * 16, round(img.height * scale / 16) * 16)
+        img = img.resize((w, h), Image.LANCZOS)
+    return img
 
 
 def _hf_klein(sb, jobs, out_dir, size, log, seed=0, **_):
@@ -276,7 +344,7 @@ def _kaggle_klein(sb, jobs, out_dir, size, log, seed=0, **_):
         raise RuntimeError(f"the Kaggle run finished without {len(missing)} pictures ({', '.join(missing[:5])}); run it again")
 
 
-_RUN = {"placeholder": _placeholder, "sd-cpu": _sd_cpu, "hf-klein": _hf_klein, "flux2-klein": _flux2_klein,
+_RUN = {"placeholder": _placeholder, "sd-cpu": _sd_cpu, "cpu-klein": _cpu_klein, "hf-klein": _hf_klein, "flux2-klein": _flux2_klein,
         "kaggle-klein": _kaggle_klein}
 
 

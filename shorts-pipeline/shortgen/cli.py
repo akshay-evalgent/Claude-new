@@ -10,8 +10,8 @@ from pathlib import Path
 from . import storyboard as sbmod
 
 # kept in step with images.BACKENDS and motion.BACKENDS (tests check), so --help needs no heavy imports
-IMAGE_BACKENDS = ["placeholder", "sd-cpu", "hf-klein", "kaggle-klein", "flux2-klein"]
-MOTION_BACKENDS = ["camera", "hf-wan", "kaggle-wan", "wan"]
+IMAGE_BACKENDS = ["placeholder", "sd-cpu", "cpu-klein", "hf-klein", "kaggle-klein", "flux2-klein"]
+MOTION_BACKENDS = ["camera", "depth", "hf-wan", "kaggle-wan", "wan"]
 
 
 def _log(msg: str) -> None:
@@ -79,9 +79,12 @@ def cmd_make(args) -> int:
 
     def camera(entry):
         then = shot_info[entry["id"]].get("then")
-        return motion.CameraSource(stills[entry["id"]], entry, out_size, timeline["fps"],
-                                   then_image=stills.get(f"{entry['id']}_then") if then else None,
-                                   then_at=then["at"] if then else 0.45)
+        kind = motion.CameraSource
+        if args.motion == "depth":
+            from .depth import DepthCameraSource as kind
+        return kind(stills[entry["id"]], {**entry, "cast": shot_info[entry["id"]].get("cast", [])}, out_size, timeline["fps"],
+                    then_image=stills.get(f"{entry['id']}_then") if then else None,
+                    then_at=then["at"] if then else 0.45)
 
     if args.motion == "wan":
         options = {"seed": args.seed}
@@ -98,6 +101,8 @@ def cmd_make(args) -> int:
         if fallback:
             _log(f"motion: {fallback} shots use camera moves instead of animation")
     else:
+        if args.motion == "depth":
+            _log("motion: depth maps for the stills (Depth Anything V2 Small)")
         sources = [camera(s) for s in timeline["shots"]]
 
     fonts_dir, font_names = fonts.ensure(log=_log)
@@ -107,8 +112,13 @@ def cmd_make(args) -> int:
     mixed = audio.mix(timeline, events, build / "mix.wav", music=args.music or sb.get("music"), bed=args.bed)
     _log(f"sound: {mixed['sfx']} effects, bed: {mixed['bed']}")
 
+    post = None
+    if (args.look or ("film" if args.motion == "depth" else "none")) == "film":
+        from .look import Look
+
+        post = Look(*out_size)
     _log("render: drawing frames and encoding")
-    render.encode(timeline, sources, build, "captions.ass", build / "mix.wav", out, fonts_dir, log=_log)
+    render.encode(timeline, sources, build, "captions.ass", build / "mix.wav", out, fonts_dir, log=_log, post=post)
     _log(f"done in {time.time() - started:.0f}s: {out}")
     return 0
 
@@ -143,6 +153,8 @@ def main(argv: list[str] | None = None) -> int:
     make.add_argument("--out", help="output MP4 (default: <build>/<name>.mp4)")
     make.add_argument("--images", choices=IMAGE_BACKENDS, default="placeholder")
     make.add_argument("--motion", choices=MOTION_BACKENDS, default="camera")
+    make.add_argument("--look", choices=["none", "film"],
+                      help="film: bloom, light rays, a filmic grade, vignette and grain (the default with --motion depth)")
     make.add_argument("--animate", choices=["all", "characters", "then"], default="all",
                       help="with --motion hf-wan or kaggle-wan, which shots the video model animates (the rest use camera moves): "
                            "all, shots with characters, or only shots whose acting changes")
