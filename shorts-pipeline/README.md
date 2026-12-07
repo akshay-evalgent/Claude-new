@@ -17,8 +17,10 @@ three voices, 106 caption events, 38 effect hits). The format rules it follows c
 | Script and storyboard | any local model through Ollama, or any chat model, using `shortgen/storyboard_prompt.md` | your model's | CPU or GPU |
 | Voices and word timing | Kokoro-82M | Apache-2.0 | CPU |
 | Key frames, preview quality | Stable Diffusion 1.5 LCM (`SimianLuo/LCM_Dreamshaper_v7`) | MIT | CPU, about 40 s a picture |
-| Key frames, full quality | FLUX.2 [klein] 4B, drawn from a reference sheet per character and a plate per place | Apache-2.0 | free Hugging Face Space (`hf-klein`) or a GPU with about 13 GB (`flux2-klein`) |
+| Key frames, full quality | FLUX.2 [klein] 4B, drawn from a reference sheet per character and a plate per place | Apache-2.0 | CPU with bf16 support and 16 GB RAM, 2 to 3 minutes a picture (`cpu-klein`), a free Hugging Face Space (`hf-klein`) or a GPU with about 13 GB (`flux2-klein`) |
 | Motion, preview quality | built-in virtual camera over each still | this repo | CPU |
+| Motion, cinematic on a CPU | a camera that moves through each still's depth (`--motion depth`): Depth Anything V2 Small depth maps, parallax, depth of field, haze | Apache-2.0; this repo | CPU, about 0.3 s a frame |
+| Film finish | bloom, light rays, filmic grade, vignette, grain (`--look film`, on with `--motion depth`) | this repo | CPU, about 0.14 s a frame |
 | Motion, full quality | Wan 2.2 first-and-last-frame model on a free Space (`hf-wan`), or Wan 2.1 FLF2V 14B on your GPU (`wan`) | Apache-2.0 | free Hugging Face Space, or GPU, 24 GB class |
 | Upscaling to 1080x1920 | Real-ESRGAN `realesr-animevideov3` (made for cartoons) | BSD-3-Clause | CPU, about 7 s a picture, 3 s a video frame |
 | Captions and title cards | ASS subtitles burned in by ffmpeg (libass); Poppins and DM Serif Display fonts | LGPL/GPL; OFL | CPU |
@@ -170,6 +172,36 @@ throughout:
 .venv/bin/python -m shortgen make examples/secret-subway/storyboard.json --images sd-cpu --speed 1.1
 ```
 
+## Cinematic quality on a CPU only
+
+No GPU, no hosted service: pictures with the look of a 3D animated film, and a camera that moves through them.
+
+```bash
+.venv/bin/python -m shortgen make examples/secret-subway/storyboard.json --images cpu-klein --motion depth --speed 1.1
+```
+
+- `cpu-klein` runs FLUX.2 [klein] 4B on the CPU in bfloat16. The text encoder and the image model do not fit in
+  16 GB together, so every prompt is encoded first, the encoder is freed, and then the pictures are drawn. Each
+  character gets a model sheet and each place an empty plate, and the shots are drawn from them, so faces and
+  costumes stay the same from shot to shot. It needs a CPU with fast bfloat16 (Intel AMX or AVX512-BF16; on this
+  4-core machine bf16 matrix maths ran four times faster than float32), about 11 GB of RAM and 15 GB of disk for
+  the weights.
+- `--motion depth` estimates a depth map for every still (Depth Anything V2 Small) and warps the picture through
+  it as the camera moves: near things slide and grow faster than far ones, the subject stays sharp while the
+  foreground and background soften, and the far distance fades into the scene's haze. The fast moves and their
+  motion blur work the same way.
+- `--look film` adds bloom around lights, soft rays from the brightest source, a filmic tone curve, a vignette and
+  moving grain. `--look none` turns it off.
+
+Measured on a 4-core Xeon (AMX, 15 GB RAM) for `examples/secret-subway` (35 pictures, 61 seconds of video):
+prompts encoded in about 3.5 minutes, model sheets and plates 1.5 to 2.5 minutes each, shots 2 to 3.5 minutes
+each (about 2 hours for all the pictures), then 13 minutes for voices, depth maps, frames and encoding.
+
+Write the lighting into every shot (key light, rim light, beams, haze) and put it in `style` too: it is most of
+what makes the pictures read as a film. Check the contact sheet before the render. The model likes to give
+vehicles and objects faces: describe a train from the side with its windows and passengers, not head-on, and call
+it an ordinary vehicle. Delete a picture from `<build>/images` and run again to redraw only that one.
+
 ## Working in stages
 
 Every stage caches its output in the build folder, so a rerun only redoes what changed.
@@ -244,8 +276,8 @@ models invent dates, numbers and quotes.
 
 ## What has been run and what has not
 
-Run end to end on a 4-core CPU with no GPU: voices, word timing, timeline, placeholder and `sd-cpu`
-pictures, camera motion, transitions, captions, effects, mix and encode. `tests/` covers the storyboard
+Run end to end on a 4-core CPU with no GPU: voices, word timing, timeline, placeholder, `sd-cpu` and
+`cpu-klein` pictures, camera and depth motion, the film look, transitions, captions, effects, mix and encode. `tests/` covers the storyboard
 rules, timing, captions, effects, mixing, prompts and end-state swaps (`pytest`).
 
 Run end to end on Kaggle: `examples/ice-king` with `--images kaggle-klein --motion kaggle-wan --animate all`,
@@ -266,8 +298,10 @@ voice); judge the voices, the effects and the built-in bed by ear before publish
 
 ## Limits
 
-- `--motion camera` moves a camera over still pictures. Characters do not move, though a `then` end state
-  snaps in part way through; real animation needs `--motion hf-wan` or `--motion wan`.
+- `--motion camera` and `--motion depth` move a camera over still pictures. Characters do not move, though a
+  `then` end state snaps in part way through; real animation needs `--motion kaggle-wan`, `hf-wan` or `wan`.
+  The depth camera is 2.5D: it cannot see behind things, so keep its moves short (the built-in ones are), or the
+  edges of near objects stretch.
 - Hosted Spaces can change their inputs or go offline; `shortgen/hosted.py` holds the two calls.
 - `sd-cpu` pictures are generated at 432x768 and enlarged with Real-ESRGAN, and the model has no character
   reference, so a character's face changes between shots. Give characters a loud, simple look (one coat colour, one
