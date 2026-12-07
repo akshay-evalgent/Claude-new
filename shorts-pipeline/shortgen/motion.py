@@ -26,7 +26,15 @@ CAMERA_PHRASE = {
     "static": "the camera holds still", "push_in": "the camera pushes in smoothly", "pull_out": "the camera pulls back smoothly",
     "pan_left": "the camera pans left", "pan_right": "the camera pans right",
     "tilt_up": "the camera tilts up", "tilt_down": "the camera tilts down",
+    "snap_in": "the camera snaps in fast", "snap_out": "the camera snaps back fast",
+    "crash_zoom": "a sudden crash zoom", "punch_in": "the camera punches in", "rush_left": "the camera rushes left",
+    "rush_right": "the camera rushes right", "shake": "handheld camera, shaking", "dutch_in": "the camera pushes in and tilts",
+    "impact": "the camera jolts on impact",
 }
+# Fast moves for high-energy Shorts: the camera lands its move in the first fifth of the shot, then drifts,
+# so every cut arrives with a jolt of motion. Fast frames get motion blur (see CameraSource.frame).
+FAST = ("snap_in", "snap_out", "crash_zoom", "punch_in", "rush_left", "rush_right", "impact")
+SNAP = 0.2  # share of the shot the fast part of a move takes
 
 
 def ease_out(p: float) -> float:
@@ -37,16 +45,35 @@ def ease_in_out(p: float) -> float:
     return p * p * (3 - 2 * p)
 
 
+def ease_out_expo(p: float) -> float:
+    return 1.0 if p >= 1 else 1 - 2 ** (-10 * p)
+
+
+def _snap(p: float, at: float = SNAP) -> float:
+    """0..1 over the first `at` of the shot, fast then settling: the shape of a snap zoom."""
+    return ease_out_expo(min(1.0, p / at))
+
+
+def _shake(t: float, amount: float, seed: float = 0.0) -> tuple[float, float, float]:
+    """Handheld wobble at time t (seconds): x and y as a share of the frame, and roll in degrees."""
+    x = math.sin(t * 13.1 + seed) * 0.6 + math.sin(t * 29.3 + seed * 2) * 0.4
+    y = math.sin(t * 11.7 + seed * 3) * 0.6 + math.sin(t * 23.9 + seed) * 0.4
+    r = math.sin(t * 7.3 + seed * 5)
+    return x * amount, y * amount, r * amount * 60
+
+
 def camera_rect(camera: str, p: float, out_size: tuple[int, int], canvas: tuple[int, int],
-                seconds: float, focus=None) -> tuple[float, float, float]:
-    """Where the camera looks at progress p (0..1): returns (zoom, centre x, centre y) in canvas pixels.
-    zoom 1.0 shows the frame at its native size; larger values show more of the canvas."""
+                seconds: float, focus=None) -> tuple[float, float, float, float]:
+    """Where the camera looks at progress p (0..1): returns (zoom, centre x, centre y, roll in degrees), the
+    centre in canvas pixels. zoom 1.0 shows the frame at its native size; larger values show more of the canvas."""
     w, h = out_size
     cw, ch = canvas
     z_max = min(cw / w, ch / h)
     z_near = 1.0 + (z_max - 1.0) * 0.22
     amount = min(1.0, 0.5 + seconds / 4.0)  # short shots travel less, so they do not lurch
     fx, fy = focus if focus else (0.5, 0.5)
+    if camera in FAST or camera in ("shake", "dutch_in"):
+        return _fast_rect(camera, p, (w, h), (cw, ch), seconds, (fx, fy), z_max)
     if camera == "push_in":
         z = z_max + (z_near - z_max) * amount * ease_out(p)
     elif camera == "pull_out":
@@ -64,14 +91,74 @@ def camera_rect(camera: str, p: float, out_size: tuple[int, int], canvas: tuple[
         cy = ch / 2 + (ch - 2 * half_h) * t * (1 if camera == "tilt_down" else -1)
     cx = min(max(cx, half_w), cw - half_w)
     cy = min(max(cy, half_h), ch - half_h)
-    return z, cx, cy
+    return z, cx, cy, 0.0
 
 
-def crop(canvas_img: np.ndarray, rect: tuple[float, float, float], out_size: tuple[int, int]) -> np.ndarray:
-    z, cx, cy = rect
+def _fast_rect(camera, p, out_size, canvas, seconds, focus, z_max):
     w, h = out_size
-    m = np.float32([[z, 0, cx - w * z / 2], [0, z, cy - h * z / 2]])
+    cw, ch = canvas
+    t = p * seconds
+    # zoom, as a share of the whole canvas: wide, a close framing, and a punch past it (all relative, so a
+    # canvas of any size moves the same way)
+    wide, close, tight, d = z_max * 0.96, z_max * 0.6, z_max * 0.46, z_max
+    roll = sx = sy = travel = 0.0
+    lean = 0.0  # 0 frames the canvas centre, 1 the focus point
+    if camera == "snap_in":
+        z = wide + (close - wide) * _snap(p) - 0.04 * d * p
+        lean = _snap(p)
+    elif camera == "snap_out":
+        z = close + (wide - close) * _snap(p) + 0.02 * d * p
+        lean = 1 - _snap(p)
+    elif camera == "crash_zoom":
+        z = wide + (tight - wide) * _snap(p, 0.14) - 0.03 * d * p
+        lean = _snap(p, 0.14)
+        sx, sy, roll = _shake(t, 0.02 * math.exp(-max(0.0, p - 0.14) * seconds * 4) * (p >= 0.1))
+    elif camera == "punch_in":  # two jump-cut zooms, no travel between them
+        z = (0.98 if p < 0.45 else 0.64) * d - 0.03 * d * p
+        lean = 0.0 if p < 0.45 else 1.0
+    elif camera in ("rush_left", "rush_right"):
+        z = 0.7 * d - 0.03 * d * p
+        lean = 0.5
+        # starts at one edge of the canvas and rushes across to the middle
+        travel = (1 - _snap(p, 0.3)) * (1 if camera == "rush_left" else -1) * (cw - w * z) / 2
+    elif camera == "shake":
+        z = (0.92 - 0.1 * p) * d
+        lean = p
+        sx, sy, roll = _shake(t, 0.008, seed=1.3)
+    elif camera == "dutch_in":
+        z = (0.95 - 0.16 * ease_in_out(p)) * d
+        lean = ease_in_out(p)
+        roll = -7 * ease_in_out(p)
+    else:  # impact: a hit at the start that shakes out
+        z = (0.8 - 0.03 * p) * d
+        lean = 0.6
+        sx, sy, roll = _shake(t, 0.045 * math.exp(-t * 4), seed=2.1)
+    fx, fy = focus
+    cx = cw * (0.5 + (fx - 0.5) * lean) + travel
+    cy = ch * (0.5 + (fy - 0.5) * lean)
+    half_w, half_h = w * z / 2, h * z / 2
+    cx = min(max(cx, half_w), cw - half_w) if half_w * 2 <= cw else cw / 2
+    cy = min(max(cy, half_h), ch - half_h) if half_h * 2 <= ch else ch / 2
+    # the shake goes on after the frame is kept on the canvas, so it is never clamped away; it is small
+    # enough that the reflected border rarely shows, and then only for a frame or two
+    return z, cx + sx * w * z, cy + sy * h * z, roll
+
+
+def crop(canvas_img: np.ndarray, rect, out_size: tuple[int, int]) -> np.ndarray:
+    z, cx, cy = rect[:3]
+    roll = math.radians(rect[3]) if len(rect) > 3 else 0.0
+    w, h = out_size
+    c, s = math.cos(roll) * z, math.sin(roll) * z
+    # output pixel (u, v) reads the canvas at centre + rotate(roll) * zoom * ((u, v) - frame centre)
+    m = np.float32([[c, -s, cx - c * w / 2 + s * h / 2], [s, c, cy - s * w / 2 - c * h / 2]])
     return cv2.warpAffine(canvas_img, m, (w, h), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT)
+
+
+def _speed(a, b, out_size) -> float:
+    """How far the picture moves between two camera positions, as a share of the frame."""
+    w, h = out_size
+    return abs(a[0] - b[0]) / max(a[0], 1e-6) + abs(a[1] - b[1]) / (w * a[0]) + abs(a[2] - b[2]) / (h * a[0]) \
+        + abs((a[3] if len(a) > 3 else 0) - (b[3] if len(b) > 3 else 0)) / 40
 
 
 def _read(path: Path) -> np.ndarray:
@@ -102,7 +189,19 @@ class CameraSource:
     def frame(self, i: int, n: int) -> np.ndarray:
         p = i / max(1, n - 1)
         img = self.then_img if self.then_img is not None and p >= self.then_at else self.img
-        return crop(img, self.rect(p), self.out_size)
+        rect = self.rect(p)
+        if i == 0 or self.shot["camera"] == "punch_in":  # a jump has no blur
+            return crop(img, rect, self.out_size)
+        # motion blur: average the frame over the second half of the step since the last one (a 180-degree shutter)
+        step = 1 / max(1, n - 1)
+        speed = _speed(rect, self.rect(p - step), self.out_size)
+        taps = min(12, int(speed / 0.01))
+        if taps < 2:
+            return crop(img, rect, self.out_size)
+        acc = np.zeros((self.out_size[1], self.out_size[0], 3), np.float32)
+        for k in range(taps):
+            acc += crop(img, self.rect(p - step * 0.5 * k / (taps - 1)), self.out_size)
+        return (acc / taps).astype(np.uint8)
 
     def framing(self, p: float, end_state: bool = False) -> np.ndarray:
         """The picture at progress p, from the end-state image when asked and there is one."""

@@ -58,8 +58,26 @@ def sfx_whoosh(seconds: float = 0.36) -> np.ndarray:
     return out / (np.abs(out).max() + 1e-9) * np.hanning(n) ** 1.3
 
 
-SFX = {"pop": sfx_pop, "tick": sfx_tick, "ding": sfx_ding, "whoosh": sfx_whoosh}
-SFX_GAIN_DB = {"pop": -17.0, "tick": -22.0, "ding": -19.0, "whoosh": -15.0}
+def sfx_hit() -> np.ndarray:
+    """A low thump with a short noisy crack on top: lands with crash zooms, impacts and flashes."""
+    n = int(0.45 * SR)
+    t = np.arange(n) / SR
+    freq = 120 * np.exp(-t * 9) + 42
+    body = np.sin(2 * np.pi * np.cumsum(freq) / SR) * _env(n, 0.001, 0.12)
+    crack = np.random.default_rng(3).standard_normal(n) * _env(n, 0.0005, 0.012) * 0.5
+    out = body + crack
+    return out / np.abs(out).max()
+
+
+def sfx_swish() -> np.ndarray:
+    """A short, quick whoosh for snap zooms."""
+    return sfx_whoosh(0.2)
+
+
+SFX = {"pop": sfx_pop, "tick": sfx_tick, "ding": sfx_ding, "whoosh": sfx_whoosh, "hit": sfx_hit, "swish": sfx_swish}
+SFX_GAIN_DB = {"pop": -17.0, "tick": -22.0, "ding": -19.0, "whoosh": -15.0, "hit": -13.0, "swish": -18.0}
+SNAP_SOUND = {"snap_in": "swish", "snap_out": "swish", "punch_in": None, "rush_left": "swish", "rush_right": "swish",
+              "crash_zoom": "hit", "impact": "hit"}
 
 
 def place_sfx(timeline: dict, caption_groups: list[dict], density: float = 1.0) -> list[dict]:
@@ -68,11 +86,20 @@ def place_sfx(timeline: dict, caption_groups: list[dict], density: float = 1.0) 
     events: list[dict] = []
     if density <= 0:
         return events
-    for i, shot in enumerate(timeline["shots"][:-1]):
+    shots = timeline["shots"]
+    for i, shot in enumerate(shots[:-1]):
         if shot["out"] in ("whip", "zoom", "chain"):
             events.append({"t": shot["end"] - 0.17, "name": "whoosh"})
-        elif i % 2 == 0:
+        elif shot["out"] == "flash":
+            events.append({"t": shot["end"] - 0.02, "name": "hit"})
+        elif i % 2 == 0 and SNAP_SOUND.get(shots[i + 1]["camera"]) is None:
             events.append({"t": shot["end"], "name": "tick"})
+    # fast camera moves get their own sound, unless a transition sound already lands on that cut
+    for i, shot in enumerate(shots):
+        name = SNAP_SOUND.get(shot["camera"])
+        if name is None or (i > 0 and shots[i - 1]["out"] in ("whip", "zoom", "flash")):
+            continue
+        events.append({"t": shot["start"] + (0.04 if name == "hit" else -0.03), "name": name})
     step = max(1, round(3 / density))
     for i, group in enumerate(caption_groups):
         if i % step == 1:

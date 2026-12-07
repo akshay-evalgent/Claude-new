@@ -10,7 +10,7 @@ import numpy as np
 
 from .motion import ease_in_out
 
-HALF = {"whip": 5, "zoom": 3, "chain": 3}  # frames on each side of the cut
+HALF = {"whip": 5, "zoom": 3, "chain": 3, "flash": 2}  # frames on each side of the cut
 
 
 def _scaled(img: np.ndarray, factor: float) -> np.ndarray:
@@ -40,6 +40,20 @@ def zoom_through(a: np.ndarray, b: np.ndarray, u: float) -> np.ndarray:
     return cv2.blur(out, (kernel, kernel)) if kernel > 1 else out
 
 
+def flash(frame: np.ndarray, u: float) -> np.ndarray:
+    """A white flash peaking on the cut (u = 0.5), the hit of an impact or a reveal."""
+    w = 0.92 * (1 - abs(2 * u - 1)) ** 0.7
+    return cv2.addWeighted(frame, 1 - w, np.full_like(frame, 255), w, 0)
+
+
+def _join(kind: str, a: np.ndarray, b: np.ndarray, u: float, direction: int, outgoing: bool) -> np.ndarray:
+    if kind == "whip":
+        return whip(a, b, u, direction)
+    if kind == "flash":
+        return flash(a if outgoing else b, u)
+    return zoom_through(a, b, u)
+
+
 def frames(timeline: dict, sources: list):
     """Yield every frame of the film in order, as BGR arrays."""
     shots = timeline["shots"]
@@ -57,11 +71,11 @@ def frames(timeline: dict, sources: list):
             if h_out and i >= n - h_out:
                 u = (i - (n - h_out) + 0.5) / (2 * h_out)
                 other = sources[k + 1].frame(0, nxt["frames"])
-                frame = whip(frame, other, u, 1 if k % 2 == 0 else -1) if out_kind == "whip" else zoom_through(frame, other, u)
+                frame = _join(out_kind, frame, other, u, 1 if k % 2 == 0 else -1, True)
             elif h_in and i < h_in:
                 u = (h_in + i + 0.5) / (2 * h_in)
                 other = sources[k - 1].frame(prev["frames"] - 1, prev["frames"])
-                frame = whip(other, frame, u, 1 if (k - 1) % 2 == 0 else -1) if in_kind == "whip" else zoom_through(other, frame, u)
+                frame = _join(in_kind, other, frame, u, 1 if (k - 1) % 2 == 0 else -1, False)
             yield frame
 
 

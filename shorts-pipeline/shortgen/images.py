@@ -2,7 +2,7 @@
 
 Backends
   placeholder  flat colour cards with the prompt written on them; instant, for checking timing
-  sd-cpu       Stable Diffusion 1.5 (LCM, Dreamshaper) on a CPU; rough preview, faces change between shots
+  sd-cpu       Stable Diffusion 1.5 (LCM, Dreamshaper) on a CPU, upscaled with Real-ESRGAN; faces change between shots
   hf-klein     FLUX.2 [klein] 4B (Apache-2.0) on a free Hugging Face Space; needs HF_TOKEN, no GPU of your own
   flux2-klein  the same model on your own GPU (about 13 GB)
 
@@ -94,8 +94,26 @@ def _sd_cpu(sb, jobs, out_dir, size, log, seed=0, steps=6, model="SimianLuo/LCM_
                               style_first=True)
         image = pipe(prompt=prompt, width=432, height=768, num_inference_steps=steps, guidance_scale=8.0,
                      generator=torch.Generator().manual_seed(_seed(seed, shot["id"]))).images[0]
-        _cover(image, size).save(out_dir / f"{stem}.png")
+        _sharp(image, size, log).save(out_dir / f"{stem}.png")
         log(f"  image {i}/{len(jobs)} {stem}")
+
+
+def _sharp(image, size, log=print):
+    """Upscale with Real-ESRGAN (a cartoon model, about 7 s a picture on a CPU), so camera zooms stay crisp;
+    plain resizing if its weights cannot be had."""
+    global _upscaler_ok
+    if _upscaler_ok:
+        try:
+            from .upscale import upscale_to
+
+            return upscale_to(image, size)
+        except Exception as exc:  # no network for the weights, say: carry on with plain resizing
+            log(f"  upscaler unavailable ({str(exc)[:120]}); resizing instead")
+            _upscaler_ok = False
+    return _cover(image, size)
+
+
+_upscaler_ok = True
 
 
 # ---------------------------------------------------------------- FLUX.2 [klein]: hosted or local

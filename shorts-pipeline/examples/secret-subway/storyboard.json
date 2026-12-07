@@ -1,0 +1,494 @@
+{
+  "title": "The secret subway under Broadway",
+  "style": "Bold cartoon illustration, thick black ink outlines, flat vivid colours with simple cel shading, exaggerated caricature faces with huge expressive eyes and big mouths, dramatic lighting, rich palette of deep teal, brass gold, brick red and cream, detailed background",
+  "negative": "photo, realistic, 3d render, blurry, text, letters, watermark, signature, extra fingers, deformed face, frame, border",
+  "voices": {
+    "narrator": "am_michael"
+  },
+  "characters": {
+    "beach": {
+      "look": "Alfred Beach, a lean inventor of about forty with a big bushy black beard, round gold spectacles, an emerald green frock coat, a white shirt with a black bow tie and a tall black top hat"
+    },
+    "tweed": {
+      "look": "Boss Tweed, an enormous heavyset politician with a round bald head, a bushy ginger beard, a purple waistcoat straining at its buttons, a huge sparkling diamond pin and a fat cigar",
+      "voice": "am_fenrir"
+    },
+    "rider": {
+      "look": "an elegant lady in a crimson bustle dress with lace cuffs and a tiny feathered hat, black hair in a bun",
+      "voice": "af_nicole"
+    },
+    "digger": {
+      "look": "a young subway worker in 1912 with a soot-streaked face, a flat cap, brown overalls and a bright electric hand lamp",
+      "voice": "am_puck"
+    }
+  },
+  "places": {
+    "broadway": {
+      "look": "Broadway in New York in 1869: a street jammed with horse-drawn omnibuses, carts and carriages, mud, crowds, tall brick and cast-iron buildings, telegraph wires"
+    },
+    "office": {
+      "look": "a grand city hall office in 1870: gold-framed paintings, a huge mahogany desk piled with money, red velvet curtains"
+    },
+    "basement": {
+      "look": "the dim cellar of a clothing store: brick walls, bolts of cloth and crates, oil lanterns, a dark hole broken through the brick floor"
+    },
+    "tunnel": {
+      "look": "a round brick tunnel eight feet wide under the street, lit by oil lanterns, iron rails on the floor, a big round iron tunnelling shield"
+    },
+    "waiting_room": {
+      "look": "an elegant underground waiting room in 1870: painted frescoes on the walls, easy chairs, glowing lamps, a marble statue, a round goldfish pond, a grand piano"
+    },
+    "car": {
+      "look": "inside a small round passenger car shaped like a tube, plush red upholstered benches, brass lamps, polished wood"
+    },
+    "fan_room": {
+      "look": "a cavernous engine room with a gigantic iron blower fan in a round housing as big as a house, a steam engine, belts and pipes"
+    },
+    "sealed": {
+      "look": "a dark dusty abandoned brick tunnel full of cobwebs, broken bricks and rubble, beams of light cutting through the dust"
+    }
+  },
+  "beats": [
+    {
+      "text": "This man built a secret subway under New York in fifty-eight days.",
+      "shots": [
+        {
+          "image": "Extreme close-up of the bearded inventor's face, peering over his spectacles, lantern light from below, a brick tunnel behind him",
+          "cast": [
+            "beach"
+          ],
+          "place": "tunnel",
+          "expression": "sly half-lidded grin, one eyebrow raised high, finger pressed to his lips",
+          "camera": "crash_zoom",
+          "focus": [
+            0.5,
+            0.35
+          ],
+          "out": "whip",
+          "until": "under New York"
+        },
+        {
+          "image": "Low angle looking up at a crowded city street from a dark tunnel opening under the road, horses and carriages overhead",
+          "place": "broadway",
+          "camera": "rush_right",
+          "out": "cut"
+        }
+      ]
+    },
+    {
+      "text": "And he lied to the city to do it.",
+      "shots": [
+        {
+          "image": "Medium close-up of the bearded inventor in a city hall office, hiding a rolled-up blueprint of a tunnel behind his back",
+          "cast": [
+            "beach"
+          ],
+          "place": "office",
+          "expression": "innocent wide-eyed smile, eyebrows raised, a bead of sweat on his forehead",
+          "camera": "dutch_in",
+          "focus": [
+            0.5,
+            0.4
+          ],
+          "out": "zoom"
+        }
+      ]
+    },
+    {
+      "text": "It's 1869. Broadway is jammed with horses, carts and mud.",
+      "shots": [
+        {
+          "image": "High wide view down a long city street completely jammed with horse-drawn omnibuses and carts, crowds on the pavements",
+          "place": "broadway",
+          "camera": "snap_out",
+          "out": "cut",
+          "until": "It's 1869.",
+          "graphic": {
+            "text": "1869\nNEW YORK",
+            "style": "title"
+          }
+        },
+        {
+          "image": "Close-up of a horse rearing in the mud between two crashed carts, a driver shaking his fist",
+          "place": "broadway",
+          "camera": "impact",
+          "out": "whip"
+        }
+      ]
+    },
+    {
+      "text": "Alfred Beach has a wild idea. Go under it.",
+      "shots": [
+        {
+          "image": "Medium shot of the bearded inventor at a cluttered desk covered in magazines and drawings, a lamp glowing",
+          "cast": [
+            "beach"
+          ],
+          "place": "office",
+          "expression": "squinting in deep thought, chewing his pencil, one eyebrow knotted",
+          "then": {
+            "expression": "eyes bulging with excitement, huge grin showing teeth, pencil pointing straight down at the floor",
+            "at": 0.55
+          },
+          "camera": "push_in",
+          "focus": [
+            0.5,
+            0.38
+          ],
+          "out": "cut",
+          "until": "a wild idea."
+        },
+        {
+          "image": "Cutaway drawing of a street from the side: horses and carts on top, and a round tunnel with a little train car underneath",
+          "place": "broadway",
+          "camera": "snap_in",
+          "focus": [
+            0.5,
+            0.7
+          ],
+          "out": "zoom"
+        }
+      ]
+    },
+    {
+      "text": "But Boss Tweed runs this city.",
+      "shots": [
+        {
+          "image": "Low angle of the enormous politician leaning back in a giant chair behind a desk piled with money, cigar smoke curling",
+          "cast": [
+            "tweed"
+          ],
+          "place": "office",
+          "expression": "smug narrowed eyes, fat cheeks puffed, cigar clamped in a sneering mouth",
+          "camera": "crash_zoom",
+          "focus": [
+            0.5,
+            0.33
+          ],
+          "out": "cut"
+        }
+      ]
+    },
+    {
+      "who": "tweed",
+      "text": "Never!",
+      "shots": [
+        {
+          "image": "Close-up of the enormous politician slamming his fist on the desk, coins and cigar ash flying",
+          "cast": [
+            "tweed"
+          ],
+          "place": "office",
+          "expression": "roaring, mouth wide open showing teeth, eyes bulging, face red, veins on his bald head",
+          "camera": "impact",
+          "focus": [
+            0.5,
+            0.35
+          ],
+          "out": "flash"
+        }
+      ]
+    },
+    {
+      "text": "So Beach says it's a tube for mail.",
+      "shots": [
+        {
+          "image": "The bearded inventor holding up a tiny toy tube with a letter sticking out of it toward the camera, a city hall office behind",
+          "cast": [
+            "beach"
+          ],
+          "place": "office",
+          "expression": "fake innocent smile, eyes looking sideways, one eyebrow twitching",
+          "camera": "punch_in",
+          "focus": [
+            0.5,
+            0.42
+          ],
+          "out": "whip"
+        }
+      ]
+    },
+    {
+      "text": "His crew digs from a store basement.",
+      "shots": [
+        {
+          "image": "Workers with shovels and pickaxes digging a dark hole in a cellar floor at night, lanterns, piles of dirt between bolts of cloth",
+          "place": "basement",
+          "camera": "rush_left",
+          "out": "cut",
+          "until": "crew digs"
+        },
+        {
+          "image": "Close-up of a shovel full of dirt flying at the camera, lantern light",
+          "place": "tunnel",
+          "camera": "snap_in",
+          "out": "zoom"
+        }
+      ]
+    },
+    {
+      "text": "Fifty-eight days later, he opens the doors.",
+      "shots": [
+        {
+          "image": "The bearded inventor throwing open two ornate doors in a brick wall, warm golden light pouring out around him",
+          "cast": [
+            "beach"
+          ],
+          "place": "waiting_room",
+          "expression": "triumphant huge grin, arms flung wide, chin up, eyes sparkling",
+          "camera": "snap_out",
+          "focus": [
+            0.5,
+            0.4
+          ],
+          "out": "flash",
+          "graphic": {
+            "text": "58 DAYS",
+            "style": "tag",
+            "pos": [
+              0.5,
+              0.22
+            ],
+            "at": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "text": "Down there: paintings, a piano, a goldfish pond.",
+      "shots": [
+        {
+          "image": "Wide shot of an elegant underground waiting room with painted frescoes on the walls, easy chairs and glowing lamps",
+          "place": "waiting_room",
+          "camera": "rush_right",
+          "out": "cut",
+          "until": "paintings,"
+        },
+        {
+          "image": "A grand piano next to a marble statue in a glowing underground hall",
+          "place": "waiting_room",
+          "camera": "snap_in",
+          "out": "whip",
+          "until": "a piano,"
+        },
+        {
+          "image": "Close-up of bright orange goldfish in a round pond, lamplight shimmering on the water",
+          "place": "waiting_room",
+          "camera": "punch_in",
+          "out": "cut"
+        }
+      ]
+    },
+    {
+      "text": "The train? One car, blown by a giant fan called the Western Tornado.",
+      "shots": [
+        {
+          "image": "A small round passenger car like a giant tube on rails, sitting at the mouth of a brick tunnel",
+          "place": "tunnel",
+          "camera": "push_in",
+          "out": "cut",
+          "until": "One car,"
+        },
+        {
+          "image": "A gigantic iron blower fan as big as a house, spinning, wind and dust blasting toward the camera",
+          "place": "fan_room",
+          "camera": "crash_zoom",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "out": "whip",
+          "until": "a giant fan"
+        },
+        {
+          "image": "The round passenger car rushing through the brick tunnel, motion streaks, lanterns flashing past",
+          "place": "tunnel",
+          "camera": "rush_left",
+          "out": "cut"
+        }
+      ]
+    },
+    {
+      "who": "rider",
+      "text": "It's a palace!",
+      "shots": [
+        {
+          "image": "Close-up of the elegant lady inside the plush round passenger car, her feathered hat blown sideways by the wind",
+          "cast": [
+            "rider"
+          ],
+          "place": "car",
+          "expression": "dazzled, eyes huge and sparkling, mouth open in a delighted gasp, hands clasped at her chin",
+          "camera": "shake",
+          "focus": [
+            0.5,
+            0.38
+          ],
+          "out": "zoom"
+        }
+      ]
+    },
+    {
+      "text": "Four hundred thousand rides in one year.",
+      "shots": [
+        {
+          "image": "A long queue of top-hatted gentlemen and ladies in bustle dresses lining up down a staircase into the ground, excited faces",
+          "place": "broadway",
+          "camera": "rush_right",
+          "out": "cut",
+          "graphic": {
+            "text": "400,000",
+            "style": "tag",
+            "pos": [
+              0.5,
+              0.22
+            ],
+            "at": 0.2
+          }
+        }
+      ]
+    },
+    {
+      "text": "Tweed fights him for years. Beach finally wins in 1873. That same year, the market crashes. The money is gone.",
+      "shots": [
+        {
+          "image": "The enormous politician tearing up a paper permit, scraps flying, cigar in his teeth",
+          "cast": [
+            "tweed"
+          ],
+          "place": "office",
+          "expression": "nasty grin with clenched teeth, eyes narrowed to slits, eyebrows down",
+          "camera": "dutch_in",
+          "focus": [
+            0.5,
+            0.35
+          ],
+          "out": "cut",
+          "until": "for years."
+        },
+        {
+          "image": "The bearded inventor holding up a signed permit with a red wax seal",
+          "cast": [
+            "beach"
+          ],
+          "place": "office",
+          "expression": "overjoyed open-mouthed grin, eyes squeezed shut, fist pumping",
+          "camera": "snap_in",
+          "focus": [
+            0.5,
+            0.38
+          ],
+          "out": "cut",
+          "until": "in 1873."
+        },
+        {
+          "image": "A crowded stock exchange in panic, men in top hats screaming, papers flying everywhere",
+          "place": "broadway",
+          "camera": "impact",
+          "out": "cut",
+          "until": "market crashes."
+        },
+        {
+          "image": "Close-up of the bearded inventor opening an empty wallet, a single moth flying out",
+          "cast": [
+            "beach"
+          ],
+          "place": "office",
+          "expression": "devastated, eyes wet and drooping, mouth hanging open, shoulders slumped",
+          "camera": "push_in",
+          "focus": [
+            0.5,
+            0.4
+          ],
+          "out": "cut"
+        }
+      ]
+    },
+    {
+      "text": "Beach seals the tunnel. New York forgets.",
+      "shots": [
+        {
+          "image": "Workers bricking up a round tunnel entrance, the last gap of darkness closing",
+          "place": "tunnel",
+          "camera": "pull_out",
+          "out": "cut",
+          "until": "the tunnel."
+        },
+        {
+          "image": "A busy city street with horse carriages, nobody looking down, seen from high above",
+          "place": "broadway",
+          "camera": "tilt_up",
+          "out": "zoom"
+        }
+      ]
+    },
+    {
+      "text": "Until 1912, when subway diggers break through a wall.",
+      "shots": [
+        {
+          "image": "A sledgehammer smashing through an old brick wall in the dark, bricks and dust exploding toward the camera",
+          "place": "sealed",
+          "camera": "crash_zoom",
+          "out": "flash",
+          "until": "Until 1912,",
+          "graphic": {
+            "text": "1912",
+            "style": "title"
+          }
+        },
+        {
+          "image": "Workers with electric lamps climbing through a hole in a brick wall into a dark dusty tunnel",
+          "place": "sealed",
+          "camera": "push_in",
+          "out": "cut"
+        }
+      ]
+    },
+    {
+      "who": "digger",
+      "text": "There's a train down here!",
+      "shots": [
+        {
+          "image": "Close-up of the young worker holding up an electric lamp in a dark dusty tunnel",
+          "cast": [
+            "digger"
+          ],
+          "place": "sealed",
+          "expression": "terrified, eyes bulging with tiny pupils, jaw dropped, cap pushed back",
+          "camera": "snap_in",
+          "focus": [
+            0.5,
+            0.38
+          ],
+          "out": "whip"
+        }
+      ]
+    },
+    {
+      "text": "It's been waiting forty-two years. Because back in 1870...",
+      "shots": [
+        {
+          "image": "An old dusty round passenger car covered in cobwebs in a dark tunnel, a single beam of lamplight on it",
+          "place": "sealed",
+          "camera": "push_in",
+          "out": "zoom",
+          "until": "forty-two years."
+        },
+        {
+          "image": "Extreme close-up of the bearded inventor's face, peering over his spectacles, lantern light from below",
+          "cast": [
+            "beach"
+          ],
+          "place": "tunnel",
+          "expression": "sly half-lidded grin, one eyebrow raised high, finger pressed to his lips",
+          "camera": "snap_in",
+          "focus": [
+            0.5,
+            0.35
+          ],
+          "out": "cut"
+        }
+      ]
+    }
+  ]
+}

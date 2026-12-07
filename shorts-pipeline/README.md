@@ -148,6 +148,28 @@ No GPU of your own: free notebook services such as Kaggle and Google Colab have 
 FLUX.2 [klein] 4B is documented at about 13 GB, so it should fit there. The 14B Wan model will not, so on
 those keep `--motion camera`. Neither was tried for this project.
 
+## Fast camera moves (CPU)
+
+For high-energy Shorts, the camera can move the way fast-paced animated channels do: each move lands in the first
+fifth of the shot and then drifts, so every cut arrives with a jolt. All of it is drawn from the still on the CPU:
+
+| `camera` | What it does |
+|---|---|
+| `snap_in`, `snap_out` | zooms in or out in about a fifth of a second, then drifts |
+| `crash_zoom` | a deeper snap that lands with a jolt and a low hit |
+| `punch_in` | two jump zooms, no travel |
+| `rush_left`, `rush_right` | rushes across the picture, then settles |
+| `impact` | a hit that shakes out; `shake` wobbles like a handheld camera throughout |
+| `dutch_in` | a slow push that tilts the frame |
+
+Fast frames get motion blur. `out: flash` is a white flash on the cut with a hit. Snaps bring a short swish and
+crash zooms and impacts a hit, unless a transition sound already lands on that cut. `examples/secret-subway` uses them
+throughout:
+
+```bash
+.venv/bin/python -m shortgen make examples/secret-subway/storyboard.json --images sd-cpu --speed 1.1
+```
+
 ## Working in stages
 
 Every stage caches its output in the build folder, so a rerun only redoes what changed.
@@ -247,8 +269,9 @@ voice); judge the voices, the effects and the built-in bed by ear before publish
 - `--motion camera` moves a camera over still pictures. Characters do not move, though a `then` end state
   snaps in part way through; real animation needs `--motion hf-wan` or `--motion wan`.
 - Hosted Spaces can change their inputs or go offline; `shortgen/hosted.py` holds the two calls.
-- `sd-cpu` pictures are generated at 432x768 and enlarged, and the model has no character reference,
-  so a character's face changes between shots. It is a preview path.
+- `sd-cpu` pictures are generated at 432x768 and enlarged with Real-ESRGAN, and the model has no character
+  reference, so a character's face changes between shots. Give characters a loud, simple look (one coat colour, one
+  hat, one beard) so they read as the same person anyway.
 - The video model makes at most five seconds a clip; a longer shot is slowed to fit. Keep shots under five seconds.
 - Kokoro reads plainly. It does not shout, laugh or act; write character lines that work when read straight.
   The faces do the acting.

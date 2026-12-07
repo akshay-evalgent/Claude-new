@@ -9,8 +9,9 @@ import json
 import re
 from pathlib import Path
 
-CAMERAS = ("static", "push_in", "pull_out", "pan_left", "pan_right", "tilt_up", "tilt_down")
-OUTS = ("cut", "whip", "zoom", "chain")
+CAMERAS = ("static", "push_in", "pull_out", "pan_left", "pan_right", "tilt_up", "tilt_down",
+           "snap_in", "snap_out", "crash_zoom", "punch_in", "rush_left", "rush_right", "shake", "dutch_in", "impact")
+OUTS = ("cut", "whip", "zoom", "chain", "flash")
 GRAPHIC_STYLES = ("title", "tag")
 DEFAULT_FORMAT = {"width": 1080, "height": 1920, "fps": 24}
 

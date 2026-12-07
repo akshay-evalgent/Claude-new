@@ -272,3 +272,44 @@ def test_kaggle_clip_batches_stay_under_the_size_limit(tmp_path):
     for group in groups:
         names = {n for job in group for n in (job["a"], job["b"])}
         assert len(kaggle._payload({n: files[n] for n in names})) <= base + 170_000
+
+
+def test_fast_cameras_land_early_and_stay_on_the_picture():
+    from shortgen import motion
+
+    out, canvas = (1080, 1920), (1350, 2400)
+    for cam in motion.FAST + ("shake", "dutch_in"):
+        assert cam in storyboard.CAMERAS
+        rects = [motion.camera_rect(cam, i / 47, out, canvas, 2.0, (0.5, 0.4)) for i in range(48)]
+        assert all(len(r) == 4 for r in rects), cam
+        for z, cx, cy, _ in rects:  # the frame stays (almost) inside the canvas: at most a sliver of reflected border
+            assert cx - out[0] * z / 2 > -0.05 * out[0] and cx + out[0] * z / 2 < canvas[0] + 0.05 * out[0], cam
+            assert cy - out[1] * z / 2 > -0.05 * out[1] and cy + out[1] * z / 2 < canvas[1] + 0.05 * out[1], cam
+    # a snap zoom does most of its travel in the first fifth of the shot
+    z = [motion.camera_rect("snap_in", p, out, canvas, 2.0)[0] for p in (0.0, 0.2, 1.0)]
+    assert (z[0] - z[1]) > 0.85 * (z[0] - z[2])
+
+
+def test_fast_moves_are_blurred_and_the_flash_peaks_on_the_cut(tmp_path):
+    import cv2
+    import numpy as np
+
+    from shortgen import motion, render
+
+    rng = np.random.default_rng(0)
+    still = tmp_path / "s.png"
+    cv2.imwrite(str(still), (rng.random((300, 170, 3)) * 255).astype(np.uint8))
+    snap = motion.CameraSource(still, {"camera": "snap_in", "frames": 24}, (108, 192), 24)
+    calm = motion.CameraSource(still, {"camera": "static", "frames": 24}, (108, 192), 24)
+    # blur smooths the noise: a fast frame has less pixel-to-pixel contrast than a still one
+    assert np.abs(np.diff(snap.frame(1, 24).astype(int), axis=1)).mean() < 0.8 * np.abs(np.diff(calm.frame(1, 24).astype(int), axis=1)).mean()
+    frame = np.zeros((10, 10, 3), np.uint8)
+    assert render.flash(frame, 0.5).mean() > 200 and render.flash(frame, 0.0).mean() < 5
+
+
+def test_fast_cameras_bring_their_own_sounds():
+    shots = [{"start": 0.0, "end": 1.0, "camera": "push_in", "out": "cut"},
+             {"start": 1.0, "end": 2.0, "camera": "crash_zoom", "out": "flash"},
+             {"start": 2.0, "end": 3.0, "camera": "snap_in", "out": "cut"}]
+    names = [e["name"] for e in audio.place_sfx({"shots": shots, "graphics": []}, [])]
+    assert names.count("hit") == 2 and "swish" not in names  # the flash's hit stands in for the snap's swish

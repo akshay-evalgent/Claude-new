@@ -57,9 +57,19 @@ Rules for acting (this matters most)
 - Use `then` on 4 to 6 shots for anticipation and release: the shot opens on the build-up (cheeks puffed, squinting,
   slumped) and changes part way through (`at`, 0.15 to 0.85) to the release (a scream, jaw drop, sly grin).
 - After a bold claim, cut to someone reacting to it: laughing, gasping, deadpan.
-- `camera` is one of: static, push_in, pull_out, pan_left, pan_right, tilt_up, tilt_down. Vary it from shot to shot.
-- `out` is how the shot hands over to the next one: cut, whip (fast sideways blur), zoom (punch through) or chain
-  (one continuous move into the next scene). Use whip, zoom or chain for about half of the changes.
+- `camera` is one of: static, push_in, pull_out, pan_left, pan_right, tilt_up, tilt_down (calm), or the fast moves
+  snap_in, snap_out, crash_zoom, punch_in, rush_left, rush_right, impact, shake, dutch_in. Vary it from shot to shot.
+  For a high-energy short, use fast moves on about two shots in three:
+  - snap_in / snap_out: zooms in (or out) within the first fifth of the shot, then drifts. Hooks, reveals, punchlines.
+  - crash_zoom: a deeper, harder snap that lands with a jolt. The hook, a shock, a giant object.
+  - punch_in: two jump zooms, no travel. A face reacting, a detail, a list of things.
+  - rush_left / rush_right: rushes across the picture and settles. Crowds, places, things in motion.
+  - impact: a hit that shakes out. Fists on desks, crashes, slams. shake: handheld wobble throughout. Panic, speed.
+  - dutch_in: a slow push that tilts the frame. Scheming, lies, unease.
+  Set `focus` ([x, y], 0 to 1) to the face or object a zoom should land on.
+- `out` is how the shot hands over to the next one: cut, whip (fast sideways blur), zoom (punch through), flash (a white
+  flash with a hit; impacts and big reveals) or chain (one continuous move into the next scene). Use whip, zoom, flash
+  or chain for about half of the changes.
 
 Voices available (pick different ones for different speakers)
 - American: am_michael, am_fenrir, am_puck, am_adam, af_heart, af_bella, af_nicole, af_sarah
