@@ -6,7 +6,7 @@
  "cap_size": 48,
  "groups": [
   {
-   "caption": "Famous ruins in the 1800s vs today",
+   "caption": "Famous ruins in old photos vs today",
    "items": [
     {
      "img": "real/sphinx_t2.png",
@@ -39,6 +39,14 @@
     {
      "img": "real/angkor_n.jpg",
      "label": "Angkor Wat · today"
+    },
+    {
+     "img": "real/mp_t2.png",
+     "label": "Machu Picchu · 1912"
+    },
+    {
+     "img": "real/mp_n.jpg",
+     "label": "Machu Picchu · today"
     }
    ]
   }

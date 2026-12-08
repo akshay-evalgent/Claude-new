@@ -6,7 +6,7 @@
  "cap_size": 48,
  "groups": [
   {
-   "caption": "Before humans changed them vs today",
+   "caption": "Before humans changed them",
    "items": [
     {
      "img": "real/banana_t.jpg",
@@ -20,13 +20,13 @@
     },
     {
      "img": "real/corn_both.jpg",
-     "label": "Teosinte, the wild ancestor of corn",
+     "label": "Teosinte (top) became corn (bottom)",
      "noface": true,
      "crop": [
-      20,
       0,
-      940,
-      230
+      0,
+      960,
+      595
      ],
      "aspect": "natural"
     },
