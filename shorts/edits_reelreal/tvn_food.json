@@ -1,0 +1,81 @@
+{
+ "title": "Before humans changed them",
+ "shot": 1.532,
+ "aspect": 0.86,
+ "lab_size": 40,
+ "cap_size": 48,
+ "groups": [
+  {
+   "caption": "Before humans changed them vs today",
+   "items": [
+    {
+     "img": "real/banana_t.jpg",
+     "label": "Wild banana",
+     "noface": true
+    },
+    {
+     "img": "real/banana_n.jpg",
+     "label": "Banana · today",
+     "noface": true
+    },
+    {
+     "img": "real/corn_both.jpg",
+     "label": "Teosinte, the wild ancestor of corn",
+     "noface": true,
+     "crop": [
+      20,
+      0,
+      940,
+      230
+     ],
+     "aspect": "natural"
+    },
+    {
+     "img": "real/corn_n.jpg",
+     "label": "Corn · today",
+     "noface": true
+    },
+    {
+     "img": "real/melon_t.jpg",
+     "label": "Watermelon · painted in the 1600s",
+     "noface": true
+    },
+    {
+     "img": "real/melon_n.jpg",
+     "label": "Watermelon · today",
+     "noface": true
+    },
+    {
+     "img": "real/carrot_t.jpg",
+     "label": "Wild carrot root",
+     "noface": true
+    },
+    {
+     "img": "real/carrot_n.jpg",
+     "label": "Carrots · today",
+     "noface": true
+    },
+    {
+     "img": "real/cabbage_t.jpg",
+     "label": "Wild cabbage",
+     "noface": true
+    },
+    {
+     "img": "real/cabbage_n2.jpg",
+     "label": "Cabbage · today",
+     "noface": true
+    },
+    {
+     "img": "real/wolf.jpg",
+     "label": "Wolf",
+     "noface": true
+    },
+    {
+     "img": "real/dog.jpg",
+     "label": "Dog · today",
+     "noface": true
+    }
+   ]
+  }
+ ]
+}

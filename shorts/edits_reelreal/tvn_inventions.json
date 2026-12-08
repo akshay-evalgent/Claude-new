@@ -1,0 +1,64 @@
+{
+ "title": "Inventions first vs today",
+ "shot": 1.532,
+ "aspect": 0.86,
+ "lab_size": 40,
+ "cap_size": 48,
+ "groups": [
+  {
+   "caption": "The first versions of inventions vs today",
+   "items": [
+    {
+     "img": "real/car_t.jpg",
+     "label": "1885 · Benz Patent-Motorwagen",
+     "noface": true
+    },
+    {
+     "img": "real/car_n.jpg",
+     "label": "Today · Mercedes-Benz EQS",
+     "noface": true
+    },
+    {
+     "img": "real/plane_t.jpg",
+     "label": "1903 · The Wright brothers' first flight",
+     "noface": true
+    },
+    {
+     "img": "real/plane_n2.jpg",
+     "label": "Today · Airbus A350",
+     "noface": true
+    },
+    {
+     "img": "real/camera_t.jpg",
+     "label": "1839 · Daguerreotype camera",
+     "noface": true
+    },
+    {
+     "img": "real/camera_n.jpg",
+     "label": "Today · Mirrorless camera",
+     "noface": true
+    },
+    {
+     "img": "real/eniac_t.jpg",
+     "label": "1940s · ENIAC filled a whole room",
+     "noface": true
+    },
+    {
+     "img": "real/eniac_n.jpg",
+     "label": "Today · A laptop",
+     "noface": true
+    },
+    {
+     "img": "real/phone_t.jpg",
+     "label": "1983 · Motorola DynaTAC phone",
+     "noface": true
+    },
+    {
+     "img": "real/phone_both.jpg",
+     "label": "Today · Next to a smartphone",
+     "noface": true
+    }
+   ]
+  }
+ ]
+}

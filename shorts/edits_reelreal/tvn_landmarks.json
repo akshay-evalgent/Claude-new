@@ -1,0 +1,64 @@
+{
+ "title": "Landmarks being built",
+ "shot": 1.532,
+ "aspect": 0.86,
+ "lab_size": 40,
+ "cap_size": 48,
+ "groups": [
+  {
+   "caption": "Famous landmarks being built vs today",
+   "items": [
+    {
+     "img": "real/eiffel_t.jpg",
+     "label": "Eiffel Tower · 1888",
+     "noface": true
+    },
+    {
+     "img": "real/eiffel_n.jpg",
+     "label": "Eiffel Tower · today",
+     "noface": true
+    },
+    {
+     "img": "real/liberty_t.jpg",
+     "label": "Statue of Liberty's head · Paris, 1883",
+     "noface": true
+    },
+    {
+     "img": "real/liberty_n.jpg",
+     "label": "Statue of Liberty · today",
+     "noface": true
+    },
+    {
+     "img": "real/rushmore_t.jpg",
+     "label": "Mount Rushmore · c. 1932",
+     "noface": true
+    },
+    {
+     "img": "real/rushmore_n.jpg",
+     "label": "Mount Rushmore · today",
+     "noface": true
+    },
+    {
+     "img": "real/christ_t.jpg",
+     "label": "Christ the Redeemer · being built, 1920s",
+     "noface": true
+    },
+    {
+     "img": "real/christ_n.jpg",
+     "label": "Christ the Redeemer · today",
+     "noface": true
+    },
+    {
+     "img": "real/esb_t.jpg",
+     "label": "Empire State Building · 1930",
+     "noface": true
+    },
+    {
+     "img": "real/esb_n.jpg",
+     "label": "Empire State Building · today",
+     "noface": true
+    }
+   ]
+  }
+ ]
+}
