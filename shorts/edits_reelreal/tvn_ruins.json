@@ -1,0 +1,46 @@
+{
+ "title": "Ruins then vs now",
+ "shot": 1.532,
+ "aspect": 0.86,
+ "lab_size": 40,
+ "cap_size": 48,
+ "groups": [
+  {
+   "caption": "Famous ruins in the 1800s vs today",
+   "items": [
+    {
+     "img": "real/sphinx_t2.png",
+     "label": "Great Sphinx · late 1800s"
+    },
+    {
+     "img": "real/sphinx_n.jpg",
+     "label": "Great Sphinx · today"
+    },
+    {
+     "img": "real/colo_t.jpg",
+     "label": "Colosseum · c. 1870"
+    },
+    {
+     "img": "real/colo_n.jpg",
+     "label": "Colosseum · today"
+    },
+    {
+     "img": "real/taj_t.jpg",
+     "label": "Taj Mahal · 1860s"
+    },
+    {
+     "img": "real/taj_n.jpg",
+     "label": "Taj Mahal · today"
+    },
+    {
+     "img": "real/angkor_t.jpg",
+     "label": "Angkor Wat · 1866"
+    },
+    {
+     "img": "real/angkor_n.jpg",
+     "label": "Angkor Wat · today"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "title": "Young vs old 2",
+ "shot": 1.532,
+ "aspect": 0.86,
+ "lab_size": 40,
+ "cap_size": 48,
+ "groups": [
+  {
+   "caption": "Famous people, young vs old",
+   "items": [
+    {
+     "img": "real/gandhi_y.jpg",
+     "label": "Gandhi · 1876, age 7"
+    },
+    {
+     "img": "real/gandhi_o.jpg",
+     "label": "Gandhi · 1931"
+    },
+    {
+     "img": "real/tolstoy_y.jpg",
+     "label": "Leo Tolstoy · c. 1848, age 20"
+    },
+    {
+     "img": "real/tolstoy_o.jpg",
+     "label": "Leo Tolstoy · 1908"
+    },
+    {
+     "img": "real/twain_y.jpg",
+     "label": "Mark Twain · 1850"
+    },
+    {
+     "img": "real/twain_o.jpg",
+     "label": "Mark Twain · 1907"
+    },
+    {
+     "img": "real/douglass_y.jpg",
+     "label": "Frederick Douglass · 1840s"
+    },
+    {
+     "img": "real/douglass_o.jpg",
+     "label": "Frederick Douglass · c. 1879"
+    },
+    {
+     "img": "real/churchill_y.jpg",
+     "label": "Winston Churchill · 1898"
+    },
+    {
+     "img": "real/churchill_o2.jpg",
+     "label": "Winston Churchill · 1940s"
+    }
+   ]
+  }
+ ]
+}
