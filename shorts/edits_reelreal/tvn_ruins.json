@@ -10,7 +10,16 @@
    "items": [
     {
      "img": "real/sphinx_t2.png",
-     "label": "Great Sphinx · late 1800s"
+     "label": "Great Sphinx · late 1800s",
+     "aspect": "natural",
+     "cover": {
+      "crop": [
+       380,
+       100,
+       1580,
+       1167
+      ]
+     }
     },
     {
      "img": "real/sphinx_n.jpg",
@@ -18,7 +27,8 @@
     },
     {
      "img": "real/colo_t.jpg",
-     "label": "Colosseum · c. 1870"
+     "label": "Colosseum · c. 1870",
+     "aspect": "natural"
     },
     {
      "img": "real/colo_n.jpg",
@@ -26,7 +36,8 @@
     },
     {
      "img": "real/taj_t.jpg",
-     "label": "Taj Mahal · 1860s"
+     "label": "Taj Mahal · 1860s",
+     "aspect": "natural"
     },
     {
      "img": "real/taj_n.jpg",
@@ -37,7 +48,7 @@
      "label": "Angkor Wat · 1866"
     },
     {
-     "img": "real/angkor_n.jpg",
+     "img": "real/angkor_n6.jpg",
      "label": "Angkor Wat · today"
     },
     {

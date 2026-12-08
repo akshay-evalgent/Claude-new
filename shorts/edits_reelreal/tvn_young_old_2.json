@@ -10,7 +10,7 @@
    "items": [
     {
      "img": "real/gandhi_y.jpg",
-     "label": "Gandhi · 1876, age 7"
+     "label": "Gandhi · 1876"
     },
     {
      "img": "real/gandhi_o.jpg",
@@ -18,7 +18,7 @@
     },
     {
      "img": "real/tolstoy_y.jpg",
-     "label": "Leo Tolstoy · c. 1848, age 20"
+     "label": "Leo Tolstoy · c. 1848"
     },
     {
      "img": "real/tolstoy_o.jpg",
@@ -42,11 +42,17 @@
     },
     {
      "img": "real/churchill_o2.jpg",
-     "label": "Winston Churchill · 1895, age 20"
+     "label": "Winston Churchill · 1895"
     },
     {
-     "img": "real/churchill_o4.jpg",
-     "label": "Winston Churchill · 1940s"
+     "img": "real/churchill_o5.jpg",
+     "label": "Winston Churchill · 1944",
+     "crop": [
+      0,
+      120,
+      1150,
+      1457
+     ]
     }
    ]
   }
