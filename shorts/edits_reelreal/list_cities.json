@@ -10,7 +10,7 @@
    "items": [
     {
      "img": "real/babylon.jpg",
-     "label": "6th century BC · Babylon's Ishtar Gate (rebuilt in Berlin)",
+     "label": "6th century BC · Babylon's Ishtar Gate (rebuilt)",
      "noface": true
     },
     {
@@ -20,12 +20,12 @@
     },
     {
      "img": "real/rome.jpg",
-     "label": "2nd century · Rome (modern model)",
+     "label": "2nd century · Rome (model of the ancient city)",
      "noface": true
     },
     {
      "img": "real/constantinople.jpg",
-     "label": "6th century · Constantinople's Hagia Sophia (built 537)",
+     "label": "6th century · Hagia Sophia, Constantinople",
      "noface": true
     },
     {
