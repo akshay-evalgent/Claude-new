@@ -1,0 +1,63 @@
+{
+ "title": "Greatest conqueror of each century",
+ "shot": 2.043,
+ "lab_size": 40,
+ "aspect": 0.86,
+ "groups": [
+  {
+   "caption": "The greatest conqueror of each century",
+   "items": [
+    {
+     "img": "real/alexander.jpg",
+     "label": "4th century BC · Alexander the Great"
+    },
+    {
+     "img": "real/caesar.jpg",
+     "label": "1st century BC · Julius Caesar"
+    },
+    {
+     "img": "real/attila.jpg",
+     "label": "5th century · Attila the Hun (later painting)",
+     "crop": [
+      60,
+      30,
+      450,
+      483
+     ]
+    },
+    {
+     "img": "real/charlemagne.png",
+     "label": "8th century · Charlemagne (later bust)"
+    },
+    {
+     "img": "real/genghis.jpg",
+     "label": "13th century · Genghis Khan (later portrait)"
+    },
+    {
+     "img": "real/timur.jpg",
+     "label": "14th century · Timur (earliest known portrait)"
+    },
+    {
+     "img": "real/mehmed.jpg",
+     "label": "15th century · Mehmed II, painted by Gentile Bellini",
+     "crop": [
+      380,
+      380,
+      1840,
+      2078
+     ]
+    },
+    {
+     "img": "real/suleiman.jpg",
+     "label": "16th century · Suleiman the Magnificent"
+    },
+    {
+     "img": "real/napoleon.jpg",
+     "label": "19th century · Napoleon",
+     "face_h": 0.22
+    }
+   ]
+  }
+ ],
+ "cap_size": 46
+}

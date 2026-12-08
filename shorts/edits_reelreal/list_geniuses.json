@@ -1,0 +1,52 @@
+{
+ "title": "Greatest genius of each century",
+ "shot": 2.043,
+ "lab_size": 40,
+ "aspect": 0.86,
+ "groups": [
+  {
+   "caption": "The greatest genius of each century",
+   "items": [
+    {
+     "img": "real/archimedes.jpg",
+     "label": "3rd century BC · Archimedes (later portrait)",
+     "crop": [
+      150,
+      0,
+      1250,
+      1279
+     ]
+    },
+    {
+     "img": "real/avicenna.jpg",
+     "label": "11th century · Ibn Sina (Avicenna) (later portrait)"
+    },
+    {
+     "img": "real/leonardo.png",
+     "label": "15th century · Leonardo da Vinci"
+    },
+    {
+     "img": "real/copernicus.jpg",
+     "label": "16th century · Nicolaus Copernicus"
+    },
+    {
+     "img": "real/newton.jpg",
+     "label": "17th century · Isaac Newton"
+    },
+    {
+     "img": "real/mozart.jpg",
+     "label": "18th century · Wolfgang Amadeus Mozart"
+    },
+    {
+     "img": "real/tesla.jpg",
+     "label": "19th century · Nikola Tesla"
+    },
+    {
+     "img": "real/einstein.jpg",
+     "label": "20th century · Albert Einstein"
+    }
+   ]
+  }
+ ],
+ "cap_size": 48
+}

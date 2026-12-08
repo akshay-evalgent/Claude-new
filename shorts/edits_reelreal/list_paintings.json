@@ -1,0 +1,57 @@
+{
+ "title": "Most famous painting of each century",
+ "shot": 2.043,
+ "lab_size": 40,
+ "aspect": 0.86,
+ "groups": [
+  {
+   "caption": "Most famous painting of each century",
+   "items": [
+    {
+     "img": "real/qingming.png",
+     "label": "12th century · Along the River During the Qingming Festival, Zhang Zeduan",
+     "aspect": "natural"
+    },
+    {
+     "img": "real/giotto.jpg",
+     "label": "14th century · Lamentation, Giotto",
+     "aspect": "natural"
+    },
+    {
+     "img": "real/arnolfini.jpg",
+     "label": "15th century · The Arnolfini Portrait, Jan van Eyck",
+     "noface": true,
+     "cy": 0.45
+    },
+    {
+     "img": "real/monalisa.jpg",
+     "label": "16th century · Mona Lisa, Leonardo da Vinci",
+     "noface": true,
+     "cy": 0.42
+    },
+    {
+     "img": "real/pearl.jpg",
+     "label": "17th century · Girl with a Pearl Earring, Johannes Vermeer",
+     "aspect": "natural"
+    },
+    {
+     "img": "real/blueboy.jpg",
+     "label": "18th century · The Blue Boy, Thomas Gainsborough",
+     "noface": true,
+     "cy": 0.4
+    },
+    {
+     "img": "real/starry.jpg",
+     "label": "19th century · The Starry Night, Vincent van Gogh",
+     "aspect": "natural"
+    },
+    {
+     "img": "real/kiss.jpg",
+     "label": "20th century · The Kiss, Gustav Klimt",
+     "aspect": "natural"
+    }
+   ]
+  }
+ ],
+ "cap_size": 46
+}

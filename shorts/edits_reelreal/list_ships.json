@@ -1,0 +1,54 @@
+{
+ "title": "Most famous ship of each century",
+ "shot": 2.043,
+ "lab_size": 40,
+ "aspect": 0.86,
+ "groups": [
+  {
+   "caption": "The most famous ship of each century",
+   "items": [
+    {
+     "img": "real/khufu.jpg",
+     "label": "26th century BC · Khufu's ship, Egypt",
+     "aspect": "natural"
+    },
+    {
+     "img": "real/oseberg.jpg",
+     "label": "9th century · The Oseberg Viking ship",
+     "aspect": "natural"
+    },
+    {
+     "img": "real/santamaria.jpg",
+     "label": "15th century · Columbus's Santa María (later painting)",
+     "aspect": "natural"
+    },
+    {
+     "img": "real/maryrose.jpg",
+     "label": "16th century · Mary Rose, Henry VIII's warship",
+     "aspect": "natural"
+    },
+    {
+     "img": "real/mayflower.jpg",
+     "label": "17th century · The Mayflower (later illustration)",
+     "aspect": "natural"
+    },
+    {
+     "img": "real/victory.jpg",
+     "label": "18th century · HMS Victory",
+     "aspect": "natural"
+    },
+    {
+     "img": "real/beagle.jpg",
+     "label": "19th century · HMS Beagle, Darwin's ship",
+     "aspect": "natural"
+    },
+    {
+     "img": "real/titanic.jpg",
+     "label": "20th century · Titanic (1912)",
+     "aspect": "natural"
+    }
+   ]
+  }
+ ],
+ "cap_size": 48
+}
