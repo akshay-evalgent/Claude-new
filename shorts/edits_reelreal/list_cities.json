@@ -1,0 +1,54 @@
+{
+ "title": "Greatest city of each century",
+ "shot": 2.043,
+ "aspect": 0.86,
+ "lab_size": 40,
+ "cap_size": 48,
+ "groups": [
+  {
+   "caption": "The greatest city of each century",
+   "items": [
+    {
+     "img": "real/babylon.jpg",
+     "label": "6th century BC · Babylon's Ishtar Gate (rebuilt in Berlin)",
+     "noface": true
+    },
+    {
+     "img": "real/athens.jpg",
+     "label": "5th century BC · Athens (painted in 1846)",
+     "noface": true
+    },
+    {
+     "img": "real/rome.jpg",
+     "label": "2nd century · Rome (modern model)",
+     "noface": true
+    },
+    {
+     "img": "real/constantinople.jpg",
+     "label": "6th century · Constantinople's Hagia Sophia (built 537)",
+     "noface": true
+    },
+    {
+     "img": "real/kaifeng.png",
+     "label": "12th century · Kaifeng, from the Qingming scroll",
+     "noface": true
+    },
+    {
+     "img": "real/florence.jpg",
+     "label": "15th century · Florence (print, c. 1500)",
+     "noface": true
+    },
+    {
+     "img": "real/london.jpg",
+     "label": "19th century · London, by Gustave Doré (1872)",
+     "noface": true
+    },
+    {
+     "img": "real/newyork.jpg",
+     "label": "20th century · New York (1931)",
+     "noface": true
+    }
+   ]
+  }
+ ]
+}
