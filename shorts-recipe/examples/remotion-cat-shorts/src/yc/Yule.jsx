@@ -315,7 +315,7 @@ const S = [];
 const add = (id, t0, t1, Scene, cam, extra = {}) => S.push({ id, t0, t1, Scene, cam, ...extra });
 const FAR = { near: 8, far: 900000 };
 // 1. In Iceland, there's a giant cat: low among the houses, tilt up to the cat looming behind them
-const HOOK = keys([[0, { pos: V(-420, 130, 2400), target: V(250, 230, 0), fov: 44, ...FAR }], [1.94, { pos: V(-380, 150, 2120), target: () => GEYE.clone().add(V(-500, -220, 0)), fov: 44, ...FAR }, 'zoom']]);
+const HOOK = keys([[0, { pos: V(-420, 130, 2400), target: V(760, 320, -160), fov: 50, ...FAR }], [1.94, { pos: V(-380, 150, 2120), target: () => GEYE.clone().add(V(-500, -220, 0)), fov: 44, ...FAR }, 'zoom']]);
 function hookCat(u, t = 0) { return { pos: CAT_HOOK, yaw: YAW_HOOK, height: -1, pitch: -0.06, look: V(-400, 150, 2300), lookK: 0.9, pupil: 0.3, tail: tailT(t) }; }
 add('hook', 0, 1.94, Farm, HOOK, { opts: { cat: hookCat } });
 // 2. and every Christmas it hunts people: a giant paw comes down in the snow in front of the houses

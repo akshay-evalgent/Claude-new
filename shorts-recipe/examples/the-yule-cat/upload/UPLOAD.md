@@ -56,7 +56,14 @@ yule cat, jolakotturinn, icelandic christmas, iceland folklore, christmas cat, y
 
 As with the channel, the thumbnail is a frame from the video: the subject big, with the caption showing. No added text or logo.
 
-THUMB_TABLE
+| File | Frame | What it shows |
+|---|---|---|
+| `thumbnail-vertical.jpg` | 150 (5.0 s) | **Main pick.** The giant black cat's face, eyes glowing, under "JÓLAKÖTTURINN · THE YULE CAT" |
+| `thumbnail-alt-farm.jpg` | 20 (0.7 s) | The cat towering beside the lit turf houses, aurora behind |
+| `thumbnail-alt-lights.jpg` | 880 (29.3 s) | Reykjavík's light sculpture, "REYKJAVÍK" |
+| `thumbnail-alt-window.jpg` | 800 (26.7 s) | Glowing slit eyes at the farmhouse window |
+| `thumbnail-alt-mouse.jpg` | 450 (15.0 s) | The mouse on the snow, "1932 POEM" |
+| `thumbnail-16x9.jpg` | the main pick, pillarboxed | Only if a 16:9 thumbnail is asked for |
 
 Set it in the YouTube app: after selecting the video, tap the pencil icon on the preview, choose **Thumbnail**, then scrub to the frame or tap **Add from gallery**.
 
