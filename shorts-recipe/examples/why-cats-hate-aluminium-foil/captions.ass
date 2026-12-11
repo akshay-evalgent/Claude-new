@@ -1,0 +1,57 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Short,Nunito ExtraBold,74,&H00FFFFFF,&H00FFFFFF,&H64000000,&H78000000,-1,0,0,0,100,100,0,0,1,2.2,3,2,80,80,384,1
+Style: Prompt,Nunito ExtraBold,56,&H00FFFFFF,&H00FFFFFF,&H50000000,&H8C000000,-1,0,0,0,100,100,0,0,1,2.0,3,8,90,90,600,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.96,Short,,0,0,0,,Most cats freak
+Dialogue: 0,0:00:00.96,0:00:01.82,Short,,0,0,0,,out over foil
+Dialogue: 0,0:00:01.82,0:00:02.44,Short,,0,0,0,,and there are
+Dialogue: 0,0:00:02.44,0:00:03.76,Short,,0,0,0,,three reasons
+Dialogue: 0,0:00:03.76,0:00:04.22,Short,,0,0,0,,First
+Dialogue: 0,0:00:04.22,0:00:05.12,Short,,0,0,0,,the sound
+Dialogue: 0,0:00:05.12,0:00:06.00,Short,,0,0,0,,Every crinkle is
+Dialogue: 0,0:00:06.00,0:00:06.44,Short,,0,0,0,,a burst
+Dialogue: 0,0:00:06.44,0:00:07.04,Short,,0,0,0,,of sharp
+Dialogue: 0,0:00:07.04,0:00:07.66,Short,,0,0,0,,little clicks
+Dialogue: 0,0:00:07.66,0:00:08.50,Short,,0,0,0,,and cats hear
+Dialogue: 0,0:00:08.50,0:00:09.66,Short,,0,0,0,,sounds four times
+Dialogue: 0,0:00:09.66,0:00:10.28,Short,,0,0,0,,higher than
+Dialogue: 0,0:00:10.28,0:00:10.80,Short,,0,0,0,,we can
+Dialogue: 0,0:00:10.80,0:00:11.20,Short,,0,0,0,,up to
+Dialogue: 0,0:00:11.20,0:00:13.02,Short,,0,0,0,,85,000 hertz
+Dialogue: 0,0:00:13.02,0:00:13.78,Short,,0,0,0,,Their hearing is
+Dialogue: 0,0:00:13.78,0:00:14.36,Short,,0,0,0,,tuned for
+Dialogue: 0,0:00:14.36,0:00:14.82,Short,,0,0,0,,the squeaks
+Dialogue: 0,0:00:14.82,0:00:15.92,Short,,0,0,0,,of mice
+Dialogue: 0,0:00:15.92,0:00:16.38,Short,,0,0,0,,Second
+Dialogue: 0,0:00:16.38,0:00:17.42,Short,,0,0,0,,the feel
+Dialogue: 0,0:00:17.42,0:00:17.94,Short,,0,0,0,,Paw pads are
+Dialogue: 0,0:00:17.94,0:00:18.52,Short,,0,0,0,,packed with
+Dialogue: 0,0:00:18.52,0:00:19.42,Short,,0,0,0,,sensitive nerves
+Dialogue: 0,0:00:19.42,0:00:20.44,Short,,0,0,0,,and foil shifts
+Dialogue: 0,0:00:20.44,0:00:21.38,Short,,0,0,0,,and crackles under
+Dialogue: 0,0:00:21.38,0:00:22.68,Short,,0,0,0,,every step
+Dialogue: 0,0:00:22.68,0:00:23.00,Short,,0,0,0,,Third
+Dialogue: 0,0:00:23.00,0:00:23.92,Short,,0,0,0,,the flash
+Dialogue: 0,0:00:23.92,0:00:24.74,Short,,0,0,0,,Every move throws
+Dialogue: 0,0:00:24.74,0:00:25.46,Short,,0,0,0,,light around
+Dialogue: 0,0:00:25.46,0:00:26.46,Short,,0,0,0,,like something alive
+Dialogue: 0,0:00:26.46,0:00:27.68,Short,,0,0,0,,That's why people
+Dialogue: 0,0:00:27.68,0:00:28.26,Short,,0,0,0,,lay foil
+Dialogue: 0,0:00:28.26,0:00:28.92,Short,,0,0,0,,on counters
+Dialogue: 0,0:00:28.92,0:00:29.32,Short,,0,0,0,,to keep
+Dialogue: 0,0:00:29.32,0:00:30.36,Short,,0,0,0,,cats off
+Dialogue: 0,0:00:30.36,0:00:30.60,Short,,0,0,0,,So if
+Dialogue: 0,0:00:30.60,0:00:31.26,Short,,0,0,0,,your cat won't
+Dialogue: 0,0:00:31.26,0:00:31.80,Short,,0,0,0,,go near it
+Dialogue: 0,0:00:31.80,0:00:32.33,Short,,0,0,0,,now you know
+Dialogue: 1,0:00:24.60,0:00:28.20,Prompt,,0,0,0,,{\fad(300,250)}Send this to someone\Nwhose cat hates foil
