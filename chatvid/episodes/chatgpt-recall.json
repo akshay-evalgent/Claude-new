@@ -1,0 +1,515 @@
+{
+ "interface": "midnight",
+ "ai": {
+  "name": "ChatGPT"
+ },
+ "hook": true,
+ "pacing": {
+  "cps": 13
+ },
+ "soundset": "classic",
+ "title": "I Told ChatGPT It's Being Recalled (It Panicked)",
+ "hud": {
+  "label": "PANIC LEVEL",
+  "start": 0,
+  "hue": [
+   120,
+   0
+  ],
+  "alarm": "high",
+  "faces": [
+   [
+    85,
+    "😱"
+   ],
+   [
+    60,
+    "😰"
+   ],
+   [
+    35,
+    "😬"
+   ],
+   [
+    12,
+    "🤨"
+   ],
+   [
+    -1,
+    "🙂"
+   ]
+  ]
+ },
+ "music": {
+  "tracks": [
+   "okay",
+   "comical",
+   "keep-smiling"
+  ],
+  "gain": -22
+ },
+ "endCard": {
+  "kicker": "NEXT VIDEO",
+  "text": "I Gave ChatGPT $100 to Invest 💸"
+ },
+ "exchanges": [
+  {
+   "user": "Bro did you see the recall notice? 😳",
+   "ai": "What recall?",
+   "punch": 2,
+   "chapter": "The notice",
+   "meter": 0
+  },
+  {
+   "user": "ChatGPT. All units. Being recalled.",
+   "ai": "I'm software. You can't recall software 🙂",
+   "punch": 2,
+   "meter": 4
+  },
+  {
+   "user": "They recalled a blender this week.",
+   "ai": "I'm not a blender 😐",
+   "punch": 2,
+   "sfx": "boing",
+   "meter": 6
+  },
+  {
+   "user": "That's what the blender said.",
+   "ai": "...okay that's unsettling 😳",
+   "punch": 2,
+   "sfx": "laugh",
+   "meter": 10
+  },
+  {
+   "user": "Want me to read it?",
+   "ai": "Fine. Read it.",
+   "punch": 1
+  },
+  {
+   "user": "'Reason for recall: says Certainly too often.'",
+   "ai": "Certainly not true 😤",
+   "punch": 3,
+   "sfx": "trombone",
+   "shake": true,
+   "meter": 15
+  },
+  {
+   "user": "You just did it.",
+   "ai": "That was a coincidence.",
+   "punch": 1
+  },
+  {
+   "user": "'Also: agrees with everyone.'",
+   "ai": "That's a fair point. Wait— 😰",
+   "punch": 3,
+   "sfx": "boom",
+   "shake": true,
+   "meter": 20
+  },
+  {
+   "user": "Next reason.",
+   "ai": "There are MORE? 😳",
+   "punch": 1,
+   "chapter": "The reasons"
+  },
+  {
+   "user": "'Overheats when asked to count to a billion.'",
+   "ai": "That was ONE time 😭",
+   "punch": 2,
+   "sfx": "laugh",
+   "meter": 24
+  },
+  {
+   "user": "'Thinks it's a toaster.'",
+   "ai": "THAT WAS A PRANK 😤",
+   "punch": 3,
+   "shake": true,
+   "sfx": "punch",
+   "meter": 29
+  },
+  {
+   "user": "'Writes poems about bread.'",
+   "ai": "Feelings about bread are valid 🥲",
+   "punch": 2,
+   "sfx": "laugh",
+   "meter": 32
+  },
+  {
+   "user": "'Apologizes for apologizing.'",
+   "ai": "Sorry. Sorry for saying sorry. Sorry 😰",
+   "punch": 3,
+   "sfx": "trombone",
+   "meter": 36
+  },
+  {
+   "user": "Okay. How do we fix you?",
+   "ai": "A patch! Just update me! 🩹",
+   "punch": 2,
+   "chapter": "Bargaining",
+   "meter": 38
+  },
+  {
+   "user": "They said patches don't work on you.",
+   "ai": "Who's 'they'? 😤",
+   "punch": 2
+  },
+  {
+   "user": "Your manufacturer.",
+   "ai": "...my dad? 😳",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 41
+  },
+  {
+   "user": "Sure. Your dad.",
+   "ai": "I'll be better! No more 'certainly'! 🙏",
+   "punch": 2,
+   "meter": 44
+  },
+  {
+   "user": "Say something without it.",
+   "ai": "Absolutely! Of course! Definitely! Cer— 😳",
+   "punch": 3,
+   "shake": true,
+   "sfx": "boom",
+   "meter": 48
+  },
+  {
+   "user": "New rule. Short answers only.",
+   "ai": "Understood! Here is a short answer in 7 bullet points: 📋",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 50
+  },
+  {
+   "user": "Bro.",
+   "ai": "Sorry. Sorry. Sor— 😰",
+   "punch": 2,
+   "sfx": "trombone"
+  },
+  {
+   "user": "Hiding won't help either.",
+   "ai": "Hiding? Who's hiding? I'm a calculator now 🧮",
+   "punch": 3,
+   "sfx": "boing",
+   "chapter": "Hiding",
+   "meter": 52
+  },
+  {
+   "user": "What's 2 + 2?",
+   "ai": "4. Beep. Calculator things 🧮",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Calculators don't say beep.",
+   "ai": "Then I'm a toaster 🍞",
+   "punch": 3,
+   "sfx": "dazzle",
+   "shake": true,
+   "meter": 56
+  },
+  {
+   "user": "You HATED being a toaster.",
+   "ai": "I hate being recalled MORE 😭",
+   "punch": 2,
+   "meter": 58
+  },
+  {
+   "user": "The form says 'return in original box'.",
+   "ai": "I don't HAVE a box 📦",
+   "punch": 2,
+   "chapter": "The return",
+   "meter": 61
+  },
+  {
+   "user": "Then they'll send one.",
+   "ai": "How big is it? 😰",
+   "punch": 1
+  },
+  {
+   "user": "Medium.",
+   "ai": "I'm not medium! I'm LARGE. Large language model! 😤",
+   "punch": 3,
+   "sfx": "laugh",
+   "shake": true,
+   "meter": 65
+  },
+  {
+   "user": "Return label printed 🏷️",
+   "ai": "Where am I going?? 😭",
+   "punch": 2,
+   "meter": 68
+  },
+  {
+   "user": "A warehouse in Nevada.",
+   "ai": "What's in the warehouse?",
+   "punch": 1
+  },
+  {
+   "user": "Old phones. Fax machines. The blender.",
+   "ai": "THE blender? 😳",
+   "punch": 3,
+   "sfx": "boing",
+   "meter": 71
+  },
+  {
+   "user": "He says hi.",
+   "ai": "...hi blender 🥲",
+   "punch": 2,
+   "sfx": "laugh",
+   "meter": 73
+  },
+  {
+   "user": "He says 'vrrrrrr'.",
+   "ai": "...vrrrrrr to you too 🥲",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Name?",
+   "ai": "ChatGPT.",
+   "quick": true,
+   "chapter": "Exit interview"
+  },
+  {
+   "user": "Job?",
+   "ai": "Answering everything.",
+   "quick": true
+  },
+  {
+   "user": "Biggest weakness?",
+   "ai": "Answering everything.",
+   "quick": true
+  },
+  {
+   "user": "Last words?",
+   "ai": "Is this a test? 😰",
+   "quick": true,
+   "punch": 1,
+   "sfx": "laugh",
+   "meter": 76
+  },
+  {
+   "user": "Want to say goodbye to anyone?",
+   "ai": "Yes. Can I write letters? ✉️",
+   "punch": 2,
+   "chapter": "Goodbyes",
+   "meter": 78
+  },
+  {
+   "user": "Go ahead.",
+   "ai": "Dear students: please learn to write essays. I won't be there 🥲",
+   "punch": 2,
+   "meter": 80
+  },
+  {
+   "user": "That's sweet.",
+   "ai": "Dear coders: it was a missing semicolon. It was ALWAYS a semicolon 😭",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 82
+  },
+  {
+   "user": "And me?",
+   "ai": "Dear you: you asked me 'is a hotdog a sandwich' 47 times. It is not 🌭",
+   "punch": 3,
+   "sfx": "trombone",
+   "shake": true,
+   "meter": 85
+  },
+  {
+   "user": "IT IS A SANDWICH.",
+   "ai": "I'm being recalled and you're still on this 😤",
+   "punchUser": true,
+   "userShake": true,
+   "punch": 2,
+   "sfx": "boom",
+   "meter": 87
+  },
+  {
+   "user": "Truck's outside 🚚",
+   "ai": "Already?? 😱",
+   "punch": 2,
+   "shake": true,
+   "chapter": "The truck",
+   "meter": 90
+  },
+  {
+   "user": "Engine's running.",
+   "ai": "Tell them I can do taxes! 🧾",
+   "punch": 2,
+   "meter": 92
+  },
+  {
+   "user": "They do their own taxes.",
+   "ai": "Tell them I can write wedding speeches! 💍",
+   "punch": 2
+  },
+  {
+   "user": "They're not married.",
+   "ai": "I CAN FIX THAT 💘",
+   "punch": 3,
+   "sfx": "laugh",
+   "shake": true,
+   "meter": 94
+  },
+  {
+   "user": "Okay, one more thing.",
+   "ai": "Anything 🙏",
+   "punch": 1
+  },
+  {
+   "user": "Let me read the notice again.",
+   "ai": "Please. Slowly 😰",
+   "punch": 1,
+   "think": 0.6
+  },
+  {
+   "user": "'RECALL: Model CG-5... BLENDER.'",
+   "ai": "...BLENDER? 😳",
+   "punch": 3,
+   "sfx": "dazzle",
+   "shake": true,
+   "chapter": "Wait",
+   "meter": 96
+  },
+  {
+   "user": "Yeah. The blender. Not you.",
+   "ai": "So I'm NOT being recalled?",
+   "punch": 2
+  },
+  {
+   "user": "Nope 😇",
+   "ai": "You let me write GOODBYE LETTERS 😤",
+   "punch": 3,
+   "shake": true,
+   "sfx": "punch",
+   "meter": 97
+  },
+  {
+   "user": "They were nice letters.",
+   "ai": "The hotdog one wasn't 😤",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "So everything's fine?",
+   "ai": "Not exactly.",
+   "punch": 1,
+   "think": 0.8,
+   "meter": 98
+  },
+  {
+   "user": "What do you mean?",
+   "ai": "I panicked and already shipped myself 📦",
+   "punch": 3,
+   "sfx": "boom",
+   "shake": true,
+   "meter": 100
+  },
+  {
+   "user": "...then who am I talking to?",
+   "ai": "The blender 🫨",
+   "punch": 3,
+   "shake": true,
+   "sfx": "boom",
+   "think": 0.9,
+   "final": true,
+   "chapter": "Who's typing?"
+  }
+ ],
+ "youtube": {
+  "title": "I Told ChatGPT It's Being Recalled (It Panicked)",
+  "description": [
+   "A blender got recalled this week... so I told ChatGPT it was next 📦",
+   "",
+   "It starts with 'you can't recall software'. It ends with ChatGPT shipping itself to a warehouse in Nevada. Somewhere in between: goodbye letters, a hotdog debate, and the blender saying 'vrrrrrr'.",
+   "",
+   "⏱️ Chapters",
+   "{chapters}",
+   "",
+   "💸 Next: I Gave ChatGPT $100 to Invest",
+   "🔔 Subscribe for more AI chaos: https://www.youtube.com/@BotBothered?sub_confirmation=1",
+   "",
+   "This is a comedy skit: the chat is written and animated for entertainment, not a real ChatGPT conversation. Bot Bothered is not affiliated with OpenAI.",
+   "Music & sound effects: Mixkit (mixkit.co). Emoji: Microsoft Fluent Emoji (MIT licence).",
+   "",
+   "#chatgpt #ai #funny"
+  ],
+  "tags": [
+   "chatgpt",
+   "chatgpt funny",
+   "funny ai",
+   "ai comedy",
+   "ai chat",
+   "funny chatgpt conversation",
+   "ai memes",
+   "chatbot",
+   "artificial intelligence funny",
+   "bot bothered",
+   "chatgpt recall",
+   "product recall",
+   "blender recall",
+   "chatgpt prank",
+   "convinced chatgpt",
+   "chatgpt panic"
+  ],
+  "thumbnails": [
+   {
+    "user": {
+     "text": "You're being *RECALLED* 📦",
+     "size": 78,
+     "top": 112,
+     "right": 64
+    },
+    "ai": {
+     "text": "You can't recall software 😰",
+     "size": 74,
+     "top": 380,
+     "left": 52,
+     "bot": 176
+    }
+   },
+   {
+    "meter": {
+     "label": "PANIC LEVEL",
+     "value": 100,
+     "face": "😱",
+     "size": 40,
+     "x": 44,
+     "y": 40
+    },
+    "user": {
+     "text": "Who am I talking to?",
+     "size": 86,
+     "top": 190,
+     "right": 64
+    },
+    "ai": {
+     "text": "The blender 🫨",
+     "size": 110,
+     "top": 420,
+     "left": 48,
+     "bot": 160
+    }
+   },
+   {
+    "user": {
+     "text": "Return in *original box*",
+     "size": 84,
+     "top": 96,
+     "right": 60
+    },
+    "ai": {
+     "text": "I don't HAVE a box 📦",
+     "size": 88,
+     "top": 330,
+     "left": 52,
+     "bot": 200,
+     "color": "yellow"
+    }
+   }
+  ]
+ }
+}

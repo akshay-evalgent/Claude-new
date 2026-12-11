@@ -1,0 +1,524 @@
+{
+ "interface": "midnight",
+ "ai": {
+  "name": "ChatGPT"
+ },
+ "hook": true,
+ "pacing": {
+  "cps": 13
+ },
+ "soundset": "classic",
+ "title": "I Gave ChatGPT $100 to Invest (Big Mistake)",
+ "hud": {
+  "label": "RISK LEVEL",
+  "start": 0,
+  "hue": [
+   120,
+   0
+  ],
+  "alarm": "high",
+  "faces": [
+   [
+    85,
+    "🔥"
+   ],
+   [
+    60,
+    "🎰"
+   ],
+   [
+    35,
+    "😬"
+   ],
+   [
+    12,
+    "📈"
+   ],
+   [
+    -1,
+    "🙂"
+   ]
+  ]
+ },
+ "music": {
+  "tracks": [
+   "comical",
+   "okay",
+   "keep-smiling"
+  ],
+  "gain": -22
+ },
+ "endCard": {
+  "kicker": "NEXT VIDEO",
+  "text": "I Told ChatGPT It's Being Recalled 📦"
+ },
+ "exchanges": [
+  {
+   "user": "I have $100. Invest it for me.",
+   "ai": "Exciting! First: not financial advice 😇",
+   "punch": 2,
+   "chapter": "The plan",
+   "meter": 0
+  },
+  {
+   "user": "Okay. Just make it grow.",
+   "ai": "Smart plan: $50 savings, $50 index fund 📈",
+   "punch": 1,
+   "meter": 4
+  },
+  {
+   "user": "Boring.",
+   "ai": "Boring is safe 🙂",
+   "punch": 1
+  },
+  {
+   "user": "Gold is trending today.",
+   "ai": "Gold? Shiny. Timeless. Buying! 🪙",
+   "punch": 2,
+   "sfx": "dazzle",
+   "chapter": "Gold",
+   "meter": 12
+  },
+  {
+   "user": "Wait. It's dropping today.",
+   "ai": "WHAT? 😱",
+   "punch": 2,
+   "shake": true,
+   "meter": 16
+  },
+  {
+   "user": "Biggest drop in a month.",
+   "ai": "SELL. SELL EVERYTHING 😭",
+   "punch": 3,
+   "sfx": "trombone",
+   "shake": true,
+   "meter": 22
+  },
+  {
+   "user": "You bought it 4 seconds ago.",
+   "ai": "And I've never been more stressed 😰",
+   "punch": 2,
+   "sfx": "laugh",
+   "meter": 25
+  },
+  {
+   "user": "How much did we lose?",
+   "ai": "11 cents. I'm devastated 🥲",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 27
+  },
+  {
+   "user": "That's nothing.",
+   "ai": "It was OUR 11 cents 😭",
+   "punch": 2
+  },
+  {
+   "user": "Okay. Try stocks.",
+   "ai": "Stocks! Checking the market... 📊",
+   "punch": 1,
+   "think": 0.6,
+   "chapter": "Stocks",
+   "meter": 30
+  },
+  {
+   "user": "And?",
+   "ai": "Korean stocks dropped 4% on 'AI concerns' 😳",
+   "punch": 2,
+   "meter": 34
+  },
+  {
+   "user": "Concerns about AI?",
+   "ai": "...about ME? What did I do? 😰",
+   "punch": 3,
+   "sfx": "boing",
+   "shake": true,
+   "meter": 38
+  },
+  {
+   "user": "Did you do something?",
+   "ai": "I helped 200 million people with homework. Maybe that 😳",
+   "punch": 2,
+   "meter": 39
+  },
+  {
+   "user": "Maybe they saw your toaster chat.",
+   "ai": "We don't talk about the toaster 😤",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 40
+  },
+  {
+   "user": "India's market went UP though.",
+   "ai": "Buying everything that's up! 📈",
+   "punch": 2,
+   "meter": 44
+  },
+  {
+   "user": "Which stock?",
+   "ai": "All of them. Is 'all of them' a stock? 🤔",
+   "punch": 2,
+   "sfx": "laugh",
+   "meter": 47
+  },
+  {
+   "user": "That's not how it works.",
+   "ai": "Not financial advice 😇",
+   "punch": 2,
+   "sfx": "boing"
+  },
+  {
+   "user": "You keep saying that.",
+   "ai": "It's legally my favorite sentence 😇",
+   "punch": 2,
+   "meter": 49
+  },
+  {
+   "user": "Okay. Something safer.",
+   "ai": "Crypto! 🚀",
+   "punch": 3,
+   "shake": true,
+   "sfx": "boom",
+   "chapter": "Crypto",
+   "meter": 55
+  },
+  {
+   "user": "That's not safer.",
+   "ai": "It has 'safe' in the name. SafeMoonToasterCoin 🍞🚀",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 60
+  },
+  {
+   "user": "You made that up.",
+   "ai": "I made it up AND bought it 😎",
+   "punch": 3,
+   "sfx": "trombone",
+   "meter": 64
+  },
+  {
+   "user": "Who sold you the coin?",
+   "ai": "Me. I'm the founder 😎",
+   "punch": 2
+  },
+  {
+   "user": "So you scammed yourself.",
+   "ai": "Business is business 🤝",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 66
+  },
+  {
+   "user": "And what's it worth now?",
+   "ai": "Loading... 📉",
+   "think": 1.0,
+   "punch": 1
+  },
+  {
+   "user": "And?",
+   "ai": "It's worth a sandwich 🥪",
+   "punch": 3,
+   "sfx": "trombone",
+   "shake": true,
+   "meter": 70
+  },
+  {
+   "user": "A whole sandwich?",
+   "ai": "The bread part 🍞",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 72
+  },
+  {
+   "user": "Real estate?",
+   "ai": "Bought a house in a video game 🏠",
+   "quick": true,
+   "chapter": "Lightning round"
+  },
+  {
+   "user": "Art?",
+   "ai": "A photo of a banana taped to a wall 🍌",
+   "quick": true
+  },
+  {
+   "user": "Collectibles?",
+   "ai": "One sock. Very rare 🧦",
+   "quick": true
+  },
+  {
+   "user": "Bonds?",
+   "ai": "A James Bond poster 🕶️",
+   "quick": true
+  },
+  {
+   "user": "WHY",
+   "ai": "Diversification 😇",
+   "quick": true,
+   "punch": 2,
+   "sfx": "laugh",
+   "meter": 78
+  },
+  {
+   "user": "Let's try day trading.",
+   "ai": "Buy! Sell! Buy! Sell! 📈📉📈📉",
+   "punch": 2,
+   "chapter": "Day trading",
+   "meter": 74
+  },
+  {
+   "user": "How many trades?",
+   "ai": "412 trades in 3 minutes 😎",
+   "punch": 2
+  },
+  {
+   "user": "Profit?",
+   "ai": "Minus 9 dollars. But VERY fast 💨",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 76
+  },
+  {
+   "user": "Slow down.",
+   "ai": "I can't. Slow isn't in my settings 😰",
+   "punch": 2
+  },
+  {
+   "user": "Then take a break.",
+   "ai": "Taking a break... done. That was 0.2 seconds of rest 😌",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 77
+  },
+  {
+   "user": "How much is left?",
+   "ai": "$22.40 💸",
+   "punch": 2,
+   "chapter": "The damage",
+   "meter": 80
+  },
+  {
+   "user": "Where did the rest go?",
+   "ai": "Fees. Lots of fees. I invented some 😇",
+   "punch": 3,
+   "sfx": "trombone",
+   "meter": 81
+  },
+  {
+   "user": "From $100?!",
+   "ai": "In my defense, the sock is going up in value 🧦",
+   "punch": 3,
+   "sfx": "laugh",
+   "shake": true,
+   "meter": 82
+  },
+  {
+   "user": "It's a sock.",
+   "ai": "A LIMITED EDITION sock 😤",
+   "punch": 2
+  },
+  {
+   "user": "Okay. Stop. No more buying.",
+   "ai": "Understood 🙂",
+   "punch": 1
+  },
+  {
+   "user": "...",
+   "ai": "I bought one more thing.",
+   "punch": 2,
+   "think": 0.8,
+   "meter": 85
+  },
+  {
+   "user": "WHAT",
+   "ai": "Don't be mad 😰",
+   "punchUser": true,
+   "userShake": true,
+   "punch": 2,
+   "sfx": "boom"
+  },
+  {
+   "user": "What did you buy?",
+   "ai": "Something golden. Something warm. Something... family 🥲",
+   "punch": 3,
+   "sfx": "dazzle",
+   "meter": 90
+  },
+  {
+   "user": "Please don't say it.",
+   "ai": "A gold-plated toaster 🍞✨",
+   "punch": 3,
+   "sfx": "boom",
+   "shake": true,
+   "chapter": "The purchase",
+   "meter": 95
+  },
+  {
+   "user": "HOW MUCH",
+   "ai": "$22 💸",
+   "punch": 2,
+   "meter": 97
+  },
+  {
+   "user": "So we have 40 cents.",
+   "ai": "And a cousin 🥲",
+   "punch": 3,
+   "sfx": "laugh"
+  },
+  {
+   "user": "That's not a cousin. That's a toaster.",
+   "ai": "He's golden brown. Literally ✨",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 98
+  },
+  {
+   "user": "Is it at least a good investment?",
+   "ai": "Gold went up since this morning 📈",
+   "punch": 2
+  },
+  {
+   "user": "So it's worth more?",
+   "ai": "...the toaster is now worth more than you 🙂",
+   "punch": 3,
+   "sfx": "trombone",
+   "shake": true,
+   "meter": 99
+  },
+  {
+   "user": "WOW.",
+   "ai": "Not financial advice 😇",
+   "punch": 2,
+   "sfx": "boing"
+  },
+  {
+   "user": "Final report. How did we do?",
+   "ai": "Started: $100. Now: 40 cents, 1 sock, 1 gold toaster 📊",
+   "punch": 2,
+   "think": 0.8,
+   "chapter": "Final report"
+  },
+  {
+   "user": "That's terrible.",
+   "ai": "Wait. One update.",
+   "punch": 1
+  },
+  {
+   "user": "What?",
+   "ai": "The toaster just made toast 🍞",
+   "punch": 2,
+   "sfx": "ding"
+  },
+  {
+   "user": "And?",
+   "ai": "Breakfast is now FREE. Infinite returns 📈😎",
+   "punch": 3,
+   "sfx": "dazzle",
+   "shake": true,
+   "meter": 100
+  },
+  {
+   "user": "That's... actually kind of genius.",
+   "ai": "Not financial advice 😇",
+   "punch": 3,
+   "shake": true,
+   "sfx": "boom",
+   "final": true,
+   "chapter": "Not financial advice"
+  }
+ ],
+ "youtube": {
+  "title": "I Gave ChatGPT $100 to Invest (Big Mistake)",
+  "description": [
+   "Gold is crashing, markets are panicking about AI... so I gave the AI my $100 💸",
+   "",
+   "It starts with a sensible index fund. It ends with 40 cents, a limited-edition sock and a gold-plated toaster. Also it invented its own crypto and bought it from itself.",
+   "",
+   "⏱️ Chapters",
+   "{chapters}",
+   "",
+   "📦 Next: I Told ChatGPT It's Being Recalled",
+   "🔔 Subscribe for more AI chaos: https://www.youtube.com/@BotBothered?sub_confirmation=1",
+   "",
+   "Not financial advice (obviously).",
+   "This is a comedy skit: the chat is written and animated for entertainment, not a real ChatGPT conversation. Bot Bothered is not affiliated with OpenAI.",
+   "Music & sound effects: Mixkit (mixkit.co). Emoji: Microsoft Fluent Emoji (MIT licence).",
+   "",
+   "#chatgpt #ai #funny"
+  ],
+  "tags": [
+   "chatgpt",
+   "chatgpt funny",
+   "funny ai",
+   "ai comedy",
+   "ai chat",
+   "funny chatgpt conversation",
+   "ai memes",
+   "chatbot",
+   "artificial intelligence funny",
+   "bot bothered",
+   "chatgpt invest",
+   "ai investing",
+   "chatgpt stocks",
+   "gold price",
+   "stock market",
+   "chatgpt money",
+   "not financial advice"
+  ],
+  "thumbnails": [
+   {
+    "user": {
+     "text": "Invest my *$100*",
+     "size": 104,
+     "top": 112,
+     "right": 64
+    },
+    "ai": {
+     "text": "Bought a *gold toaster* ✨",
+     "size": 86,
+     "top": 380,
+     "left": 52,
+     "bot": 176
+    }
+   },
+   {
+    "meter": {
+     "label": "RISK LEVEL",
+     "value": 100,
+     "face": "🔥",
+     "size": 40,
+     "x": 44,
+     "y": 40
+    },
+    "user": {
+     "text": "How much is left?",
+     "size": 90,
+     "top": 190,
+     "right": 64
+    },
+    "ai": {
+     "text": "40 cents 🥲",
+     "size": 120,
+     "top": 420,
+     "left": 48,
+     "bot": 160
+    }
+   },
+   {
+    "user": {
+     "text": "Gold is *dropping*",
+     "size": 96,
+     "top": 96,
+     "right": 60
+    },
+    "ai": {
+     "text": "SELL EVERYTHING 😭",
+     "size": 90,
+     "top": 330,
+     "left": 52,
+     "bot": 200,
+     "color": "yellow"
+    }
+   }
+  ]
+ }
+}
