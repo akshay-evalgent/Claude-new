@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# finish.sh <xt|yc> <framesDir> <workDir> <voDir> <soundsDir> : mix, master and encode a rendered short into its example folder
+# finish.sh <xt|yc|rd|af> <framesDir> <workDir> <voDir> <soundsDir> : mix, master and encode a rendered short into its example folder
 #   mix: music + real sound effects + voice (audio/mix_xmas.py), then a two-pass loudnorm to about -11 LUFS, true peak -1 dB
 #   video: the captioned short (captions.ass with the share prompt burned in) and a clean copy, exactly N frames each
 set -euo pipefail
 KEY=$1; FR=$2; W=$3; VO=$4; SND=$5; P="$(cd "$(dirname "$0")/.." && pwd)"
-case $KEY in xt) N=968; SLUG=why-cats-attack-christmas-trees ;; yc) N=1035; SLUG=the-yule-cat ;; *) echo "unknown key $KEY" >&2; exit 1 ;; esac
+case $KEY in xt) N=968; SLUG=why-cats-attack-christmas-trees ;; yc) N=1035; SLUG=the-yule-cat ;;
+  rd) N=1090; SLUG=why-reindeer-eyes-turn-blue ;; af) N=970; SLUG=why-cats-hate-aluminium-foil ;; *) echo "unknown key $KEY" >&2; exit 1 ;; esac
 E="$P/../$SLUG"; mkdir -p "$W/stems" "$W/fonts" "$E/output"; DUR=$(python3 -c "print(round($N/30, 6))")
 python3 "$P/audio/mix_xmas.py" "$VO/vo.wav" "$SND" "$VO/words.json" "$W/mix_raw.wav" "$W/stems" "$KEY"
 M=$(ffmpeg -nostdin -hide_banner -i "$W/mix_raw.wav" -af "volume=7dB,alimiter=limit=0.85:attack=3:release=60:level=false,loudnorm=I=-11:TP=-1.0:LRA=6:print_format=json" -f null - 2>&1 | python3 -c "

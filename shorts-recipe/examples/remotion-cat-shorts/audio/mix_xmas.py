@@ -7,7 +7,7 @@ from scipy import signal
 
 SR = 48000
 KEY = sys.argv[6]
-DUR = {'xt': 968, 'yc': 1035}[KEY] / 30
+DUR = {'xt': 968, 'yc': 1035, 'rd': 1090, 'af': 970}[KEY] / 30
 vo_path, snd_dir, words_path, out_path, stems_dir = sys.argv[1:6]
 N = int(round(DUR * SR))
 rng = np.random.default_rng(7)
@@ -90,7 +90,9 @@ def tile_bed(i, s0, s1, gain_db, lowpass=None, xf=0.4):
 
 # ---------------- cues (seconds): the shot cuts ----------------
 CUTS = {'xt': [2.3, 3.26, 4.95, 7.2, 9.9, 11.9, 13.0, 14.6, 16.1, 18.4, 20.95, 24.5, 26.6, 28.25, 30.15, 31.5],
-        'yc': [1.94, 4.18, 5.72, 8.96, 12.14, 13.98, 17.36, 19.34, 21.3, 23.56, 25.9, 27.64, 30.0, 32.44, 34.18]}[KEY]
+        'yc': [1.94, 4.18, 5.72, 8.96, 12.14, 13.98, 17.36, 19.34, 21.3, 23.56, 25.9, 27.64, 30.0, 32.44, 34.18],
+        'rd': [1.76, 3.4, 5.7, 7.98, 9.0, 10.14, 11.9, 14.4, 16.92, 18.6, 20.34, 22.16, 25.58, 28.8, 32.38, 35.38],
+        'af': [2.6, 3.76, 5.12, 7.9, 13.0, 15.92, 17.42, 19.42, 22.68, 23.92, 26.46, 30.36]}[KEY]
 SW = [('fs719637', 0.0, 0.49), ('fs719636', 0.0, 0.55), ('fs855844', 0.0, 0.62), ('fs352719', 0.0, 0.6), ('fs257713', 0.0, 0.47), ('fs391448', 0.6, 1.4)]
 for i, tc in enumerate(CUTS + [DUR]):
     nm, a, b = SW[i % len(SW)]; x = rec(nm, a, b, 0.003, 0.08)
@@ -149,6 +151,41 @@ elif KEY == 'yc':
     at_peak(fx, rec('fs463789', 9.3, 10.0, 0.01, 0.15), 16.1, -10, -0.1)
     place(fx, rec('fs505487', 20.0, 24.2, 0.05, 0.4), 21.35, -3)                                 # real knitting needles
     place(amb, tile_bed('fs121762', 100.0, 140.0, -17) * spans([(27.64, 32.44)]), 0.0)          # a Reykjavík street (Sjafnargata)
+elif KEY == 'rd':
+    snow = spans([(0, 3.4), (10.14, 11.9), (18.6, 32.38), (35.38, DUR + 1)])
+    place(amb, tile_bed('fs117136', 2.0, 58.0, -18) * snow, 0.0)                                 # an Arctic wind
+    herd = spans([(0, 1.76), (7.98, 9.0), (10.14, 11.9), (18.6, 22.16), (35.38, DUR + 1)])
+    place(amb, tile_bed('fs250314', 95.0, 145.0, -16) * herd, 0.0)                              # a real reindeer herd (Lapland round-up, YLE)
+    place(amb, tile_bed('fs117136', 2.0, 58.0, -24, lowpass=700) * spans([(8.0, 10.14)]), 0.0)  # a softer summer wind
+    eyes = spans([(1.76, 7.98), (9.0, 10.14), (11.9, 18.6)])
+    place(amb, tile_bed('fs117136', 2.0, 58.0, -27, lowpass=380) * eyes, 0.0)                   # the wind, far off, in the close-ups
+    place(fx, rec('fs398430', 0.6, 4.4, 0.05, 0.8), 22.45, -9, -0.3)                             # a real wolf howling
+    at_peak(fx, lp(rec('fs264205', 0.7, 1.6, 0.003, 0.25), 2500), 27.06, -6, 0.2)               # the antler lands: a horn dropped (muffled for snow)
+    at_peak(fx, giant(first_onset('fs543385', 0.1, 0.9, 0.6), 0.85, 1600), 27.06, -10, 0.2)     # and sinks into the snow
+    place(fx, rec('fs334694', 8.6, 15.4, 0.1, 0.8), 32.42, -6)                                   # a real reindeer sledge passing, its bell ringing (YLE)
+elif KEY == 'af':
+    place(amb, tile_bed('fs205165', 1.0, 40.0, -21) * spans([(0, DUR + 1)]), 0.0)                # a quiet kitchen (room tone)
+    place(amb, room, 0.0)
+    foilA = lambda a, b, fo=0.15: rec('fs835787', a, b, 0.004, fo)                               # real aluminium foil crumpled (CC0)
+    foilB = lambda a, b, fo=0.15: rec('fs71273', a, b, 0.004, fo)                                # real foil crinkling
+    place(fx, foilA(0.5, 1.0, 0.2), 0.32, -17, -0.1)                                             # the hook: a nose on the foil, a crackle
+    at_peak(fx, foilB(1.0, 1.7, 0.2), 0.64, -8, -0.1)                                            # it leaps: the foil snaps under its feet
+    at_peak(fx, rec('fs498845', 1.7, 2.4, 0.003, 0.2), 0.62, -9)                                 # a real cat jumping
+    at_peak(fx, rec('fs146963', 0.35, 1.35, 0.01, 0.15), 0.8, -5, 0.05)                          # and hissing
+    at_peak(fx, foilA(2.6, 3.0, 0.15), 1.12, -12, 0.1)                                           # it lands
+    place(fx, foilA(0.45, 3.45, 0.3), 3.8, -6)                                                   # 1. the sound: foil, close
+    place(fx, foilB(1.0, 3.8, 0.3), 5.18, -6, -0.15)                                             # clicks: a burst of sharp crackles
+    place(fx, foilA(1.2, 3.2, 0.4), 6.3, -8, 0.15)
+    place(fx, foilB(6.6, 8.0, 0.3), 9.6, -19, -0.4)                                              # the ears: a faint crinkle off to one side
+    at_peak(fx, rec('fs463789', 2.5, 3.2, 0.01, 0.15), 13.5, -9, -0.2)                           # a real mouse squeaking
+    at_peak(fx, rec('fs463789', 9.3, 10.0, 0.01, 0.15), 14.8, -10, -0.2)
+    at_peak(fx, foilB(4.0, 4.5, 0.15), 16.9, -17)                                                # the paw hovers: a tick of foil
+    at_peak(fx, foilB(2.0, 2.9, 0.2), 20.25, -5, -0.1)                                           # the paw comes down: crunch
+    at_peak(fx, rec('fs146963', 0.5, 1.2, 0.01, 0.15), 20.5, -14)                                # a short hiss
+    place(fx, foilA(1.5, 2.8, 0.3), 22.72, -12, 0.2)                                             # 3. the flash: the sheet shifts
+    place(fx, foilB(8.2, 9.6, 0.3), 24.0, -17, -0.2)
+    at_peak(fx, rec('fs850110', 0.0, 1.4, 0.01, 0.2), 25.1, -12, 0.1)                           # a cat chattering at the light
+    at_peak(fx, rec('fs412017', 0.3, 1.5, 0.01, 0.2), 28.6, -13)                                 # kept off the counter: a short meow
 # ---------------- music: synthesized ----------------
 BAR = DUR / 16
 def note(m): return 440 * 2 ** ((m - 69) / 12)
@@ -162,11 +199,13 @@ def pad(chord, dur, bright=1.0):
     for m in chord: x += sum(np.sin(2 * np.pi * note(m + 12) * h * tt + rng.random() * 6) / h ** 1.7 for h in range(1, 5))
     return lp(x, 1400 * bright) * env_adsr(n, 0.25, 0.2, 0.85, 0.3)
 CH = {'xt': [[48, 52, 55], [45, 48, 52], [41, 45, 48], [43, 47, 50]],      # C, Am, F, G: bright and playful
-      'yc': [[50, 53, 57], [46, 50, 53], [45, 49, 52], [50, 53, 57]]}[KEY] # Dm, Bb, A, Dm: a dark folk tale
+      'yc': [[50, 53, 57], [46, 50, 53], [45, 49, 52], [50, 53, 57]],      # Dm, Bb, A, Dm: a dark folk tale
+      'rd': [[45, 49, 52], [50, 54, 57], [47, 50, 54], [52, 56, 59]],      # A, D, Bm, E: wonder
+      'af': [[48, 52, 55], [53, 57, 60], [45, 48, 52], [43, 47, 50]]}[KEY] # C, F, Am, G: light and curious
 music = np.zeros((2, N))
 for b in range(16):
     t0 = b * BAR; ch = CH[b % 4]
-    if KEY == 'xt':
+    if KEY in ('xt', 'rd', 'af'):
         place_wrap(music, pad(ch, BAR, 0.7) * 0.045, t0)
         for k in range(8):
             ts = t0 + k * BAR / 8

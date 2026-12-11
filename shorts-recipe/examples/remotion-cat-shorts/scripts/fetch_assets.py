@@ -10,6 +10,8 @@ usage: python3 scripts/fetch_assets.py            (run from the remotion-cat-sho
 - Nunito ExtraBold (SIL Open Font License), from the Google Fonts repository
 - for #46-#47: Poly Haven models (a fir sapling, furniture, props) and texture sets, a moonlit-sky HDRI, and a house mouse and a ball
   of yarn from Sketchfab (CC BY 4.0) via Objaverse
+- for #48-#49: a sunset-sky HDRI, a reindeer, a white wolf and a sleigh from Sketchfab (CC BY 4.0) via Objaverse, kitchen props and
+  texture sets from Poly Haven, and a scanned crumpled-foil material from ambientCG
 """
 import json, os, sys, time, urllib.request, urllib.error, zipfile, io
 
@@ -38,13 +40,13 @@ def get(url, path):
 HDRI = {'small_empty_room_3': '4k', 'veranda': '4k', 'wooden_lounge': '4k', 'snowy_forest_path_01': '2k', 'kiara_interior': '4k',
         'entrance_hall': '4k', 'palermo_sidewalk': '4k', 'aarfontein_pan': '4k', 'studio_small_08': '2k',
         'frozen_lake': '4k', 'dikhololo_night': '4k', 'forest_cave': '4k', 'hotel_room': '4k', 'hospital_room_2': '4k',
-        'qwantani_moonrise_puresky': '4k'}
+        'qwantani_moonrise_puresky': '4k', 'qwantani_sunset_puresky': '4k'}
 for h, res in HDRI.items():
     f = json.load(urllib.request.urlopen(urllib.request.Request(f'https://api.polyhaven.com/files/{h}', headers=UA)))
     get(f['hdri'][res]['hdr']['url'], os.path.join(A, f'{h}_{res}.hdr'))
 
 # ambientCG texture sets (2K JPG)
-for tid in ['WoodFloor051', 'WoodFloor043', 'Tiles107', 'Plaster001', 'Carpet016', 'Carpet012', 'Cardboard004', 'Paper005', 'Fabric061',
+for tid in ['Foil001', 'WoodFloor051', 'WoodFloor043', 'Tiles107', 'Plaster001', 'Carpet016', 'Carpet012', 'Cardboard004', 'Paper005', 'Fabric061',
             'Concrete031', 'PavingStones138', 'Grass004', 'Ground037', 'Ice003', 'Snow006', 'Fabric069', 'Bark007', 'Rock030']:
     d = os.path.join(A, 'acg', tid)
     if os.path.exists(os.path.join(d, f'{tid}_2K-JPG_Color.jpg')):
@@ -87,6 +89,10 @@ MODELS = {
     # shorts #46-#47 (cats and Christmas trees, the Yule Cat)
     'yc/mouse.glb': 'glbs/000-129/b2737ba987794081bfb9cebc6aa6b55e.glb',          # "House Mouse", jc.sekinger
     'yc/yarn.glb': 'glbs/000-156/28cf446dd629404c920df2ba64e22dde.glb',           # "Ball Of Yarn", mikkoh
+    # shorts #48-#49 (reindeer eyes, cats and foil)
+    'rd/reindeer.glb': 'glbs/000-111/0e92e5abf0f34444922783a90472073f.glb',       # "3December 8: Reindeer", Glifo
+    'rd/wolf_white.glb': 'glbs/000-009/1de9441cb0744c0d8459ce957b8d0a57.glb',     # "Italian White Wolf", sdpm
+    'rd/sleigh.glb': 'glbs/000-000/00dfee50afad4153880d3a04d9a040aa.glb',         # "Santa Claus's Sleigh", unleasharun
 }
 for dst, src in MODELS.items():
     get(OBJ + src, os.path.join(A, dst))
@@ -94,7 +100,8 @@ for dst, src in MODELS.items():
 # Poly Haven models (CC0), glTF at 1k: a dining chair; for #46-#47 a fir sapling (the Christmas tree), furniture, a spinning wheel,
 # an oil lamp, a candlestick and street lamps (into assets/ph/<id>/)
 for m, base in [('dining_chair_02', A)] + [(m, os.path.join(A, 'ph')) for m in ['fir_sapling_medium', 'sofa_02', 'ArmChair_01', 'side_table_01', 'wicker_basket_01',
-        'spinning_wheel_01', 'vintage_oil_lamp', 'painted_wooden_cabinet', 'painted_wooden_bench', 'wooden_candlestick', 'street_lamp_01']]:
+        'spinning_wheel_01', 'vintage_oil_lamp', 'painted_wooden_cabinet', 'painted_wooden_bench', 'wooden_candlestick', 'street_lamp_01',
+        'wooden_cutting_board', 'wooden_bowl_01', 'potted_plant_04']]:   # the last three: #49's kitchen worktop
     files = json.load(urllib.request.urlopen(urllib.request.Request(f'https://api.polyhaven.com/files/{m}', headers=UA)))
     f = files['gltf']['1k']['gltf']
     get(f['url'], os.path.join(base, m, f'{m}_1k.gltf'))
@@ -104,8 +111,9 @@ for m, base in [('dining_chair_02', A)] + [(m, os.path.join(A, 'ph')) for m in [
         for k in ('twigs_alpha', 'twigs_diff', 'twigs_nor_gl'):
             get(files[k]['2k']['jpg']['url'], os.path.join(base, m, 'textures', f'{m}_{k}_2k.jpg'))
 
-# Poly Haven texture sets (CC0) at 2k for #47: diffuse, normal (GL), roughness, AO (into assets/pht/<id>/)
-for t in ['weathered_plank_siding', 'raw_plank_wall', 'old_planks_02', 'withered_grass', 'snow_02', 'knitted_fleece', 'mossy_stone_wall']:
+# Poly Haven texture sets (CC0) at 2k for #47 and #49: diffuse, normal (GL), roughness, AO (into assets/pht/<id>/)
+for t in ['weathered_plank_siding', 'raw_plank_wall', 'old_planks_02', 'withered_grass', 'snow_02', 'knitted_fleece', 'mossy_stone_wall',
+          'marble_01', 'kitchen_wood']:
     files = json.load(urllib.request.urlopen(urllib.request.Request(f'https://api.polyhaven.com/files/{t}', headers=UA)))
     for key, nm in (('Diffuse', 'diff'), ('nor_gl', 'nor_gl'), ('Rough', 'rough'), ('AO', 'ao')):
         if key in files: get(files[key]['2k']['jpg']['url'], os.path.join(A, 'pht', t, f'{t}_{nm}_2k.jpg'))

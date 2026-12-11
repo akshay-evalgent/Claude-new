@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild one of the Remotion shorts. usage: build_short.sh <dn|fx|bx|tg|hb|pp|ic|hi|mg|xt|yc>
+# Rebuild one of the Remotion shorts. usage: build_short.sh <dn|fx|bx|tg|hb|pp|ic|hi|mg|xt|yc|rd|af>
 # Needs: node 20+, python3, ffmpeg, curl, a chrome-headless-shell binary in $CHROME,
 # pip packages: kokoro-onnx soundfile scipy numpy.
 set -euo pipefail
@@ -16,13 +16,16 @@ case $KEY in
   mg) COMP=Mind;    N=1014; SLUG=play-video-games-with-your-mind;        FIRST="No controller." ;;
   xt) COMP=Tree;    N=968;  SLUG=why-cats-attack-christmas-trees;        FIRST="Your cat isn't trying to ruin Christmas." ;;
   yc) COMP=Yule;    N=1035; SLUG=the-yule-cat;                           FIRST="In Iceland, there's a giant cat," ;;
+  rd) COMP=Reindeer; N=1090; SLUG=why-reindeer-eyes-turn-blue;           FIRST="Santa's reindeer have blue eyes," ;;
+  af) COMP=Foil;    N=970;  SLUG=why-cats-hate-aluminium-foil;           FIRST="Most cats freak out over foil," ;;
   *) echo "unknown key: $KEY" >&2; exit 1 ;;
 esac
 SPEED=0.9; case $KEY in tg|hb) SPEED=0.85 ;; esac
 S="$P/../$SLUG"; WORK="${WORK:-$S/build}"; mkdir -p "$WORK/sounds" "$WORK/fonts" "$WORK/stems"
 DUR=$(python3 -c "print(round($N/30, 6))")
 
-# 0. Real sound effects: Freesound previews (CC0, plus two CC BY 4.0 MRI recordings), a BigSoundBank room tone,
+# 0. Real sound effects: Freesound previews (CC0, plus two CC BY 4.0 MRI recordings and two CC BY 4.0 YLE reindeer
+#    recordings), a BigSoundBank room tone,
 #    and a Yellowstone grizzly recording from the U.S. National Park Service (public domain)
 [ -s "$WORK/sounds/2387.wav" ] || curl -sSL -o "$WORK/sounds/2387.wav" "https://bigsoundbank.com/UPLOAD/bwf-en/2387.wav"
 for p in 719/719637_15601358 719/719636_15601358 855/855844_5287430 352/352719_6513636 257/257713_4028838 391/391448_7280678 \
@@ -40,7 +43,8 @@ for p in 719/719637_15601358 719/719636_15601358 855/855844_5287430 352/352719_6
          442/442835_1042209 336/336851_3581276 336/336852_3581276 688/688301_14970017 682/682128_10938187 \
          210/210886_3844637 673/673770_14700104 863/863322_262 538/538891_50975 498/498845_10807806 850/850103_18444603 850/850110_18444603 \
          412/412017_3652520 345/345983_4205952 71/71273_71257 532/532191_9735871 366/366159_6725579 117/117136_732072 448/448196_1420533 \
-         543/543385_9067890 437/437971_2524442 505/505487_9681424 242/242867_950925 219/219499_4056007 463/463789_7805928 121/121762_919749; do
+         543/543385_9067890 437/437971_2524442 505/505487_9681424 242/242867_950925 219/219499_4056007 463/463789_7805928 121/121762_919749 \
+         250/250314_4415905 398/398430_3862281 264/264205_4521595 334/334694_4415905 835/835787_18186550 146/146963_2580450 205/205165_2328350; do
   id=$(basename "$p" | cut -d_ -f1)
   [ -s "$WORK/sounds/fs$id.wav" ] || { curl -sSL -o "$WORK/sounds/fs$id.mp3" "https://cdn.freesound.org/previews/$p-hq.mp3" && ffmpeg -nostdin -v error -y -i "$WORK/sounds/fs$id.mp3" -ac 2 -ar 48000 "$WORK/sounds/fs$id.wav"; }
 done
@@ -74,7 +78,7 @@ for k in $(seq 0 $((W - 1))); do A0=$((k * STEP)); B0=$(( (k + 1) * STEP - 1 ));
   (cd "$P" && node scripts/render.mjs "$COMP" "$WORK/frames" 20 1 $A0 $B0) & sleep 20; done; wait
 
 # 3. Music (16 bars) + real sound effects + voice, mastered to about -11.5 LUFS (no fade at the end: the loop)
-MIX=mix_cats3.py; case $KEY in ic|hi|mg) MIX=mix_n3.py ;; xt|yc) MIX=mix_xmas.py ;; esac
+MIX=mix_cats3.py; case $KEY in ic|hi|mg) MIX=mix_n3.py ;; xt|yc|rd|af) MIX=mix_xmas.py ;; esac
 python3 "$P/audio/$MIX" "$WORK/vo.wav" "$WORK/sounds" "$S/words.json" "$WORK/mix_raw.wav" "$WORK/stems" "$KEY"
 M=$(ffmpeg -nostdin -hide_banner -i "$WORK/mix_raw.wav" -af "volume=7dB,alimiter=limit=0.85:attack=3:release=60:level=false,loudnorm=I=-11:TP=-1.0:LRA=6:print_format=json" -f null - 2>&1 | python3 -c "
 import sys, json

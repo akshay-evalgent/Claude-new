@@ -1,0 +1,58 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Short,Nunito ExtraBold,74,&H00FFFFFF,&H00FFFFFF,&H64000000,&H78000000,-1,0,0,0,100,100,0,0,1,2.2,3,2,80,80,384,1
+Style: Prompt,Nunito ExtraBold,56,&H00FFFFFF,&H00FFFFFF,&H50000000,&H8C000000,-1,0,0,0,100,100,0,0,1,2.0,3,8,90,90,600,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.08,Short,,0,0,0,,Santa's reindeer have
+Dialogue: 0,0:00:01.08,0:00:01.76,Short,,0,0,0,,blue eyes
+Dialogue: 0,0:00:01.76,0:00:02.26,Short,,0,0,0,,but only
+Dialogue: 0,0:00:02.26,0:00:03.40,Short,,0,0,0,,in winter
+Dialogue: 0,0:00:03.40,0:00:03.80,Short,,0,0,0,,At the back
+Dialogue: 0,0:00:03.80,0:00:04.52,Short,,0,0,0,,of a reindeer's
+Dialogue: 0,0:00:04.52,0:00:05.02,Short,,0,0,0,,eye is
+Dialogue: 0,0:00:05.02,0:00:05.42,Short,,0,0,0,,a mirror
+Dialogue: 0,0:00:05.42,0:00:06.52,Short,,0,0,0,,that bounces light
+Dialogue: 0,0:00:06.52,0:00:07.08,Short,,0,0,0,,back through
+Dialogue: 0,0:00:07.08,0:00:07.98,Short,,0,0,0,,the retina
+Dialogue: 0,0:00:07.98,0:00:08.62,Short,,0,0,0,,In summer
+Dialogue: 0,0:00:08.62,0:00:10.14,Short,,0,0,0,,it shines gold
+Dialogue: 0,0:00:10.14,0:00:10.38,Short,,0,0,0,,But in
+Dialogue: 0,0:00:10.38,0:00:10.82,Short,,0,0,0,,the long
+Dialogue: 0,0:00:10.82,0:00:11.90,Short,,0,0,0,,Arctic night
+Dialogue: 0,0:00:11.90,0:00:13.02,Short,,0,0,0,,scientists think pressure
+Dialogue: 0,0:00:13.02,0:00:13.94,Short,,0,0,0,,builds inside
+Dialogue: 0,0:00:13.94,0:00:14.44,Short,,0,0,0,,the eye
+Dialogue: 0,0:00:14.44,0:00:15.14,Short,,0,0,0,,and squeezes
+Dialogue: 0,0:00:15.14,0:00:15.72,Short,,0,0,0,,that mirror
+Dialogue: 0,0:00:15.72,0:00:16.58,Short,,0,0,0,,until it reflects
+Dialogue: 0,0:00:16.58,0:00:17.54,Short,,0,0,0,,deep blue
+Dialogue: 0,0:00:17.54,0:00:18.18,Short,,0,0,0,,making the eye
+Dialogue: 0,0:00:18.18,0:00:19.20,Short,,0,0,0,,far more sensitive
+Dialogue: 0,0:00:19.20,0:00:20.34,Short,,0,0,0,,in the dark
+Dialogue: 0,0:00:20.34,0:00:21.12,Short,,0,0,0,,They even see
+Dialogue: 0,0:00:21.12,0:00:22.16,Short,,0,0,0,,ultraviolet light
+Dialogue: 0,0:00:22.16,0:00:22.80,Short,,0,0,0,,so a white
+Dialogue: 0,0:00:22.80,0:00:23.80,Short,,0,0,0,,wolf looks dark
+Dialogue: 0,0:00:23.80,0:00:25.58,Short,,0,0,0,,against glowing snow
+Dialogue: 0,0:00:25.58,0:00:25.98,Short,,0,0,0,,And here's
+Dialogue: 0,0:00:25.98,0:00:26.48,Short,,0,0,0,,the twist
+Dialogue: 0,0:00:26.48,0:00:27.86,Short,,0,0,0,,big males drop
+Dialogue: 0,0:00:27.86,0:00:28.54,Short,,0,0,0,,their antlers
+Dialogue: 0,0:00:28.54,0:00:29.18,Short,,0,0,0,,by December
+Dialogue: 0,0:00:29.18,0:00:30.34,Short,,0,0,0,,but pregnant females
+Dialogue: 0,0:00:30.34,0:00:31.02,Short,,0,0,0,,keep theirs
+Dialogue: 0,0:00:31.02,0:00:32.38,Short,,0,0,0,,until spring
+Dialogue: 0,0:00:32.38,0:00:32.96,Short,,0,0,0,,So the reindeer
+Dialogue: 0,0:00:32.96,0:00:33.82,Short,,0,0,0,,pulling the sleigh
+Dialogue: 0,0:00:33.82,0:00:35.38,Short,,0,0,0,,are probably girls
+Dialogue: 0,0:00:35.38,0:00:36.33,Short,,0,0,0,,And remember
+Dialogue: 1,0:00:27.50,0:00:31.10,Prompt,,0,0,0,,{\fad(300,250)}Send this to someone\Nwho loves Christmas
