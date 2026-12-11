@@ -58,7 +58,15 @@ why do cats hate aluminum foil, cats and foil, cat scared of foil, aluminium foi
 
 As with the channel, the thumbnail is a frame from the video: the subject big, with the caption showing. No added text or logo.
 
-THUMB_TABLE
+| File | Frame | What it shows |
+|---|---|---|
+| `thumbnail-vertical.jpg` | 26 (0.9 s) | **Main pick.** The cat mid-leap above the foil, back arched, its shadow on the tiles; "Most cats freak" |
+| `thumbnail-alt-alarm.jpg` | 50 (1.7 s) | Just landed, staring at the camera, tail puffed; "out over foil" |
+| `thumbnail-alt-hearing.jpg` | 340 (11.3 s) | The cat's face, ears up, with the hearing chart and "4× HIGHER" |
+| `thumbnail-alt-pads.jpg` | 560 (18.7 s) | A raised paw over the foil, "PAW PADS: PACKED WITH NERVES" |
+| `thumbnail-alt-alive.jpg` | 780 (26.0 s) | The cat facing the camera, light patches on the floor, "LIKE SOMETHING ALIVE" |
+| `thumbnail-alt-mouse.jpg` | 450 (15.0 s) | A house mouse by the cabinets, "TUNED FOR MOUSE SQUEAKS" |
+| `thumbnail-16x9.jpg` | the main pick, pillarboxed | Only if a 16:9 thumbnail is asked for |
 
 Set it in the YouTube app: after selecting the video, tap the pencil icon on the preview, choose **Thumbnail**, then scrub to the frame or tap **Add from gallery**.
 
