@@ -19,6 +19,7 @@ export const AF_FRAMES = 970; const END = AF_FRAMES / 30;
 const TOP = 93;                        // the worktop's height
 const FOIL_AT = V(0, TOP + 0.3, -28);  // the foil sheet on the worktop
 let EYE = V(0, 120, 0);
+let PAW_UP = null;   // where the raised paw is in the 'pads' shot (it holds still there), found when the cat loads
 
 async function load() {
   const [room, studio] = await Promise.all(['kiara_interior_4k.hdr', 'studio_small_08_2k.hdr'].map(loadHDR));
@@ -28,6 +29,8 @@ async function load() {
   const cat = await makeRealCat({ furOpts: { shells: 16 } }); poseCat(cat, floorCat(0, 0)); cat.root.updateMatrixWorld(true);
   { const es = []; cat.head.traverse((x) => { if (x.isMesh && x.material?.map === cat.eye.tex) es.push(x.getWorldPosition(V(0, 0, 0))); }); EYE = es.length ? es.reduce((a, b) => a.add(b), V(0, 0, 0)).multiplyScalar(1 / es.length) : cat.head.getWorldPosition(V(0, 0, 0)); }
   console.log('INFO af eye', JSON.stringify(EYE.toArray().map(Math.round)));
+  poseCat(cat, pawUp(0, 0, 0)); cat.root.updateMatrixWorld(true); PAW_UP = cat.legs[0].b[3].getWorldPosition(V(0, 0, 0)); poseCat(cat, floorCat(0, 0));
+  console.log('INFO af paw', JSON.stringify(PAW_UP.toArray().map(Math.round)));
   const mouse = await loadModel('yc/mouse.glb', { len: 17 });
   const P = async (f, len) => loadModel(f, { len });
   const board = await P('ph/wooden_cutting_board/wooden_cutting_board_1k.gltf', 40), bowl = await P('ph/wooden_bowl_01/wooden_bowl_01_1k.gltf', 26), plant = await P('ph/potted_plant_04/potted_plant_04_1k.gltf', 34);
@@ -180,7 +183,7 @@ add('feel', 15.92, 17.42, Kitchen, whip(keys([[0, { pos: V(-60, TOP + 20, 50), t
   { look: { farDof: true }, opts: { cat: (u, t) => pawUp(u, t, 0), foil: crinkle }, Overlay: ({ u }) => <Label text="2. THE FEEL" y={400} u={u} a={0.05} size={92} /> });
 // 8. Paw pads are packed with sensitive nerves
 add('pads', 17.42, 19.42, Kitchen, whip(keys([[0, { pos: V(-44, TOP + 4, 22), target: V(-24, TOP + 6, -14), fov: 30 }], [2.0, { pos: V(-38, TOP + 3, 12), target: V(-24, TOP + 6, -14), fov: 30 }, 'zoom']]), { inDur: 0.16, inAng: 28 }),
-  { look: { farDof: true }, opts: { cat: (u, t) => pawUp(u, t, 0), foil: crinkle }, Overlay: ({ u, t, shot }) => <Pin shot={shot} t={t} at={ON_TOP.clone().add(V(-20, 6.6, 10))} text="PAW PADS: PACKED WITH NERVES" u={u} a={0.3} dx={60} dy={-260} size={52} /> });
+  { look: { farDof: true }, opts: { cat: (u, t) => pawUp(u, t, 0), foil: crinkle }, Overlay: ({ u, t, shot }) => <Pin shot={shot} t={t} at={() => (PAW_UP || ON_TOP).clone().add(V(3, -2, 1.7))} text="PAW PADS: PACKED WITH NERVES" u={u} a={0.3} dx={-380} dy={-240} size={50} /> });
 // 9. and foil shifts and crackles under every step: the paw comes down, the foil dents, the paw flies back
 add('step', 19.42, 22.68, Kitchen, whip(keys([[0, { pos: V(-70, TOP + 24, 56), target: V(-16, TOP + 6, -16), fov: 34 }], [3.26, { pos: V(-58, TOP + 20, 44), target: V(-16, TOP + 6, -16), fov: 34 }, 'zoom']]), { inDur: 0.18, inAng: -30 }),
   { look: { farDof: true }, opts: { cat: (u, t) => { const k = u < 0.9 ? E.io(u / 0.9) : u < 1.5 ? 1 - E.out((u - 0.9) / 0.25) : 0; return pawUp(u, t, k); },
@@ -213,7 +216,7 @@ function Hearing({ u }) {   // human vs cat hearing range, on one scale (kHz)
     <div style={{ position: 'absolute', left: 0, top: 0, color: '#fff', fontFamily: 'Nunito', fontSize: 46, textShadow: '0 3px 8px rgba(0,0,0,0.7)' }}>{label}</div>
     <div style={{ position: 'absolute', left: 0, top: 62, width: W, height: 34, borderRadius: 17, background: 'rgba(0,0,0,0.45)' }} />
     <div style={{ position: 'absolute', left: 0, top: 62, width: w, height: 34, borderRadius: 17, background: col }} />
-    <div style={{ position: 'absolute', left: Math.min(w + 16, W - 250), top: 112, whiteSpace: 'nowrap', color: '#fff', fontFamily: 'Nunito', fontSize: 50, textShadow: '0 3px 8px rgba(0,0,0,0.7)' }}>{val}</div></div>);
+    <div style={{ position: 'absolute', ...(w + 16 + 250 > W ? { right: 0, top: 0 } : { left: w + 16, top: 50 }), whiteSpace: 'nowrap', color: '#fff', fontFamily: 'Nunito', fontSize: 50, textShadow: '0 3px 8px rgba(0,0,0,0.7)' }}>{val}</div></div>);
   return (<>{bar(Y0, W * (20 / 85) * k, '#7fb2ff', 'YOU', k > 0.5 ? '20,000 Hz' : '')}{bar(Y0 + 150, W * k2, '#ffb347', 'YOUR CAT', k2 > 0.6 ? '85,000 Hz' : '')}
     <Tag text="4× HIGHER" x={540} y={400} u={u} a={2.4} size={70} /></>);
 }
