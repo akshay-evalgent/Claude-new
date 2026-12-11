@@ -1,0 +1,59 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Short,Nunito ExtraBold,74,&H00FFFFFF,&H00FFFFFF,&H64000000,&H78000000,-1,0,0,0,100,100,0,0,1,2.2,3,2,80,80,384,1
+Style: Prompt,Nunito ExtraBold,56,&H00FFFFFF,&H00FFFFFF,&H50000000,&H8C000000,-1,0,0,0,100,100,0,0,1,2.0,3,8,90,90,600,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.78,Short,,0,0,0,,In Iceland
+Dialogue: 0,0:00:00.78,0:00:01.22,Short,,0,0,0,,there's a
+Dialogue: 0,0:00:01.22,0:00:01.94,Short,,0,0,0,,giant cat
+Dialogue: 0,0:00:01.94,0:00:02.90,Short,,0,0,0,,and every Christmas
+Dialogue: 0,0:00:02.90,0:00:04.18,Short,,0,0,0,,it hunts people
+Dialogue: 0,0:00:04.18,0:00:04.50,Short,,0,0,0,,It's the
+Dialogue: 0,0:00:04.50,0:00:05.72,Short,,0,0,0,,Yule Cat
+Dialogue: 0,0:00:05.72,0:00:06.54,Short,,0,0,0,,Legend says it
+Dialogue: 0,0:00:06.54,0:00:07.58,Short,,0,0,0,,prowls the snow
+Dialogue: 0,0:00:07.58,0:00:08.96,Short,,0,0,0,,on Christmas Eve
+Dialogue: 0,0:00:08.96,0:00:09.94,Short,,0,0,0,,peeking into windows
+Dialogue: 0,0:00:09.94,0:00:10.46,Short,,0,0,0,,to see
+Dialogue: 0,0:00:10.46,0:00:10.80,Short,,0,0,0,,who got
+Dialogue: 0,0:00:10.80,0:00:12.14,Short,,0,0,0,,new clothes
+Dialogue: 0,0:00:12.14,0:00:12.92,Short,,0,0,0,,Anyone who didn't
+Dialogue: 0,0:00:12.92,0:00:13.98,Short,,0,0,0,,gets eaten
+Dialogue: 0,0:00:13.98,0:00:14.94,Short,,0,0,0,,One poem even
+Dialogue: 0,0:00:14.94,0:00:15.44,Short,,0,0,0,,says it
+Dialogue: 0,0:00:15.44,0:00:16.30,Short,,0,0,0,,hunted people
+Dialogue: 0,0:00:16.30,0:00:17.36,Short,,0,0,0,,not mice
+Dialogue: 0,0:00:17.36,0:00:17.72,Short,,0,0,0,,But it may
+Dialogue: 0,0:00:17.72,0:00:18.10,Short,,0,0,0,,have started
+Dialogue: 0,0:00:18.10,0:00:18.48,Short,,0,0,0,,as a
+Dialogue: 0,0:00:18.48,0:00:19.34,Short,,0,0,0,,farm trick
+Dialogue: 0,0:00:19.34,0:00:20.22,Short,,0,0,0,,every autumn
+Dialogue: 0,0:00:20.22,0:00:20.82,Short,,0,0,0,,families had
+Dialogue: 0,0:00:20.82,0:00:21.18,Short,,0,0,0,,to turn
+Dialogue: 0,0:00:21.18,0:00:21.48,Short,,0,0,0,,the wool
+Dialogue: 0,0:00:21.48,0:00:22.18,Short,,0,0,0,,into clothes
+Dialogue: 0,0:00:22.18,0:00:23.56,Short,,0,0,0,,before Christmas
+Dialogue: 0,0:00:23.56,0:00:24.24,Short,,0,0,0,,Those who finished
+Dialogue: 0,0:00:24.24,0:00:25.08,Short,,0,0,0,,got something new
+Dialogue: 0,0:00:25.08,0:00:25.90,Short,,0,0,0,,to wear
+Dialogue: 0,0:00:25.90,0:00:26.60,Short,,0,0,0,,The lazy ones
+Dialogue: 0,0:00:26.60,0:00:27.64,Short,,0,0,0,,got the cat
+Dialogue: 0,0:00:27.64,0:00:28.62,Short,,0,0,0,,Today Reykjavik puts
+Dialogue: 0,0:00:28.62,0:00:29.30,Short,,0,0,0,,up a five
+Dialogue: 0,0:00:29.30,0:00:30.14,Short,,0,0,0,,meter Yule Cat
+Dialogue: 0,0:00:30.14,0:00:30.87,Short,,0,0,0,,lit with sixty-five
+Dialogue: 0,0:00:30.87,0:00:32.44,Short,,0,0,0,,hundred lights
+Dialogue: 0,0:00:32.44,0:00:32.84,Short,,0,0,0,,So make sure
+Dialogue: 0,0:00:32.84,0:00:33.54,Short,,0,0,0,,everyone gets
+Dialogue: 0,0:00:33.54,0:00:34.18,Short,,0,0,0,,new socks
+Dialogue: 0,0:00:34.18,0:00:34.50,Short,,0,0,0,,because
+Dialogue: 1,0:00:25.90,0:00:29.60,Prompt,,0,0,0,,{\fad(300,250)}Send this to someone\Nwho still needs new socks

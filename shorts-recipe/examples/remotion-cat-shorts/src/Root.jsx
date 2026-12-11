@@ -9,6 +9,8 @@ import { Pupils, PP_FRAMES } from './pp/Pupils.jsx';
 import { Ice, IC_FRAMES } from './ic/Ice.jsx';
 import { Hibernate, HI_FRAMES } from './hi/Hibernate.jsx';
 import { Mind, MG_FRAMES } from './mg/Mind.jsx';
+import { Tree, XT_FRAMES } from './xt/Tree.jsx';
+import { Yule, YC_FRAMES } from './yc/Yule.jsx';
 export const Root = () => (<>
   <Composition id="Look" component={Look} durationInFrames={1} fps={30} width={1080} height={1080} />
   <Composition id="Donut" component={Donut} durationInFrames={DONUT_FRAMES} fps={30} width={1080} height={1920} />
@@ -20,4 +22,6 @@ export const Root = () => (<>
   <Composition id="Ice" component={Ice} durationInFrames={IC_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Hibernate" component={Hibernate} durationInFrames={HI_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Mind" component={Mind} durationInFrames={MG_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Tree" component={Tree} durationInFrames={XT_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Yule" component={Yule} durationInFrames={YC_FRAMES} fps={30} width={1080} height={1920} />
 </>);

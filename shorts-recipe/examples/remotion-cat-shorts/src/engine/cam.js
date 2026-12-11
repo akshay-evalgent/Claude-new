@@ -15,7 +15,8 @@ export function keys(list, { shake = 0, shakeF = 0.6, seed = 1 } = {}) {
     const [ua, A] = list[i]; const [ub, B, en] = list[Math.min(i + 1, list.length - 1)];
     const k = ub > ua ? ease(en || 'io')(clamp((u - ua) / (ub - ua))) : 1;
     const L = (x, y) => (x === undefined ? y : y === undefined ? x : x + (y - x) * k);
-    const pos = A.pos.clone().lerp(B.pos, k), target = A.target.clone().lerp(B.target, k);
+    const R = (x) => (typeof x === 'function' ? x() : x);   // a key's pos/target may be a function (points found when the assets load)
+    const pos = R(A.pos).clone().lerp(R(B.pos), k), target = R(A.target).clone().lerp(R(B.target), k);
     if (shake) { const s = shake; pos.x += s * noise3(u * shakeF, seed, 1); pos.y += s * noise3(u * shakeF, seed, 5); target.x += 0.6 * s * noise3(u * shakeF, seed, 9); target.y += 0.6 * s * noise3(u * shakeF, seed, 13); }
     return { pos, target, fov: L(A.fov ?? 40, B.fov ?? A.fov ?? 40), roll: L(A.roll ?? 0, B.roll ?? A.roll ?? 0), focus: A.focus === undefined && B.focus === undefined ? undefined : L(A.focus, B.focus), range: L(A.range, B.range), bokeh: L(A.bokeh, B.bokeh), near: A.near, far: A.far };
   };

@@ -1,6 +1,6 @@
 # Remotion cat shorts: the shared project
 
-One Remotion project renders nine shorts (six about cats, then three on other topics):
+One Remotion project renders eleven shorts:
 - `Donut`: [Why Cats Sleep Curled Up Like A Donut](../why-cats-sleep-curled-up-like-a-donut/)
 - `Flehmen`: [Why Cats Make That Face At Your Shoes](../why-cats-make-that-face-at-your-shoes/)
 - `Boxes`: [Why Cats Sit In Boxes](../why-cats-sit-in-boxes/)
@@ -10,6 +10,8 @@ One Remotion project renders nine shorts (six about cats, then three on other to
 - `Ice`: [Why Ice Is Slippery](../why-ice-is-slippery/)
 - `Hibernate`: [What If Humans Could Hibernate](../what-if-humans-could-hibernate/)
 - `Mind`: [Play Video Games With Your Mind](../play-video-games-with-your-mind/)
+- `Tree`: [Why Cats Attack Christmas Trees](../why-cats-attack-christmas-trees/)
+- `Yule`: [The Yule Cat](../the-yule-cat/)
 
 ## Stack
 
@@ -22,9 +24,21 @@ One Remotion project renders nine shorts (six about cats, then three on other to
 | Poly Haven | HDRIs (CC0) |
 | ambientCG | PBR texture sets: colour, normal, roughness (CC0) |
 | Smithsonian 3D | the sneakers (CC0, Open Access) |
+| Poly Haven models | #46–#47: a scanned fir sapling (three variants nested into one full Christmas tree), a sofa, an armchair, a side table, a wicker basket, a spinning wheel, an oil lamp, a painted cabinet and bench, a candlestick and street lamps (CC0) |
+| Poly Haven textures | #47: plank siding and wall panelling, old floor planks, withered grass, snow, knitted fleece, mossy stone (CC0) |
 | Sketchfab via the Objaverse mirror on Hugging Face | cat scans, the rigged cat, the cat skull; for the last three shorts a boot scan, a skate, a bear, a heart, a lemur, a tree trunk, astronauts, a game controller, a keyboard, a monitor, an MRI scanner and a brain (CC BY 4.0), and NASA's Mars (CC0). Each short's README credits its models. |
 
 Versions are pinned in `package.json`.
+
+Built in code for #46–#47 (`src/xm/`):
+
+- **Christmas tree decorations** (`deco.js`), hung on the scan's real twigs: baubles with a pendulum swing, fairy lights, tinsel, a star, presents in painted wrapping paper, falling snow.
+- **Iceland** (`iceland.js`):
+  - turf houses with a triplanar snow/grass/stone material
+  - a valley with mountains, an aurora and vent smoke
+  - a 6,500-bulb light sculpture sampled from the posed cat
+
+For more free sources and tools, see [`../../ASSETS.md`](../../ASSETS.md).
 
 ## How a frame is made (`src/engine/Stage.jsx`)
 
@@ -46,6 +60,9 @@ export CHROME=/path/to/chrome-headless-shell        # software WebGL; scripts/ch
 python3 scripts/fetch_assets.py                     # downloads everything into public/
 node scripts/stills.mjs Donut stills 30 300 600     # a few stills
 node scripts/render.mjs Donut frames 60 3           # all frames, in resumable chunks, 3 tabs
+# faster: software WebGL draws on one core per browser, so run one worker per core on its own range
+for r in "0 249" "250 499" "500 749" "750 999"; do node scripts/render.mjs Yule frames 20 1 $r & done; wait
+scripts/finish.sh yc frames work vo sounds      # #46-#47: mix, master and encode into the example folder
 ```
 
 Each short's `build.sh` runs the whole pipeline: sounds, assets, voice, frames, mix, encode (`build_short.sh`).

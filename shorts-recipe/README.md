@@ -10,6 +10,12 @@ turned into a repeatable recipe for 3D explainer shorts.
 - `analysis/scripts/` — the scripts used to measure them
 - `tools/captions.py` — make 1–3 word captions in the same style from a voiceover (outputs .ass for ffmpeg)
 - `tools/check_short.py` — score your own short against the reference numbers
+- `ASSETS.md` — free assets and tools for realistic scenes (blockout, models, colour, materials, low poly, textures, sky, sun, moon, air)
+- `tools/` also has:
+  - Google Trends: `trends_related.py`, `trends_compare.py`
+  - asset finders: `sketchfab_find.py`, `polyhaven_models.py`, `polyhaven_textures.py`, `freesound_find.py`
+  - `sky.py` (real sun and moon positions), `make_lut.py` (colour-grade LUTs)
+  - voice and loop tools: `voice.py`, `loop_align.py`
 
 ```bash
 pip install faster-whisper opencv-python-headless numpy

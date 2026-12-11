@@ -17,4 +17,5 @@ for (const j of jobs) {
   console.log('still', out, ((Date.now() - t1) / 1000).toFixed(1) + 's');
 }
 await browser.close({ silent: true });
+if (serveUrl.startsWith("/tmp/remotion-webpack-bundle-")) fs.rmSync(serveUrl, { recursive: true, force: true });
 console.log('total', ((Date.now() - t0) / 1000).toFixed(0) + 's');

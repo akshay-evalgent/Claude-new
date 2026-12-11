@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild one of the Remotion shorts. usage: build_short.sh <dn|fx|bx|tg|hb|pp|ic|hi|mg>
+# Rebuild one of the Remotion shorts. usage: build_short.sh <dn|fx|bx|tg|hb|pp|ic|hi|mg|xt|yc>
 # Needs: node 20+, python3, ffmpeg, curl, a chrome-headless-shell binary in $CHROME,
 # pip packages: kokoro-onnx soundfile scipy numpy.
 set -euo pipefail
@@ -14,6 +14,8 @@ case $KEY in
   ic) COMP=Ice;     N=1048; SLUG=why-ice-is-slippery;                    FIRST="Everything you were taught about why ice is slippery is probably wrong." ;;
   hi) COMP=Hibernate; N=987; SLUG=what-if-humans-could-hibernate;        FIRST="What if you could sleep from November to April without eating a single bite?" ;;
   mg) COMP=Mind;    N=1014; SLUG=play-video-games-with-your-mind;        FIRST="No controller." ;;
+  xt) COMP=Tree;    N=968;  SLUG=why-cats-attack-christmas-trees;        FIRST="Your cat isn't trying to ruin Christmas." ;;
+  yc) COMP=Yule;    N=1035; SLUG=the-yule-cat;                           FIRST="In Iceland, there's a giant cat," ;;
   *) echo "unknown key: $KEY" >&2; exit 1 ;;
 esac
 SPEED=0.9; case $KEY in tg|hb) SPEED=0.85 ;; esac
@@ -35,7 +37,10 @@ for p in 719/719637_15601358 719/719636_15601358 855/855844_5287430 352/352719_6
          432/432997_897016 457/457767_9570326 393/393843_3082984 580/580931_10842165 616/616836_97550 243/243638_3557295 417/417532_2530593 \
          524/524286_3248005 131/131302_2394357 \
          740/740413_14631530 535/535545_9771749 390/390450_6931751 502/502653_7729311 347/347174_6324381 427/427455_7137780 708/708208_14710317 \
-         442/442835_1042209 336/336851_3581276 336/336852_3581276 688/688301_14970017 682/682128_10938187; do
+         442/442835_1042209 336/336851_3581276 336/336852_3581276 688/688301_14970017 682/682128_10938187 \
+         210/210886_3844637 673/673770_14700104 863/863322_262 538/538891_50975 498/498845_10807806 850/850103_18444603 850/850110_18444603 \
+         412/412017_3652520 345/345983_4205952 71/71273_71257 532/532191_9735871 366/366159_6725579 117/117136_732072 448/448196_1420533 \
+         543/543385_9067890 437/437971_2524442 505/505487_9681424 242/242867_950925 219/219499_4056007 463/463789_7805928 121/121762_919749; do
   id=$(basename "$p" | cut -d_ -f1)
   [ -s "$WORK/sounds/fs$id.wav" ] || { curl -sSL -o "$WORK/sounds/fs$id.mp3" "https://cdn.freesound.org/previews/$p-hq.mp3" && ffmpeg -nostdin -v error -y -i "$WORK/sounds/fs$id.mp3" -ac 2 -ar 48000 "$WORK/sounds/fs$id.wav"; }
 done
@@ -60,13 +65,16 @@ sf.write(f"{w}/vo.wav", a.astype(np.float32), sr)
 PY
 fi
 
-# 2. Frames: Remotion renders the composition (R3F + drei + postprocessing) with software WebGL, 3 tabs at once.
-#    About 3 hours on 4 CPU cores. Resumable: chunks whose frames exist are skipped.
+# 2. Frames: Remotion renders the composition (R3F + drei + postprocessing) with software WebGL. Software WebGL draws on one core
+#    per browser, so WORKERS browsers (default 4, one per core) each render their own range of frames. About 1-1.5 hours on
+#    4 cores. Resumable: frames that exist are skipped.
 (cd "$P" && npm ci --silent)
-(cd "$P" && node scripts/render.mjs "$COMP" "$WORK/frames" 60 3)
+W=${WORKERS:-4}; STEP=$(( (N + W - 1) / W ))
+for k in $(seq 0 $((W - 1))); do A0=$((k * STEP)); B0=$(( (k + 1) * STEP - 1 )); [ $B0 -ge $N ] && B0=$((N - 1))
+  (cd "$P" && node scripts/render.mjs "$COMP" "$WORK/frames" 20 1 $A0 $B0) & sleep 20; done; wait
 
 # 3. Music (16 bars) + real sound effects + voice, mastered to about -11.5 LUFS (no fade at the end: the loop)
-MIX=mix_cats3.py; case $KEY in ic|hi|mg) MIX=mix_n3.py ;; esac
+MIX=mix_cats3.py; case $KEY in ic|hi|mg) MIX=mix_n3.py ;; xt|yc) MIX=mix_xmas.py ;; esac
 python3 "$P/audio/$MIX" "$WORK/vo.wav" "$WORK/sounds" "$S/words.json" "$WORK/mix_raw.wav" "$WORK/stems" "$KEY"
 M=$(ffmpeg -nostdin -hide_banner -i "$WORK/mix_raw.wav" -af "volume=7dB,alimiter=limit=0.85:attack=3:release=60:level=false,loudnorm=I=-11:TP=-1.0:LRA=6:print_format=json" -f null - 2>&1 | python3 -c "
 import sys, json

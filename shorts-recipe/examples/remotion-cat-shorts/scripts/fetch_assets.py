@@ -8,8 +8,10 @@ usage: python3 scripts/fetch_assets.py            (run from the remotion-cat-sho
 - Sketchfab models (CC BY 4.0, two CC0), downloaded through the Objaverse mirror on Hugging Face: the rigged cat, four cat scans, a cat skull,
   and the models of shorts #43-#45 (boot, skate, bear, lemur, bed, tree trunk, astronaut, heart, Mars, brain, keyboard, monitor, MRI, controller)
 - Nunito ExtraBold (SIL Open Font License), from the Google Fonts repository
+- for #46-#47: Poly Haven models (a fir sapling, furniture, props) and texture sets, a moonlit-sky HDRI, and a house mouse and a ball
+  of yarn from Sketchfab (CC BY 4.0) via Objaverse
 """
-import json, os, sys, urllib.request, zipfile, io
+import json, os, sys, time, urllib.request, urllib.error, zipfile, io
 
 UA = {'User-Agent': 'asset-fetch/1.0'}
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -21,14 +23,22 @@ def get(url, path):
     if os.path.exists(path) and os.path.getsize(path) > 0:
         return
     print('get', url)
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA)) as r:
-        open(path, 'wb').write(r.read())
+    for attempt in range(6):   # Hugging Face and others rate-limit bursts (HTTP 429): back off and retry
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA)) as r:
+                data = r.read()
+            break
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 502, 503, 504) or attempt == 5: raise
+            time.sleep(20 * (attempt + 1))
+    open(path + '.part', 'wb').write(data); os.replace(path + '.part', path)
 
 
 # Poly Haven HDRIs (4k, except the snowy view through the window)
 HDRI = {'small_empty_room_3': '4k', 'veranda': '4k', 'wooden_lounge': '4k', 'snowy_forest_path_01': '2k', 'kiara_interior': '4k',
         'entrance_hall': '4k', 'palermo_sidewalk': '4k', 'aarfontein_pan': '4k', 'studio_small_08': '2k',
-        'frozen_lake': '4k', 'dikhololo_night': '4k', 'forest_cave': '4k', 'hotel_room': '4k', 'hospital_room_2': '4k'}
+        'frozen_lake': '4k', 'dikhololo_night': '4k', 'forest_cave': '4k', 'hotel_room': '4k', 'hospital_room_2': '4k',
+        'qwantani_moonrise_puresky': '4k'}
 for h, res in HDRI.items():
     f = json.load(urllib.request.urlopen(urllib.request.Request(f'https://api.polyhaven.com/files/{h}', headers=UA)))
     get(f['hdri'][res]['hdr']['url'], os.path.join(A, f'{h}_{res}.hdr'))
@@ -74,16 +84,31 @@ MODELS = {
     'n3/monitor.glb': 'glbs/000-132/d80755755dba4169a9605f591296f53e.glb',        # "Monitor", Microsoft
     'n3/mri2.glb': 'glbs/000-078/7878f152c2434026a7ebf84ce8bc791f.glb',           # "MRI Machine", Phillip Stephens
     'n3/ps5.glb': 'glbs/000-053/878c1f882808477ab81c2fe86d5a3936.glb',            # "Playstation 5 Dualsense", AHarmlessPotato
+    # shorts #46-#47 (cats and Christmas trees, the Yule Cat)
+    'yc/mouse.glb': 'glbs/000-129/b2737ba987794081bfb9cebc6aa6b55e.glb',          # "House Mouse", jc.sekinger
+    'yc/yarn.glb': 'glbs/000-156/28cf446dd629404c920df2ba64e22dde.glb',           # "Ball Of Yarn", mikkoh
 }
 for dst, src in MODELS.items():
     get(OBJ + src, os.path.join(A, dst))
 
-# Poly Haven models (CC0), glTF at 1k: a dining chair
-for m in ['dining_chair_02']:
-    f = json.load(urllib.request.urlopen(urllib.request.Request(f'https://api.polyhaven.com/files/{m}', headers=UA)))['gltf']['1k']['gltf']
-    get(f['url'], os.path.join(A, m, f'{m}_1k.gltf'))
+# Poly Haven models (CC0), glTF at 1k: a dining chair; for #46-#47 a fir sapling (the Christmas tree), furniture, a spinning wheel,
+# an oil lamp, a candlestick and street lamps (into assets/ph/<id>/)
+for m, base in [('dining_chair_02', A)] + [(m, os.path.join(A, 'ph')) for m in ['fir_sapling_medium', 'sofa_02', 'ArmChair_01', 'side_table_01', 'wicker_basket_01',
+        'spinning_wheel_01', 'vintage_oil_lamp', 'painted_wooden_cabinet', 'painted_wooden_bench', 'wooden_candlestick', 'street_lamp_01']]:
+    files = json.load(urllib.request.urlopen(urllib.request.Request(f'https://api.polyhaven.com/files/{m}', headers=UA)))
+    f = files['gltf']['1k']['gltf']
+    get(f['url'], os.path.join(base, m, f'{m}_1k.gltf'))
     for rel, inc in f['include'].items():
-        get(inc['url'], os.path.join(A, m, rel))
+        get(inc['url'], os.path.join(base, m, rel))
+    if m == 'fir_sapling_medium':   # the needle cards' cut-out ships as a separate alpha map (the glTF's JPG colour has none)
+        for k in ('twigs_alpha', 'twigs_diff', 'twigs_nor_gl'):
+            get(files[k]['2k']['jpg']['url'], os.path.join(base, m, 'textures', f'{m}_{k}_2k.jpg'))
+
+# Poly Haven texture sets (CC0) at 2k for #47: diffuse, normal (GL), roughness, AO (into assets/pht/<id>/)
+for t in ['weathered_plank_siding', 'raw_plank_wall', 'old_planks_02', 'withered_grass', 'snow_02', 'knitted_fleece', 'mossy_stone_wall']:
+    files = json.load(urllib.request.urlopen(urllib.request.Request(f'https://api.polyhaven.com/files/{t}', headers=UA)))
+    for key, nm in (('Diffuse', 'diff'), ('nor_gl', 'nor_gl'), ('Rough', 'rough'), ('AO', 'ao')):
+        if key in files: get(files[key]['2k']['jpg']['url'], os.path.join(A, 'pht', t, f'{t}_{nm}_2k.jpg'))
 
 # the caption / label font: Nunito ExtraBold (SIL OFL), the static 800 weight from the @expo-google-fonts/nunito package
 get('https://cdn.jsdelivr.net/npm/@expo-google-fonts/nunito@0.2.3/Nunito_800ExtraBold.ttf', os.path.join(PUB, 'fonts', 'Nunito-ExtraBold.ttf'))

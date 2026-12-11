@@ -1,0 +1,52 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Short,Nunito ExtraBold,74,&H00FFFFFF,&H00FFFFFF,&H64000000,&H78000000,-1,0,0,0,100,100,0,0,1,2.2,3,2,80,80,384,1
+Style: Prompt,Nunito ExtraBold,56,&H00FFFFFF,&H00FFFFFF,&H50000000,&H8C000000,-1,0,0,0,100,100,0,0,1,2.0,3,8,90,90,600,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.74,Short,,0,0,0,,Your cat isn't
+Dialogue: 0,0:00:00.74,0:00:01.16,Short,,0,0,0,,trying to
+Dialogue: 0,0:00:01.16,0:00:02.24,Short,,0,0,0,,ruin Christmas
+Dialogue: 0,0:00:02.24,0:00:03.20,Short,,0,0,0,,It's hunting
+Dialogue: 0,0:00:03.20,0:00:03.70,Short,,0,0,0,,You just brought
+Dialogue: 0,0:00:03.70,0:00:04.56,Short,,0,0,0,,a tree indoors
+Dialogue: 0,0:00:04.56,0:00:05.34,Short,,0,0,0,,and covered it
+Dialogue: 0,0:00:05.34,0:00:06.38,Short,,0,0,0,,in shiny things
+Dialogue: 0,0:00:06.38,0:00:06.98,Short,,0,0,0,,that swing
+Dialogue: 0,0:00:06.98,0:00:08.18,Short,,0,0,0,,when touched
+Dialogue: 0,0:00:08.18,0:00:09.00,Short,,0,0,0,,To a cat
+Dialogue: 0,0:00:09.00,0:00:10.02,Short,,0,0,0,,small things moving
+Dialogue: 0,0:00:10.02,0:00:10.84,Short,,0,0,0,,at paw height
+Dialogue: 0,0:00:10.84,0:00:11.66,Short,,0,0,0,,look like prey
+Dialogue: 0,0:00:11.66,0:00:12.92,Short,,0,0,0,,so it pounces
+Dialogue: 0,0:00:12.92,0:00:14.56,Short,,0,0,0,,Then it climbs
+Dialogue: 0,0:00:14.56,0:00:15.34,Short,,0,0,0,,Cats feel safest
+Dialogue: 0,0:00:15.34,0:00:15.96,Short,,0,0,0,,up high
+Dialogue: 0,0:00:15.96,0:00:16.64,Short,,0,0,0,,and that tree
+Dialogue: 0,0:00:16.64,0:00:17.06,Short,,0,0,0,,is now
+Dialogue: 0,0:00:17.06,0:00:18.14,Short,,0,0,0,,the tallest perch
+Dialogue: 0,0:00:18.14,0:00:19.40,Short,,0,0,0,,in the house
+Dialogue: 0,0:00:19.40,0:00:19.88,Short,,0,0,0,,Vets warn
+Dialogue: 0,0:00:19.88,0:00:20.98,Short,,0,0,0,,about tinsel
+Dialogue: 0,0:00:20.98,0:00:21.52,Short,,0,0,0,,if a cat
+Dialogue: 0,0:00:21.52,0:00:22.42,Short,,0,0,0,,swallows it
+Dialogue: 0,0:00:22.42,0:00:22.96,Short,,0,0,0,,it can cut
+Dialogue: 0,0:00:22.96,0:00:24.20,Short,,0,0,0,,through the intestines
+Dialogue: 0,0:00:24.20,0:00:25.04,Short,,0,0,0,,And block
+Dialogue: 0,0:00:25.04,0:00:25.86,Short,,0,0,0,,the tree water
+Dialogue: 0,0:00:25.86,0:00:26.70,Short,,0,0,0,,which can hold
+Dialogue: 0,0:00:26.70,0:00:28.26,Short,,0,0,0,,fertilizer and bacteria
+Dialogue: 0,0:00:28.26,0:00:29.34,Short,,0,0,0,,So anchor
+Dialogue: 0,0:00:29.34,0:00:30.18,Short,,0,0,0,,the tree
+Dialogue: 0,0:00:30.18,0:00:30.74,Short,,0,0,0,,hang the glass
+Dialogue: 0,0:00:30.74,0:00:31.54,Short,,0,0,0,,up high
+Dialogue: 0,0:00:31.54,0:00:32.27,Short,,0,0,0,,and remember
+Dialogue: 1,0:00:24.60,0:00:28.10,Prompt,,0,0,0,,{\fad(300,250)}Send this to someone\Nwhose cat climbs the tree
