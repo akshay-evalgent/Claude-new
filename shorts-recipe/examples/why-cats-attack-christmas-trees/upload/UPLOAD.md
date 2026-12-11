@@ -58,7 +58,14 @@ cat christmas tree, why do cats climb christmas trees, cat vs christmas tree, ho
 
 As with the channel, the thumbnail is a frame from the video: the subject big, with the caption showing. No added text or logo.
 
-THUMB_TABLE
+| File | Frame | What it shows |
+|---|---|---|
+| `thumbnail-vertical.jpg` | 368 (12.3 s) | **Main pick.** The cat in mid-leap, paws out at a bauble on the lit tree, "so it pounces" |
+| `thumbnail-alt-eye.jpg` | 82 (2.7 s) | Its eye, close, tree lights in the pupil, "It's hunting" |
+| `thumbnail-alt-perch.jpg` | 462 (15.4 s) | The cat at the top of the tree among the baubles, snow at the window |
+| `thumbnail-alt-xray.jpg` | 705 (23.5 s) | The X-ray: "SWALLOWED TINSEL", "CAN CUT THE INTESTINES" |
+| `thumbnail-alt-reticle.jpg` | 265 (8.8 s) | The red bauble in the cat's-eye reticle, "MOVING · PAW HEIGHT" |
+| `thumbnail-16x9.jpg` | the main pick, pillarboxed | Only if a 16:9 thumbnail is asked for |
 
 Set it in the YouTube app: after selecting the video, tap the pencil icon on the preview, choose **Thumbnail**, then scrub to the frame or tap **Add from gallery**.
 
