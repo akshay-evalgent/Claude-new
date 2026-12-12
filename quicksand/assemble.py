@@ -1,11 +1,13 @@
 """Encode the rendered frames with the mixed soundtrack into the final short.
 
 usage: python3 -I assemble.py OUT.mp4 [--frames DIR] [--fps 24] [--captions] [--upscale W H]
-                                [--words N] [--cap-y FRAC] [--cap-size FRAC]
+                                [--words N] [--cap-y FRAC] [--cap-size FRAC] [--cap-y-span A B FRAC]
   --captions  burns 2-3 word captions (heavy white sans, soft shadow, pop-in) timed to the narration
   --words     at most N words per caption (1 = one word at a time)
   --cap-y     caption centre as a fraction of the height (default 0.78)
   --cap-size  font size as a fraction of the width (default 0.068)
+  --cap-y-span  use caption height FRAC for frames A..B (1-based, inclusive), e.g. to keep a caption
+              off on-screen text in one shot
 """
 import json, os, re, shutil, subprocess, sys, tempfile
 
@@ -85,6 +87,7 @@ def draw_caption(im, text, k=1.0, y_frac=None, size=None):
 def burn_captions(src_dir, dst_dir, fps):
     from PIL import Image
     chunks = caption_chunks()
+    span = arg("--cap-y-span", 3)
     os.makedirs(dst_dir, exist_ok=True)
     files = sorted(f for f in os.listdir(src_dir) if f.endswith(".png"))
     for i, fn in enumerate(files):
@@ -92,7 +95,8 @@ def burn_captions(src_dir, dst_dir, fps):
         im = Image.open(os.path.join(src_dir, fn))
         text, a = caption_at(chunks, t)
         if text:
-            im = draw_caption(im, text, 1.0 if a == 0 else min(1.0, (t - a) * fps / 3))
+            y = float(span[2]) if span and int(span[0]) <= i + 1 <= int(span[1]) else None
+            im = draw_caption(im, text, 1.0 if a == 0 else min(1.0, (t - a) * fps / 3), y_frac=y)
         im.convert("RGB").save(os.path.join(dst_dir, f"c{i + 1:04d}.png"))
     return os.path.join(dst_dir, "c%04d.png")
 

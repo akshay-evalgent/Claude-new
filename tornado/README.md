@@ -90,8 +90,8 @@ python3 fetch_assets.py
 ttsenv/bin/python voiceover.py
 ttsenv/bin/python sound.py
 python3 -I scene.py preview 216 384 4 2
-python3 -I scene.py render 720 1280 12        # one process: a frame needs about 9.5 GB of memory
-python3 ../quicksand/assemble.py tornado_captions.mp4 --frames $QS_SCRATCH/frames --upscale 1080 1920 --captions --words 1 --cap-y 0.6 --cap-size 0.085
+python3 -I scene.py render 720 1280 10        # one process: a frame needs about 9.5 GB of memory
+python3 ../quicksand/assemble.py tornado_captions.mp4 --frames $QS_SCRATCH/frames --upscale 1080 1920 --captions --words 1 --cap-y 0.6 --cap-size 0.085 --cap-y-span 1 45 0.86
 ```
 
 ## Licences
