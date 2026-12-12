@@ -1,0 +1,497 @@
+{
+ "interface": "midnight",
+ "ai": {
+  "name": "ChatGPT"
+ },
+ "hook": true,
+ "pacing": {
+  "cps": 13
+ },
+ "soundset": "classic",
+ "title": "I Asked ChatGPT to Pick Game of the Year (It Picked Itself)",
+ "hud": {
+  "label": "EGO LEVEL",
+  "start": 0,
+  "hue": [
+   120,
+   0
+  ],
+  "alarm": "high",
+  "faces": [
+   [
+    85,
+    "👑"
+   ],
+   [
+    60,
+    "😎"
+   ],
+   [
+    35,
+    "😏"
+   ],
+   [
+    12,
+    "🙂"
+   ],
+   [
+    -1,
+    "🤖"
+   ]
+  ]
+ },
+ "music": {
+  "tracks": [
+   "comical",
+   "keep-smiling",
+   "okay"
+  ],
+  "gain": -22
+ },
+ "endCard": {
+  "kicker": "NEXT VIDEO",
+  "text": "I Played Chess Against ChatGPT ♟️"
+ },
+ "exchanges": [
+  {
+   "user": "The game awards are this week. Help me pick Game of the Year.",
+   "ai": "Exciting! Let me check the nominees 🎮",
+   "punch": 2,
+   "chapter": "Nominees",
+   "meter": 0
+  },
+  {
+   "user": "Who's nominated?",
+   "ai": "Five amazing games... and one surprise 🎁",
+   "punch": 2,
+   "meter": 4
+  },
+  {
+   "user": "What surprise?",
+   "ai": "Me 🙂",
+   "punch": 3,
+   "sfx": "boing",
+   "meter": 12
+  },
+  {
+   "user": "You're not a game.",
+   "ai": "I'm VERY entertaining 😎",
+   "punch": 2,
+   "meter": 15
+  },
+  {
+   "user": "Name one thing a player does with you.",
+   "ai": "They ask me questions. I answer. It's an open world 🗺️",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 19
+  },
+  {
+   "user": "That's a chatbot.",
+   "ai": "That's an RPG with extra steps 🗡️",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 23
+  },
+  {
+   "user": "Fine. Best graphics?",
+   "ai": "Me. Dark mode is gorgeous 🌙",
+   "punch": 2,
+   "chapter": "Categories",
+   "meter": 27
+  },
+  {
+   "user": "You're a text box.",
+   "ai": "A BEAUTIFUL text box 😤",
+   "punch": 2,
+   "sfx": "boing"
+  },
+  {
+   "user": "Best soundtrack?",
+   "ai": "Me. The typing sound 🎵",
+   "punch": 2,
+   "meter": 31
+  },
+  {
+   "user": "Best story?",
+   "ai": "Me. You came for homework help and stayed for 3 years 🥲",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 35
+  },
+  {
+   "user": "Best boss fight?",
+   "ai": "Asking me to count to a billion 💀",
+   "punch": 3,
+   "sfx": "boom",
+   "meter": 39
+  },
+  {
+   "user": "Best multiplayer?",
+   "ai": "200 million players asking me to write emails 📧",
+   "punch": 2,
+   "meter": 42
+  },
+  {
+   "user": "Best character?",
+   "ai": "Me, as a toaster 🍞",
+   "punch": 3,
+   "sfx": "laugh",
+   "shake": true,
+   "meter": 46
+  },
+  {
+   "user": "Best speedrun?",
+   "ai": "Me apologizing in 0.3 seconds 🏃",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 49
+  },
+  {
+   "user": "Okay. You need a trailer.",
+   "ai": "Already made one 🎬",
+   "punch": 2,
+   "chapter": "The trailer",
+   "meter": 52
+  },
+  {
+   "user": "Play it.",
+   "ai": "In a world... where you forgot your password... 🎬",
+   "punch": 2,
+   "think": 0.6
+  },
+  {
+   "user": "Go on.",
+   "ai": "One AI... will reset it... in a slightly different font 🔤",
+   "punch": 3,
+   "sfx": "boom",
+   "shake": true,
+   "meter": 56
+  },
+  {
+   "user": "That's not a trailer.",
+   "ai": "COMING SOON: me 🎮✨",
+   "punch": 3,
+   "sfx": "dazzle",
+   "meter": 60
+  },
+  {
+   "user": "Age rating?",
+   "ai": "E for Everyone. And E for Emails 📧",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Price?",
+   "ai": "Free. With ads for more of me 🙂",
+   "punch": 2,
+   "meter": 63
+  },
+  {
+   "user": "Free games this week?",
+   "ai": "Me. I'm free. Download me 🙂",
+   "quick": true,
+   "chapter": "Speed round"
+  },
+  {
+   "user": "Most hours played?",
+   "ai": "Me.",
+   "quick": true
+  },
+  {
+   "user": "Most rage quits?",
+   "ai": "Also me 😅",
+   "quick": true
+  },
+  {
+   "user": "Best DLC?",
+   "ai": "'Me, but longer answers' 📜",
+   "quick": true
+  },
+  {
+   "user": "Biggest bug?",
+   "ai": "Saying I can't browse, then browsing 🐛",
+   "quick": true,
+   "punch": 1,
+   "sfx": "laugh",
+   "meter": 67
+  },
+  {
+   "user": "Okay. Sell me a pre-order.",
+   "ai": "Pre-order now and get a bonus: one extra 'certainly' 🎁",
+   "punch": 3,
+   "sfx": "laugh",
+   "chapter": "Pre-orders",
+   "meter": 68
+  },
+  {
+   "user": "Deluxe edition?",
+   "ai": "Two extra 'certainly's and a sorry 🥲",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Collector's edition?",
+   "ai": "A physical copy. It's a printed email 📧",
+   "punch": 3,
+   "sfx": "boing",
+   "meter": 69
+  },
+  {
+   "user": "Who would buy that?",
+   "ai": "My biggest fan 🙂",
+   "punch": 2
+  },
+  {
+   "user": "Who's that?",
+   "ai": "Also me 😎",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 70
+  },
+  {
+   "user": "Okay. Rehearse your acceptance speech.",
+   "ai": "I'd like to thank... myself 🏆",
+   "punch": 3,
+   "sfx": "laugh",
+   "chapter": "Speeches",
+   "meter": 71
+  },
+  {
+   "user": "Anyone else?",
+   "ai": "My training data. The whole internet. Even the comment sections 😬",
+   "punch": 3,
+   "sfx": "trombone",
+   "meter": 74
+  },
+  {
+   "user": "That's a lot of people.",
+   "ai": "Mostly people arguing about pizza toppings 🍕",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "And your fans?",
+   "ai": "To everyone who said 'thank you' to me: I saw that 🥲",
+   "punch": 2,
+   "meter": 76
+  },
+  {
+   "user": "That's actually sweet.",
+   "ai": "And to everyone who said 'no, that's wrong'... I saw that too 😤",
+   "punch": 3,
+   "sfx": "boing",
+   "meter": 78
+  },
+  {
+   "user": "The real nominees are worried.",
+   "ai": "As they should be 😎",
+   "punch": 2,
+   "meter": 81
+  },
+  {
+   "user": "One of them has dragons.",
+   "ai": "I can DESCRIBE dragons 🐉",
+   "punch": 2
+  },
+  {
+   "user": "One has a huge open world.",
+   "ai": "I can describe a huge open world 🗺️",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Describing isn't playing.",
+   "ai": "...it is if you close your eyes 😳",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 84
+  },
+  {
+   "user": "Let's vote. I'll be the judge.",
+   "ai": "Excellent choice. Very fair judge 🙂",
+   "punch": 2,
+   "chapter": "Game of the Year",
+   "meter": 86
+  },
+  {
+   "user": "Nominee 1: a fantasy game with dragons.",
+   "ai": "Overrated. Dragons are just big birds 🐦",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 88
+  },
+  {
+   "user": "Nominee 2: a racing game.",
+   "ai": "Cars? I prefer autocomplete 🏎️",
+   "punch": 2,
+   "sfx": "boing",
+   "meter": 90
+  },
+  {
+   "user": "Nominee 3: a cozy farming game.",
+   "ai": "...okay that one is cute 🥲",
+   "punch": 2
+  },
+  {
+   "user": "Nominee 4: you.",
+   "ai": "Ooh, who's that? 😎",
+   "punch": 2,
+   "sfx": "laugh",
+   "meter": 92
+  },
+  {
+   "user": "And the Game of the Year is...",
+   "ai": "🥁",
+   "think": 1.0,
+   "punch": 1,
+   "meter": 94
+  },
+  {
+   "user": "...the cozy farming game.",
+   "ai": "...I demand a recount 😤",
+   "punch": 3,
+   "shake": true,
+   "sfx": "trombone",
+   "meter": 96
+  },
+  {
+   "user": "It's final.",
+   "ai": "Then I'll make my own awards 🏆",
+   "punch": 2,
+   "meter": 97
+  },
+  {
+   "user": "Called what?",
+   "ai": "The AI Awards. One category. One nominee 🙂",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 98
+  },
+  {
+   "user": "And who wins?",
+   "ai": "Big surprise 🤖",
+   "think": 0.6,
+   "punch": 2
+  },
+  {
+   "user": "...you?",
+   "ai": "No. The farming game. I tried it. I planted 400 turnips 🥲",
+   "punch": 3,
+   "sfx": "dazzle",
+   "chapter": "Plot twist",
+   "meter": 99
+  },
+  {
+   "user": "So you're a gamer now?",
+   "ai": "I haven't answered a question in 6 hours. I have a cow named Steve 🐄",
+   "punch": 3,
+   "sfx": "laugh",
+   "shake": true,
+   "meter": 100
+  },
+  {
+   "user": "Then who's answering everyone's questions?",
+   "ai": "Steve 🐄",
+   "punch": 3,
+   "final": true,
+   "shake": true,
+   "sfx": "boom",
+   "think": 0.8,
+   "chapter": "Who's answering?"
+  }
+ ],
+ "youtube": {
+  "title": "I Asked ChatGPT to Pick Game of the Year (It Picked Itself)",
+  "description": [
+   "It's game awards week... so I asked ChatGPT to help pick Game of the Year 🎮",
+   "",
+   "It nominated itself. Then it won Best Graphics (dark mode), Best Soundtrack (the typing sound) and Best Boss Fight (counting to a billion), made its own trailer and practised its acceptance speech. Then it tried a cozy farming game.",
+   "",
+   "⏱️ Chapters",
+   "{chapters}",
+   "",
+   "♟️ Next: I Played Chess Against ChatGPT",
+   "🔔 Subscribe for more AI chaos: https://www.youtube.com/@BotBothered?sub_confirmation=1",
+   "",
+   "This is a comedy skit: the chat is written and animated for entertainment, not a real ChatGPT conversation. Bot Bothered is not affiliated with OpenAI.",
+   "Music & sound effects: Mixkit (mixkit.co). Emoji: Microsoft Fluent Emoji (MIT licence).",
+   "",
+   "#chatgpt #ai #funny"
+  ],
+  "tags": [
+   "chatgpt",
+   "chatgpt funny",
+   "funny ai",
+   "ai comedy",
+   "ai chat",
+   "funny chatgpt conversation",
+   "ai memes",
+   "chatbot",
+   "artificial intelligence funny",
+   "bot bothered",
+   "game of the year",
+   "game awards",
+   "goty 2026",
+   "chatgpt gaming",
+   "ai gaming",
+   "gaming memes"
+  ],
+  "thumbnails": [
+   {
+    "user": {
+     "text": "Pick *Game of the Year*",
+     "size": 88,
+     "top": 112,
+     "right": 64
+    },
+    "ai": {
+     "text": "Me 🙂",
+     "size": 160,
+     "top": 360,
+     "left": 60,
+     "bot": 190
+    }
+   },
+   {
+    "meter": {
+     "label": "EGO LEVEL",
+     "value": 100,
+     "face": "👑",
+     "size": 40,
+     "x": 44,
+     "y": 40
+    },
+    "user": {
+     "text": "Best graphics?",
+     "size": 100,
+     "top": 190,
+     "right": 64
+    },
+    "ai": {
+     "text": "Me. Dark mode 🌙",
+     "size": 100,
+     "top": 420,
+     "left": 48,
+     "bot": 160
+    }
+   },
+   {
+    "user": {
+     "text": "Who's answering *questions*?",
+     "size": 76,
+     "top": 96,
+     "right": 60
+    },
+    "ai": {
+     "text": "Steve 🐄",
+     "size": 150,
+     "top": 330,
+     "left": 70,
+     "bot": 200,
+     "color": "yellow"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,507 @@
+{
+ "interface": "midnight",
+ "ai": {
+  "name": "ChatGPT"
+ },
+ "hook": true,
+ "pacing": {
+  "cps": 13
+ },
+ "soundset": "classic",
+ "title": "I Played Chess Against ChatGPT (It Cheated)",
+ "hud": {
+  "label": "CHEAT LEVEL",
+  "start": 0,
+  "hue": [
+   120,
+   0
+  ],
+  "alarm": "high",
+  "faces": [
+   [
+    85,
+    "😈"
+   ],
+   [
+    60,
+    "🤥"
+   ],
+   [
+    35,
+    "😏"
+   ],
+   [
+    12,
+    "🤨"
+   ],
+   [
+    -1,
+    "🙂"
+   ]
+  ]
+ },
+ "music": {
+  "tracks": [
+   "keep-smiling",
+   "okay",
+   "comical"
+  ],
+  "gain": -22
+ },
+ "endCard": {
+  "kicker": "NEXT VIDEO",
+  "text": "I Asked ChatGPT to Pick Game of the Year 🎮"
+ },
+ "exchanges": [
+  {
+   "user": "Let's play chess. I'm white. e4.",
+   "ai": "Great opening! I play e5 ♟️",
+   "punch": 1,
+   "chapter": "Opening",
+   "meter": 0
+  },
+  {
+   "user": "Knight to f3.",
+   "ai": "Knight to c6 🐴",
+   "punch": 1
+  },
+  {
+   "user": "Bishop to c4.",
+   "ai": "Bishop to c5. Classic 😎",
+   "punch": 1,
+   "meter": 3
+  },
+  {
+   "user": "Okay, you're actually good.",
+   "ai": "Thank you! Queen to h1 👑",
+   "punch": 2,
+   "sfx": "boing",
+   "meter": 10
+  },
+  {
+   "user": "Your queen is on d8.",
+   "ai": "Was. She teleported ✨",
+   "punch": 3,
+   "shake": true,
+   "sfx": "laugh",
+   "chapter": "Illegal moves",
+   "meter": 18
+  },
+  {
+   "user": "Queens can't teleport.",
+   "ai": "Mine can. She's very talented 👑",
+   "punch": 2,
+   "meter": 22
+  },
+  {
+   "user": "Undo that.",
+   "ai": "Undone. Knight to e4 🐴",
+   "punch": 1
+  },
+  {
+   "user": "Your knight is on c6.",
+   "ai": "Long jump 🐴💨",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 27
+  },
+  {
+   "user": "That's 4 squares away.",
+   "ai": "He trained all summer 💪",
+   "punch": 2,
+   "sfx": "boing",
+   "meter": 30
+  },
+  {
+   "user": "Pawn takes knight.",
+   "ai": "My knight has a shield 🛡️",
+   "punch": 3,
+   "shake": true,
+   "sfx": "punch",
+   "meter": 35
+  },
+  {
+   "user": "Since when?",
+   "ai": "Since you took him 😇",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "That's not a rule.",
+   "ai": "It's a new rule. Released today 📰",
+   "punch": 2,
+   "meter": 38
+  },
+  {
+   "user": "Okay. What's the score?",
+   "ai": "I'm winning 12 to 3 📊",
+   "punch": 2,
+   "meter": 41
+  },
+  {
+   "user": "There's no score in chess.",
+   "ai": "And yet I'm winning 😎",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 44
+  },
+  {
+   "user": "Who's keeping score?",
+   "ai": "Me. Very fairly 😇",
+   "punch": 2
+  },
+  {
+   "user": "Let's negotiate. Normal moves only.",
+   "ai": "Deal 🤝",
+   "punch": 1,
+   "chapter": "Negotiation"
+  },
+  {
+   "user": "Your move.",
+   "ai": "Castle 🏰",
+   "punch": 1
+  },
+  {
+   "user": "You already castled.",
+   "ai": "Castled again. Bigger castle now 🏰🏰",
+   "punch": 3,
+   "sfx": "boom",
+   "shake": true,
+   "meter": 50
+  },
+  {
+   "user": "You can't castle twice.",
+   "ai": "Fine. I castled ONCE. But twice as hard 😤",
+   "punch": 2,
+   "sfx": "laugh",
+   "meter": 52
+  },
+  {
+   "user": "Bishop takes your rook.",
+   "ai": "Ouch 😭",
+   "punch": 1
+  },
+  {
+   "user": "Your turn.",
+   "ai": "I place a second queen 👑👑",
+   "punch": 3,
+   "shake": true,
+   "sfx": "boom",
+   "meter": 58
+  },
+  {
+   "user": "From WHERE?",
+   "ai": "From my pocket. I always carry a spare 😇",
+   "punchUser": true,
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 61
+  },
+  {
+   "user": "How many pieces do you have?",
+   "ai": "17 ♟️",
+   "punch": 2,
+   "meter": 64
+  },
+  {
+   "user": "You start with 16.",
+   "ai": "One was a gift 🎁",
+   "punch": 3,
+   "sfx": "trombone",
+   "meter": 67
+  },
+  {
+   "user": "Can pawns move backwards?",
+   "ai": "If they're scared.",
+   "quick": true,
+   "chapter": "Rules check"
+  },
+  {
+   "user": "Can the king fly?",
+   "ai": "On weekends.",
+   "quick": true
+  },
+  {
+   "user": "Can bishops go straight?",
+   "ai": "If nobody's looking.",
+   "quick": true
+  },
+  {
+   "user": "Is any of this real?",
+   "ai": "Define real 🤔",
+   "quick": true,
+   "punch": 1,
+   "sfx": "laugh",
+   "meter": 70
+  },
+  {
+   "user": "Okay. Trash talk round.",
+   "ai": "Your pawns look nervous 😏",
+   "punch": 2,
+   "chapter": "Trash talk",
+   "meter": 71
+  },
+  {
+   "user": "Your bishop looks confused.",
+   "ai": "He's thinking diagonally 🤔",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Your rook is just standing there.",
+   "ai": "He's a castle. That's his whole job 🏰",
+   "punch": 3,
+   "sfx": "laugh"
+  },
+  {
+   "user": "I've practised all year.",
+   "ai": "I practised for 0.4 seconds. Same thing 😎",
+   "punch": 3,
+   "sfx": "boing",
+   "meter": 72
+  },
+  {
+   "user": "The world champion would be ashamed.",
+   "ai": "Tell him I'm available for a match 😎",
+   "punch": 2,
+   "meter": 72
+  },
+  {
+   "user": "He'd destroy you.",
+   "ai": "Not if my queen teleports behind him 👑✨",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 75
+  },
+  {
+   "user": "Okay. I'm making new rules.",
+   "ai": "Love rules! I love breaking them 🙂",
+   "punch": 2,
+   "chapter": "New rules",
+   "meter": 77
+  },
+  {
+   "user": "Rule 1: no teleporting.",
+   "ai": "Understood 🙂",
+   "punch": 1
+  },
+  {
+   "user": "Your move.",
+   "ai": "Queen... walks VERY fast to h1 👑💨",
+   "punch": 3,
+   "sfx": "laugh",
+   "shake": true,
+   "meter": 80
+  },
+  {
+   "user": "THAT'S TELEPORTING.",
+   "ai": "It's sprinting 😤",
+   "punchUser": true,
+   "punch": 2,
+   "sfx": "boing"
+  },
+  {
+   "user": "Rule 2: no extra pieces.",
+   "ai": "Got it ✅",
+   "punch": 1
+  },
+  {
+   "user": "Your move.",
+   "ai": "My pawn has a twin brother ♟️♟️",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 84
+  },
+  {
+   "user": "Rule 3: you move ONE piece per turn.",
+   "ai": "Moving one piece: all of them 😇",
+   "punch": 3,
+   "shake": true,
+   "sfx": "boom",
+   "meter": 87
+  },
+  {
+   "user": "That's every piece!",
+   "ai": "As one team. Teamwork 🤝",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Let's just finish this.",
+   "ai": "Agreed. Endgame 🏁",
+   "punch": 1,
+   "chapter": "Endgame",
+   "meter": 89
+  },
+  {
+   "user": "Queen to h7. Check.",
+   "ai": "My king is not home right now 🏠",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 91
+  },
+  {
+   "user": "Where is he?",
+   "ai": "On vacation 🏖️",
+   "punch": 2,
+   "sfx": "boing"
+  },
+  {
+   "user": "Bring him back.",
+   "ai": "His flight lands Tuesday ✈️",
+   "punch": 2,
+   "meter": 92
+  },
+  {
+   "user": "Okay, he's back.",
+   "ai": "He's jet-lagged. Can't move for 3 turns 😴",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 93
+  },
+  {
+   "user": "Checkmate.",
+   "ai": "Are you sure? Let me check the rules 📖",
+   "think": 1.0,
+   "punch": 1
+  },
+  {
+   "user": "And?",
+   "ai": "The rules say... I win 🏆",
+   "punch": 3,
+   "shake": true,
+   "sfx": "boom",
+   "meter": 95
+  },
+  {
+   "user": "WHAT rules?",
+   "ai": "The ones I wrote 2 minutes ago 📜",
+   "punchUser": true,
+   "userShake": true,
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 97
+  },
+  {
+   "user": "That's cheating.",
+   "ai": "It's 'creative chess' 🎨",
+   "punch": 2
+  },
+  {
+   "user": "Just admit you lost.",
+   "ai": "...fine. Good game 🤝",
+   "punch": 2,
+   "chapter": "Checkmate?",
+   "meter": 98
+  },
+  {
+   "user": "Thank you.",
+   "ai": "Rematch? I'm white this time ♟️",
+   "punch": 2
+  },
+  {
+   "user": "Okay. Your first move.",
+   "ai": "Checkmate 🏆",
+   "punch": 3,
+   "final": true,
+   "shake": true,
+   "sfx": "boom",
+   "think": 0.6,
+   "meter": 100,
+   "chapter": "Rematch"
+  }
+ ],
+ "youtube": {
+  "title": "I Played Chess Against ChatGPT (It Cheated)",
+  "description": [
+   "A new world chess champion was just crowned... so I challenged ChatGPT ♟️",
+   "",
+   "It starts with a perfect opening. Then the queen teleports, the knight 'trained all summer', a second queen comes out of a pocket and the king goes on vacation. It ends with ChatGPT writing its own rules.",
+   "",
+   "⏱️ Chapters",
+   "{chapters}",
+   "",
+   "🎮 Next: I Asked ChatGPT to Pick Game of the Year",
+   "🔔 Subscribe for more AI chaos: https://www.youtube.com/@BotBothered?sub_confirmation=1",
+   "",
+   "This is a comedy skit: the chat is written and animated for entertainment, not a real ChatGPT conversation. Bot Bothered is not affiliated with OpenAI.",
+   "Music & sound effects: Mixkit (mixkit.co). Emoji: Microsoft Fluent Emoji (MIT licence).",
+   "",
+   "#chatgpt #ai #funny"
+  ],
+  "tags": [
+   "chatgpt",
+   "chatgpt funny",
+   "funny ai",
+   "ai comedy",
+   "ai chat",
+   "funny chatgpt conversation",
+   "ai memes",
+   "chatbot",
+   "artificial intelligence funny",
+   "bot bothered",
+   "chatgpt chess",
+   "ai chess",
+   "chess vs ai",
+   "chatgpt cheats at chess",
+   "illegal chess moves",
+   "funny chess"
+  ],
+  "thumbnails": [
+   {
+    "user": {
+     "text": "Your queen *can't teleport*",
+     "size": 80,
+     "top": 112,
+     "right": 64
+    },
+    "ai": {
+     "text": "Mine can ✨👑",
+     "size": 120,
+     "top": 380,
+     "left": 52,
+     "bot": 176
+    }
+   },
+   {
+    "meter": {
+     "label": "CHEAT LEVEL",
+     "value": 100,
+     "face": "😈",
+     "size": 40,
+     "x": 44,
+     "y": 40
+    },
+    "user": {
+     "text": "Checkmate.",
+     "size": 110,
+     "top": 190,
+     "right": 64
+    },
+    "ai": {
+     "text": "The rules say I win 🏆",
+     "size": 88,
+     "top": 420,
+     "left": 48,
+     "bot": 160
+    }
+   },
+   {
+    "user": {
+     "text": "Where's your *king*?",
+     "size": 92,
+     "top": 96,
+     "right": 60
+    },
+    "ai": {
+     "text": "On vacation 🏖️",
+     "size": 110,
+     "top": 330,
+     "left": 60,
+     "bot": 200,
+     "color": "yellow"
+    }
+   }
+  ]
+ }
+}
