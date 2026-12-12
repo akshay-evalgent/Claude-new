@@ -25,7 +25,8 @@ SCRATCH = os.environ["QS_SCRATCH"]
 NAMES = [n for n, *_ in SHOTS]
 # per view: world strength, sun energy, cloud-deck glow, exposure, bathroom lamp, haze
 LOOK = {"storm": (0.75, 2.4, 0.9, 0.15, 0.0, 0.12), "bath": (0.75, 2.4, 0.9, 0.55, 70.0, 0.0),
-        "hit": (0.55, 1.4, 0.65, 0.35, 0.0, 0.08), "sky": (0.6, 1.4, 0.55, 0.45, 0.0, 0.0)}
+        "hit": (0.55, 1.4, 0.65, 0.35, 0.0, 0.08), "sky": (0.75, 2.8, 0.7, 0.75, 0.0, 0.0)}
+SKY_SUN = (35.0, 14.0)          # up beside the funnel the sun comes from the yard's side (az, el), not from behind the funnel
 # (the mist pass sees through volumes, so haze would veil the funnel: keep it faint)
 # where the storm sits in the early shots: (distance from the camera, angle off its line of sight, degrees)
 STORM_VIEW = {"phone": (520, -6), "watch": (500, -9), "warning": (470, -7), "bolts": (330, 12),
@@ -215,6 +216,7 @@ def looks(rig):
         ws, se, gl, ex, lp, hz = LOOK[v]
         L["bg"].default_value = ws; L["bg"].keyframe_insert("default_value", frame=fr)
         L["sun"].data.energy = se; L["sun"].data.keyframe_insert("energy", frame=fr)
+        SL.aim_sun(L["sun"], *(SKY_SUN if v == "sky" else (SL.SUN_AZ, SL.SUN_EL))); L["sun"].keyframe_insert("rotation_euler", frame=fr)
         rig["glow"].default_value = gl; rig["glow"].keyframe_insert("default_value", frame=fr)
         sc.view_settings.exposure = ex; sc.view_settings.keyframe_insert("exposure", frame=fr)
         lamp.data.energy = lp; lamp.data.keyframe_insert("energy", frame=fr)
@@ -225,7 +227,7 @@ def looks(rig):
         if r.random() < 0.18:
             lamp.data.energy = 70.0 * r.uniform(0.1, 0.5); lamp.data.keyframe_insert("energy", frame=fr)
             lamp.data.energy = 70.0; lamp.data.keyframe_insert("energy", frame=fr + 1)
-    for idb in (sc, L["sun"].data, lamp.data, rig["M"]["light"].node_tree, bpy.context.scene.world.node_tree, rig["deck"].data.materials[0].node_tree):
+    for idb in (sc, L["sun"], L["sun"].data, lamp.data, rig["M"]["light"].node_tree, bpy.context.scene.world.node_tree, rig["deck"].data.materials[0].node_tree):
         constant(idb)
 
 

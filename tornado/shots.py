@@ -244,7 +244,7 @@ def perform(rig):
         Y.pose(fr, TUB_HIPS + V(0, -0.06, 0.04) * sit, yaw_t, body, seated=True, pitch=-52.0 + 24.0 * sit, ground=FL + 0.08)
         Y.face(fr, **{"tub": {"effort": 0.8}, "peek": {"dread": 1.0} if u < 0.4 else {"scared": 1.0},
                       "inside": {"deadpan": 1.0}, "chains": {"deadpan": 1.0}}[shot])
-        lift = 0.06 if shot == "peek" and u >= 0.4 else 0.0
+        lift = (0.04 if u < 0.4 else 0.07) if shot == "peek" else 0.0
         q = Euler((math.radians(7.0) if lift else 0.0, 0, 0)).to_quaternion()
         key_obj(mat, fr, V(TUB_HIPS.x, y_m, MAT_Z + 0.1 * k + lift), q)
         if shot == "peek" and u == 0.4:
@@ -445,14 +445,14 @@ def cam_plan(rig):
         "tub": (22, lambda u: (lerp(V(5.45, 22.6, 1.62), V(5.5, 22.68, 1.6), u), lerp(V(7.0, 23.45, 1.32), V(7.0, 23.5, 1.2), ease(u))), None, 0.03, True),
         "peek": (30, lambda u: (lerp(peek + V(-0.85, -0.55, 0.3), peek + V(-0.78, -0.5, 0.28), ease(u)), peek + V(0.0, 0.05, 0.02), peek), 2.4, 0.08, True),
         "bolts": (22, lambda u: (lerp(bo + V(2.5, -2.3, 1.25), bo + V(2.35, -2.2, 1.1), ease(u)), bo + V(-0.6, 0.8, 0.7), bo + V(0.0, 0.3, 0.5)), None, 0.04, False),
-        "chains": (20, lambda u: (lerp(V(15.5, 4.5, 4.8), V(15.0, 4.8, 4.9), u), V(-1.0, 20.0, 2.6)), None, 0.04, False),
+        "chains": (20, lambda u: (lerp(V(13.2, 6.0, 4.7), V(12.8, 6.3, 4.8), u), V(-1.0, 20.0, 2.8)), None, 0.04, False),
         "concrete": (20, lambda u: (lerp(V(-5.5, 3.8, 3.0), V(-5.2, 4.1, 2.95), u), V(9.5, 13.5, 1.3)), None, 0.05, False),
         "hits": (17, lambda u: (lerp(V(14.0, -3.0, 1.3), V(13.4, -2.4, 1.25), u), lerp(V(-6.8, 18.6, 8.0), V(-8.0, 19.0, 9.0), ease(u))), None, 0.14, False),
         "tramp": (20, lambda u: (V(10.5, 2.5, 1.5), lerp(PL.TRAMP + V(0, 0, 1.4), PL.TRAMP + V(2.0, 2.5, 6.0), ease(u))), None, 0.18, False),
         "mailbox": (24, lambda u: (V(3.0, 0.4, 1.05), lerp(PL.MAILBOX + V(0, 0, 1.0), PL.MAILBOX + V(1.6, 1.8, 3.4), ease(u))), None, 0.2, False),
         "shed": (20, lambda u: (V(11.5, 11.5, 2.2), lerp(V(22.8, 28.6, 1.8), V(29.0, 35.0, 10.0), ease(max(0.0, u - 0.25) / 0.75))), None, 0.18, False),
         "budge": (17, lambda u: (lerp(V(4.6, 7.6, 0.55), V(4.3, 8.2, 0.6), u), V(-1.0, 20.0, 4.6)), None, 0.22, False),
-        "lift": (20, lambda u: (lerp(V(38.0, -42.0, 5.0), V(38.0, -42.0, 6.5), u), lerp(V(-5.6, 25.0, 15.0), V(-5.6, 25.0, 42.0), ease(u))), None, 0.12, False),
+        "lift": (20, lambda u: (lerp(V(38.0, -42.0, 5.0), V(38.0, -42.0, 6.5), u), lerp(V(-5.6, 25.0, 15.0), V(-8.0, 44.0, 50.0), ease(u))), None, 0.12, False),
         "inside": (22, lambda u: (lerp(V(5.45, 22.55, 1.6), V(5.5, 22.6, 1.58), u), lerp(V(7.0, 23.5, 1.35), V(7.1, 23.4, 1.5), ease(u))), None, 0.1, True),
         "float": (20, lambda u: float_cam(u, rig), None, 0.06, False),
     }

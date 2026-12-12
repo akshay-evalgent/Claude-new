@@ -131,8 +131,8 @@ def bolts(M, coll):
 
 # ============================================================================= chains over the roof
 CHAIN_X = [-6.0, -3.6, 3.6, 6.0]
-LINK = 0.23             # link pitch along the chain
-LINK_LEN, LINK_W, LINK_T = 0.31, 0.15, 0.03
+LINK = 0.31             # link pitch along the chain (big, so it reads from across the yard)
+LINK_LEN, LINK_W, LINK_T = 0.42, 0.2, 0.042
 
 
 def link_proto(M, coll):
