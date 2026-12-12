@@ -37,10 +37,10 @@ format of the build-story channels).
 tornado watch, tornado warning, tornado watch vs warning, tornado, tornado proof house, storm, bathtub, plot twist, funny, how it's built, 3d animation
 ```
 
-**Thumbnail:** `thumbnail.jpg` (1080x1920): the hit. The tornado looming beside the chained-down house,
-debris in the air, rain.
+**Thumbnail:** `thumbnail.jpg` (1080x1920): the house chained down to the lawn, the whole funnel coming
+across the field behind it, rain. The premise and the threat in one frame, no caption on screen.
 - Custom upload (YouTube Partner Program and verified channels; YouTube Studio on a computer).
-- Without custom upload: pick this frame in the frame picker, at 0:14.
+- Without custom upload: pick this frame in the frame picker, at 0:12.
 
 **Pinned comment**
 
