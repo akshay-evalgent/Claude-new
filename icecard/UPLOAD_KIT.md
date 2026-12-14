@@ -45,7 +45,8 @@ fed rate decision, interest rates, fed raises rates, credit card interest, credi
 ```
 
 **Thumbnail:** `thumbnail.jpg` (1080x1920): the credit card frozen in a block of ice in the freezer,
-frost on the edges. The premise in one frame, no caption on screen.
+frost on the edges, with the caption on screen at that moment: "assets" ("…freeze your assets").
+The premise and the pun in one frame.
 - Custom upload (YouTube Partner Program and verified channels; YouTube Studio on a computer).
 - Without custom upload: pick this frame in the frame picker, at 0:06.
 

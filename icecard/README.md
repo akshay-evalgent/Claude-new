@@ -118,7 +118,7 @@ ttsenv/bin/python voiceover.py
 ttsenv/bin/python sound.py
 python3 -I scene.py preview 216 384 4 2
 python3 -I scene.py render 720 1280 10        # one process at a time
-python3 ../quicksand/assemble.py icecard_captions.mp4 --frames $QS_SCRATCH/frames --upscale 1080 1920 --captions --words 1 --cap-y 0.6 --cap-size 0.085
+python3 ../quicksand/assemble.py icecard_captions.mp4 --frames $QS_SCRATCH/frames --upscale 1080 1920 --captions --words 1 --cap-y 0.6 --cap-size 0.085 --cap-y-span 1 45 0.8 --cap-y-span 355 467 0.13 --cap-y-span 594 637 0.84 --cap-y-span 683 713 0.8
 ```
 
 ## Licences

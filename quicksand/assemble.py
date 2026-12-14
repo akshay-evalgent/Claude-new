@@ -7,7 +7,7 @@ usage: python3 -I assemble.py OUT.mp4 [--frames DIR] [--fps 24] [--captions] [--
   --cap-y     caption centre as a fraction of the height (default 0.78)
   --cap-size  font size as a fraction of the width (default 0.068)
   --cap-y-span  use caption height FRAC for frames A..B (1-based, inclusive), e.g. to keep a caption
-              off on-screen text in one shot
+              off on-screen text in one shot; repeat it for several spans (the first match wins)
 """
 import json, os, re, shutil, subprocess, sys, tempfile
 
@@ -87,7 +87,7 @@ def draw_caption(im, text, k=1.0, y_frac=None, size=None):
 def burn_captions(src_dir, dst_dir, fps):
     from PIL import Image
     chunks = caption_chunks()
-    span = arg("--cap-y-span", 3)
+    spans = [sys.argv[i + 1:i + 4] for i, a in enumerate(sys.argv) if a == "--cap-y-span"]
     os.makedirs(dst_dir, exist_ok=True)
     files = sorted(f for f in os.listdir(src_dir) if f.endswith(".png"))
     for i, fn in enumerate(files):
@@ -95,7 +95,7 @@ def burn_captions(src_dir, dst_dir, fps):
         im = Image.open(os.path.join(src_dir, fn))
         text, a = caption_at(chunks, t)
         if text:
-            y = float(span[2]) if span and int(span[0]) <= i + 1 <= int(span[1]) else None
+            y = next((float(sp[2]) for sp in spans if int(sp[0]) <= i + 1 <= int(sp[1])), None)
             im = draw_caption(im, text, 1.0 if a == 0 else min(1.0, (t - a) * fps / 3), y_frac=y)
         im.convert("RGB").save(os.path.join(dst_dir, f"c{i + 1:04d}.png"))
     return os.path.join(dst_dir, "c%04d.png")
