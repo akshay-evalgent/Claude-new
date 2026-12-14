@@ -400,27 +400,32 @@ def interior(M, coll, name, pictures):
 
 # ============================================================================= foundation (stays on the lot)
 def foundation(M, coll, name, c, yaw):
-    """Stem walls under the walls and the bay, on the lot; built in world space at the house's spot."""
+    """Stem walls under the walls, on the lot; built in world space at the house's spot."""
     bx = []
     t = 0.24
     for (a, b) in (((-W2, -D2, -0.4), (W2, -D2 + t, FB)), ((-W2, D2 - t, -0.4), (W2, D2, FB)),
-                   ((-W2, -D2, -0.4), (-W2 + t, D2, FB)), ((W2 - t, -D2, -0.4), (W2, D2, FB))):
+                   ((-W2, -D2 + t, -0.4), (-W2 + t, D2 - t, FB)), ((W2 - t, -D2 + t, -0.4), (W2, D2 - t, FB))):
         bx.append((a, b, 0))
     o = G.boxes(name + "Stem", bx, [M["concrete"]], coll)
-    bm = bmesh.new()
-    for (p, q) in zip(BAY, BAY[1:]):
-        panel(bm, p, q, -0.4, FB, t, 0)
-    o2 = G.mesh_obj(name + "BayStem", bm, [M["concrete"]], coll)
-    for x in (o, o2):
-        x.location = c; x.rotation_euler = (0, 0, math.radians(yaw))
-    return [o, o2]
+    o.location = c; o.rotation_euler = (0, 0, math.radians(yaw))
+    return [o]                  # (the bay cantilevers out over the front yard)
+
+
+def no_normal_map(m, name):
+    """A copy of a material without its normal map (on UV-less boxes the tangent space can shade black)."""
+    m = m.copy(); m.name = name
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        if n.type == "NORMAL_MAP":
+            nt.nodes.remove(n)
+    return m
 
 
 def build(name, M_hill, c, yaw, siding_tint, door_col, pictures, coll=None):
     """Build a house at world position c (lot height) turned by yaw. Returns its parts and its root."""
     coll = coll or S.collection(name)
     M = materials(siding_tint, door_col)
-    M["concrete"] = M_hill["concrete"]
+    M["concrete"] = no_normal_map(M_hill["concrete"], name + "StemConcrete")
     root = _root(name, coll)
     parts = shell(M, coll, name)
     inside = interior(M, coll, name, pictures)

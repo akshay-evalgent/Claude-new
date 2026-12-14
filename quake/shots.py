@@ -356,7 +356,7 @@ def perform(rig):
     constant_at(mug, {1, F("next", 0.0) - 1})
 
     # ---------------------------------------------------------------- bolt: drilling the anchor in beside the bookshelf
-    stand = L(-2.78, -3.2, HS.FLH)
+    stand = L(-3.02, -3.08, HS.FLH)
     d = (DRILL_AT - stand); d.z = 0
     yaw_b = math.degrees(math.atan2(d.x, -d.y))
     for u in (0.0, 0.25, 0.5, 0.75, 1.0):
@@ -371,7 +371,7 @@ def perform(rig):
             legs_stand(a_.arm, 0.08, knee=6); a_.plant(0.15, 0.08)
             spine(a_.arm, 10, -8, 0); head(a_.arm, -4, -10, 0)
             a_.hand("Right", grip + V(0, 0, 0.03) + V(0.03, 0, 0), pole=(-1.0, -0.3, -1.0), dir_world=V(-1, 0, 0.15))
-            a_.hand("Left", L(-3.0, -2.47, HS.FLH + 1.62), pole=(1.0, 0.2, -1.0), dir_world=V(-0.3, 1, 0.2))
+            a_.hand("Left", L(-3.0, -2.47, HS.FLH + 1.2), pole=(1.0, 0.2, -1.0), dir_world=V(-0.3, 1, 0.2))
             fingers(a_.arm, 0.85)
         Y.pose(fr, stand, yaw_b, body)
         Y.face(fr, effort=1.0)
@@ -630,7 +630,7 @@ def cam_plan(rig):
     return {
         "quake": (24, lambda u: (lerp(V(-1.76, -3.35, 1.7), V(-1.77, -3.1, 1.68), u), TV_C + V(0, 0, -0.04)), None, 0.55, "house"),
         "tv": (24, lambda u: (lerp(V(-0.85, -2.7, 1.25), V(-0.9, -2.6, 1.2), u), lerp(TV_C + V(0, 0, -0.2), V(-1.8, -0.95, HS.FLH + 0.25), ease((u - 0.15) / 0.3))), None, 0.25, "house"),
-        "bolt": (24, lambda u: (lerp(V(-3.3, -4.45, 1.85), V(-3.28, -4.3, 1.82), u), V(-3.05, -2.75, 1.85)), 2.8, 0.06, "house"),
+        "bolt": (26, lambda u: (lerp(V(-2.3, -1.85, 1.98), V(-2.36, -1.95, 1.95), u), V(-3.2, -2.85, 1.85)), 2.8, 0.06, "house"),
         "shelves": (28, lambda u: (lerp(V(-1.95, -0.95, 2.2), V(-2.1, -1.05, 2.12), ease(u)), V(-3.1, -1.75, 1.95)), 3.2, 0.04, "house"),
         "fridge": (28, lambda u: (lerp(V(1.15, -2.7, 1.8), V(1.35, -2.5, 1.76), ease(u)), V(3.1, -0.7, 1.5)), 3.2, 0.04, "house"),
         "plant": (32, lambda u: (lerp(V(0.55, -3.45, 1.4), V(0.4, -3.65, 1.3), ease(u)), V(-0.42, -4.72, HS.FLH + 0.42)), 3.0, 0.04, "house"),
