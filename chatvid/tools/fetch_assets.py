@@ -112,6 +112,23 @@ FONTS = {
 # Fluent folder names follow CLDR short names; these differ from Python's
 # unicodedata names and need spelling out.
 EMOJI_NAME_OVERRIDES = {
+    "❗": "Red exclamation mark",
+    "⬆️": "Up arrow",
+    "🎅": "Santa claus",
+    "🎶": "Musical notes",
+    "👆": "Backhand index pointing up",
+    "👨‍🍳": "Man cook",
+    "👨‍🚀": "Man astronaut",
+    "👴": "Old man",
+    "🔁": "Repeat button",
+    "🔍": "Magnifying glass tilted left",
+    "🙅": "Person gesturing no",
+    "🚶": "Person walking",
+    "🟢": "Green circle",
+    "🥶": "Cold face",
+    "🦸‍♀️": "Woman superhero",
+    "🦸‍♂️": "Man superhero",
+    "🧙": "Man mage",
     "♟️": "Chess pawn",
     "🌍": "Globe showing Europe-Africa",
     "🎁": "Wrapped gift",

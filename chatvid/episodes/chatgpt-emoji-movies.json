@@ -1,0 +1,495 @@
+{
+ "title": "I Made ChatGPT Explain Movies Only in Emojis (Can You Guess Them?)",
+ "interface": "midnight",
+ "ai": {
+  "name": "ChatGPT"
+ },
+ "hook": true,
+ "pacing": {
+  "cps": 13
+ },
+ "soundset": "classic",
+ "hud": {
+  "patience": true
+ },
+ "music": {
+  "tracks": [
+   "comical",
+   "okay",
+   "keep-smiling"
+  ],
+  "gain": -22
+ },
+ "endCard": {
+  "kicker": "NEXT VIDEO",
+  "text": "I Made ChatGPT Reply Only in Emojis 🤐"
+ },
+ "youtube": {
+  "title": "I Made ChatGPT Explain Movies Only in Emojis (Can You Guess Them?)",
+  "description": [
+   "Avengers and Dune both drop this week, so I made ChatGPT explain movies... using ONLY emojis 🍿",
+   "",
+   "Pause and guess before I do. How many did you get? Comment your score 👇",
+   "",
+   "It explained Dune as one worm, then 380 worms. It quizzed me on Titanic, Jaws and Up, gave The Emoji Movie one star, and broke the rule trying to say the worm movie's name.",
+   "",
+   "⏱️ Chapters",
+   "{chapters}",
+   "",
+   "🤐 Watch next: I Made ChatGPT Reply Only in Emojis",
+   "🔔 Subscribe for more AI chaos: https://www.youtube.com/@BotBothered?sub_confirmation=1",
+   "",
+   "This is a comedy skit: the chat is written and animated for entertainment, not a real ChatGPT conversation. No spoilers. Bot Bothered is not affiliated with OpenAI or any film studio.",
+   "Music & sound effects: Mixkit (mixkit.co). Emoji: Microsoft Fluent Emoji (MIT licence).",
+   "",
+   "#chatgpt #emoji #movies"
+  ],
+  "tags": [
+   "chatgpt",
+   "chatgpt funny",
+   "chatgpt emojis only",
+   "guess the movie by emoji",
+   "emoji movie quiz",
+   "emoji challenge",
+   "guess the movie",
+   "movie quiz",
+   "funny ai",
+   "ai comedy",
+   "funny chatgpt conversation",
+   "avengers doomsday",
+   "dune part three",
+   "dunesday",
+   "bot bothered"
+  ],
+  "thumbnails": [
+   {
+    "user": {
+     "text": "Explain *Dune*. Emojis only.",
+     "size": 84,
+     "top": 112,
+     "right": 64
+    },
+    "ai": {
+     "text": "🏜️🪱",
+     "size": 190,
+     "top": 300,
+     "left": 70,
+     "bot": 190
+    }
+   },
+   {
+    "user": {
+     "text": "Guess the *movie*",
+     "size": 96,
+     "top": 150,
+     "right": 64
+    },
+    "ai": {
+     "text": "🚢🧊💔",
+     "size": 170,
+     "top": 360,
+     "left": 60,
+     "bot": 180,
+     "color": "yellow"
+    }
+   },
+   {
+    "meter": {
+     "label": "AI PATIENCE",
+     "value": 0,
+     "face": "🤬",
+     "size": 40,
+     "x": 44,
+     "y": 40,
+     "color": "#ff2e4d"
+    },
+    "user": {
+     "text": "Avengers or *the worm*?",
+     "size": 88,
+     "top": 190,
+     "right": 64
+    },
+    "ai": {
+     "text": "🪱👑",
+     "size": 180,
+     "top": 400,
+     "left": 60,
+     "bot": 170
+    }
+   }
+  ]
+ },
+ "exchanges": [
+  {
+   "user": "Avengers AND Dune 3 both come out this week. Movie night!",
+   "ai": "Ooh, I love movies! Want me to explain them first? 🍿",
+   "punch": 2,
+   "chapter": "The rule",
+   "patience": 100
+  },
+  {
+   "user": "Sure. One rule: you can ONLY use emojis.",
+   "ai": "Easy! I'll explain every movie perfectly using only emojis 😎",
+   "punch": 2
+  },
+  {
+   "user": "...that was words.",
+   "ai": "🤐",
+   "punch": 1,
+   "sfx": "fail",
+   "patience": 96
+  },
+  {
+   "user": "Okay. Explain Dune.",
+   "ai": "🏜️🪱",
+   "punch": 1
+  },
+  {
+   "user": "That's it? A worm in the sand?",
+   "ai": "🏜️🪱👍",
+   "punch": 1,
+   "sfx": "laugh"
+  },
+  {
+   "user": "It's a whole saga. More detail.",
+   "ai": "🏜️",
+   "wall": {
+    "unit": "🪱",
+    "count": 380,
+    "end": "😎",
+    "dur": 2.6
+   },
+   "punch": 0,
+   "sfx": "glitch",
+   "patience": 90
+  },
+  {
+   "user": "More worms is not more detail.",
+   "ai": "🪱😔",
+   "punch": 1
+  },
+  {
+   "user": "Fine. Explain Avengers.",
+   "ai": "🦸‍♂️🦸‍♀️🦸‍♂️🦸‍♀️🦸‍♂️🦸‍♀️💥",
+   "punch": 1,
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "user": "What happens in Doomsday?",
+   "ai": "🤐🍿🎟️",
+   "punch": 1
+  },
+  {
+   "user": "Not even a tiny hint?",
+   "ai": "🙅🔒🎬",
+   "punch": 1,
+   "sfx": "boing"
+  },
+  {
+   "user": "Okay, who wins: the Avengers or the worm?",
+   "ai": "🪱👑",
+   "punch": 1,
+   "think": 1.0,
+   "sfx": "laugh",
+   "patience": 86
+  },
+  {
+   "user": "Now YOU quiz ME. Give me a movie.",
+   "ai": "🚢🧊💔",
+   "punch": 1,
+   "chapter": "Guess the movie",
+   "think": 1.0
+  },
+  {
+   "user": "Titanic! Too easy.",
+   "ai": "🚪🥶🤏",
+   "punch": 1,
+   "sfx": "laugh"
+  },
+  {
+   "user": "THERE WAS ROOM ON THAT DOOR.",
+   "ai": "🤫",
+   "punchUser": true,
+   "userShake": true,
+   "punch": 1
+  },
+  {
+   "user": "Next one.",
+   "ai": "🦈🌊🏖️😱",
+   "punch": 1,
+   "think": 0.9
+  },
+  {
+   "user": "Finding Nemo?",
+   "ai": "❌❌❌",
+   "punch": 1,
+   "shake": true,
+   "sfx": "fail"
+  },
+  {
+   "user": "...Jaws?",
+   "ai": "✅🦈",
+   "punch": 1,
+   "sfx": "ding"
+  },
+  {
+   "user": "Another!",
+   "ai": "🐀👨‍🍳🍝",
+   "punch": 1,
+   "think": 0.9
+  },
+  {
+   "user": "Rat... cooks... spaghetti?",
+   "ai": "🤦",
+   "punch": 1,
+   "sfx": "laugh",
+   "patience": 80
+  },
+  {
+   "user": "RATATOUILLE!",
+   "ai": "🐀✅🎉",
+   "punchUser": true,
+   "punch": 1,
+   "sfx": "dazzle"
+  },
+  {
+   "user": "Okay, give me a hard one.",
+   "ai": "👴🏠🎈🎈🎈⬆️",
+   "punch": 1,
+   "think": 1.0
+  },
+  {
+   "user": "Grandpa moves out?",
+   "ai": "⬆️⬆️⬆️",
+   "punch": 1,
+   "sfx": "boing"
+  },
+  {
+   "user": "UP!",
+   "ai": "⬆️✅😌",
+   "punch": 1
+  },
+  {
+   "user": "One more.",
+   "ai": "💍🌋🧙",
+   "wall": {
+    "unit": "🚶",
+    "count": 420,
+    "end": "🌋",
+    "dur": 2.6
+   },
+   "punch": 0,
+   "sfx": "glitch",
+   "patience": 72
+  },
+  {
+   "user": "Lord of the Rings. That's a LOT of walking.",
+   "ai": "🚶😮‍💨",
+   "punch": 1,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Explain Shrek.",
+   "ai": "🟢🧅",
+   "punch": 1,
+   "chapter": "Explain it"
+  },
+  {
+   "user": "An onion?",
+   "ai": "🧅🧅🧅😭",
+   "punch": 1,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Oh. Layers. Ogres have layers.",
+   "ai": "😌👆",
+   "punch": 1
+  },
+  {
+   "user": "Explain Inception.",
+   "ai": "😴😴😴🌀🔁⏳❓",
+   "punch": 1,
+   "think": 1.1,
+   "sfx": "dazzle"
+  },
+  {
+   "user": "So was the ending a dream or not?",
+   "ai": "🌀🤷",
+   "punch": 1,
+   "sfx": "boom",
+   "shake": true,
+   "patience": 66
+  },
+  {
+   "user": "Explain Interstellar.",
+   "ai": "👨‍🚀🕳️⏳📚😭",
+   "punch": 1
+  },
+  {
+   "user": "...why is the bookshelf crying?",
+   "ai": "🥲",
+   "punch": 1,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Explain Barbenheimer.",
+   "ai": "🎀💣",
+   "punch": 1,
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "user": "And this week's Dunesday?",
+   "ai": "🦸‍♂️💥🪱",
+   "punch": 1,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Is Dunesday bigger than Barbenheimer?",
+   "ai": "🪱📏🎀",
+   "punch": 1,
+   "think": 1.0
+  },
+  {
+   "user": "Please stop measuring the worm.",
+   "ai": "😤",
+   "punch": 1,
+   "sfx": "fail",
+   "patience": 58
+  },
+  {
+   "user": "Rate Dune.",
+   "ai": "⭐⭐⭐⭐⭐🪱",
+   "quick": true,
+   "punch": 1,
+   "chapter": "Rate them"
+  },
+  {
+   "user": "Rate Avengers.",
+   "ai": "⭐⭐⭐⭐⭐💥",
+   "quick": true,
+   "punch": 1
+  },
+  {
+   "user": "Rate Titanic.",
+   "ai": "⭐⭐⭐⭐🚪",
+   "quick": true,
+   "punch": 1
+  },
+  {
+   "user": "Rate The Emoji Movie.",
+   "ai": "⭐",
+   "punch": 1,
+   "think": 1.0,
+   "sfx": "trombone"
+  },
+  {
+   "user": "Wow. That's your own family.",
+   "ai": "😬🙈",
+   "punch": 1,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Rate THIS movie night so far.",
+   "ai": "🪱🪱🪱⭐",
+   "punch": 1,
+   "patience": 50
+  },
+  {
+   "user": "Quick! Most famous line in movie history?",
+   "ai": "🫵🧔❗",
+   "punch": 1,
+   "chapter": "Movie quotes",
+   "think": 1.0
+  },
+  {
+   "user": "\"I am your father\"?! You're not my dad.",
+   "ai": "😏",
+   "punch": 1,
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "user": "Next quote.",
+   "ai": "🏠📞👽",
+   "punch": 1
+  },
+  {
+   "user": "E.T. phone home?",
+   "ai": "✅👽📞",
+   "punch": 1,
+   "sfx": "ding"
+  },
+  {
+   "user": "Say the next one OUT LOUD.",
+   "ai": "🤐",
+   "punch": 1
+  },
+  {
+   "user": "What's the worm movie called again?",
+   "ai": "DU— 🤐",
+   "punch": 1,
+   "shake": true,
+   "sfx": "boom",
+   "think": 1.0,
+   "patience": 36
+  },
+  {
+   "user": "GOTCHA 😏",
+   "ai": "😤😤😤",
+   "punchUser": true,
+   "punch": 1,
+   "shake": true
+  },
+  {
+   "user": "Rule broken. Penalty: emoji wall.",
+   "ai": "",
+   "wall": {
+    "unit": "🤐",
+    "count": 520,
+    "dur": 2.6
+   },
+   "punch": false,
+   "sfx": "clown",
+   "patience": 24
+  },
+  {
+   "user": "Okay, last thing. Pick tonight's movie.",
+   "ai": "😀🎬",
+   "punch": 1,
+   "chapter": "Movie night",
+   "think": 1.0
+  },
+  {
+   "user": "Not The Emoji Movie.",
+   "ai": "😀🎬😀🎬😀🎬",
+   "punch": 1,
+   "shake": true,
+   "sfx": "laugh",
+   "patience": 16
+  },
+  {
+   "user": "We are watching DUNE.",
+   "ai": "🪱🥺",
+   "punch": 1
+  },
+  {
+   "user": "Why do you even want The Emoji Movie?",
+   "ai": "🥲",
+   "punch": 1,
+   "think": 1.0,
+   "patience": 8
+  },
+  {
+   "user": "Use words. Just this once.",
+   "ai": "It's the only movie about my family 🥲",
+   "punch": 3,
+   "shake": true,
+   "sfx": "boom",
+   "think": 1.1,
+   "final": true,
+   "patience": 0
+  }
+ ]
+}
