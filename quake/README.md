@@ -126,8 +126,14 @@ ttsenv/bin/python voiceover.py
 ttsenv/bin/python sound.py
 python3 -I scene.py preview 216 384 4 2
 python3 -I scene.py render 720 1280 10        # one process at a time
-python3 ../quicksand/assemble.py quake_captions.mp4 --frames $QS_SCRATCH/frames --upscale 1080 1920 --captions --words 1 --cap-y 0.6 --cap-size 0.085
+python3 -I ../quicksand/assemble.py quake_captions.mp4 --frames $QS_SCRATCH/frames --upscale 1080 1920 --captions --words 1 --cap-y 0.6 --cap-size 0.085 --cap-y-span 1 34 0.82 --cap-y-span 437 496 0.3 --cap-y-span 497 518 0.85 --cap-y-span 712 751 0.82
+python3 -I ../quicksand/assemble.py quake.mp4 --frames $QS_SCRATCH/frames --upscale 1080 1920
+python3 -I scene.py stills 664 --res 1080 1920 --samples 64
+python3 -I ../quicksand/thumbnail.py $QS_SCRATCH/stills/0664_664.png 664 thumbnail.jpg --words 1 --cap-y 0.6 --cap-size 0.085
 ```
+
+The `--cap-y-span` flags move the caption off the TV (opening and closing shots), above the blueprint
+(engineer) and below the TV news (the aftershock shot).
 
 ## Licences
 
