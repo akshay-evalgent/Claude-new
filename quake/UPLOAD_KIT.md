@@ -44,7 +44,7 @@ earthquake, earthquake san francisco, earthquake proof house, base isolation, ea
 ```
 
 **Thumbnail:** `thumbnail.jpg` (1080x1920): the house on its springs and steel balls, rolling down the
-steep street, with the caption on screen at that moment.
+steep street toward the camera, with you still on the sofa in the bay window and the caption "hill".
 - Custom upload (YouTube Partner Program and verified channels; YouTube Studio on a computer).
 - Without custom upload: pick this frame in the frame picker, at 0:27.
 
