@@ -333,6 +333,7 @@ def episode_emoji():
     """Every emoji in any string anywhere in the episode files (messages, walls,
     meter faces, end card), plus the default patience-meter faces."""
     found = set("😊😐😤🤬")
+    found.update(["❤️", "💔", "🖤", "😎", "😬", "😰", "💀"])  # lives-meter hearts and faces
 
     def walk(v):
         if isinstance(v, str):

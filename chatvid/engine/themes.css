@@ -81,6 +81,11 @@ body { font-family: var(--font); -webkit-font-smoothing: antialiased; }
 #hudPct { font-variant-numeric: tabular-nums; }
 #hudTrack { height: 16px; border-radius: 8px; background: rgba(255,255,255,.12); overflow: hidden; }
 #hudFill { height: 100%; width: 100%; border-radius: 8px; }
+#hudHearts { display: none; gap: 10px; }
+#hud.lives #hudHearts { display: flex; }
+#hud.lives #hudTrack { display: none; }
+#hud.lives #hudBody { width: 250px; }
+#hudHearts .heart { width: 62px; height: 62px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.5)); }
 #fx { position: absolute; inset: 0; display: none; pointer-events: none; }
 #fx.on { display: block; }
 #scan { position: absolute; inset: 0; mix-blend-mode: overlay;

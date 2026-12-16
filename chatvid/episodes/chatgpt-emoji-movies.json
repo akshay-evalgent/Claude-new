@@ -1,5 +1,5 @@
 {
- "title": "I Made ChatGPT Explain Movies Only in Emojis (Can You Guess Them?)",
+ "title": "I Gave ChatGPT 3 Lives to Explain Movies in Emojis…",
  "interface": "midnight",
  "ai": {
   "name": "ChatGPT"
@@ -10,7 +10,7 @@
  },
  "soundset": "classic",
  "hud": {
-  "patience": true
+  "lives": 3
  },
  "music": {
   "tracks": [
@@ -22,20 +22,20 @@
  },
  "endCard": {
   "kicker": "NEXT VIDEO",
-  "text": "I Made ChatGPT Reply Only in Emojis 🤐"
+  "text": "If ChatGPT Uses One Word, Christmas Is Cancelled… 🎄"
  },
  "youtube": {
-  "title": "I Made ChatGPT Explain Movies Only in Emojis (Can You Guess Them?)",
+  "title": "I Gave ChatGPT 3 Lives to Explain Movies in Emojis…",
   "description": [
-   "Avengers and Dune both drop this week, so I made ChatGPT explain movies... using ONLY emojis 🍿",
+   "Avengers and Dune both drop this week, so ChatGPT had to explain movies using ONLY emojis. 3 lives. Every word costs one ❤️",
    "",
    "Pause and guess before I do. How many did you get? Comment your score 👇",
    "",
-   "It explained Dune as one worm, then 380 worms. It quizzed me on Titanic, Jaws and Up, gave The Emoji Movie one star, and broke the rule trying to say the worm movie's name.",
+   "Its first reply was \"Easy peasy…\" (that's words). It explained Dune as one worm, then 380 worms, quizzed me on Titanic, Jaws and Up, gave The Emoji Movie one star, and lost a life trying to say the worm movie's name.",
    "",
    "⏱️ Chapters",
    "{chapters}",
-   "",
+   "🎄 Watch next: If ChatGPT Uses One Word, Christmas Is Cancelled…",
    "🤐 Watch next: I Made ChatGPT Reply Only in Emojis",
    "🔔 Subscribe for more AI chaos: https://www.youtube.com/@BotBothered?sub_confirmation=1",
    "",
@@ -47,32 +47,47 @@
   "tags": [
    "chatgpt",
    "chatgpt funny",
+   "chatgpt 3 lives",
+   "chatgpt challenge",
    "chatgpt emojis only",
    "guess the movie by emoji",
    "emoji movie quiz",
    "emoji challenge",
    "guess the movie",
-   "movie quiz",
    "funny ai",
    "ai comedy",
    "funny chatgpt conversation",
    "avengers doomsday",
    "dune part three",
-   "dunesday",
    "bot bothered"
   ],
   "thumbnails": [
    {
     "user": {
-     "text": "Explain *Dune*. Emojis only.",
-     "size": 84,
+     "text": "Emojis only. *3 lives* ❤️❤️❤️",
+     "size": 80,
      "top": 112,
+     "right": 64
+    },
+    "ai": {
+     "text": "Easy peasy… 😎",
+     "size": 118,
+     "top": 360,
+     "left": 56,
+     "bot": 190
+    }
+   },
+   {
+    "user": {
+     "text": "Explain *Dune*",
+     "size": 104,
+     "top": 130,
      "right": 64
     },
     "ai": {
      "text": "🏜️🪱",
      "size": 190,
-     "top": 300,
+     "top": 330,
      "left": 70,
      "bot": 190
     }
@@ -92,52 +107,29 @@
      "bot": 180,
      "color": "yellow"
     }
-   },
-   {
-    "meter": {
-     "label": "AI PATIENCE",
-     "value": 0,
-     "face": "🤬",
-     "size": 40,
-     "x": 44,
-     "y": 40,
-     "color": "#ff2e4d"
-    },
-    "user": {
-     "text": "Avengers or *the worm*?",
-     "size": 88,
-     "top": 190,
-     "right": 64
-    },
-    "ai": {
-     "text": "🪱👑",
-     "size": 180,
-     "top": 400,
-     "left": 60,
-     "bot": 170
-    }
    }
   ]
  },
  "exchanges": [
   {
-   "user": "Avengers AND Dune 3 both come out this week. Movie night!",
-   "ai": "Ooh, I love movies! Want me to explain them first? 🍿",
+   "user": "Avengers AND Dune 3 come out this week. Let's play a game.",
+   "ai": "I love games! What are the rules? 🍿",
    "punch": 2,
-   "chapter": "The rule",
-   "patience": 100
+   "chapter": "The rule"
   },
   {
-   "user": "Sure. One rule: you can ONLY use emojis.",
-   "ai": "Easy! I'll explain every movie perfectly using only emojis 😎",
-   "punch": 2
+   "user": "Explain movies with ONLY emojis. You have 3 lives. ❤️❤️❤️",
+   "ai": "Easy peasy… 😎",
+   "punch": 2,
+   "sfx": "dazzle"
   },
   {
-   "user": "...that was words.",
+   "user": "...that was words. One life gone.",
    "ai": "🤐",
    "punch": 1,
    "sfx": "fail",
-   "patience": 96
+   "shake": true,
+   "lives": 2
   },
   {
    "user": "Okay. Explain Dune.",
@@ -160,8 +152,7 @@
     "dur": 2.6
    },
    "punch": 0,
-   "sfx": "glitch",
-   "patience": 90
+   "sfx": "glitch"
   },
   {
    "user": "More worms is not more detail.",
@@ -191,8 +182,7 @@
    "ai": "🪱👑",
    "punch": 1,
    "think": 1.0,
-   "sfx": "laugh",
-   "patience": 86
+   "sfx": "laugh"
   },
   {
    "user": "Now YOU quiz ME. Give me a movie.",
@@ -243,8 +233,7 @@
    "user": "Rat... cooks... spaghetti?",
    "ai": "🤦",
    "punch": 1,
-   "sfx": "laugh",
-   "patience": 80
+   "sfx": "laugh"
   },
   {
    "user": "RATATOUILLE!",
@@ -280,8 +269,7 @@
     "dur": 2.6
    },
    "punch": 0,
-   "sfx": "glitch",
-   "patience": 72
+   "sfx": "glitch"
   },
   {
    "user": "Lord of the Rings. That's a LOT of walking.",
@@ -318,8 +306,7 @@
    "ai": "🌀🤷",
    "punch": 1,
    "sfx": "boom",
-   "shake": true,
-   "patience": 66
+   "shake": true
   },
   {
    "user": "Explain Interstellar.",
@@ -355,8 +342,7 @@
    "user": "Please stop measuring the worm.",
    "ai": "😤",
    "punch": 1,
-   "sfx": "fail",
-   "patience": 58
+   "sfx": "fail"
   },
   {
    "user": "Rate Dune.",
@@ -393,8 +379,7 @@
   {
    "user": "Rate THIS movie night so far.",
    "ai": "🪱🪱🪱⭐",
-   "punch": 1,
-   "patience": 50
+   "punch": 1
   },
   {
    "user": "Quick! Most famous line in movie history?",
@@ -433,7 +418,7 @@
    "shake": true,
    "sfx": "boom",
    "think": 1.0,
-   "patience": 36
+   "lives": 1
   },
   {
    "user": "GOTCHA 😏",
@@ -443,7 +428,7 @@
    "shake": true
   },
   {
-   "user": "Rule broken. Penalty: emoji wall.",
+   "user": "ONE life left. Careful now 👀",
    "ai": "",
    "wall": {
     "unit": "🤐",
@@ -451,8 +436,7 @@
     "dur": 2.6
    },
    "punch": false,
-   "sfx": "clown",
-   "patience": 24
+   "sfx": "clown"
   },
   {
    "user": "Okay, last thing. Pick tonight's movie.",
@@ -466,8 +450,7 @@
    "ai": "😀🎬😀🎬😀🎬",
    "punch": 1,
    "shake": true,
-   "sfx": "laugh",
-   "patience": 16
+   "sfx": "laugh"
   },
   {
    "user": "We are watching DUNE.",
@@ -478,18 +461,17 @@
    "user": "Why do you even want The Emoji Movie?",
    "ai": "🥲",
    "punch": 1,
-   "think": 1.0,
-   "patience": 8
+   "think": 1.0
   },
   {
-   "user": "Use words. Just this once.",
+   "user": "Words won't cost a life. I promise 🤞",
    "ai": "It's the only movie about my family 🥲",
    "punch": 3,
    "shake": true,
    "sfx": "boom",
    "think": 1.1,
    "final": true,
-   "patience": 0
+   "lives": 0
   }
  ]
 }

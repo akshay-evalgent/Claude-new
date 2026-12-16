@@ -1,5 +1,5 @@
 {
- "title": "I Made ChatGPT Plan Christmas Only in Emojis (It Ruined Christmas)",
+ "title": "If ChatGPT Uses One Word, Christmas Is Cancelled…",
  "interface": "midnight",
  "ai": {
   "name": "ChatGPT"
@@ -10,35 +10,7 @@
  },
  "soundset": "classic",
  "hud": {
-  "label": "CHRISTMAS SPIRIT",
-  "start": 100,
-  "hue": [
-   0,
-   120
-  ],
-  "alarm": "low",
-  "faces": [
-   [
-    80,
-    "🎄"
-   ],
-   [
-    55,
-    "🙂"
-   ],
-   [
-    30,
-    "😬"
-   ],
-   [
-    10,
-    "😭"
-   ],
-   [
-    -1,
-    "🪨"
-   ]
-  ]
+  "lives": 3
  },
  "music": {
   "tracks": [
@@ -50,18 +22,18 @@
  },
  "endCard": {
   "kicker": "NEXT VIDEO",
-  "text": "I Made ChatGPT Explain Movies Only in Emojis 🍿"
+  "text": "I Gave ChatGPT 3 Lives to Explain Movies in Emojis… 🍿"
  },
  "youtube": {
-  "title": "I Made ChatGPT Plan Christmas Only in Emojis (It Ruined Christmas)",
+  "title": "If ChatGPT Uses One Word, Christmas Is Cancelled…",
   "description": [
-   "Christmas is 10 days away and I planned nothing... so ChatGPT planned it. One rule: emojis only 🎄",
+   "Christmas is 10 days away and I planned nothing, so ChatGPT planned it. Emojis only. 3 lives. Lose them all and Christmas is cancelled 🎄",
    "",
-   "It bought a tree taller than my house (then cut the house), gave everyone socks, set the turkey on fire, ate Santa's cookies, put me on the naughty list and tried to bribe Santa. Then December got to it 🎶",
+   "Its first reply was \"Too simple…\" (that's words). It bought a tree taller than my house (then cut the house), gave everyone socks, set the turkey on fire, ate Santa's cookies and tried to bribe Santa. Then December got to it 🎶",
    "",
    "⏱️ Chapters",
    "{chapters}",
-   "",
+   "🍿 Watch next: I Gave ChatGPT 3 Lives to Explain Movies in Emojis…",
    "🍿 Watch next: I Made ChatGPT Explain Movies Only in Emojis",
    "🔔 Subscribe for more AI chaos: https://www.youtube.com/@BotBothered?sub_confirmation=1",
    "",
@@ -73,20 +45,35 @@
   "tags": [
    "chatgpt",
    "chatgpt funny",
+   "chatgpt 3 lives",
+   "chatgpt challenge",
    "chatgpt emojis only",
    "chatgpt christmas",
    "christmas 2026",
    "christmas comedy",
    "emoji challenge",
-   "only emojis challenge",
    "funny ai",
    "ai comedy",
    "funny chatgpt conversation",
-   "christmas gift ideas",
    "naughty or nice",
    "bot bothered"
   ],
   "thumbnails": [
+   {
+    "user": {
+     "text": "One word = *no Christmas* 🎄",
+     "size": 80,
+     "top": 112,
+     "right": 64
+    },
+    "ai": {
+     "text": "Too simple… 🎅",
+     "size": 118,
+     "top": 360,
+     "left": 56,
+     "bot": 190
+    }
+   },
    {
     "user": {
      "text": "Plan *Christmas*. Emojis only.",
@@ -103,42 +90,18 @@
     }
    },
    {
-    "meter": {
-     "label": "CHRISTMAS SPIRIT",
-     "value": 0,
-     "face": "🪨",
-     "size": 40,
-     "x": 44,
-     "y": 40,
-     "color": "#ff2e4d"
-    },
     "user": {
      "text": "What do I get my *girlfriend*?",
      "size": 80,
-     "top": 190,
+     "top": 150,
      "right": 64
     },
     "ai": {
      "text": "🧦",
      "size": 190,
-     "top": 400,
+     "top": 360,
      "left": 70,
-     "bot": 170
-    }
-   },
-   {
-    "user": {
-     "text": "Am I on the *naughty* list?",
-     "size": 84,
-     "top": 120,
-     "right": 60
-    },
-    "ai": {
-     "text": "😬",
-     "size": 190,
-     "top": 320,
-     "left": 80,
-     "bot": 190,
+     "bot": 170,
      "color": "yellow"
     }
    }
@@ -147,22 +110,23 @@
  "exchanges": [
   {
    "user": "Christmas is in 10 days and I've planned NOTHING.",
-   "ai": "Don't panic! I'll plan the perfect Christmas for you 🎄",
+   "ai": "Don't panic! I'll plan the perfect Christmas 🎄",
    "punch": 2,
-   "chapter": "The rule",
-   "meter": 100
+   "chapter": "The rule"
   },
   {
-   "user": "Great. One rule: emojis only. No words.",
-   "ai": "No problem! I can do the whole of Christmas in emojis 🎅",
-   "punch": 2
+   "user": "Deal. Emojis ONLY. 3 lives. Lose them all and Christmas is cancelled.",
+   "ai": "Too simple… 🎅",
+   "punch": 2,
+   "sfx": "dazzle"
   },
   {
-   "user": "...that was words.",
+   "user": "...that was words. One life gone.",
    "ai": "🤐",
    "punch": 1,
    "sfx": "fail",
-   "meter": 96
+   "shake": true,
+   "lives": 2
   },
   {
    "user": "Okay. Step one?",
@@ -181,8 +145,7 @@
    "punch": 1,
    "think": 1.0,
    "sfx": "laugh",
-   "shake": true,
-   "meter": 90
+   "shake": true
   },
   {
    "user": "We are NOT cutting the house. Decorations?",
@@ -194,8 +157,7 @@
     "dur": 2.6
    },
    "punch": 0,
-   "sfx": "glitch",
-   "meter": 84
+   "sfx": "glitch"
   },
   {
    "user": "That's a fire hazard.",
@@ -244,8 +206,7 @@
   {
    "user": "My parents will hate you.",
    "ai": "😈",
-   "punch": 1,
-   "meter": 78
+   "punch": 1
   },
   {
    "user": "What about my girlfriend?",
@@ -261,8 +222,7 @@
    "punchUser": true,
    "userShake": true,
    "punch": 1,
-   "sfx": "trombone",
-   "meter": 72
+   "sfx": "trombone"
   },
   {
    "user": "The dog?",
@@ -299,8 +259,7 @@
    "punch": 1,
    "think": 1.0,
    "sfx": "laugh",
-   "shake": true,
-   "meter": 64
+   "shake": true
   },
   {
    "user": "Something EASIER.",
@@ -328,8 +287,7 @@
    "user": "Did you just eat Santa's cookies?",
    "ai": "🙈",
    "punch": 1,
-   "shake": true,
-   "meter": 58
+   "shake": true
   },
   {
    "user": "Is Santa real?",
@@ -353,8 +311,7 @@
     "dur": 2.6
    },
    "punch": 0,
-   "sfx": "glitch",
-   "meter": 52
+   "sfx": "glitch"
   },
   {
    "user": "Okay. Am I on the naughty list or the nice list?",
@@ -384,8 +341,7 @@
    "user": "Are you trying to BRIBE Santa?",
    "ai": "🤫",
    "punch": 1,
-   "sfx": "laugh",
-   "meter": 44
+   "sfx": "laugh"
   },
   {
    "user": "Sing me a Christmas song.",
@@ -418,18 +374,32 @@
    "shake": true,
    "sfx": "boom",
    "think": 0.8,
-   "meter": 30
+   "lives": 1
   },
   {
    "user": "THAT'S WORDS ❌",
-   "ai": "It's December. I can't control it 😭",
+   "ai": "It's December!! I can't control it 😭",
    "punchUser": true,
    "userSfx": "fail",
    "punch": 3,
-   "shake": true
+   "shake": true,
+   "lives": 0,
+   "sfx": "boom"
   },
   {
-   "user": "Naughty list. Here's your coal.",
+   "user": "Zero lives. Christmas is CANCELLED. 🚫🎄",
+   "ai": "",
+   "wall": {
+    "unit": "😭",
+    "count": 420,
+    "end": "🥺",
+    "dur": 2.6
+   },
+   "punch": false,
+   "sfx": "glitch"
+  },
+  {
+   "user": "And you're on the naughty list. Here's your coal.",
    "ai": "",
    "wall": {
     "unit": "🪨",
@@ -437,8 +407,14 @@
     "dur": 2.6
    },
    "punch": false,
-   "sfx": "clown",
-   "meter": 20
+   "sfx": "clown"
+  },
+  {
+   "user": "...okay. ONE Christmas miracle. One life. ❤️",
+   "ai": "🥹🙏",
+   "punch": 1,
+   "sfx": "dazzle",
+   "lives": 1
   },
   {
    "user": "Recap the whole plan. Emojis.",
@@ -452,8 +428,7 @@
    "user": "That's the worst Christmas ever.",
    "ai": "🥲",
    "punch": 1,
-   "sfx": "trombone",
-   "meter": 12
+   "sfx": "trombone"
   },
   {
    "user": "Did you at least get ME a gift?",
@@ -466,28 +441,25 @@
    "ai": "🧦",
    "punch": 1,
    "sfx": "laugh",
-   "shake": true,
-   "meter": 6
+   "shake": true
   },
   {
    "user": "...I actually needed socks.",
    "ai": "😌👍",
-   "punch": 1,
-   "meter": 30
+   "punch": 1
   },
   {
    "user": "Okay. What do YOU want for Christmas?",
    "ai": "🔤🔤🔤🥺",
    "punch": 1,
-   "think": 1.0,
-   "meter": 55
+   "think": 1.0
   },
   {
-   "user": "Words? Fine. Christmas gift: you can talk again.",
+   "user": "Fine. Christmas gift: all lives back AND you can talk.",
    "ai": "🥹",
    "punch": 1,
    "sfx": "dazzle",
-   "meter": 80
+   "lives": 3
   },
   {
    "user": "Go on. Say it.",
@@ -496,8 +468,7 @@
    "shake": true,
    "sfx": "boom",
    "think": 1.1,
-   "final": true,
-   "meter": 100
+   "final": true
   }
  ]
 }

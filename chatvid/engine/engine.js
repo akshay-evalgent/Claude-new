@@ -51,6 +51,9 @@
   const HUD_PRESETS = {
     patience: { label: 'AI PATIENCE', start: 100, hue: [0, 120], alarm: 'low',
       faces: [[70, '😊'], [40, '😐'], [15, '😤'], [-1, '🤬']] },
+    // "3 lives" game: hearts instead of a bar; exchanges set `lives: n`
+    lives: { label: 'LIVES', start: 100, hue: [0, 120], alarm: 'low', hearts: ['❤️', '💔', '🖤'],
+      faces: [[67, '😎'], [34, '😬'], [1, '😰'], [-1, '💀']] },
   };
 
   const ICONS = [
@@ -160,10 +163,14 @@
     $('ph').textContent = val(th.ph, name);
     $('disc').textContent = val(th.disc, name);
     const h = ep.hud || {};
-    HUD = h.patience ? { ...HUD_PRESETS.patience } : h.label ? { start: 0, hue: [0, 120], alarm: null, faces: [[-1, '🙂']], ...h } : null;
+    HUD = h.patience ? { ...HUD_PRESETS.patience }
+      : h.lives ? { ...HUD_PRESETS.lives, ...h, max: h.lives, start: 100 }
+      : h.label ? { start: 0, hue: [0, 120], alarm: null, faces: [[-1, '🙂']], ...h } : null;
     if (HUD) HUD.faces = [...HUD.faces].sort((a, b) => b[0] - a[0]);
     $('hud').classList.toggle('on', !!HUD);
     if (HUD) $('hudName').textContent = HUD.label;
+    $('hud').classList.toggle('lives', !!(HUD && HUD.max));
+    $('hudHearts').innerHTML = HUD && HUD.max ? Array.from({ length: HUD.max }, () => '<img class="heart" alt="">').join('') : '';
     if (ep.endCard) {
       $('ecKicker').textContent = ep.endCard.kicker || 'NEXT VIDEO';
       $('ecText').innerHTML = rich(ep.endCard.text || '');
@@ -307,7 +314,7 @@
         S.next = S.punch;
       }
       if (ex.sfx) cues.push({ t: hasPunch ? S.punch + 0.04 : ex.wall ? S.stream + 0.05 : S.streamEnd, s: ex.sfx, g: -3, duck: true });
-      const target = ex.meter ?? ex.patience;
+      const target = ex.meter ?? ex.patience ?? (ex.lives != null && HUD && HUD.max ? (ex.lives / HUD.max) * 100 : undefined);
       if (HUD && target != null && target !== mv) {
         meterSteps.push({ t: hasPunch ? S.punch : S.streamEnd, from: mv, to: target });
         mv = target;
@@ -404,6 +411,22 @@
     fill.style.background = `linear-gradient(90deg, hsl(${hue},90%,${40 + 10 * pulse}%), hsl(${hue + 8},95%,${48 + 12 * pulse}%))`;
     $('hud').style.borderColor = alarm ? `hsla(${hue},100%,60%,${0.45 + 0.55 * pulse})` : 'rgba(255,255,255,.12)';
     $('hudPct').textContent = `${Math.round(v)}%`;
+    if (HUD.max) {
+      // hearts: a life that was just lost shows broken and pops for a moment, then goes dark
+      let last = null;
+      for (const d of meterSteps) { if (t < d.t) break; last = d; }
+      const n = (v / 100) * HUD.max, [full, broke, dark] = HUD.hearts;
+      [...$('hudHearts').children].forEach((im, i) => {
+        const lostNow = last && last.to < last.from && t - last.t < 1.3 &&
+          i >= Math.round((last.to / 100) * HUD.max) && i < Math.round((last.from / 100) * HUD.max);
+        const alive = n - i > 0.5;
+        setSrc(im, emoSrc(alive && !lostNow ? full : lostNow ? broke : dark));
+        const u = lostNow ? t - last.t : 9;
+        im.style.opacity = alive || lostNow ? 1 : 0.38;
+        im.style.transform = lostNow ? `scale(${1 + 0.55 * Math.max(0, 1 - u / 0.6)}) rotate(${12 * Math.sin(u * 40) * Math.max(0, 1 - u / 0.8)}deg)` : '';
+      });
+      $('hudPct').textContent = `${Math.max(0, Math.round(n))}/${HUD.max}`;
+    }
     const face = HUD.faces.find(([th]) => v > th) || HUD.faces[HUD.faces.length - 1];
     setSrc($('hudFace'), faceSrc(face[1]));
     $('hudFace').classList.toggle('photo', !isEmoji(face[1]));
@@ -516,6 +539,7 @@
     await Promise.all([...document.images].map((im) => (im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; }))));
     const pre = [];
     if (HUD) HUD.faces.forEach(([, f, b]) => { pre.push(faceSrc(f)); if (b) pre.push(emoSrc(b)); });
+    if (HUD && HUD.hearts) HUD.hearts.forEach((g) => pre.push(emoSrc(g)));
     ep.exchanges.forEach((ex) => { if (ex.cutaway && !seqMeta(ex.cutaway.image)) pre.push(mediaSrc(ex.cutaway.image)); });
     if (ep.intro) pre.push(mediaSrc(ep.intro.image));
     await Promise.all(pre.map((src) => new Promise((r) => { const im = new Image(); im.onload = im.onerror = r; im.src = src; })));
