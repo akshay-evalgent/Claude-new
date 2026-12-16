@@ -112,6 +112,8 @@ FONTS = {
 # Fluent folder names follow CLDR short names; these differ from Python's
 # unicodedata names and need spelling out.
 EMOJI_NAME_OVERRIDES = {
+    "⏳": "Hourglass not done",
+    "⚖️": "Balance scale",
     "❗": "Red exclamation mark",
     "⬆️": "Up arrow",
     "🎅": "Santa claus",
@@ -326,7 +328,8 @@ def graphemes(text):
 
 def is_emoji(g):
     cp = ord(g[0])
-    return cp >= 0x1F000 or 0x2600 <= cp <= 0x27BF or 0x2B00 <= cp <= 0x2BFF
+    return (cp >= 0x1F000 or 0x2600 <= cp <= 0x27BF or 0x2B00 <= cp <= 0x2BFF
+            or 0x2300 <= cp <= 0x23FF)
 
 
 def episode_emoji():

@@ -183,3 +183,18 @@ body.t-void #greet { font-size: 40px; font-weight: 700; letter-spacing: -1px; }
   filter: blur(36px) brightness(.45) saturate(.8); display: none; }
 #cutSticker { position: absolute; right: 90px; bottom: 210px; width: 250px; height: 250px; display: none;
   filter: drop-shadow(0 10px 24px rgba(0,0,0,.6)); }
+
+/* ---------- group chat ---------- */
+.msg.user.none, .msg.user.none.on { display: none; }
+.msg.ai.member { padding-left: 50px; }
+.msg.ai.member .mhd { position: relative; height: 26px; margin-bottom: 2px; }
+.msg.ai.member .mav { position: absolute; left: -50px; top: 2px; width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.msg.ai.member .mav .emo { width: 24px; height: 24px; }
+.msg.ai.member .mname { font: 700 15px/26px "Inter", sans-serif; letter-spacing: .2px; }
+.msg.ai.member .actions { display: none; }
+.msg.sys { text-align: center; }
+.msg.sys .body { display: inline-block; font-size: 14px; line-height: 22px; color: var(--muted);
+  background: rgba(255,255,255,.08); padding: 6px 16px; border-radius: 14px; }
+.msg.sys .body .emo { width: 1.2em; height: 1.2em; vertical-align: -0.25em; }
+.msg.sys .actions, .msg.sys .dots { display: none !important; }

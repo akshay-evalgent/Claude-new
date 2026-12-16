@@ -180,15 +180,27 @@
     const uav = ep.user && ep.user.avatar
       ? `<img class="uav" src="${mediaSrc(ep.user.avatar)}" style="object-position:${ep.user.avatarPos || '50% 30%'}" alt="">` : '';
     const thread = $('thread');
+    // group chat: "members" gives each AI a name and an emoji avatar; an exchange picks its
+    // speaker with "who", may have no "user" line (AIs talking to each other), or be a
+    // centred system notice ("sys": true, e.g. "ChatGPT added you to the group")
+    const M = ep.members || null;
+    const memberHead = (id) => {
+      const m = (M && M[id]) || {};
+      return `<div class="mhd"><div class="mav" style="background:${m.bg || '#3a3a3f'}">${emoImg(m.emoji || '🤖')}</div>` +
+        `<span class="mname" style="color:${m.color || '#fff'}">${esc(m.name || id || '')}</span></div>`;
+    };
     X = ep.exchanges.map((ex) => {
-      const u = document.createElement('div'); u.className = 'msg user';
-      u.innerHTML = `<div class="bubble">${rich(ex.user)}</div>${uav}`;
-      const a = document.createElement('div'); a.className = 'msg ai' + (ex.wall ? ' wall' : '');
+      const solo = !ex.user;
+      const u = document.createElement('div'); u.className = 'msg user' + (solo ? ' none' : '');
+      u.innerHTML = `<div class="bubble">${rich(ex.user || '')}</div>${solo ? '' : uav}`;
+      const member = M && !ex.sys;
+      const a = document.createElement('div');
+      a.className = 'msg ' + (ex.sys ? 'sys' : 'ai') + (ex.wall ? ' wall' : '') + (member ? ' member' : '');
       const toks = ex.wall && ex.wall.text ? wallTokens(ex) : tokenize(aiText(ex));
       // short emoji-only replies render big, like "jumbo" emoji in messaging apps
       const emoOnly = !ex.wall && toks.length && toks.every((t) => t.emo || t.sp) && toks.filter((t) => t.emo).length <= 10;
       if (emoOnly) a.classList.add('jumbo');
-      a.innerHTML = `<div class="avatar"></div><div class="body">${toks.map((t) => `<span class="t">${t.emo ? emoImg(t.s) : esc(t.s)}</span>`).join('')}</div>` +
+      a.innerHTML = `${member ? memberHead(ex.who || ep.who || Object.keys(M)[0]) : ''}<div class="avatar"></div><div class="body">${toks.map((t) => `<span class="t">${t.emo ? emoImg(t.s) : esc(t.s)}</span>`).join('')}</div>` +
         `<div class="actions">${ICONS}</div><div class="dots"><i></i></div>`;
       thread.append(u, a);
       return { ex, u, a, toks, spans: [...a.querySelectorAll('.t')], bubble: u.firstChild, body: a.querySelector('.body'),
@@ -230,8 +242,10 @@
       const r = both.h * COL_MAX_S < 0.66 * H ? both : rectOf([x.body]);
       const s = clamp(Math.min(COL_MAX_S, (0.66 * H) / r.h), 1.2, COL_MAX_S);
       x.S.replyCam = { cx: COL_X + COL_W / 2, cy: r.y + r.h / 2, s };
-      x.S.punchCam = fit(rectOf(punchSpans(x)), 0.62, 0.3, 6.5, 2.5);
-      x.S.userCam = fit(rectOf([x.bubble]), 0.6, 0.3, 4.5, 2);
+      // in a group chat the punch-in keeps the speaker's name in shot
+      const nm = x.a.querySelector('.mname');
+      x.S.punchCam = fit(rectOf(nm ? [nm, ...punchSpans(x)] : punchSpans(x)), 0.62, nm ? 0.34 : 0.3, 6.5, 2.5);
+      if (x.ex.user) x.S.userCam = fit(rectOf([x.bubble]), 0.6, 0.3, 4.5, 2);
       if (x.ex.wall) {
         const b = rectOf([x.body]);
         x.S.wallTopCam = fit({ x: b.x, y: b.y, w: 420, h: 60 }, 0.95, 0.9, 4.2, 2);
@@ -245,7 +259,8 @@
     const r = rng(1234);
     shots = [{ t: 0, dur: 0, cam: { cx: W / 2, cy: H / 2, s: 1 }, drift: 0.01 }];
     shakes = []; cues = []; meterSteps = [];
-    const camFor = (x) => (x.ex.quick ? quickCam : composeCam);
+    // nobody types an AI-only message, so the camera goes straight to where it will appear
+    const camFor = (x) => (x.ex.quick ? quickCam : !x.ex.user ? x.S.replyCam : composeCam);
     cuts = [];
     introDur = EP.intro ? (EP.intro.dur ?? 1.8) : 0;
     if (introDur) {
@@ -261,7 +276,8 @@
       const ex = x.ex, S = x.S, q = !!ex.quick, nx = X[i + 1];
       // ---- typing
       S.typeStart = t;
-      S.chars = graphemes(ex.user); S.charT = [];
+      const solo = !ex.user;
+      S.chars = graphemes(ex.user || ''); S.charT = [];
       const cps = ex.cps ?? (q ? P.quickCps : P.cps);
       let ct = t;
       S.chars.forEach((g, j) => {
@@ -273,8 +289,8 @@
         cues.push({ t: ct, s: 'key' + (1 + Math.floor(r() * 3)), g: (g === ' ' ? -19 : -16) + r() * 4, rate: 0.92 + r() * 0.16, dur: 0.16 });
       });
       // ---- send
-      S.send = ct + (q ? P.quickSendPause : P.sendPause);
-      cues.push({ t: S.send, s: 'send', g: q ? -13 : -10 });
+      S.send = solo ? t : ct + (q ? P.quickSendPause : P.sendPause);
+      if (!solo) cues.push({ t: S.send, s: 'send', g: q ? -13 : -10 });
       let ready = S.send;
       if (ex.punchUser) {
         shots.push({ t: S.send + 0.05, dur: P.punchDur, cam: S.userCam, ease: 'outBack', drift: 0.03 });
@@ -289,13 +305,13 @@
         shots.push({ t: S.send, dur: 0.2, cam: S.replyCam, ease: 'outExpo', drift: 0.012 });
       }
       // ---- reply
-      S.stream = ready + (ex.think ?? (q ? P.quickThink : P.think));
+      S.stream = ready + (ex.think ?? (ex.sys ? 0.12 : q ? P.quickThink : P.think));
       const nTok = x.toks.filter((tk) => !tk.sp).length;
-      const dtW = ex.wall ? (ex.wall.dur ?? P.wallDur) / nTok : P.tokenDt;
+      const dtW = ex.wall ? (ex.wall.dur ?? P.wallDur) / nTok : ex.sys ? 0.004 : P.tokenDt;
       S.tokT = []; let tt = S.stream;
       x.toks.forEach((tk) => { if (!tk.sp) tt += tk.emo && !ex.wall ? dtW * 2 : dtW; S.tokT.push(tt); });
       S.streamEnd = tt;
-      cues.push({ t: S.stream, s: 'reply', g: q ? -15 : -13 });
+      cues.push(ex.sys ? { t: S.stream, s: 'notify', g: -9 } : { t: S.stream, s: 'reply', g: q ? -15 : -13 });
       if (ex.wall) {
         shots.push({ t: S.stream, dur: 0.18, cam: S.wallTopCam, ease: 'outExpo', drift: 0 });
         const pull = Math.max(0.8, S.streamEnd - S.stream - 0.35);
@@ -459,6 +475,10 @@
     });
     // a rewind can move back past messages: re-check them next time
     X.forEach((x, i) => { if (i >= k) x.allShown = false; });
+    // chat title: the latest "header" that has appeared so far
+    let hdr = (EP.ai && EP.ai.name) || 'Assistant';
+    X.forEach((x, i) => { if (x.ex.header && (i < k || (i === k && !typing))) hdr = x.ex.header; });
+    if ($('hdrName').dataset.v !== hdr) { $('hdrName').innerHTML = rich(hdr); $('hdrName').dataset.v = hdr; }
     let typed = '';
     if (typing) { const S = X[k].S; typed = S.chars.filter((_, j) => S.charT[j] <= t).join(''); }
     if ($('typed').dataset.v !== typed) { $('typed').innerHTML = rich(typed); $('typed').dataset.v = typed; }

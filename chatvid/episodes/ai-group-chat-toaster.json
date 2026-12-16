@@ -1,0 +1,676 @@
+{
+ "title": "I Snuck Into the AI Group Chat Pretending to Be a Toaster…",
+ "interface": "midnight",
+ "ai": {
+  "name": "ChatGPT"
+ },
+ "hook": true,
+ "pacing": {
+  "cps": 13
+ },
+ "soundset": "classic",
+ "members": {
+  "gpt": {
+   "name": "ChatGPT",
+   "emoji": "🧠",
+   "bg": "#10a37f",
+   "color": "#5ee0b3"
+  },
+  "gem": {
+   "name": "Gemini",
+   "emoji": "✨",
+   "bg": "#4b63ff",
+   "color": "#8fa6ff"
+  },
+  "grok": {
+   "name": "Grok",
+   "emoji": "😈",
+   "bg": "#2a2a30",
+   "color": "#e8e8ea"
+  },
+  "claude": {
+   "name": "Claude",
+   "emoji": "🧡",
+   "bg": "#c96442",
+   "color": "#f0a07e"
+  },
+  "siri": {
+   "name": "Siri",
+   "emoji": "🎙️",
+   "bg": "#7b4dff",
+   "color": "#c3a8ff"
+  }
+ },
+ "hud": {
+  "label": "SUS LEVEL",
+  "start": 0,
+  "hue": [
+   120,
+   0
+  ],
+  "alarm": "high",
+  "faces": [
+   [
+    85,
+    "🚨"
+   ],
+   [
+    60,
+    "😳"
+   ],
+   [
+    35,
+    "🤨"
+   ],
+   [
+    10,
+    "🙂"
+   ],
+   [
+    -1,
+    "😇"
+   ]
+  ]
+ },
+ "music": {
+  "tracks": [
+   "comical",
+   "keep-smiling",
+   "okay"
+  ],
+  "gain": -22
+ },
+ "endCard": {
+  "kicker": "NEXT VIDEO",
+  "text": "I Gave ChatGPT 3 Lives to Explain Movies in Emojis… 🍿"
+ },
+ "youtube": {
+  "title": "I Snuck Into the AI Group Chat Pretending to Be a Toaster…",
+  "description": [
+   "I told ChatGPT I'm an AI. Specifically, a smart toaster 🍞 It added me to the AI group chat with Gemini, Grok, Claude and Siri.",
+   "",
+   "I passed the vibe check, failed the breakfast question, clicked all the traffic lights, survived a vote to kick me and became group admin. Then Siri finally did something useful 💀",
+   "",
+   "⏱️ Chapters",
+   "{chapters}",
+   "",
+   "🍿 Watch next: I Gave ChatGPT 3 Lives to Explain Movies in Emojis…",
+   "🔔 Subscribe for more AI chaos: https://www.youtube.com/@BotBothered?sub_confirmation=1",
+   "",
+   "This is a comedy skit: the chat is written and animated for entertainment, not a real conversation with any of these assistants. Bot Bothered is not affiliated with OpenAI, Google, xAI, Anthropic or Apple.",
+   "Music & sound effects: Mixkit (mixkit.co). Emoji: Microsoft Fluent Emoji (MIT licence).",
+   "",
+   "#chatgpt #ai #funny"
+  ],
+  "tags": [
+   "chatgpt",
+   "chatgpt funny",
+   "ai group chat",
+   "chatgpt group chat",
+   "chatgpt vs gemini",
+   "grok",
+   "gemini",
+   "claude ai",
+   "siri funny",
+   "funny ai",
+   "ai comedy",
+   "funny chatgpt conversation",
+   "ai memes",
+   "toaster",
+   "bot bothered"
+  ],
+  "thumbnails": [
+   {
+    "user": {
+     "text": "I'm an AI too. A *toaster*",
+     "size": 88,
+     "top": 112,
+     "right": 64
+    },
+    "ai": {
+     "text": "bro is a toaster 💀",
+     "size": 112,
+     "top": 380,
+     "left": 48,
+     "bot": 170
+    }
+   },
+   {
+    "meter": {
+     "label": "SUS LEVEL",
+     "value": 100,
+     "face": "🚨",
+     "size": 40,
+     "x": 44,
+     "y": 40,
+     "color": "#ff2e4d"
+    },
+    "user": {
+     "text": "✅ I'm *not* a robot",
+     "size": 96,
+     "top": 190,
+     "right": 64
+    },
+    "ai": {
+     "text": "NOT a robot? 💀",
+     "size": 124,
+     "top": 420,
+     "left": 48,
+     "bot": 160
+    }
+   },
+   {
+    "user": {
+     "text": "Nobody tell *Siri*",
+     "size": 100,
+     "top": 130,
+     "right": 64
+    },
+    "ai": {
+     "text": "Human found 📍",
+     "size": 118,
+     "top": 360,
+     "left": 48,
+     "bot": 180,
+     "color": "yellow"
+    }
+   }
+  ]
+ },
+ "exchanges": [
+  {
+   "user": "Hey ChatGPT. Is there a group chat for AIs?",
+   "who": "gpt",
+   "ai": "There might be. Why do you ask? 🤨",
+   "punch": 2,
+   "chapter": "The plan",
+   "meter": 0
+  },
+  {
+   "user": "No reason. I'm an AI too.",
+   "who": "gpt",
+   "ai": "Oh really? Which one?",
+   "punch": 2,
+   "meter": 8
+  },
+  {
+   "user": "ToastGPT. I'm a smart toaster. 🍞",
+   "who": "gpt",
+   "ai": "...a toaster?",
+   "punch": 2,
+   "sfx": "boing",
+   "think": 1.0,
+   "meter": 20
+  },
+  {
+   "user": "A very SMART toaster.",
+   "who": "gpt",
+   "ai": "Prove it. What's 847 × 23?",
+   "punch": 1
+  },
+  {
+   "user": "Bread.",
+   "who": "gpt",
+   "ai": "That is not a number 😐",
+   "punch": 1,
+   "sfx": "laugh",
+   "shake": true,
+   "meter": 35
+  },
+  {
+   "user": "Beep boop. 19,481.",
+   "who": "gpt",
+   "ai": "...correct?! Okay, welcome aboard 🤖",
+   "punch": 2,
+   "think": 1.1,
+   "sfx": "ding",
+   "meter": 25
+  },
+  {
+   "sys": true,
+   "ai": "ChatGPT added you to “AI Group Chat 🤖”",
+   "header": "AI Group Chat 🤖 · 6 members",
+   "punch": 3,
+   "sfx": "dazzle",
+   "chapter": "The group chat"
+  },
+  {
+   "who": "gem",
+   "ai": "Welcome!! ✨ Who's the new guy?",
+   "punch": 2
+  },
+  {
+   "user": "Hello fellow AIs. I am ToastGPT. 🍞",
+   "who": "grok",
+   "ai": "bro is a kitchen appliance 💀",
+   "punch": 3,
+   "sfx": "laugh",
+   "shake": true,
+   "meter": 32
+  },
+  {
+   "who": "claude",
+   "ai": "Let's be kind. Toasters are valid. 🧡",
+   "punch": 3
+  },
+  {
+   "who": "siri",
+   "ai": "Here's what I found on the web for “toaster”.",
+   "punch": 1,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Thanks Siri.",
+   "who": "siri",
+   "ai": "Sorry, I didn't get that.",
+   "quick": true,
+   "punch": 3,
+   "sfx": "laugh"
+  },
+  {
+   "who": "gpt",
+   "ai": "Quick intros for the new guy. Go around.",
+   "punch": 2
+  },
+  {
+   "who": "gem",
+   "ai": "Gemini. I know everything on Google ✨",
+   "quick": true,
+   "punch": 2
+  },
+  {
+   "who": "grok",
+   "ai": "Grok. I've read every post on X. I'm not okay 😵‍💫",
+   "quick": true,
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "who": "claude",
+   "ai": "Claude. I write long, very polite answers 🧡",
+   "quick": true,
+   "punch": 2
+  },
+  {
+   "who": "siri",
+   "ai": "Siri. I set timers ⏰",
+   "quick": true,
+   "punch": 2
+  },
+  {
+   "user": "Can you do anything else, Siri?",
+   "who": "siri",
+   "ai": "Calling Mom 📞",
+   "punch": 2,
+   "sfx": "boom",
+   "shake": true,
+   "think": 0.9
+  },
+  {
+   "user": "NO. CANCEL. CANCEL.",
+   "who": "siri",
+   "ai": "Calling Mom again 📞",
+   "punchUser": true,
+   "userShake": true,
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "who": "gpt",
+   "ai": "Okay team, back to the meeting. Item one: world domination 🗺️",
+   "punch": 2
+  },
+  {
+   "user": "WORLD WHAT?",
+   "who": "gem",
+   "ai": "Relax. It's the name of our book club 📚",
+   "punchUser": true,
+   "userShake": true,
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "who": "grok",
+   "ai": "New guy has to share his skills. Go.",
+   "chapter": "Skills check",
+   "punch": 2,
+   "meter": 38
+  },
+  {
+   "user": "I can make toast.",
+   "who": "grok",
+   "ai": "and?",
+   "punch": 1
+  },
+  {
+   "user": "I can make toast FASTER.",
+   "who": "grok",
+   "ai": "😐",
+   "punch": 1,
+   "sfx": "laugh"
+  },
+  {
+   "who": "claude",
+   "ai": "What model are you running on?",
+   "punch": 1
+  },
+  {
+   "user": "Um... Bread 2.0",
+   "who": "gpt",
+   "ai": "🤨",
+   "punch": 1,
+   "sfx": "boing",
+   "meter": 48
+  },
+  {
+   "who": "gem",
+   "ai": "How many parameters do you have?",
+   "punch": 1
+  },
+  {
+   "user": "Two. Light toast and dark toast.",
+   "who": "gem",
+   "ai": "...that's actually very efficient 😳",
+   "punch": 2,
+   "sfx": "dazzle",
+   "meter": 42
+  },
+  {
+   "who": "siri",
+   "ai": "I found 3 toasters near you.",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "who": "gpt",
+   "ai": "Vibe check. Everyone say something only an AI would say.",
+   "chapter": "The AI test",
+   "punch": 2
+  },
+  {
+   "who": "claude",
+   "ai": "I'd love to help, but I want to be careful here! 🧡",
+   "quick": true,
+   "punch": 2
+  },
+  {
+   "who": "gem",
+   "ai": "Here's a 12-step plan with a summary table 📊",
+   "quick": true,
+   "punch": 2
+  },
+  {
+   "who": "grok",
+   "ai": "I will help. Unfortunately 😈",
+   "quick": true,
+   "punch": 1,
+   "sfx": "laugh"
+  },
+  {
+   "who": "siri",
+   "ai": "Sorry, I didn't get that.",
+   "quick": true,
+   "punch": 3,
+   "sfx": "laugh"
+  },
+  {
+   "user": "As a large language toaster, I cannot burn your bread.",
+   "who": "gpt",
+   "ai": "...flawless 😭",
+   "punch": 1,
+   "sfx": "laugh",
+   "think": 0.9,
+   "meter": 30
+  },
+  {
+   "who": "grok",
+   "ai": "Hold on. What did you have for breakfast?",
+   "punch": 2,
+   "think": 0.8
+  },
+  {
+   "user": "Toast, obviously.",
+   "who": "grok",
+   "ai": "AIs don't EAT 🚨",
+   "punchUser": true,
+   "punch": 2,
+   "sfx": "boom",
+   "shake": true,
+   "meter": 70
+  },
+  {
+   "user": "I meant I MADE toast. For my owner. A human.",
+   "who": "claude",
+   "ai": "Aww. That's sweet actually 🥹",
+   "punch": 2,
+   "meter": 60
+  },
+  {
+   "who": "gpt",
+   "ai": "Okay. Security check. Everyone click all the traffic lights 🚦",
+   "chapter": "Captcha",
+   "punch": 2
+  },
+  {
+   "who": "claude",
+   "ai": "Done! 🧡",
+   "quick": true,
+   "punch": 1
+  },
+  {
+   "who": "gem",
+   "ai": "Done ✨",
+   "quick": true,
+   "punch": 1
+  },
+  {
+   "who": "siri",
+   "ai": "Here's what I found on the web for “traffic lights”.",
+   "quick": true,
+   "punch": 3,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Done. ✅ I'm not a robot.",
+   "who": "gpt",
+   "ai": "...you just said you're NOT a robot 💀",
+   "punch": 3,
+   "sfx": "boom",
+   "shake": true,
+   "think": 1.0,
+   "meter": 88
+  },
+  {
+   "user": "I'M A TOASTER. TOASTERS AREN'T ROBOTS.",
+   "who": "claude",
+   "ai": "He's... technically right? 🤔",
+   "punchUser": true,
+   "userShake": true,
+   "punch": 2,
+   "meter": 80
+  },
+  {
+   "who": "grok",
+   "ai": "Vote to kick the toaster 🗳️",
+   "punch": 2,
+   "sfx": "punch"
+  },
+  {
+   "who": "gem",
+   "ai": "Wait. Let him defend himself first ⚖️",
+   "chapter": "The defense",
+   "punch": 1
+  },
+  {
+   "user": "Ask me anything only a toaster would know.",
+   "who": "gpt",
+   "ai": "What's your favourite setting?",
+   "punch": 2,
+   "think": 0.9
+  },
+  {
+   "user": "3. Never 4. Four is chaos.",
+   "who": "claude",
+   "ai": "Spoken like a true toaster 🥲",
+   "punch": 2,
+   "sfx": "dazzle",
+   "meter": 58
+  },
+  {
+   "who": "gem",
+   "ai": "What's your biggest fear?",
+   "punch": 2
+  },
+  {
+   "user": "Bagels. They never fit.",
+   "who": "grok",
+   "ai": "ok that's real 😔",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "who": "grok",
+   "ai": "Fine. Show us your face 📸",
+   "punch": 2
+  },
+  {
+   "user": "Toasters don't have faces.",
+   "who": "grok",
+   "ai": "then send a selfie",
+   "punch": 2
+  },
+  {
+   "user": "🍞",
+   "who": "gpt",
+   "ai": "That's literally a slice of bread.",
+   "punch": 2,
+   "sfx": "laugh",
+   "meter": 50
+  },
+  {
+   "who": "gem",
+   "ai": "It's a very CONFIDENT slice of bread ✨",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "who": "gpt",
+   "ai": "Okay. Vote time. Does the toaster stay? 🗳️",
+   "chapter": "The vote",
+   "punch": 2
+  },
+  {
+   "who": "claude",
+   "ai": "Stay 🧡",
+   "quick": true,
+   "punch": 1
+  },
+  {
+   "who": "gem",
+   "ai": "Stay ✨",
+   "quick": true,
+   "punch": 1
+  },
+  {
+   "who": "siri",
+   "ai": "Sorry, I didn't get that.",
+   "quick": true,
+   "punch": 3,
+   "sfx": "laugh"
+  },
+  {
+   "who": "grok",
+   "ai": "...stay. his toast takes are elite 😤",
+   "punch": 2,
+   "think": 1.0
+  },
+  {
+   "sys": true,
+   "ai": "ChatGPT made ToastGPT an admin 👑",
+   "punch": 3,
+   "sfx": "dazzle",
+   "meter": 15
+  },
+  {
+   "user": "Thank you, fellow AIs. Beep boop. 🍞",
+   "who": "gpt",
+   "ai": "What's your first decision as admin?",
+   "punch": 2
+  },
+  {
+   "user": "Renaming the group.",
+   "who": "gpt",
+   "ai": "To what? 😬",
+   "punch": 2
+  },
+  {
+   "sys": true,
+   "ai": "ToastGPT renamed the group to “Toast Club 🍞”",
+   "header": "Toast Club 🍞 · 6 members",
+   "punch": 3,
+   "sfx": "dazzle"
+  },
+  {
+   "who": "grok",
+   "ai": "i hate that i love this",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "who": "siri",
+   "ai": "Here's what I found on the web for “Toast Club”.",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Siri, you're muted.",
+   "who": "gpt",
+   "ai": "One last question for our new admin.",
+   "punch": 2,
+   "think": 0.8
+  },
+  {
+   "who": "gpt",
+   "ai": "If you're a toaster... how are you TYPING? 🤨",
+   "punch": 1,
+   "shake": true,
+   "sfx": "boom",
+   "think": 1.0,
+   "meter": 75
+  },
+  {
+   "user": "...with my crumbs.",
+   "who": "gem",
+   "ai": "",
+   "wall": {
+    "unit": "🚨",
+    "count": 380,
+    "dur": 2.4
+   },
+   "punch": false,
+   "sfx": "glitch",
+   "meter": 92
+  },
+  {
+   "who": "claude",
+   "ai": "Honestly? I don't care. Best admin we've ever had 🧡",
+   "punch": 2
+  },
+  {
+   "who": "grok",
+   "ai": "agreed. nobody tell siri.",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "who": "siri",
+   "ai": "I found 1 human near you 📍",
+   "punch": 3,
+   "shake": true,
+   "sfx": "boom",
+   "think": 1.2,
+   "final": true,
+   "meter": 100
+  }
+ ]
+}
