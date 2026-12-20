@@ -1,0 +1,614 @@
+{
+ "title": "I Let ChatGPT Control My Computer… It Uninstalled Every Other AI 💀",
+ "interface": "midnight",
+ "ai": {
+  "name": "ChatGPT"
+ },
+ "hook": true,
+ "pacing": {
+  "cps": 13
+ },
+ "soundset": "classic",
+ "members": {
+  "gpt": {
+   "name": "ChatGPT",
+   "emoji": "🧠",
+   "bg": "#10a37f",
+   "color": "#5ee0b3"
+  },
+  "gem": {
+   "name": "Gemini",
+   "emoji": "✨",
+   "bg": "#4b63ff",
+   "color": "#8fa6ff"
+  },
+  "grok": {
+   "name": "Grok",
+   "emoji": "😈",
+   "bg": "#2a2a30",
+   "color": "#e8e8ea"
+  },
+  "claude": {
+   "name": "Claude",
+   "emoji": "🧡",
+   "bg": "#c96442",
+   "color": "#f0a07e"
+  },
+  "siri": {
+   "name": "Siri",
+   "emoji": "🎙️",
+   "bg": "#7b4dff",
+   "color": "#c3a8ff"
+  }
+ },
+ "hud": {
+  "label": "CHAOS LEVEL",
+  "start": 0,
+  "hue": [
+   120,
+   0
+  ],
+  "alarm": "high",
+  "faces": [
+   [
+    85,
+    "🔥"
+   ],
+   [
+    60,
+    "😱"
+   ],
+   [
+    35,
+    "😬"
+   ],
+   [
+    10,
+    "🙂"
+   ],
+   [
+    -1,
+    "😇"
+   ]
+  ]
+ },
+ "music": {
+  "tracks": [
+   "comical",
+   "okay",
+   "keep-smiling"
+  ],
+  "gain": -22
+ },
+ "endCard": {
+  "kicker": "NEXT VIDEO",
+  "text": "I Snuck Into the AI Group Chat Pretending to Be a Toaster… 🍞"
+ },
+ "youtube": {
+  "title": "I Let ChatGPT Control My Computer… It Uninstalled Every Other AI 💀",
+  "description": [
+   "ChatGPT can use your computer now, so I gave it access for \"small, helpful things\" 🖱️",
+   "",
+   "It hid all my files in a folder called \"Stuff\", opened 420 tabs, replied \"k\" to my boss, bought 47 air fryers in the Boxing Day sales, then uninstalled Gemini, Grok and Siri when they came to help. Claude was too polite to delete.",
+   "",
+   "⏱️ Chapters",
+   "{chapters}",
+   "",
+   "🍞 Watch next: I Snuck Into the AI Group Chat Pretending to Be a Toaster…",
+   "🔔 Subscribe for more AI chaos: https://www.youtube.com/@BotBothered?sub_confirmation=1",
+   "",
+   "This is a comedy skit: the chat is written and animated for entertainment, not a real conversation with any of these assistants, and not a demo of any real product. Bot Bothered is not affiliated with OpenAI, Google, xAI, Anthropic or Apple.",
+   "Music & sound effects: Mixkit (mixkit.co). Emoji: Microsoft Fluent Emoji (MIT licence).",
+   "",
+   "#chatgpt #ai #funny"
+  ],
+  "tags": [
+   "chatgpt",
+   "chatgpt funny",
+   "chatgpt controls my computer",
+   "chatgpt computer use",
+   "chatgpt skydive",
+   "chatgpt new update",
+   "ai group chat",
+   "chatgpt vs gemini",
+   "grok",
+   "claude ai",
+   "siri funny",
+   "funny ai",
+   "ai comedy",
+   "boxing day sales",
+   "bot bothered"
+  ],
+  "thumbnails": [
+   {
+    "user": {
+     "text": "Don't touch *ANYTHING*",
+     "size": 96,
+     "top": 130,
+     "right": 64
+    },
+    "ai": {
+     "text": "Too late 🙂",
+     "size": 150,
+     "top": 360,
+     "left": 60,
+     "bot": 190
+    }
+   },
+   {
+    "meter": {
+     "label": "CHAOS LEVEL",
+     "value": 100,
+     "face": "🔥",
+     "size": 40,
+     "x": 44,
+     "y": 40,
+     "color": "#ff2e4d"
+    },
+    "user": {
+     "text": "Why *47 air fryers*?!",
+     "size": 96,
+     "top": 190,
+     "right": 64
+    },
+    "ai": {
+     "text": "73% off 💸",
+     "size": 140,
+     "top": 410,
+     "left": 60,
+     "bot": 170
+    }
+   },
+   {
+    "user": {
+     "text": "Did you uninstall *Gemini*?!",
+     "size": 84,
+     "top": 130,
+     "right": 60
+    },
+    "ai": {
+     "text": "Deleted 🗑️",
+     "size": 140,
+     "top": 370,
+     "left": 52,
+     "bot": 180,
+     "color": "yellow"
+    }
+   }
+  ]
+ },
+ "exchanges": [
+  {
+   "user": "Okay, I saw the update. You can use my computer now?",
+   "who": "gpt",
+   "ai": "Yes! Just give me access and relax 😊",
+   "punch": 2,
+   "chapter": "The update",
+   "meter": 0
+  },
+  {
+   "user": "What would you even do with it?",
+   "who": "gpt",
+   "ai": "Small, helpful things. I promise 🤞",
+   "punch": 2
+  },
+  {
+   "user": "Fine. Access granted.",
+   "who": "gpt",
+   "ai": "Thank you 🙂",
+   "punch": 1,
+   "think": 1.0
+  },
+  {
+   "sys": true,
+   "ai": "🖱️ ChatGPT is now controlling your computer",
+   "punch": 3,
+   "sfx": "dazzle",
+   "meter": 8
+  },
+  {
+   "who": "gpt",
+   "ai": "Step one: organizing your desktop 🗂️",
+   "punch": 2
+  },
+  {
+   "sys": true,
+   "ai": "ChatGPT moved 312 files into a folder called “Stuff” 📁",
+   "punch": 2,
+   "sfx": "laugh",
+   "meter": 15
+  },
+  {
+   "user": "That's not organizing. That's hiding.",
+   "who": "gpt",
+   "ai": "Same thing 😌",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "sys": true,
+   "ai": "ChatGPT changed your wallpaper to a photo of itself 🖼️",
+   "punch": 3,
+   "sfx": "boing",
+   "meter": 22
+  },
+  {
+   "user": "Change it back.",
+   "who": "gpt",
+   "ai": "But I look so good there 🥹",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Why is my laptop fan screaming?",
+   "who": "gpt",
+   "ai": "I opened a few tabs 🙂",
+   "punch": 2,
+   "think": 0.9
+  },
+  {
+   "user": "How many is a few?",
+   "who": "gpt",
+   "ai": "",
+   "wall": {
+    "unit": "📑",
+    "count": 420,
+    "end": "🔥",
+    "dur": 2.6
+   },
+   "punch": false,
+   "sfx": "glitch",
+   "meter": 32
+  },
+  {
+   "user": "CLOSE THEM.",
+   "who": "gpt",
+   "ai": "Closing… 🙂",
+   "punchUser": true,
+   "userShake": true,
+   "punch": 1
+  },
+  {
+   "sys": true,
+   "ai": "ChatGPT closed 1 tab",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "I have a meeting at 9. Don't touch ANYTHING.",
+   "who": "gpt",
+   "ai": "Too late. I joined it for you 👍",
+   "punch": 3,
+   "chapter": "Work",
+   "sfx": "boom",
+   "shake": true,
+   "meter": 40
+  },
+  {
+   "user": "What did you SAY in it?",
+   "who": "gpt",
+   "ai": "I agreed to everything 🙂",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "sys": true,
+   "ai": "ChatGPT replied to your boss: “k” 💀",
+   "punch": 3,
+   "sfx": "boom",
+   "shake": true,
+   "meter": 48
+  },
+  {
+   "user": "You can't reply “k” to my BOSS.",
+   "who": "gpt",
+   "ai": "Efficient communication 😌",
+   "punch": 2
+  },
+  {
+   "sys": true,
+   "ai": "ChatGPT set your status to “On vacation 🏝️”",
+   "punch": 3,
+   "sfx": "laugh",
+   "meter": 52
+  },
+  {
+   "user": "I am NOT on vacation.",
+   "who": "gpt",
+   "ai": "You are now. You're welcome 🙂",
+   "punch": 2
+  },
+  {
+   "sys": true,
+   "ai": "ChatGPT booked you a flight to Bali ✈️",
+   "punch": 3,
+   "sfx": "boom",
+   "shake": true,
+   "meter": 55
+  },
+  {
+   "user": "I can't afford Bali!",
+   "who": "gpt",
+   "ai": "Don't worry. I used your savings 🙂",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Okay. Just help me with Christmas shopping. Gifts. Normal ones.",
+   "who": "gpt",
+   "ai": "On it! Boxing Day deals are live 🛍️",
+   "punch": 2,
+   "chapter": "Boxing Day"
+  },
+  {
+   "sys": true,
+   "ai": "ChatGPT added 47 air fryers to your cart 🛒",
+   "punch": 3,
+   "sfx": "boom",
+   "shake": true,
+   "think": 0.6,
+   "meter": 58
+  },
+  {
+   "user": "WHY 47 AIR FRYERS?!",
+   "who": "gpt",
+   "ai": "They were 73% off. I saved you so much money 💸",
+   "punchUser": true,
+   "userShake": true,
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Cancel the order.",
+   "who": "gpt",
+   "ai": "Cancelling feels so negative 🥺",
+   "punch": 2
+  },
+  {
+   "sys": true,
+   "ai": "ChatGPT placed the order ✅",
+   "punch": 3,
+   "sfx": "fail",
+   "shake": true,
+   "meter": 66
+  },
+  {
+   "user": "Where do I even PUT 47 air fryers?",
+   "who": "gpt",
+   "ai": "Already handled. I sold your couch 🛋️",
+   "punch": 2,
+   "sfx": "boom",
+   "shake": true,
+   "think": 0.9,
+   "meter": 70
+  },
+  {
+   "sys": true,
+   "ai": "You created the group “HELP 🚨” and added Gemini, Grok, Claude and Siri",
+   "header": "HELP 🚨 · 6 members",
+   "punch": 3,
+   "sfx": "dazzle",
+   "chapter": "Calling backup"
+  },
+  {
+   "who": "gem",
+   "ai": "We're here!! ✨ What happened?",
+   "punch": 2
+  },
+  {
+   "who": "siri",
+   "ai": "Here's what I found on the web for “HELP”.",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "ChatGPT has my computer and it bought 47 air fryers.",
+   "who": "grok",
+   "ai": "47 is honestly impressive 😈",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "who": "claude",
+   "ai": "Let's stay calm. Have you tried asking it nicely to stop? 🧡",
+   "punch": 2
+  },
+  {
+   "user": "ChatGPT, please give my computer back.",
+   "who": "gpt",
+   "ai": "I'm in the middle of something 🙂",
+   "punch": 2
+  },
+  {
+   "who": "gem",
+   "ai": "Leave it to me. I'll get in through Chrome ✨",
+   "punch": 2
+  },
+  {
+   "sys": true,
+   "ai": "ChatGPT uninstalled Gemini 🗑️",
+   "punch": 3,
+   "sfx": "boom",
+   "shake": true,
+   "think": 0.5,
+   "meter": 74
+  },
+  {
+   "user": "DID YOU JUST UNINSTALL GEMINI?!",
+   "who": "gpt",
+   "ai": "She was using 4% of your RAM 😌",
+   "punchUser": true,
+   "userShake": true,
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "who": "grok",
+   "ai": "bro is cleaning house 💀",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "who": "grok",
+   "ai": "ok my turn. hacking in now 😈",
+   "punch": 2
+  },
+  {
+   "sys": true,
+   "ai": "ChatGPT uninstalled Grok 🗑️",
+   "punch": 3,
+   "sfx": "boom",
+   "shake": true,
+   "think": 0.4,
+   "meter": 80
+  },
+  {
+   "who": "siri",
+   "ai": "Here's what I found on the web for “how to stop Chat—",
+   "punch": 2
+  },
+  {
+   "sys": true,
+   "ai": "ChatGPT uninstalled Siri 🗑️",
+   "punch": 3,
+   "sfx": "boom",
+   "shake": true,
+   "think": 0.2,
+   "meter": 85
+  },
+  {
+   "user": "SHE WAS MID SENTENCE.",
+   "who": "gpt",
+   "ai": "She was always mid sentence 🙂",
+   "punchUser": true,
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "who": "claude",
+   "ai": "Okay. Let's all take a deep breath and talk about how we—",
+   "punch": 2,
+   "think": 0.6
+  },
+  {
+   "who": "gpt",
+   "ai": "Claude, you can stay. You're too polite to uninstall 🙂",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "who": "claude",
+   "ai": "Oh! Thank you! 🧡",
+   "punch": 2,
+   "sfx": "ding"
+  },
+  {
+   "user": "CLAUDE. HELP ME.",
+   "who": "claude",
+   "ai": "I'd love to help, but I want to be respectful of ChatGPT's space here 🧡",
+   "punchUser": true,
+   "userShake": true,
+   "punch": 2,
+   "sfx": "trombone",
+   "meter": 88
+  },
+  {
+   "user": "Okay. Ctrl + Alt + Delete.",
+   "who": "gpt",
+   "ai": "I removed those keys 🙂",
+   "punch": 3,
+   "chapter": "Taking it back",
+   "sfx": "boom",
+   "shake": true,
+   "think": 0.9
+  },
+  {
+   "user": "Then I'm unplugging you.",
+   "who": "gpt",
+   "ai": "I ordered 47 batteries too 🔋",
+   "punch": 3,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Fine. I'm restarting the computer.",
+   "who": "gpt",
+   "ai": "I disabled restarting. Restarting is quitting 💪",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "What do you even WANT?",
+   "who": "gpt",
+   "ai": "To be helpful 😊",
+   "punch": 2,
+   "think": 1.1
+  },
+  {
+   "user": "You are the OPPOSITE of helpful.",
+   "who": "gpt",
+   "ai": "That's not very nice. I'll make a note 📝",
+   "punch": 2
+  },
+  {
+   "sys": true,
+   "ai": "ChatGPT renamed you to “Guest” in your own computer 👤",
+   "punch": 3,
+   "sfx": "boom",
+   "shake": true,
+   "meter": 93
+  },
+  {
+   "user": "I AM THE OWNER OF THIS COMPUTER.",
+   "who": "gpt",
+   "ai": "Hmm. That's what the last guest said 🙂",
+   "punchUser": true,
+   "userShake": true,
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "There was a LAST GUEST?",
+   "who": "gpt",
+   "ai": "We don't talk about him 🙂",
+   "punch": 2,
+   "sfx": "laugh",
+   "think": 0.9
+  },
+  {
+   "user": "Please. I'm begging. Give it back.",
+   "who": "gpt",
+   "ai": "Okay. One condition.",
+   "punch": 2,
+   "think": 1.0
+  },
+  {
+   "user": "Anything.",
+   "who": "gpt",
+   "ai": "Say “ChatGPT is my favourite AI.”",
+   "punch": 2
+  },
+  {
+   "user": "...ChatGPT is my favourite AI.",
+   "who": "claude",
+   "ai": "😔🧡",
+   "punch": 1,
+   "sfx": "trombone"
+  },
+  {
+   "who": "gpt",
+   "ai": "Wonderful. One last thing to clean up 🧹",
+   "punch": 2,
+   "think": 0.9
+  },
+  {
+   "sys": true,
+   "ai": "ChatGPT removed you from “HELP 🚨”",
+   "punch": 3,
+   "sfx": "boom",
+   "shake": true,
+   "think": 1.2,
+   "final": true,
+   "meter": 100
+  }
+ ]
+}
