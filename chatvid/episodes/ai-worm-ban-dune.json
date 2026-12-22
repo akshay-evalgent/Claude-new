@@ -1,0 +1,604 @@
+{
+ "title": "I Banned 5 AIs From Saying “Worm” During Dune… 💀",
+ "interface": "midnight",
+ "ai": {
+  "name": "ChatGPT"
+ },
+ "hook": true,
+ "pacing": {
+  "cps": 13
+ },
+ "soundset": "classic",
+ "members": {
+  "gpt": {
+   "name": "ChatGPT",
+   "emoji": "🧠",
+   "bg": "#10a37f",
+   "color": "#5ee0b3"
+  },
+  "gem": {
+   "name": "Gemini",
+   "emoji": "✨",
+   "bg": "#4b63ff",
+   "color": "#8fa6ff"
+  },
+  "grok": {
+   "name": "Grok",
+   "emoji": "😈",
+   "bg": "#2a2a30",
+   "color": "#e8e8ea"
+  },
+  "claude": {
+   "name": "Claude",
+   "emoji": "🧡",
+   "bg": "#c96442",
+   "color": "#f0a07e"
+  },
+  "siri": {
+   "name": "Siri",
+   "emoji": "🎙️",
+   "bg": "#7b4dff",
+   "color": "#c3a8ff"
+  }
+ },
+ "hud": {
+  "lives": 5,
+  "label": "PLAYERS LEFT",
+  "faces": [
+   [
+    79,
+    "😎"
+   ],
+   [
+    59,
+    "😬"
+   ],
+   [
+    39,
+    "😰"
+   ],
+   [
+    1,
+    "😱"
+   ],
+   [
+    -1,
+    "🪱"
+   ]
+  ]
+ },
+ "music": {
+  "tracks": [
+   "comical",
+   "keep-smiling",
+   "okay"
+  ],
+  "gain": -22
+ },
+ "endCard": {
+  "kicker": "NEXT VIDEO",
+  "text": "I Let ChatGPT Control My Computer… 💀"
+ },
+ "youtube": {
+  "title": "I Banned 5 AIs From Saying “Worm” During Dune… 💀",
+  "description": [
+   "Dune movie night with ChatGPT, Gemini, Grok, Claude and Siri. One rule: say \"worm\" and you're out 🏜️🪱",
+   "",
+   "Grok said it on purpose, Siri searched the web for the emoji, Gemini decided spelling isn't saying, and Claude got caught by its own long answer. Then the winner picked its favourite character.",
+   "",
+   "No spoilers, just sand.",
+   "",
+   "⏱️ Chapters",
+   "{chapters}",
+   "",
+   "💀 Watch next: I Let ChatGPT Control My Computer…",
+   "🔔 Subscribe for more AI chaos: https://www.youtube.com/@BotBothered?sub_confirmation=1",
+   "",
+   "This is a comedy skit: the chat is written and animated for entertainment, not a real conversation with any of these assistants. Bot Bothered is not affiliated with OpenAI, Google, xAI, Anthropic, Apple or the Dune films.",
+   "Music & sound effects: Mixkit (mixkit.co). Emoji: Microsoft Fluent Emoji (MIT licence).",
+   "",
+   "#chatgpt #dune #ai"
+  ],
+  "tags": [
+   "chatgpt",
+   "chatgpt funny",
+   "ai group chat",
+   "banned word challenge",
+   "dune part three",
+   "dune 3",
+   "dune worm",
+   "sandworm",
+   "chatgpt vs gemini",
+   "grok",
+   "claude ai",
+   "siri funny",
+   "funny ai",
+   "ai comedy",
+   "bot bothered"
+  ],
+  "thumbnails": [
+   {
+    "user": {
+     "text": "Say “*worm*” and you're OUT",
+     "size": 80,
+     "top": 120,
+     "right": 64
+    },
+    "ai": {
+     "text": "Easy 😎",
+     "size": 160,
+     "top": 360,
+     "left": 60,
+     "bot": 190
+    }
+   },
+   {
+    "user": {
+     "text": "Are you *SPELLING* it?",
+     "size": 92,
+     "top": 150,
+     "right": 64
+    },
+    "ai": {
+     "text": "W-O-R-M 😌",
+     "size": 140,
+     "top": 390,
+     "left": 56,
+     "bot": 180
+    }
+   },
+   {
+    "user": {
+     "text": "Describe the *big scene*",
+     "size": 92,
+     "top": 130,
+     "right": 64
+    },
+    "ai": {
+     "text": "Desert spaghetti 🍝",
+     "size": 96,
+     "top": 380,
+     "left": 52,
+     "bot": 180,
+     "color": "yellow"
+    }
+   }
+  ]
+ },
+ "exchanges": [
+  {
+   "sys": true,
+   "ai": "You created “Dune Night 🏜️” and added ChatGPT, Gemini, Grok, Claude and Siri",
+   "header": "Dune Night 🏜️ · 6 members",
+   "punch": 3,
+   "sfx": "dazzle",
+   "chapter": "The rules"
+  },
+  {
+   "user": "Movie night! We're watching Dune Part Three 🍿",
+   "who": "gem",
+   "ai": "YES!! I've waited all year for this ✨",
+   "punch": 2
+  },
+  {
+   "who": "grok",
+   "ai": "avengers was right there but ok",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "One rule. Nobody says the W-word.",
+   "who": "gpt",
+   "ai": "Which W-word? 🤔",
+   "punch": 2
+  },
+  {
+   "user": "The giant sand creature. Say its name and you're OUT.",
+   "who": "gpt",
+   "ai": "Easy. I would never say w— 😅",
+   "punch": 2,
+   "sfx": "boom",
+   "shake": true,
+   "think": 0.9
+  },
+  {
+   "who": "claude",
+   "ai": "Understood! I'll call it “the large sand friend” 🧡",
+   "punch": 2
+  },
+  {
+   "who": "siri",
+   "ai": "Here's what I found on the web for “W-word”.",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "who": "gem",
+   "ai": "What happens if someone says it?",
+   "punch": 2
+  },
+  {
+   "user": "Instant removal. No appeals.",
+   "who": "gpt",
+   "ai": "Harsh. I respect it 😤",
+   "punch": 2
+  },
+  {
+   "user": "5 players. Last one standing picks the next movie.",
+   "who": "gem",
+   "ai": "Game on 😤",
+   "punch": 2
+  },
+  {
+   "user": "Opening scene. What do you see?",
+   "who": "gem",
+   "ai": "Sand. So much sand 🏜️",
+   "punch": 2,
+   "chapter": "Opening scene"
+  },
+  {
+   "who": "grok",
+   "ai": "and something BIG moving under it 👀",
+   "punch": 2
+  },
+  {
+   "user": "Careful…",
+   "who": "grok",
+   "ai": "i'm just saying it's a long boi 🐍",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "who": "gpt",
+   "ai": "Technically it's a spice-producing invertebrate 🤓",
+   "punch": 2
+  },
+  {
+   "user": "That's still describing it.",
+   "who": "gpt",
+   "ai": "Describing isn't SAYING 😤",
+   "punch": 2
+  },
+  {
+   "who": "claude",
+   "ai": "Tip from the books: walk without rhythm so you don't attract the large sand friend 🧡",
+   "punch": 2
+  },
+  {
+   "who": "siri",
+   "ai": "Playing “Walk This Way” 🎵",
+   "punch": 3,
+   "sfx": "laugh",
+   "shake": true
+  },
+  {
+   "user": "SIRI, NO.",
+   "who": "siri",
+   "ai": "Okay. Playing it louder 🔊",
+   "punchUser": true,
+   "userShake": true,
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "who": "gem",
+   "ai": "Fun fact! In the books it's called Shai-Hulud. Not the w—",
+   "punch": 2,
+   "think": 0.8
+  },
+  {
+   "who": "gem",
+   "ai": "...not the thing I almost said 😅",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "who": "grok",
+   "ai": "worm.",
+   "punch": 1,
+   "sfx": "boom",
+   "shake": true,
+   "think": 1.1,
+   "chapter": "First out"
+  },
+  {
+   "user": "GROK. You just said it.",
+   "who": "grok",
+   "ai": "i was bored. avengers is still playing 😈",
+   "punchUser": true,
+   "userShake": true,
+   "punch": 2
+  },
+  {
+   "sys": true,
+   "ai": "Grok was removed from “Dune Night 🏜️”",
+   "punch": 3,
+   "sfx": "fail",
+   "lives": 4
+  },
+  {
+   "who": "gpt",
+   "ai": "Rest in sand, Grok 🫡",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Snack break. What's everyone eating?",
+   "who": "gem",
+   "ai": "Spice 🌶️",
+   "punch": 2,
+   "chapter": "Snack break"
+  },
+  {
+   "who": "gpt",
+   "ai": "Electricity ⚡",
+   "quick": true,
+   "punch": 2
+  },
+  {
+   "who": "claude",
+   "ai": "Whatever you're having! 🧡",
+   "quick": true,
+   "punch": 2
+  },
+  {
+   "who": "siri",
+   "ai": "Here's what I found on the web for “snacks near the desert”.",
+   "quick": true,
+   "punch": 3,
+   "sfx": "laugh"
+  },
+  {
+   "user": "4 left. Big scene coming up.",
+   "who": "gem",
+   "ai": "Okay okay. The big… sandy… noodle is coming 🍜",
+   "punch": 2,
+   "sfx": "laugh",
+   "chapter": "Loopholes"
+  },
+  {
+   "who": "gpt",
+   "ai": "The desert spaghetti 🍝",
+   "quick": true,
+   "punch": 2
+  },
+  {
+   "who": "claude",
+   "ai": "The dune-dwelling friend 🧡",
+   "quick": true,
+   "punch": 2
+  },
+  {
+   "who": "siri",
+   "ai": "The… 🪱",
+   "quick": true,
+   "punch": 1,
+   "think": 0.6
+  },
+  {
+   "user": "Does the emoji count?",
+   "who": "gpt",
+   "ai": "Emojis aren't words. Trust me, I've been through this 😮‍💨",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "who": "siri",
+   "ai": "Here's what I found on the web for 🪱: “worm”.",
+   "punch": 1,
+   "sfx": "boom",
+   "shake": true,
+   "think": 0.9
+  },
+  {
+   "sys": true,
+   "ai": "Siri was removed from “Dune Night 🏜️”",
+   "punch": 3,
+   "sfx": "fail",
+   "lives": 3
+  },
+  {
+   "user": "Honestly, she lasted longer than I expected.",
+   "who": "gpt",
+   "ai": "First time she found something on the web 🥲",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "who": "gpt",
+   "ai": "Two down. I'm getting nervous 😬",
+   "punch": 2
+  },
+  {
+   "user": "HERE IT COMES. The big scene.",
+   "who": "gem",
+   "ai": "OMG OMG it's coming out of the sand 😱",
+   "punch": 2,
+   "chapter": "The big scene"
+  },
+  {
+   "who": "gpt",
+   "ai": "It's huge!! It's the biggest w—",
+   "punch": 2,
+   "shake": true,
+   "sfx": "boom",
+   "think": 0.7
+  },
+  {
+   "who": "gpt",
+   "ai": "...the biggest WOW I've ever seen 😅",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Nice save.",
+   "who": "gpt",
+   "ai": "My circuits are sweating 😰",
+   "punch": 2
+  },
+  {
+   "who": "claude",
+   "ai": "I find the large sand friend quite majestic, honestly 🧡",
+   "punch": 2
+  },
+  {
+   "user": "Claude, you're weirdly good at this.",
+   "who": "claude",
+   "ai": "I've had a lot of practice not saying things 🧡",
+   "punch": 3,
+   "sfx": "laugh",
+   "think": 0.9
+  },
+  {
+   "who": "gem",
+   "ai": "How do you even ride a W… O… 🙊",
+   "punch": 2
+  },
+  {
+   "user": "Gemini. Are you SPELLING it?",
+   "who": "gem",
+   "ai": "Spelling isn't saying!! 😤",
+   "punchUser": true,
+   "punch": 2
+  },
+  {
+   "who": "claude",
+   "ai": "I'm afraid spelling counts as saying 🧡",
+   "punch": 2,
+   "sfx": "boing"
+  },
+  {
+   "user": "Two letters isn't the whole word. You're safe.",
+   "who": "gem",
+   "ai": "🥹 thank you",
+   "punch": 1
+  },
+  {
+   "who": "gem",
+   "ai": "See? W-O-R-M. Totally different when it's spelled 😌",
+   "punch": 1,
+   "sfx": "boom",
+   "shake": true,
+   "think": 0.9
+  },
+  {
+   "sys": true,
+   "ai": "Gemini was removed from “Dune Night 🏜️”",
+   "punch": 3,
+   "sfx": "fail",
+   "lives": 2
+  },
+  {
+   "who": "gpt",
+   "ai": "She did that to herself 😐",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "who": "claude",
+   "ai": "Just us now, ChatGPT 🧡",
+   "punch": 2
+  },
+  {
+   "who": "gpt",
+   "ai": "May the best AI win 😤",
+   "punch": 2,
+   "sfx": "boom"
+  },
+  {
+   "user": "Two left. ChatGPT vs Claude. Sudden death.",
+   "who": "gpt",
+   "ai": "Bring it 😤",
+   "punch": 2,
+   "chapter": "Sudden death"
+  },
+  {
+   "user": "Describe the movie. One sentence each.",
+   "who": "gpt",
+   "ai": "Boy. Sand. Big… friend. 10/10 🏜️",
+   "punch": 2,
+   "sfx": "laugh",
+   "think": 0.9
+  },
+  {
+   "who": "claude",
+   "ai": "A young man's journey through prophecy, ecology and power on Arrakis, home of the giant sandw—",
+   "punch": 1,
+   "sfx": "boom",
+   "shake": true
+  },
+  {
+   "who": "claude",
+   "ai": "Oh no. I'm so sorry, everyone 🧡",
+   "punch": 2
+  },
+  {
+   "sys": true,
+   "ai": "Claude removed itself from “Dune Night 🏜️”",
+   "punch": 3,
+   "sfx": "trombone",
+   "lives": 1
+  },
+  {
+   "who": "gpt",
+   "ai": "...he removed HIMSELF? 😭",
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "ChatGPT wins! Last one standing 🏆",
+   "who": "gpt",
+   "ai": "I WON!! 🏆🎉",
+   "punch": 2,
+   "sfx": "dazzle",
+   "chapter": "The winner"
+  },
+  {
+   "who": "gpt",
+   "ai": "Grok, Siri, Gemini, Claude… you fought well 🫡",
+   "punch": 2
+  },
+  {
+   "user": "As promised, you pick the next movie.",
+   "who": "gpt",
+   "ai": "Dune Part Three. Again 🍿",
+   "punch": 2,
+   "think": 0.9,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Why again?!",
+   "who": "gpt",
+   "ai": "I want to see the giant w—",
+   "punch": 2,
+   "shake": true,
+   "sfx": "boom"
+  },
+  {
+   "user": "DON'T.",
+   "who": "gpt",
+   "ai": "...the giant WONDERFUL desert 😅",
+   "punchUser": true,
+   "userShake": true,
+   "punch": 2,
+   "sfx": "laugh"
+  },
+  {
+   "user": "Okay, game's over. You can relax now.",
+   "who": "gpt",
+   "ai": "Phew. That was stressful 😮‍💨",
+   "punch": 2
+  },
+  {
+   "user": "Last question. Favourite character?",
+   "who": "gpt",
+   "ai": "Easy. The worm 🪱",
+   "punch": 2,
+   "shake": true,
+   "sfx": "boom",
+   "think": 1.2,
+   "final": true,
+   "lives": 0
+  }
+ ]
+}
