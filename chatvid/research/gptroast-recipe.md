@@ -64,3 +64,25 @@ format (banned letter, 3 lives) is theirs; combining the two is our angle.
 4. I Told ChatGPT and Gemini to Talk Only in Emojis… (a 2-AI chat; needs multi-AI support in the engine)
 5. I Snuck Into the AI Group Chat as a Toaster… (group-chat format plus our toaster hit; needs a group-chat engine)
 6. ChatGPT Has 3 Lives to Explain the Internet to My Grandma…
+
+## Similar channels, Dec 24, 2026 (views at the time)
+
+| Channel | Recent hits | Pattern |
+|---|---|---|
+| Vlad Does Nothing | Secret Voice Chat… Then I Coughed (1M), …But I Wasn't the Only Human (729K), …So Did ChatGPT (350K) | Pretend to be an AI, then a human slip gives you away |
+| It's Volto | AI's Secret Language (1M), "How to Delete Google"… Google Texted Me (525K), Someone Sneezed in the AI Group Chat (55K in 1 day) | Secret AI world, plus a body slip |
+| Kravexa | Pretended to Be a Baby… Secret Group (450K), Pretended to Be Siri… They Fought Over Me (348K) | Pretend to be X, and the AIs compete over you |
+| Explore With Zach | Pretended to Be the Terminator in an AI Interview (713K), Dune Sandworm in AI Therapy (419K) | Pretend to be a pop-culture character in an AI appointment |
+| Novic | ChatGPT Accidentally Called Gemini "Babe" (290K) | AI shipping and romance |
+| Quibbot | Banned 5 AIs From Saying "Christmas"… Then My Mom Yelled It (119K) | Banned word plus a real-world interruption |
+| GPTRoast | Group chat (2.3M); now running Christmas and admin-fight videos | Group-chat drama sequels |
+
+Takeaways:
+- Human slips are the engine: a cough, a sneeze, "I'm not a robot", being thirsty, cold hands, Mom calling.
+- Pair them with a timely backdrop: Christmas, Dune, a big AI update.
+
+Our episodes using this:
+- ai-group-chat-toaster
+- chatgpt-controls-computer
+- ai-worm-ban-dune
+- ai-secret-santa
